@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5fb">
+<title>ล้อมวงเล่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5fb; --card:#ffffff; --line:#e3dcef; --tx:#2a2238; --mu:#7d7295;
+  --ac:#ff5d8f; --ac2:#d98c00; --ok:#1fa97a; --bad:#e5484d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Thai',system-ui,sans-serif;font-size:16px;line-height:1.5}
+body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Mitr','Noto Sans Thai',sans-serif;font-weight:500;margin:0}
+.wrap{position:relative;max-width:480px;margin:0 auto;padding:18px 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{font-family:'Mitr',sans-serif;font-size:22px;font-weight:600;letter-spacing:.2px}
+.brand i{font-style:normal;color:var(--ac)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mu);display:inline-block;margin-right:6px}
+.dot.on{background:var(--ok)}.dot.err{background:var(--bad)}
+.conn{font-size:13px;color:var(--mu);display:flex;align-items:center}
+.err-box{background:#ffe9ec;border:1px solid var(--bad);color:#a02b36;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px;word-break:break-word;display:none}
+.hero{font-size:30px;line-height:1.25;margin:34px 0 8px}
+.sub{color:var(--mu);margin:0 0 22px}
+label{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
+input[type=text],input[type=password]{width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--tx);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;outline:none}
+input:focus{border-color:var(--ac)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 18px;font-weight:600;color:var(--tx);background:var(--card);border:1.5px solid var(--line)}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.full{width:100%}
+button.ghost{background:none}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.sec{margin-top:26px}
+.sec h2{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h2 small{font-family:'Noto Sans Thai';font-size:13px;color:var(--mu);font-weight:400}
+.room{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin-bottom:10px;padding:14px 16px}
+.room b{font-family:'Mitr',sans-serif;font-weight:500;font-size:18px;display:block}
+.room span{color:var(--mu);font-size:14px}
+.room .n{font-family:'Mitr',sans-serif;font-size:20px;color:var(--ac2);margin-left:12px;white-space:nowrap}
+.empty{color:var(--mu);background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;display:flex;align-items:center;gap:8px;max-width:100%}
+.chip.me{border-color:var(--ac)}
+.chip.off{opacity:.45}
+.chip em{font-style:normal;font-size:12px;color:var(--ac2)}
+.req{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--ac2);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.req b{font-weight:600;word-break:break-word}
+.req .row{flex:0 0 auto}
+.req button{padding:9px 14px}
+.game{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.game b{font-family:'Mitr',sans-serif;font-weight:500;font-size:19px}
+.tag{font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.wait{text-align:center;margin-top:60px}
+.wait h2{font-size:24px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+dialog{background:var(--card);color:var(--tx);border:1.5px solid var(--line);border-radius:18px;padding:20px;width:min(380px,90vw)}
+dialog::backdrop{background:rgba(10,6,20,.7)}
+dialog h3{margin-bottom:6px}
+
+.cats{display:flex;flex-wrap:wrap;gap:10px}
+.cat{padding:12px 16px;border-radius:14px}
+.cat small{color:var(--mu);font-weight:400;margin-left:6px}
+.cat.sel{background:var(--ac);border-color:var(--ac);color:#fff}
+.cat.sel small{color:#ffe3ec}
+.timer{font-family:'Mitr',sans-serif;font-size:46px;font-weight:500;letter-spacing:1px;line-height:1.1}
+.timer.stop{color:var(--ac2)}
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.pcard.me{border-color:var(--ac)}
+.pcard.done{border-color:var(--ok)}
+.pname{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu);margin-bottom:2px;gap:8px}
+.pword{font-family:'Mitr',sans-serif;font-size:34px;line-height:1.25;word-break:break-word;margin:2px 0 12px}
+.pword.hid{color:var(--mu);letter-spacing:6px}
+.tk{display:flex;gap:10px}
+.grp{display:flex;flex:1}
+.grp button{border-radius:0}
+.grp .big{flex:1;border-radius:14px 0 0 14px;padding:12px 0;font-size:20px;font-family:'Mitr',sans-serif;font-weight:500}
+.grp .min{width:46px;border-radius:0 14px 14px 0;border-left:0;padding:0;color:var(--mu);font-size:20px}
+.ok{background:#e3f6ee;border-color:#8fd6b8;color:#12805c}
+.no{background:#ffe6e8;border-color:#f2a0a6;color:#c2333b}
+.un{background:#e3efff;border-color:#9ec5f5;color:#2766c4}
+.ctl{display:flex;gap:8px;margin-top:14px}
+.ctl button{flex:1;padding:14px 0;font-size:20px;font-family:'Mitr',sans-serif;border-radius:14px}
+.h{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;font-style:normal;font-weight:600;margin:0 5px 5px 0}
+.h.y{background:#e3f6ee;color:#12805c}.h.n{background:#ffe6e8;color:#c2333b}.h.u{background:#e3efff;color:#2766c4}
+.pcard.turn{border-color:var(--ac);box-shadow:0 0 0 3px #ff5d8f33}
+.turnb{background:var(--ac);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
+.own{display:flex;gap:8px;margin-top:10px}.own button{flex:1;padding:10px 0}
+.badge{color:var(--ok);font-size:13px;font-weight:600}
+.addw{display:flex;gap:10px}
+.addw input{flex:1}
+.addw button{flex:0 0 auto}
+.ver{font-family:'Noto Sans Thai';font-size:11px;color:var(--mu);font-weight:400}
+.who{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin-left:10px;font-weight:600}.who b{font-size:15px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av.sm{width:42px;height:42px;font-size:24px;margin:0;flex:0 0 auto}
+.seat.off{opacity:.45}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avs button{font-size:26px;padding:8px 0;border-radius:14px}.avs button.sel{border-color:var(--ac);background:#fff0f5}
+#rmTitle{font-size:15px!important;color:var(--mu);font-family:'Noto Sans Thai';font-weight:500}
+.table{position:relative;width:100%;aspect-ratio:1/1.08;margin:8px 0 50px}
+.table:before{content:'';position:absolute;inset:15%;border-radius:50%;background:radial-gradient(#fff,#f1e9fb);border:2px solid var(--line)}
+.tc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:34%;font-size:14px;color:var(--mu)}.tc b{font-family:Mitr;font-size:20px;color:var(--tx);font-weight:500}
+.seat{position:absolute;width:112px;transform:translate(-50%,-50%);text-align:center}
+.av{width:52px;height:52px;border-radius:50%;border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--ring,conic-gradient(from 20deg,#ff5d8f,#ffc857,#66e0b4,#5ad1ff,#a78bfa,#ff5d8f)) border-box;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 2px;position:relative}
+.seat.turn .av{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff5d8f99}50%{box-shadow:0 0 0 12px #ff5d8f00}}
+@keyframes blink{50%{opacity:.4}}
+.tbub{display:none;background:var(--ac);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:0 8px;margin:0 auto 2px;width:max-content}.seat.turn .tbub{display:block;animation:blink 1s infinite}
+@media (prefers-reduced-motion:reduce){.seat.turn .av{animation:none;box-shadow:0 0 0 5px #ff5d8f55}.seat.turn .tbub{animation:none}}
+.sname{font-size:13px;font-weight:600;line-height:1.2}
+.sword{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:3px 6px;font-family:Mitr;font-size:15px;line-height:1.2;margin:3px 0;word-break:break-word}
+.seat.me .sword{color:var(--mu);letter-spacing:3px}.seat.done .sword{border-color:var(--ok);background:#e3f6ee}
+.pts{position:absolute;top:-4px;right:-6px;background:var(--ac2);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;min-width:20px;font-family:'Noto Sans Thai'}
+.hs .h{width:16px;height:16px;line-height:16px;font-size:10px;border-radius:5px;margin:0 2px 2px 0}.h.l{width:auto;padding:0 8px}
+.score{flex:0 0 54%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 8px}.score h4{margin:0 0 4px;font:500 13px Mitr,sans-serif;color:var(--mu)}
+.score .r{display:grid;align-items:center;gap:3px;font-size:12px;padding:2px 0}.score .r em{font-style:normal;text-align:center;color:var(--mu)}.score .r b{text-align:center;font-family:Mitr,sans-serif;color:var(--ac)}.score .r i{font-style:normal;color:var(--mu);text-align:center}.score .r u{text-decoration:none;text-align:center}
+.av.xs{width:24px;height:24px;font-size:13px;border-width:2px;margin:0}
+.seat.miss .sword{border-color:var(--bad);background:#ffe6e8}
+.cnt{position:absolute;right:12px;top:10px;z-index:2;display:flex;align-items:center;gap:4px;background:#ffffff1f;border:1px solid #ffffff44;border-radius:999px;padding:4px 10px;font-size:13px}.cnt select{background:#ffffff26;color:#fff;border:0;border-radius:8px;font:inherit;padding:2px 4px}.cnt select option{color:#2a2238}
+.bell{position:absolute;right:12px;top:46px;z-index:2;background:#ffffff1f;border:1px solid #ffffff44;color:#fff;border-radius:999px;padding:3px 10px;font-size:15px}.bell span{background:var(--bad);border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+.board{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;background:#00000033;border:1px dashed #ffffff55;border-radius:14px;padding:8px 12px;font-size:13px;flex-wrap:wrap}.board b{font-family:Mitr,sans-serif;font-size:17px;color:#ffd27a;font-weight:500}.board button{padding:6px 14px;font-size:13px}
+.x{flex:0 0 auto!important;background:none;border:0;font-size:20px;padding:4px 8px;color:var(--mu)}
+.req .row button{padding:8px 14px}
+.tabs{display:flex;background:#ece6f6;border-radius:999px;padding:4px;margin:6px 0 4px}.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:10px 0;font-weight:600;color:var(--mu)}.tabs button.on{background:#fff;color:var(--ac);box-shadow:0 1px 4px #0001}
+[data-seat]{cursor:pointer}
+.hello{text-align:center}.hello .hero{font-size:40px;margin:22px 0 6px}.hero i{font-style:normal;color:var(--ac)}.hello label{text-align:left}.hint{font-size:13px;color:var(--mu);margin-bottom:6px}
+.av.big{width:104px;height:104px;font-size:56px;margin:14px auto 4px;padding:0;border-width:5px}
+#picker{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0 6px}
+.rings{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.rings button{width:34px;height:34px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}.rings button.sel{box-shadow:0 0 0 3px var(--ac)}
+.pcx{position:absolute;right:18px;top:66px;z-index:20;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px #2a223833;width:min(300px,86vw)}.pcx .av{width:52px;height:52px;margin:0;flex:0 0 auto}
+.bar{position:relative;background:linear-gradient(#2a1a2e,#46283a);border-radius:22px;padding:6px 14px 20px;color:#fff;overflow:hidden;margin-top:6px}
+.lamps{display:flex;justify-content:space-around;padding:0 10%}
+.lamps i{position:relative;display:block;width:24px;height:22px;margin-top:22px;background:#ffd27a;border-radius:12px 12px 4px 4px;box-shadow:0 10px 28px 8px #ffb84d66;animation:flick 3s infinite}
+.lamps i:before{content:'';position:absolute;left:11px;bottom:100%;width:2px;height:22px;background:#9a8a7a}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.82}}
+@media (prefers-reduced-motion:reduce){.lamps i{animation:none}}
+.host{text-align:center;margin-top:12px}.crown{font-size:12px;color:#ffd27a;margin-top:2px}
+.counter{margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(#a06a44,#6b4229);box-shadow:0 4px 0 #4a2c1a;display:flex;justify-content:space-around;font-size:30px}
+.stools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:18px}
+.gs{text-align:center}.gs.off{opacity:.45}.gn{font-size:13px;font-weight:600;margin-top:2px;word-break:break-word}
+.bar .av{margin:0 auto}.wait2{grid-column:1/-1;text-align:center;color:#d9c8e0;font-size:14px}.hintb{text-align:center;font-size:12px;color:#cdb8d6;margin-top:14px}
+.sign{text-align:center;margin-top:8px}.sname2{font-family:Mitr,sans-serif;font-size:26px;color:#fff;text-shadow:0 0 12px #ff5d8fcc,0 0 28px #ff5d8f88;word-break:break-word;padding:0 64px}.smeta{font-size:13px;color:#e6d7ee;margin-top:2px}
+.lim{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#ffffff1c;border-radius:999px;padding:3px 6px;font-size:13px}.lim button{background:#ffffff26;color:#fff;border:0;border-radius:50%;width:26px;height:26px;padding:0;font-size:16px}
+.lv{position:absolute;left:12px;top:10px;z-index:2;background:#ffffff1f;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:6px 12px;font-size:13px}
+#cfMsg{white-space:pre-line}.pcx{flex-wrap:wrap}.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.hcard{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}.hrow{display:flex;gap:8px;font-size:14px;padding:2px 0}.hrow span{flex:1}.hrow b{color:var(--ac);font-family:Mitr,sans-serif}.hrow i{font-style:normal;color:var(--mu);width:14px}
+.tc .timer{font-size:28px;margin-top:2px}
+.req{padding:8px 10px;gap:8px}.req b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.req .row{flex:0 0 auto;gap:6px}.req .row button{flex:0 0 auto;padding:6px 12px;font-size:14px;border-radius:10px}
+/* v10 daylight board-game cafe */
+.bar{background:radial-gradient(circle at 50% 0%,#fffdf8 0%,#fbeedb 55%,#f1e0c6 100%);border:1px solid #ead9c0;color:#3a2d28}
+.lamps{padding:0 28%}.lamps i{background:#ffe8b0;box-shadow:0 10px 28px 8px #ffd98a88}.lamps i:before{background:#b9a58f}
+.sname2{color:#2e2330;text-shadow:none;padding:0 92px}.smeta{color:#8a7a6c}
+.counter{background:linear-gradient(#ecd0a8,#d6b080);box-shadow:0 4px 0 #bd9160}
+.gn{color:#3a2d28}.wait2,.hintb{color:#8a7a6c}.crown{color:#c27a12}
+.lv,.cnt,.bell{background:#ffffffd9;border:1px solid #e3d3bd;color:#3a2d28}
+.lv{left:auto;right:12px}.cnt{top:46px}.bell{top:82px}
+.board{background:#ffffffb3;border:1px dashed #d9c3a5;color:#3a2d28}.board b{color:#c27a12}
+.limpop{position:absolute;right:12px;top:80px;z-index:5;display:grid;grid-template-columns:repeat(3,38px);gap:6px;background:#fff;border:1px solid #e3d3bd;border-radius:14px;padding:8px;box-shadow:0 8px 20px #2a223833}.limpop button{width:38px;height:38px;padding:0;border-radius:50%;font-weight:600}.limpop button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v10</span></div>
+    <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
+  </div>
+  <div class="pcx" id="profCard" hidden><div class="av" id="pcAv"></div><div style="flex:1;min-width:0"><b id="pcNm" style="font-size:17px"></b><div class="sub" style="margin:0;font-size:13px">โปรไฟล์ของคุณ</div></div><button id="pcEdit" style="padding:8px 14px">แก้ไข</button><button class="ghost" id="pcOut" style="flex:0 0 100%;color:var(--bad)">ออกจากระบบ</button></div>
+  <div class="err-box" id="errBox"></div>
+
+  <!-- 1 ชื่อ -->
+<section id="s-name" hidden>
+    <div class="hello">
+      <h1 class="hero">ล้อมวง<i>เล่น</i></h1>
+      <p class="sub">เกมวงเหล้าของเพื่อนๆ แตะรูปเพื่อเลือกตัวตนของคุณ</p>
+      <button class="av big" id="bigAv" aria-label="เลือกรูปประจำตัว"></button>
+      <div class="hint">แตะรูปเพื่อเปลี่ยน</div>
+      <div id="picker" hidden><div class="avs" id="avs"></div><div class="rings" id="rings"></div><button class="full" id="photoBtn">📷 เลือกรูปจากมือถือ</button><input type="file" id="photoIn" accept="image/*" hidden></div>
+      <label for="nameIn">ชื่อของคุณ</label>
+      <input type="text" id="nameIn" maxlength="14" autocomplete="off" placeholder="เช่น หอม" style="text-align:center">
+      <div style="height:16px"></div>
+      <button class="pri full" id="nameGo">เข้าไปเลย</button>
+    </div>
+  </section>
+
+  <!-- 2 หน้าหลัก -->
+  <section id="s-home" hidden>
+    <div class="tabs"><button id="tabMk">สร้างห้อง</button><button id="tabPick" class="on">เลือกห้อง <small id="rCount"></small></button></div>
+    <div class="sec" id="pMk" hidden>
+      <label for="rName">ชื่อห้อง</label>
+      <input type="text" id="rName" maxlength="20" autocomplete="off" placeholder="เช่น วงวันศุกร์">
+      <label for="rPass">รหัสผ่าน (ไม่ใส่ก็ได้)</label>
+      <input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="มีรหัส = เพื่อนเข้าได้เลย ไม่มี = รอคุณกดรับ">
+      <div style="height:14px"></div>
+      <button class="pri full" id="mk">สร้างห้อง</button>
+    </div>
+
+    <div class="sec" id="pPick"><input type="text" id="roomQ" placeholder="ค้นหาชื่อห้อง" autocomplete="off" style="margin-bottom:12px">
+      <div id="rooms"></div>
+    </div>
+  </section>
+
+  <!-- 3 ในห้อง -->
+  <section id="s-room" hidden>
+    <div id="inRoom">
+      <div class="row" id="rmHead" style="align-items:flex-start">
+        <div style="flex:1 1 auto;min-width:0">
+          <h1 id="rmTitle" style="font-size:26px;word-break:break-word"></h1>
+          <div class="sub" id="rmSub" style="margin:2px 0 0"></div>
+        </div>
+        <div style="flex:0 0 auto"><button class="ghost" id="leave" style="padding:8px 14px">ออกห้อง</button></div>
+      </div>
+
+      <div id="lobbyArea">
+        <div class="sec">
+          <small id="pCount" hidden></small>
+          <div class="bar"><button class="lv" id="leave2">ออกห้อง</button><button class="cnt" id="cnt"><span id="cntTx"></span></button><div class="limpop" id="limPop" hidden></div><button class="bell" id="bell" hidden>🔔<span id="bellN"></span></button><div class="lamps"><i></i><i></i><i></i></div><div class="sign"><div class="sname2" id="barName"></div><div class="smeta" id="barMeta"></div></div><div class="board"><span>🎲 เกมวันนี้</span><b>Who am I</b><button class="pri" id="gamePick">เลือกเล่น</button><span id="gameWait" hidden>รอเจ้าของห้องเริ่ม</span></div><div class="host" id="barHost"></div><div class="counter"><span>🕯️</span><span>🍽️</span><span>🍷</span></div><div class="stools" id="barGuests"></div><div class="hintb" id="barHint"></div></div>
+        <button class="ghost full" id="histBtn" style="margin-top:12px">ประวัติการเล่น</button>
+        </div>
+
+
+      </div>
+
+      <div id="pickArea" hidden>
+        <div class="sec">
+          <h2>เลือกหมวด <small id="catNote"></small></h2>
+          <div class="cats" id="cats"></div>
+        </div>
+        <div class="sec"><h2>จำนวนรอบ</h2><div class="cats" id="rnds"></div></div>
+        <div class="sec"><h2>เวลาต่อรอบ</h2><div class="cats" id="durs"></div></div>
+        <div class="row" style="margin-top:24px"><button class="pri" id="startGame" disabled>เริ่มเกม</button><button id="pickBack">กลับ</button></div>
+      </div>
+
+      <div id="customArea" hidden>
+        <div class="sec"><h2>สร้างคำเอง</h2><div class="sub" id="cStatus" style="margin:0"></div></div>
+        <div class="sec" id="cWrite" hidden><h2 id="cWriteH"></h2><div class="addw"><input type="text" id="cWord" maxlength="30" autocomplete="off" placeholder="คิดคำให้เพื่อน"><button class="pri" id="cWordGo">ส่ง</button></div></div>
+        <div class="sec" id="cVoteSec" hidden><h2>โหวตคำ</h2><div id="cVotes"></div></div>
+        <button class="ghost" id="cCancel" style="margin-top:18px" hidden>ยกเลิก</button>
+      </div>
+
+      <div id="playArea" hidden>
+        <div style="text-align:center;margin-top:14px"><div class="sub" id="playCat" style="margin:0;font-size:14px"></div><b id="rdTxt" style="font-family:Mitr;font-size:20px"></b></div>
+        <div class="row" style="align-items:flex-start;margin-top:10px"><div class="score" id="scoreBar"></div></div>
+        <div class="table" id="table"></div>
+        <div id="myPanel"></div>
+        <div id="ownerPanel"></div>
+      </div>
+    </div>
+
+    <div class="wait" id="waiting" hidden>
+      <h2>รอเจ้าห้องตอบรับ</h2>
+      <p class="sub" id="waitSub"></p>
+      <button class="ghost" id="cancelWait">ยกเลิก</button>
+    </div>
+  </section>
+</div>
+
+<dialog id="passDlg">
+  <h3 id="passTitle"></h3>
+  <p class="sub" id="passNote" style="margin-bottom:10px"></p>
+  <input type="password" id="passIn" autocomplete="off" placeholder="รหัสผ่าน">
+  <div class="sub" id="passErr" style="color:var(--bad);margin:8px 0 0;min-height:24px"></div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="passOk">ขอเข้าร่วม</button><button id="passCancel">ยกเลิก</button></div>
+</dialog>
+<dialog id="kickDlg"><h3>คุณถูกเชิญออกจากห้อง</h3><p class="sub">เจ้าของห้องเชิญคุณออก</p><button class="pri full" id="kickOk">ตกลง</button></dialog>
+
+<dialog id="seatDlg"><h3 id="sdName" style="text-align:center"></h3><div id="sdBtns" style="margin-top:12px"></div></dialog>
+<dialog id="histDlg" style="max-height:80vh;overflow:auto"><div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">ประวัติการเล่น</h3><button class="x" id="histX" aria-label="ปิด">✕</button></div><div id="histList"></div></dialog>
+<dialog id="reqDlg"><div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">คำขอเข้าห้อง</h3><button class="x" id="reqX" aria-label="ปิด">✕</button></div><div id="reqs"></div></dialog>
+<dialog id="cfDlg"><p id="cfMsg" style="text-align:center;margin:0 0 14px"></p><div class="row"><button class="pri" id="cfYes"></button><button id="cfNo"></button></div></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
+const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
+const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
+const ROOM_TTL_MS = 30*60*1000; // ห้องที่ไม่มีใครเกินนี้ลบทิ้ง
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+const fresh = p => p && (Date.now() - new Date(p.last_seen).getTime()) < FRESH_MS;
+
+let db, me, roomId = null, wasPending = false;
+let chRoom = null, chHome = null, hb = null, poll = null, busy = false, queued = false;
+let limKey = '', homeRooms = [], leaving = false, editFrom = null, pickRounds = 3, selRg = 'rb', selAv = '🐶', resolving = false, pickDur = 600000, picking = false, pickCat = null, catCounts = {}, lastPS = [], lastRoom = null, autoEnding = false, timerIv = null;
+
+/* ---------- ตัวช่วยหน้าจอ ---------- */
+function show(name){
+  document.querySelector('.brand').style.visibility = name === 'name' ? 'hidden' : 'visible';
+  ['s-name','s-home','s-room'].forEach(s => $(s).hidden = (s !== 's-'+name));
+}
+let tt;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function showErr(where, e){
+  const b = $('errBox');
+  b.style.display = 'block';
+  b.textContent = where + ': ' + (e && (e.message || e.details || JSON.stringify(e)) || e);
+  console.error(where, e);
+}
+function clearErr(){ $('errBox').style.display = 'none'; }
+function setConn(state){
+  $('dot').className = 'dot ' + (state === 'on' ? 'on' : state === 'err' ? 'err' : '');
+  $('connTx').textContent = state === 'on' ? 'เชื่อมต่อแล้ว' : state === 'err' ? 'เชื่อมต่อไม่ได้' : 'กำลังเชื่อมต่อ';
+}
+
+/* ---------- ตัวตนผู้เล่น (เก็บในเครื่อง) ---------- */
+const AVS = ['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐸','🐵','🐧','🐤','🦄','🐙','🐳','🦋','🐞','🐢','🦖','🍓','🍑','🍉','🧸','🌈','⭐','🍩','🐷','🦦','🦔','🐹','🐥'];
+const avc = a => /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(a || '') ? `<img src="${a}" alt="">` : esc(a || '🙂');
+const RINGS = ['rb', '#ff5d8f', '#ff9f43', '#f5c400', '#1fa97a', '#2e86de', '#a78bfa', '#2a2238'];
+const RB = 'conic-gradient(from 20deg,#ff5d8f,#ffc857,#66e0b4,#5ad1ff,#a78bfa,#ff5d8f)';
+const rs = k => (!k || k === 'rb') ? '' : ` style="--ring:linear-gradient(${k},${k})"`;
+const setRing = (el, k) => { if (!k || k === 'rb') el.style.removeProperty('--ring'); else el.style.setProperty('--ring', `linear-gradient(${k},${k})`); };
+function drawAvs(){
+  $('bigAv').innerHTML = avc(selAv); setRing($('bigAv'), selRg);
+  $('avs').innerHTML = AVS.map(a => `<button class="${a === selAv ? 'sel' : ''}" data-a="${a}">${a}</button>`).join('');
+  $('avs').querySelectorAll('button').forEach(b => b.onclick = () => { selAv = b.dataset.a; drawAvs(); });
+  $('rings').innerHTML = RINGS.map(k => `<button class="${k === selRg ? 'sel' : ''}" data-k="${k}" style="background:${k === 'rb' ? RB : k}" aria-label="สีขอบ"></button>`).join('');
+  $('rings').querySelectorAll('button').forEach(b => b.onclick = () => { selRg = b.dataset.k; drawAvs(); });
+}
+$('photoBtn').onclick = () => $('photoIn').click();
+$('photoIn').onchange = () => {
+  const f = $('photoIn').files[0]; if (!f) return;
+  const img = new Image(), u = URL.createObjectURL(f);
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    const m = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 96, 96);
+    selAv = c.toDataURL('image/jpeg', 0.72); URL.revokeObjectURL(u); drawAvs(); $('photoIn').value = '';
+  };
+  img.onerror = () => toast('เปิดรูปนี้ไม่ได้');
+  img.src = u;
+};
+$('bigAv').onclick = () => { $('picker').hidden = !$('picker').hidden; };
+function paintMe(){ $('whoAv').innerHTML = avc(me.av); $('whoNm').textContent = me.name; $('whoChip').hidden = false; setRing($('whoAv'), me.rg); }
+function loadMe(){ try { return JSON.parse(localStorage.getItem('pg_me')); } catch(e){ return null; } }
+function saveMe(){ try { localStorage.setItem('pg_me', JSON.stringify(me)); } catch(e){} }
+const pid = r => r + '_' + me.id;
+
+/* ---------- เริ่มต้น ---------- */
+async function boot(){
+  if (!window.supabase){ setConn('err'); showErr('โหลดไลบรารีไม่ได้', 'เช็คอินเทอร์เน็ตแล้วเปิดใหม่'); return; }
+  db = supabase.createClient(SB_URL, SB_KEY);
+  const { error } = await db.from('rooms').select('id').limit(1);
+  if (error){ setConn('err'); showErr('อ่านตาราง rooms ไม่ได้', error); }
+  else setConn('on');
+
+  me = loadMe(); drawAvs();
+  if (me){ selAv = me.av || selAv; selRg = me.rg || 'rb'; paintMe(); }
+  if (!me){ show('name'); return; }
+  const last = localStorage.getItem('pg_room');
+  if (last){ const ok = await tryRejoin(last); if (ok) return; }
+  goHome();
+}
+
+async function tryRejoin(r){
+  const { data } = await db.from('players').select('*').eq('id', pid(r)).maybeSingle();
+  if (data){ await enterRoom(r); return true; }
+  localStorage.removeItem('pg_room');
+  return false;
+}
+
+/* ---------- ชื่อ ---------- */
+$('nameGo').onclick = () => {
+  const v = $('nameIn').value.trim();
+  if (!v) return toast('ใส่ชื่อก่อนนะ');
+  me = { id: me && me.id || rid(10), name: v, av: selAv, rg: selRg };
+  saveMe(); paintMe();
+  if (editFrom === 'room' && roomId) db.from('players').update({ name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb' }).eq('id', pid(roomId)).then(() => { show('room'); fetchRoom(); });
+  else goHome();
+  editFrom = null; $('nameGo').textContent = 'เข้าไปเลย';
+};
+$('nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('nameGo').click(); });
+$('whoChip').onclick = () => {
+  $('pcAv').innerHTML = avc(me.av); setRing($('pcAv'), me.rg); $('pcNm').textContent = me.name;
+  $('profCard').hidden = !$('profCard').hidden;
+};
+$('pcOut').onclick = () => {
+  $('profCard').hidden = true;
+  ask('ออกจากระบบ?\nชื่อและรูปโปรไฟล์ของคุณจะถูกล้าง ต้องตั้งใหม่ถ้าจะกลับมาเล่น' + (roomId ? '\nและคุณจะออกจากห้องนี้ด้วย' : ''), 'ออกจากระบบ', 'ยกเลิก', logout);
+};
+async function logout(){
+  if (roomId) await leaveRoom();
+  if (chHome){ db.removeChannel(chHome); chHome = null; }
+  try { localStorage.removeItem('pg_me'); localStorage.removeItem('pg_room'); } catch (e) {}
+  me = null; selAv = '🐶'; selRg = 'rb'; editFrom = null;
+  $('nameIn').value = ''; $('whoChip').hidden = true; $('nameGo').textContent = 'เข้าไปเลย'; $('picker').hidden = true;
+  drawAvs(); show('name');
+}
+$('pcEdit').onclick = () => { editFrom = roomId ? 'room' : 'home'; $('nameGo').textContent = 'ตกลง'; $('profCard').hidden = true; $('nameIn').value = me.name; selAv = me.av || selAv; selRg = me.rg || 'rb'; $('picker').hidden = true; drawAvs(); show('name'); };
+
+/* ---------- หน้าหลัก ---------- */
+function tab(t){
+  $('pMk').hidden = t !== 'mk'; $('pPick').hidden = t !== 'pick';
+  $('tabMk').classList.toggle('on', t === 'mk'); $('tabPick').classList.toggle('on', t === 'pick');
+}
+$('tabMk').onclick = () => tab('mk'); $('tabPick').onclick = () => tab('pick');
+function goHome(){
+  roomId = null; leaving = false; localStorage.removeItem('pg_room'); stopRoom();
+  paintMe(); tab('mk');
+  show('home'); clearErr();
+  fetchHome(); subHome();
+}
+function subHome(){
+  if (chHome) db.removeChannel(chHome);
+  chHome = db.channel('home-' + rid(4))
+    .on('postgres_changes', { event:'*', schema:'public', table:'rooms' }, fetchHome)
+    .on('postgres_changes', { event:'*', schema:'public', table:'players' }, fetchHome)
+    .subscribe(st => { if (st === 'SUBSCRIBED') setConn('on'); });
+}
+function drawRooms(){
+  const live = homeRooms, q = ($('roomQ').value || '').trim().toLowerCase();
+  $('rCount').textContent = live.length ? '(' + live.length + ')' : '';
+  const box = $('rooms'), list = live.filter(x => x.room.name.toLowerCase().includes(q));
+  if (!list.length){ box.innerHTML = '<div class="empty">' + (live.length ? 'ไม่พบห้องที่ค้นหา' : 'ยังไม่มีห้อง สร้างห้องแรกได้ที่แท็บ "สร้างห้อง"') + '</div>'; return; }
+  box.innerHTML = list.map(({ room, n }) =>
+    `<button class="room" data-id="${esc(room.id)}"><div><b>${esc(room.name)}</b>${room.password ? '<span>🔒 มีรหัสผ่าน</span>' : ''}</div><div class="n">${n}/${room.maxp || 8} คน</div></button>`
+  ).join('');
+  box.querySelectorAll('.room').forEach(b => b.onclick = () => { const it = live.find(x => x.room.id === b.dataset.id); joinRoom(it.room, it.n); });
+}
+$('roomQ').addEventListener('input', drawRooms);
+async function fetchHome(){
+  if (roomId) return;
+  const [r, p] = await Promise.all([
+    db.from('rooms').select('*').order('created_at', { ascending:false }),
+    db.from('players').select('room_id,status,last_seen')
+  ]);
+  if (r.error){ setConn('err'); return showErr('อ่านห้องไม่ได้', r.error); }
+  if (p.error){ return showErr('อ่านผู้เล่นไม่ได้', p.error); }
+  const live = [];
+  for (const room of r.data){
+    const ps = p.data.filter(x => x.room_id === room.id);
+    const newest = ps.reduce((m, x) => Math.max(m, new Date(x.last_seen).getTime()), 0);
+    const base = newest || new Date(room.created_at).getTime();
+    if (Date.now() - base > ROOM_TTL_MS){ db.from('rooms').delete().eq('id', room.id).then(()=>{}); continue; }
+    live.push({ room, n: ps.filter(x => x.status === 'in' && fresh(x)).length });
+  }
+  homeRooms = live; drawRooms();
+}
+
+let creating = false;
+$('mk').onclick = async () => {
+  if (creating) return; creating = true; $('mk').disabled = true;
+  try {
+    const mineRoom = await db.from('rooms').select('id').eq('owner_id', me.id).limit(1);
+    if (mineRoom.data && mineRoom.data.length){
+      const id0 = mineRoom.data[0].id;
+      await db.from('players').upsert({ id: pid(id0), room_id: id0, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() });
+      toast('คุณมีห้องอยู่แล้ว'); return enterRoom(id0);
+    }
+    const name = $('rName').value.trim() || ('ห้องของ' + me.name);
+    const pw = $('rPass').value.trim() || null;
+    const id = rid(4);
+    let { error } = await db.from('rooms').insert({ id, name, password: pw, owner_id: me.id });
+    if (!error) ({ error } = await db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() }));
+    if (error) return showErr('สร้างห้องไม่ได้', error);
+    $('rName').value = ''; $('rPass').value = '';
+    await enterRoom(id);
+  } finally { creating = false; $('mk').disabled = false; }
+};
+
+/* ---------- เข้าห้อง ---------- */
+let pendingRoom = null;
+async function joinRoom(room, n){
+  const { data: mine } = await db.from('players').select('status').eq('id', pid(room.id)).maybeSingle();
+  if (mine && mine.status === 'in') return enterRoom(room.id);
+  if (n >= (room.maxp || 8)) return toast('ห้องเต็มแล้ว');
+  pendingRoom = room;
+  $('passTitle').textContent = 'ขอเข้าร่วม “' + room.name + '”';
+  $('passNote').textContent = room.password ? '🔒 ห้องนี้มีรหัสผ่าน ใส่รหัสแล้วเข้าได้เลย' : 'เจ้าของห้องต้องกดรับก่อนคุณถึงจะเข้าได้';
+  $('passIn').hidden = !room.password; $('passIn').value = ''; $('passErr').textContent = '';
+  $('passDlg').showModal(); if (room.password) setTimeout(() => $('passIn').focus(), 50);
+}
+$('passCancel').onclick = () => $('passDlg').close();
+$('passOk').onclick = async () => {
+  const r = pendingRoom, hasPw = !!r.password;
+  if (hasPw && $('passIn').value.trim() !== r.password){ $('passErr').textContent = 'รหัสไม่ถูก ลองอีกที'; return; }
+  const { error } = await db.from('players').upsert({ id: pid(r.id), room_id: r.id, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: hasPw ? 'in' : 'pending', last_seen: new Date().toISOString() });
+  $('passDlg').close();
+  if (error) return showErr('ขอเข้าห้องไม่ได้', error);
+  wasPending = !hasPw; enterRoom(r.id);
+};
+$('passIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('passOk').click(); });
+$('kickOk').onclick = () => $('kickDlg').close();
+
+async function enterRoom(r){
+  roomId = r; picking = false;
+  localStorage.setItem('pg_room', r);
+  if (chHome){ db.removeChannel(chHome); chHome = null; }
+  $('inRoom').hidden = true; $('waiting').hidden = !wasPending;
+  show('room'); clearErr();
+  await fetchRoom();
+  subRoom();
+  clearInterval(hb); clearInterval(poll);
+  hb = setInterval(beat, 15000);
+  poll = setInterval(fetchRoom, 6000);
+  clearInterval(timerIv); timerIv = setInterval(tickTimer, 1000);
+}
+function subRoom(){
+  if (chRoom) db.removeChannel(chRoom);
+  chRoom = db.channel('room-' + roomId + '-' + rid(3))
+    .on('postgres_changes', { event:'*', schema:'public', table:'players', filter:'room_id=eq.' + roomId }, fetchRoom)
+    .on('postgres_changes', { event:'*', schema:'public', table:'rooms', filter:'id=eq.' + roomId }, fetchRoom)
+    .subscribe(st => { if (st === 'SUBSCRIBED') setConn('on'); });
+}
+function stopRoom(){
+  clearInterval(hb); clearInterval(poll);
+  clearInterval(timerIv);
+  if (chRoom){ db.removeChannel(chRoom); chRoom = null; }
+}
+async function beat(){
+  if (!roomId) return;
+  await db.from('players').update({ last_seen: new Date().toISOString() }).eq('id', pid(roomId));
+}
+
+async function fetchRoom(){
+  if (!roomId || leaving) return;
+  if (busy){ queued = true; return; }
+  busy = true;
+  try {
+    const [r, p] = await Promise.all([
+      db.from('rooms').select('*').eq('id', roomId).maybeSingle(),
+      db.from('players').select('*').eq('room_id', roomId).order('joined_at')
+    ]);
+    if (r.error || p.error) return showErr('อ่านห้องไม่ได้', r.error || p.error);
+    if (!r.data){ toast('ห้องนี้ถูกปิดแล้ว'); return goHome(); }
+    const room = r.data, ps = p.data;
+    const mine = ps.find(x => x.id === pid(roomId));
+    if (!mine){
+      if (wasPending) toast('เจ้าห้องไม่รับ'); else $('kickDlg').showModal(); wasPending = false;
+      return goHome();
+    }
+    if (mine.status === 'in') wasPending = false;
+    await maybeTakeOver(room, ps);
+    render(room, ps, mine);
+  } finally { busy = false; if (queued){ queued = false; fetchRoom(); } }
+}
+
+// เจ้าห้องหลุดเกิน 45 วิ → คนที่อยู่ก่อนสุดในห้องรับช่วง
+async function maybeTakeOver(room, ps){
+  if (room.owner_id === me.id) return;
+  const owner = ps.find(x => x.id === room.id + '_' + room.owner_id);
+  if (owner && fresh(owner)) return;
+  const heir = ps.find(x => x.status === 'in' && fresh(x));
+  if (heir && heir.id === pid(roomId)){
+    const { data } = await db.from('rooms').update({ owner_id: me.id }).eq('id', room.id).eq('owner_id', room.owner_id).select();
+    if (data && data.length){ room.owner_id = me.id; toast('คุณเป็นเจ้าห้องแล้ว'); }
+  }
+}
+
+function render(room, ps, mine){
+  const isOwner = room.owner_id === me.id;
+  if (mine.status === 'pending'){
+    $('inRoom').hidden = true; $('waiting').hidden = false;
+    const o = ps.find(x => x.id === room.id + '_' + room.owner_id);
+    $('waitSub').textContent = 'ห้อง ' + room.name + (o ? ' · เจ้าห้อง ' + o.name : '');
+    return;
+  }
+  $('waiting').hidden = true; $('inRoom').hidden = false;
+  $('rmTitle').textContent = room.name;
+  $('rmSub').textContent = room.password ? 'มีรหัสผ่าน' : 'เจ้าห้องกดรับคนเข้า';
+  lastRoom = room; lastPS = ps;
+  const phase = room.state && room.state.phase;
+  const playing = phase === 'play' || phase === 'end';
+  if (playing || phase === 'custom') picking = false;
+  $('leave').textContent = (playing || phase === 'custom') ? 'ออกเกม' : 'ออกห้อง';
+  const area = phase === 'custom' ? 'custom' : playing ? 'play' : (picking && isOwner ? 'pick' : 'lobby');
+  $('lobbyArea').hidden = area !== 'lobby';
+  $('pickArea').hidden = area !== 'pick';
+  $('playArea').hidden = area !== 'play';
+  $('customArea').hidden = area !== 'custom';
+  $('gamePick').hidden = !isOwner; $('gameWait').hidden = isOwner;
+  if ((playing || phase === 'custom') && isOwner && ps.filter(x => x.status === 'in').length < 2 && !window._q){
+    window._q = 1; toast('เหลือผู้เล่นคนเดียว เกมจบ');
+    db.from('rooms').update({ state: {} }).eq('id', roomId).then(() => { window._q = 0; fetchRoom(); });
+  }
+  if (area === 'pick') renderCats();
+  if (area === 'play') renderPlay(room, ps, mine, isOwner);
+  if (area === 'custom') renderCustom(room, ps, mine, isOwner);
+  const inn = ps.filter(x => x.status === 'in');
+  $('pCount').textContent = inn.length + ' คน';
+  { const mx = room.maxp || 8;
+    $('barName').textContent = room.name;
+    $('barMeta').textContent = room.password ? '🔒 มีรหัสผ่าน' : '';
+    $('cntTx').textContent = '👥 ' + inn.length + '/' + mx + (isOwner ? ' ▾' : '');
+    const key = mx + '/' + inn.length;
+    if (isOwner && key !== limKey){ limKey = key; $('limPop').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-n="${n}" class="${n === mx ? 'on' : ''}"${n < inn.length ? ' disabled' : ''}>${n}</button>`).join(''); }
+    if (!isOwner) $('limPop').hidden = true;
+    $('rmHead').hidden = area === 'lobby'; }
+  { const ownerRow = inn.find(x => x.id === room.id + '_' + room.owner_id) || inn[0];
+    const gs = p => `<div class="gs${fresh(p) ? '' : ' off'}" data-seat="${esc(p.id)}"><div class="av"${rs(p.ring)}>${avc(p.avatar)}</div><div class="gn">${esc(p.name)}${p.id === mine.id ? ' (คุณ)' : ''}</div></div>`;
+    $('barHost').innerHTML = ownerRow ? gs(ownerRow) + '<div class="crown">👑 เจ้าของห้อง</div>' : '';
+    $('barGuests').innerHTML = inn.filter(x => x !== ownerRow).map(gs).join('') || '<div class="wait2">รอเพื่อนๆ มานั่ง...</div>';
+    $('barHint').textContent = isOwner ? 'แตะรูปเพื่อนเพื่อเชิญออก' : ''; }
+  const pend = ps.filter(x => x.status === 'pending');
+  $('bell').hidden = !(isOwner && pend.length); $('bellN').textContent = pend.length;
+  if (!pend.length && $('reqDlg').open) $('reqDlg').close();
+  $('reqs').innerHTML = pend.map(x =>
+    `<div class="req"><b>${esc(x.name)}</b><div class="row"><button class="pri" data-ok="${esc(x.id)}">รับ</button><button data-no="${esc(x.id)}">ไม่รับ</button></div></div>`
+  ).join('');
+  $('reqs').querySelectorAll('[data-ok]').forEach(b => b.onclick = () => answer(b.dataset.ok, true));
+  $('reqs').querySelectorAll('[data-no]').forEach(b => b.onclick = () => answer(b.dataset.no, false));
+}
+async function answer(id, ok){
+  if (ok && lastPS.filter(x => x.status === 'in').length >= (lastRoom.maxp || 8)) return toast('ห้องเต็มแล้ว');
+  const q = ok ? db.from('players').update({ status:'in' }).eq('id', id) : db.from('players').delete().eq('id', id);
+  const { error } = await q;
+  if (error) return showErr('ตอบรับไม่ได้', error);
+  fetchRoom();
+}
+
+/* ---------- เกมทายคำ ---------- */
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = ms => { ms = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(ms / 60)).padStart(2, '0') + ':' + String(ms % 60).padStart(2, '0'); };
+
+const remain = s => s.dur - (s.elapsed + (s.runStart ? Date.now() - new Date(s.runStart).getTime() : 0));
+function tickTimer(){
+  const s = lastRoom && lastRoom.state;
+  if (!s || !s.dur || $('playArea').hidden) return;
+  const r = s.phase === 'play' ? remain(s) : 0;
+  $('timer').textContent = fmt(r);
+  $('timer').classList.toggle('stop', s.phase !== 'play' || !s.runStart);
+  if (r <= 0 && s.phase === 'play' && lastRoom.owner_id === me.id) toFinal();
+}
+async function setState(patch){
+  const { error } = await db.from('rooms').update({ state: { ...lastRoom.state, ...patch } }).eq('id', roomId);
+  if (error) showErr('บันทึกสถานะไม่ได้', error);
+  fetchRoom();
+}
+const resolved = id => { const p = lastPS.find(x => x.id === id); return !p || p.done_at || p.missed; };
+function nextTurn(s){ const n = s.order.length; for (let k = 1; k <= n; k++){ const i = (s.turn + k) % n; if (!resolved(s.order[i])) return i; } return s.turn; }
+const curTurn = s => resolved(s.order[s.turn]) ? nextTurn(s) : s.turn;
+async function toFinal(){
+  if (autoEnding) return; autoEnding = true;
+  await setState({ phase: 'final', runStart: null }); autoEnding = false;
+}
+async function endRound(){
+  if (autoEnding) return; autoEnding = true;
+  const hist = { ...(lastRoom.state.hist || {}) };
+  lastPS.filter(x => x.status === 'in' && x.word).forEach(p => { hist[p.id] = (hist[p.id] || []).concat([p.rpts || 0]); });
+  const st = lastRoom.state;
+  if (st.round >= st.rounds){
+    const results = lastPS.filter(x => x.status === 'in' && x.word).sort((a, b) => b.score - a.score).map(p => ({ name: p.name, avatar: (p.avatar || '').startsWith('data:') ? '' : p.avatar, score: p.score }));
+    await db.from('history').insert({ room_id: roomId, game: 'Who am I', category: st.category, rounds: st.rounds, results });
+  }
+  await setState({ phase: 'end', hist, runStart: null }); autoEnding = false;
+}
+const ICON = { y: '✓', n: '✗', u: '?' };
+function renderPlay(room, ps, mine, isOwner){
+  const s = room.state, ph = s.phase, ended = ph === 'end', lastRd = s.round >= s.rounds, myId = mine.id;
+  const dealt = ps.filter(x => x.status === 'in' && x.word);
+  if (isOwner && !ended && dealt.length && dealt.every(x => x.done_at || x.missed)) endRound();
+  const tid = s.order[curTurn(s)], who = dealt.find(x => x.id === tid);
+  const ring = ps.filter(x => x.status === 'in'), n = ring.length, mi = Math.max(0, ring.findIndex(x => x.id === myId));
+  $('rdTxt').textContent = 'รอบที่ ' + s.round + '/' + s.rounds + (ended ? ' · จบรอบ' : ph === 'final' ? ' · ตอบสุดท้าย' : '');
+  $('playCat').textContent = 'หมวด ' + s.category;
+  { const R = s.rounds, hist = s.hist || {}, g = `grid-template-columns:14px 26px repeat(${R},1fr) 1.4fr`;
+    const cell = (p, r) => r < s.round - 1 ? ((hist[p.id] || [])[r] ?? 0) : r === s.round - 1 ? (p.rpts || 0) : '·';
+    $('scoreBar').innerHTML = `<h4>คะแนน</h4><div class="r" style="${g}"><i></i><i></i>${Array.from({ length: R }, (_, k) => `<em>${k + 1}</em>`).join('')}<em>รวม</em></div>`
+      + ring.slice().sort((a, b) => b.score - a.score).map((p, i) => `<div class="r" style="${g}"><i>${i + 1}</i><span class="av xs"${rs(p.ring)}>${avc(p.avatar)}</span>${Array.from({ length: R }, (_, k) => `<u>${cell(p, k)}</u>`).join('')}<b>${p.score}</b></div>`).join(''); }
+  const top = ring.slice().sort((a, b) => b.score - a.score)[0];
+  const center = ph === 'play' ? (who ? 'ตาของ<br><b>' + esc(who.name) + '</b>' : '') : ph === 'final' ? 'หมดเวลา<br><b>ตอบสุดท้าย</b>' : (lastRd && top ? '🏆<br><b>' + esc(top.name) + '</b>ชนะ' : 'จบรอบ');
+  $('table').innerHTML = ring.map((p, j) => {
+    const rel = (j - mi + n) % n, a = (90 + rel * 360 / n) * Math.PI / 180;
+    const isMe = p.id === myId, done = !!p.done_at, turn = ph === 'play' && p.id === tid && !!p.word;
+    const hide = isMe && !done && !p.missed && !ended;
+    return `<div class="seat${isMe ? ' me' : ''}${done ? ' done' : ''}${turn ? ' turn' : ''}${p.missed ? ' miss' : ''}" data-seat="${esc(p.id)}" style="left:${(50 + 39 * Math.cos(a)).toFixed(1)}%;top:${(50 + 40 * Math.sin(a)).toFixed(1)}%">
+      <div class="av"${rs(p.ring)}>${avc(p.avatar)}<span class="pts">${p.rpts || 0}</span></div>
+      <div class="sname">${esc(p.name)}${isMe ? ' (คุณ)' : ''}${done ? ' ✓' : p.missed ? ' ✗' : ''}</div>
+      ${p.word ? `<div class="sword">${hide ? '???' : esc(p.word)}</div>${isMe ? '' : `<div class="hs">${[...p.log].slice(-6).map(c => `<i class="h ${c}">${ICON[c]}</i>`).join('')}</div>`}` : ''}
+    </div>`;
+  }).join('') + `<div class="tc">${center}<div class="timer" id="timer">00:00</div></div>`;
+  tickTimer();
+  const me = ps.find(x => x.id === myId) || {};
+  const myTurn = ph === 'play' && tid === myId && !!s.runStart && !!me.word;
+  $('myPanel').innerHTML = `<div class="sub" style="margin:4px 0 8px">คำถามของคุณ: ${[...(me.log || '')].map((c, i) => `<i class="h l ${c}">${i + 1} ${ICON[c]}</i>`).join('') || 'ยังไม่ได้ถาม'}</div>`
+    + (myTurn ? '<div class="ctl"><button class="ok" data-a="y">ถูก ✓</button><button class="no" data-a="n">ผิด ✗</button><button class="un" data-a="u">?</button></div><div class="sub" style="font-size:13px;margin:6px 0 0">ถึงตาคุณ ถามเพื่อนแล้วกดผลที่ได้</div>'
+      : ph === 'play' && who ? `<div class="sub" style="margin:0">${s.runStart ? 'รอ ' + esc(who.name) + ' ถาม' : 'หยุดเวลาอยู่'}</div>` : '')
+    + (ph === 'play' && s.last === myId ? '<button class="ghost" data-a="undo" style="margin-top:6px">ย้อนข้อล่าสุดของฉัน</button>' : '');
+  let o = '';
+  if (isOwner){
+    o += '<div class="sub" style="font-size:13px;margin:10px 0 0">แตะรูปผู้เล่นเพื่อตัดสินคำตอบ หรือเชิญออก</div>';
+    if (ph === 'play') o += `<div class="row" style="margin-top:12px"><button id="pauseBtn">${s.runStart ? 'หยุดเวลา' : 'เล่นต่อ'}</button><button class="pri" id="endRound">จบก่อนเวลา</button></div>`;
+    if (ended) o += lastRd ? '<button class="pri full" id="backLobby" style="margin-top:14px">กลับล็อบบี้</button>' : `<button class="pri full" id="nextRound" style="margin-top:14px">รอบถัดไป (${s.round + 1}/${s.rounds})</button>`;
+    if (!ended) o += '<button class="ghost" id="quitGame" style="margin-top:10px">ยกเลิกเกม</button>';
+  } else if (ended) o = '<div class="sub">รอเจ้าห้อง' + (lastRd ? 'กลับล็อบบี้' : 'เริ่มรอบถัดไป') + '</div>';
+  $('ownerPanel').innerHTML = o;
+}
+$('myPanel').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = lastRoom.state, me_ = pid(roomId), tid = s.order[curTurn(s)];
+  if (b.dataset.a === 'undo'){
+    if (s.last !== me_) return;
+    await db.rpc('unask', { p_id: me_ });
+    return setState({ turn: s.order.indexOf(me_), last: null });
+  }
+  if (tid !== me_) return;
+  const { error } = await db.rpc('ask', { p_id: me_, p_ch: b.dataset.a });
+  if (error) return showErr('บันทึกไม่ได้', error);
+  setState({ turn: nextTurn({ ...s, turn: curTurn(s) }), last: me_ });
+});
+$('ownerPanel').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = lastRoom.state;
+  if (b.id === 'pauseBtn') setState(s.runStart ? { elapsed: s.elapsed + Date.now() - new Date(s.runStart).getTime(), runStart: null } : { runStart: new Date().toISOString() });
+  else if (b.id === 'endRound') toFinal();
+  else if (b.id === 'nextRound'){ await beginRound(s.cat, s.round + 1, s.rounds, s.dur, s.used || [], s.hist); fetchRoom(); }
+  else if (b.id === 'backLobby' || b.id === 'quitGame'){
+    if (b.id === 'quitGame') return ask('ยกเลิกเกมนี้?', 'ยกเลิกเกม', 'ไม่', async () => { await db.from('rooms').update({ state: {} }).eq('id', roomId); fetchRoom(); });
+    await db.from('rooms').update({ state: {} }).eq('id', roomId); fetchRoom();
+  } else {
+    const id = b.dataset.ok || b.dataset.miss; if (!id) return;
+    const { error } = await db.from('players').update(b.dataset.ok ? { done_at: new Date().toISOString() } : { missed: true }).eq('id', id);
+    if (error) return showErr('บันทึกไม่ได้', error);
+    fetchRoom();
+  }
+});
+
+/* ---------- หมวดสร้างคำเอง ---------- */
+function renderCustom(room, ps, mine, isOwner){
+  const o = room.state.order, n = o.length, me_ = mine.id;
+  const P = id => ps.find(x => x.id === id) || {}, nm = id => P(id).name || '?', tgt = i => o[(i + 1) % n];
+  const mi = o.indexOf(me_), t = mi < 0 ? null : tgt(mi);
+  const needW = !!t && !P(t).word && !P(t).proposal;
+  $('cWrite').hidden = !needW;
+  $('cWriteH').textContent = needW ? 'คิดคำให้ ' + nm(t) : '';
+  $('cCancel').hidden = !isOwner;
+  $('cStatus').innerHTML = o.map((w, i) => { const x = P(tgt(i)); return esc(nm(tgt(i))) + ' : ' + (x.word ? (tgt(i) === me_ ? 'ได้คำแล้ว' : 'ได้คำ "' + esc(x.word) + '"') : x.proposal ? 'รอโหวต' : 'รอ ' + esc(nm(w)) + ' คิดคำให้'); }).join('<br>');
+  const v = [];
+  o.forEach((w, i) => {
+    const tt = tgt(i), x = P(tt);
+    if (x.word || !x.proposal || w === me_ || tt === me_ || (x.votes || {})[me_] !== undefined) return;
+    v.push(`<div class="req"><div><span class="sub" style="font-size:13px">${esc(nm(w))} คิดให้ ${esc(nm(tt))}</span><br><b style="font-size:20px">${esc(x.proposal)}</b></div><div class="row"><button class="ok" data-t="${esc(tt)}" data-v="1">ผ่าน</button><button class="no" data-t="${esc(tt)}" data-v="0">ไม่ผ่าน</button></div></div>`);
+  });
+  $('cVoteSec').hidden = !v.length; $('cVotes').innerHTML = v.join('');
+  if (isOwner) resolveCustom();
+}
+async function resolveCustom(){
+  if (resolving) return; resolving = true;
+  try {
+    const s = lastRoom.state, o = s.order, n = o.length;
+    if (o.every(id => (lastPS.find(x => x.id === id) || {}).word)) return setState({ phase: 'play', elapsed: 0, runStart: new Date().toISOString(), turn: 0 });
+    let changed = false;
+    for (let i = 0; i < n; i++){
+      const w = o[i], t = o[(i + 1) % n], tp = lastPS.find(x => x.id === t);
+      if (!tp || tp.word || !tp.proposal) continue;
+      const voters = o.filter(x => x !== w && x !== t), v = tp.votes || {};
+      if (!voters.every(x => x in v)) continue;
+      const yes = voters.filter(x => v[x]).length;
+      const ok = !voters.length || yes > voters.length / 2;
+      await db.from('players').update(ok ? { word: tp.proposal } : { proposal: null, votes: {} }).eq('id', t);
+      changed = true;
+    }
+    if (changed) fetchRoom();
+  } finally { resolving = false; }
+}
+$('cWordGo').onclick = async () => {
+  const w = $('cWord').value.trim(); if (!w) return;
+  const o = lastRoom.state.order, t = o[(o.indexOf(pid(roomId)) + 1) % o.length];
+  const { error } = await db.from('players').update({ proposal: w, votes: {} }).eq('id', t);
+  if (error) return showErr('ส่งคำไม่ได้', error);
+  $('cWord').value = ''; fetchRoom();
+};
+$('cVotes').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const { error } = await db.rpc('vote', { p_id: b.dataset.t, p_voter: pid(roomId), p_val: b.dataset.v === '1' });
+  if (error) return showErr('โหวตไม่ได้', error);
+  fetchRoom();
+});
+$('cCancel').onclick = async () => { await db.from('rooms').update({ state: {} }).eq('id', roomId); fetchRoom(); };
+
+/* เลือกหมวด */
+$('gamePick').onclick = async () => {
+  picking = true; pickCat = null;
+  const { data, error } = await db.from('words').select('category').limit(5000);
+  if (error){ picking = false; return showErr('อ่านหมวดไม่ได้', error); }
+  catCounts = {};
+  data.forEach(w => { catCounts[w.category] = (catCounts[w.category] || 0) + 1; });
+  fetchRoom();
+};
+$('pickBack').onclick = () => { picking = false; fetchRoom(); };
+function renderCats(){
+  const n = lastPS.filter(x => x.status === 'in' && fresh(x)).length;
+  $('catNote').textContent = n < 2 ? 'ต้องมีอย่างน้อย 2 คนในห้องถึงจะเริ่มได้' : 'ต้องมีคำอย่างน้อย ' + n + ' คำ';
+  const names = Object.keys(catCounts);
+  $('cats').innerHTML = names.length ? names.map(c => {
+    const ok = catCounts[c] >= n;
+    return `<button class="cat${pickCat === c ? ' sel' : ''}" data-c="${esc(c)}"${ok ? '' : ' disabled'}>${esc(c)}<small>${catCounts[c]}</small></button>`;
+  }).join('') : '<div class="empty">ยังไม่มีคำในตาราง</div>';
+  $('cats').insertAdjacentHTML('afterbegin', `<button class="cat${pickCat === '__custom' ? ' sel' : ''}" data-c="__custom"${n >= 2 ? '' : ' disabled'}>✎ สร้างคำเอง</button>`);
+  $('cats').querySelectorAll('.cat').forEach(b => b.onclick = () => { pickCat = b.dataset.c; renderCats(); });
+  $('durs').innerHTML = [5, 10, 15, 20].map(m => `<button class="cat${pickDur === m * 60000 ? ' sel' : ''}" data-m="${m}">${m} นาที</button>`).join('');
+  $('durs').querySelectorAll('.cat').forEach(b => b.onclick = () => { pickDur = +b.dataset.m * 60000; renderCats(); });
+  $('rnds').innerHTML = [1, 3, 5].map(r => `<button class="cat${pickRounds === r ? ' sel' : ''}" data-r="${r}">${r} รอบ</button>`).join('');
+  $('rnds').querySelectorAll('.cat').forEach(b => b.onclick = () => { pickRounds = +b.dataset.r; renderCats(); });
+  $('startGame').disabled = !pickCat || n < 2;
+}
+
+async function beginRound(cat, round, rounds, dur, used, hist){
+  const players = lastPS.filter(x => x.status === 'in' && fresh(x));
+  if (players.length < 2) return toast('ต้องมีอย่างน้อย 2 คนถึงจะเริ่มเล่นได้');
+  const ord = shuffle(players.map(p => p.id));
+  const base = { game: 'guess', cat, category: cat === '__custom' ? 'สร้างคำเอง' : cat, round, rounds, dur, used, hist: hist || {}, order: ord };
+  const wipe = { rpts: 0, word: null, log: '', missed: false, done_at: null, proposal: null, votes: {} };
+  if (round === 1) wipe.score = 0;
+  let r = await db.from('players').update(wipe).eq('room_id', roomId);
+  if (r.error) return showErr('เตรียมรอบไม่ได้', r.error);
+  if (cat === '__custom') r = await db.from('rooms').update({ state: { ...base, phase: 'custom' } }).eq('id', roomId);
+  else {
+    const { data: ws, error } = await db.from('words').select('word,added_by').eq('category', cat);
+    if (error) return showErr('อ่านคำไม่ได้', error);
+    let pool = ws.filter(w => !used.includes(w.word));
+    if (pool.length < players.length) pool = ws;
+    if (pool.length < players.length) return toast('คำในหมวดนี้ไม่พอสำหรับทุกคน');
+    let pick = null;
+    for (let i = 0; i < 300 && !pick; i++){
+      const sh = shuffle(pool.slice()).slice(0, ord.length);
+      if (ord.every((id, j) => sh[j].added_by !== id.slice(roomId.length + 1))) pick = sh;
+    }
+    if (!pick) return toast('แจกคำไม่ลงตัว ลองหมวดอื่น');
+    const res = await Promise.all(ord.map((id, j) => db.from('players').update({ word: pick[j].word }).eq('id', id)));
+    const bad = res.find(x => x.error);
+    if (bad) return showErr('แจกคำไม่ได้', bad.error);
+    r = await db.from('rooms').update({ state: { ...base, used: used.concat(pick.map(w => w.word)), phase: 'play', elapsed: 0, runStart: new Date().toISOString(), turn: 0 } }).eq('id', roomId);
+  }
+  if (r.error) showErr('เริ่มไม่ได้', r.error);
+}
+$('startGame').onclick = async () => {
+  if (!pickCat) return;
+  $('startGame').disabled = true;
+  try { await beginRound(pickCat, 1, pickRounds, pickDur, []); picking = false; fetchRoom(); }
+  finally { $('startGame').disabled = !pickCat; }
+};
+
+/* ---------- เมนูผู้เล่น (เจ้าห้อง) ---------- */
+function seatMenu(id){
+  const room = lastRoom, p = lastPS.find(x => x.id === id);
+  if (!room || !p || room.owner_id !== me.id) return;
+  const ph = room.state && room.state.phase, self = id === pid(roomId), e = esc(id);
+  const judge = !$('playArea').hidden && (ph === 'play' || ph === 'final') && p.word && !p.done_at && !p.missed;
+  let h = '';
+  if (judge) h += `<div class="row" style="margin-bottom:8px"><button class="ok" data-act="ok" data-id="${e}">ทายถูก</button><button class="no" data-act="miss" data-id="${e}">ทายผิด</button></div>`;
+  if (!self) h += `<button class="ghost full" data-act="kick" data-id="${e}">เชิญออก</button>`;
+  if (!h) return;
+  $('sdName').textContent = p.name; $('sdBtns').innerHTML = h; $('seatDlg').showModal();
+}
+$('sdBtns').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act, p = lastPS.find(x => x.id === id);
+  if (act === 'cancel') return $('seatDlg').close();
+  if (act === 'kick'){
+    $('sdBtns').innerHTML = `<div class="sub" style="margin:0 0 12px;text-align:center">เชิญ ${esc($('sdName').textContent)} ออกจากห้อง?</div><div class="row"><button class="no" data-act="kick2" data-id="${esc(id)}">เชิญออก</button><button data-act="cancel">ยกเลิก</button></div>`;
+    return;
+  }
+  $('seatDlg').close();
+  let patch;
+  if (act === 'ok'){
+    const dealt = lastPS.filter(x => x.status === 'in' && x.word), pts = Math.max(0, dealt.length - 1 - dealt.filter(x => x.done_at).length);
+    patch = { done_at: new Date().toISOString(), rpts: pts, score: ((p && p.score) || 0) + pts };
+  }
+  const q = act === 'ok' ? db.from('players').update(patch).eq('id', id)
+    : act === 'miss' ? db.from('players').update({ missed: true }).eq('id', id)
+    : db.from('players').delete().eq('id', id);
+  const { error } = await q;
+  if (error) return showErr('ทำรายการไม่ได้', error);
+  fetchRoom();
+});
+function ask(msg, yes, no, fn){
+  $('cfMsg').textContent = msg; $('cfYes').textContent = yes; $('cfNo').textContent = no;
+  $('cfYes').onclick = () => { $('cfDlg').close(); fn(); }; $('cfNo').onclick = () => $('cfDlg').close();
+  $('cfDlg').showModal();
+}
+$('histX').onclick = () => $('histDlg').close();
+$('histBtn').onclick = async () => {
+  const { data, error } = await db.from('history').select('*').eq('room_id', roomId).order('played_at', { ascending: false });
+  if (error) return showErr('อ่านประวัติไม่ได้', error);
+  $('histList').innerHTML = (data || []).map(h => `<div class="hcard"><b>🎲 ${esc(h.game)}${h.category ? ' · ' + esc(h.category) : ''}</b><div class="sub" style="margin:2px 0 6px;font-size:12px">${h.rounds} รอบ · ${new Date(h.played_at).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div>${h.results.map((r, i) => `<div class="hrow"><i>${i + 1}</i><span>${esc(r.avatar || '🙂')} ${esc(r.name)}</span><b>${r.score}</b></div>`).join('')}</div>`).join('') || '<div class="empty">ยังไม่มีประวัติในห้องนี้</div>';
+  $('histDlg').showModal();
+};
+$('bell').onclick = () => $('reqDlg').showModal();
+$('reqX').onclick = () => $('reqDlg').close();
+document.addEventListener('click', e => {
+  if (!e.target.closest('#cnt') && !e.target.closest('#limPop')) $('limPop').hidden = true;
+  const pc = $('profCard');
+  if (!pc.hidden && !pc.contains(e.target) && !e.target.closest('#whoChip')) pc.hidden = true;
+  const el = e.target.closest('[data-seat]');
+  if (el && roomId) seatMenu(el.dataset.seat);
+});
+
+/* ---------- ออกจากห้อง ---------- */
+async function leaveRoom(){
+  const r = roomId; if (!r) return;
+  leaving = true;
+  const [rm, pl] = await Promise.all([
+    db.from('rooms').select('*').eq('id', r).maybeSingle(),
+    db.from('players').select('*').eq('room_id', r).order('joined_at')
+  ]);
+  if (rm.data && rm.data.owner_id === me.id){
+    const heir = (pl.data || []).find(x => x.id !== pid(r) && x.status === 'in' && fresh(x));
+    if (heir) await db.from('rooms').update({ owner_id: heir.id.slice(r.length + 1) }).eq('id', r);
+    else await db.from('rooms').delete().eq('id', r);
+  }
+  await db.from('players').delete().eq('id', pid(r));
+  goHome();
+}
+$('leave').onclick = () => (lastRoom && lastRoom.state && lastRoom.state.phase) ? ask('ออกจากเกมนี้?\nคุณจะออกจากห้องด้วย', 'ออกเกม', 'ยกเลิก', leaveRoom) : leaveRoom();
+$('leave2').onclick = leaveRoom;
+async function setLim(d){
+  const cur = lastRoom.maxp || 8, v = Math.min(10, Math.max(2, lastPS.filter(x => x.status === 'in').length, cur + d));
+  if (v === cur) return;
+  const { error } = await db.from('rooms').update({ maxp: v }).eq('id', roomId);
+  if (error) return showErr('ตั้งจำนวนไม่ได้', error);
+  fetchRoom();
+}
+$('cnt').onclick = () => { if (lastRoom && lastRoom.owner_id === me.id) $('limPop').hidden = !$('limPop').hidden; };
+$('limPop').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; $('limPop').hidden = true; setLim(+b.dataset.n - (lastRoom.maxp || 8)); };
+$('cancelWait').onclick = leaveRoom;
+
+/* ---------- กลับมาจากล็อกหน้าจอ ---------- */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !db) return;
+  if (roomId){ beat(); fetchRoom(); subRoom(); } else if (me){ fetchHome(); subHome(); }
+});
+
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+  const r = d.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+}));
+boot();
+</script>
+</body>
+</html>
