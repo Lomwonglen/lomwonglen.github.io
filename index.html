@@ -1013,12 +1013,30 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .wsort{flex:0 0 auto;margin:0 6px 0 0;min-width:112px}
 #wmDlg .wsort .ddb{padding:5px 12px;font-size:13px;background:var(--line2);border:0}
 #wmDlg .wsort .ddl{left:auto;right:0;min-width:140px}
+/* ===== v50 ===== */
+.clrw{position:relative;display:block;flex:1;min-width:0}
+.clrw>input{width:100%;padding-right:38px!important}
+.clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0!important;border:0!important;border-radius:50%!important;background:#d9dfe9!important;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:none!important;cursor:pointer}
+.clr:active{background:#c3cbd8!important}
+.clr[hidden]{display:none!important}
+.hello .clrw>input{padding-left:38px!important}
+.srch>svg{z-index:2;pointer-events:none}
+.srch .clr svg{position:static;margin:0;color:#fff;left:auto;top:auto}
+/* ===== v51 ===== */
+#toast.toast{left:16px;right:16px;margin:0 auto;width:fit-content;max-width:calc(100vw - 32px);transform:translateY(-14px)}
+#toast.toast.show{transform:none}
+#wmNew{display:block;width:100%;resize:none;overflow:hidden;font:inherit;font-size:16px;line-height:1.45;padding:8px 38px 8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--tx);outline:none;min-height:40px}
+#wmNew:focus{border-color:var(--pb);box-shadow:inset 0 0 0 1px var(--pb)}
+#wmNew::placeholder{color:var(--mu2)}
+.wmadd{align-items:flex-start}
+.wmadd .clr{top:20px}
+.wmhint{font-size:12px;color:var(--mu);margin:6px 2px 0;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v49</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v51</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1147,10 +1165,10 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
       <div class="wmf" id="wmCatBtns"><span class="wml">หมวด</span><div class="wmcr"><div class="dd" id="wmCatDd"></div><button class="wmi" id="wmCatAdd" aria-label="เพิ่มหมวด" title="เพิ่มหมวด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="wmi bad" id="wmCatDel" aria-label="ลบหมวด" title="ลบหมวด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>
       <div class="wmf" id="wmCatRow" hidden><span class="wml"></span><div class="addw"><input type="text" id="wmCatNew" maxlength="30" autocomplete="off" placeholder="ชื่อหมวดใหม่"><button class="pri" id="wmCatOk">สร้าง</button></div></div>
     </div>
-    <div class="addw wmadd"><input type="text" id="wmNew" maxlength="40" autocomplete="off" placeholder="เพิ่มคำใหม่"><button class="pri" id="wmAdd">เพิ่ม</button></div>
+    <div class="addw wmadd"><textarea id="wmNew" rows="1" autocomplete="off" placeholder="เพิ่มคำใหม่"></textarea><button class="pri" id="wmAdd">เพิ่ม</button></div><div class="wmhint">เพิ่มทีละหลายคำได้ วางรายการคำโดยขึ้นบรรทัดใหม่ หรือคั่นด้วย , ระบบข้ามคำซ้ำให้เอง</div>
     <div class="sub" id="wmAddLab" hidden></div>
     <div class="srch wms"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="wmQ" placeholder="ค้นหาคำ" autocomplete="off"></div>
-    <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1;min-width:0"></div><div class="dd wsort" id="wmSortDd"></div><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือกลบ</button></div>
+    <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1;min-width:0"></div><div class="dd wsort" id="wmSortDd"></div><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือก</button></div>
     <div class="row" id="wmSelBar" hidden style="margin-bottom:4px"><button class="ghost" id="wmSelAll">เลือกทั้งหน้า</button><button id="wmSelDel" class="pri" style="background:var(--bad);border-color:var(--bad)">ลบที่เลือก</button></div>
     <div id="wmList"></div>
     <div class="wmpg" id="wmPgr" hidden></div>
@@ -2571,7 +2589,7 @@ function wmRender(){
   $('wmNew').placeholder = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
   $('wmCnt').textContent = total + ' คำ' + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
   $('wmPgr').hidden = pages <= 1; $('wmPgr').innerHTML = pages > 1 ? `<button class="ghost" data-p="-1"${wmPg <= 0 ? ' disabled' : ''}>‹</button><span>หน้า ${wmPg + 1} / ${pages}</span><button class="ghost" data-p="1"${wmPg >= pages - 1 ? ' disabled' : ''}>›</button>` : '';
-  $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือกลบ'; $('wmSelBar').hidden = !wmSelMode;
+  $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือก'; $('wmSelBar').hidden = !wmSelMode;
   $('wmSelDel').textContent = 'ลบที่เลือก (' + wmSel.size + ')'; $('wmSelDel').disabled = !wmSel.size;
   if (wmSelMode) $('wmList').innerHTML = wmShown.map((x, i) => `<label class="wmr"><b class="wmn">${off + i + 1}</b><input type="checkbox" data-k="${i}"${wmSel.has(x.word) ? ' checked' : ''}><span>${esc(x.word)}</span></label>`).join('');
   else $('wmList').innerHTML = wmShown.map((x, i) => wmEdit === i
@@ -2604,17 +2622,36 @@ $('wmCatDel').onclick = () => {
     if (await wmCall('gw_delcat', { p_cat: c })){ toast('ลบหมวด "' + c + '" แล้ว'); wmExtra = wmExtra.filter(x => x !== c); wmC = null; await wmLoad(); }
   });
 };
+const wmParse = () => { const seen = new Set(); return $('wmNew').value.split(/[\n,，]+/).map(x => x.trim().replace(/\s+/g, ' ').slice(0, 40)).filter(x => x && !seen.has(x) && seen.add(x)); };
+function wmAddLabel(){ const n = wmParse().length; $('wmAdd').textContent = n > 1 ? 'เพิ่ม ' + n + ' คำ' : 'เพิ่ม'; const e = $('wmNew'); e.style.height = 'auto'; e.style.height = Math.min(e.scrollHeight + 2, 180) + 'px'; }
+let wmAdding = false;
 $('wmAdd').onclick = async () => {
-  const w = $('wmNew').value.trim(); if (!w) return;
+  if (wmAdding) return;
+  const list = wmParse(); if (!list.length) return;
   const t = wmTaboo();
-  let ok;
   if (!t && !wmC) return toast('เลือกหรือเพิ่มหมวดก่อน');
-  if (wmRows.some(x => x.word === w && (t || x.category === wmC))) return toast('มีคำนี้แล้ว');
-  if (t) ok = await wmCall('tw_add', { p_word: w });
-  else ok = await wmCall('gw_add', { p_cat: wmC, p_word: w });
-  if (ok){ $('wmNew').value = ''; toast('เพิ่ม "' + w + '"' + (t ? '' : ' ในหมวด ' + wmC) + ' แล้ว'); await wmLoad(); }
+  const has = new Set(wmRows.filter(x => t || x.category === wmC).map(x => x.word));
+  const add = list.filter(w => !has.has(w)), skip = list.length - add.length;
+  if (!add.length) return toast(list.length > 1 ? 'ทุกคำมีอยู่แล้ว' : 'มีคำ "' + list[0] + '" แล้ว');
+  wmAdding = true; const btn = $('wmAdd'); btn.disabled = true;
+  let done = 0, fail = 0;
+  try {
+    for (let i = 0; i < add.length; i += 5){
+      const part = add.slice(i, i + 5);
+      const rs = await Promise.all(part.map(w => db.rpc(t ? 'tw_add' : 'gw_add', t ? { p_pw: wmPw, p_word: w } : { p_pw: wmPw, p_cat: wmC, p_word: w })));
+      const bad = rs.find(r => r.error && /bad password/i.test(r.error.message || ''));
+      if (bad){ try { localStorage.removeItem('pg_master'); } catch (e) {} wmGate('รหัสไม่ถูกต้อง'); return; }
+      rs.forEach(r => r.error ? fail++ : done++);
+      if (add.length > 1) btn.textContent = 'กำลังเพิ่ม ' + (done + fail) + '/' + add.length;
+    }
+    $('wmNew').value = '';
+    const where = t ? '' : ' ในหมวด ' + wmC;
+    toast(add.length === 1 && !skip && !fail ? 'เพิ่ม "' + add[0] + '"' + where + ' แล้ว' : 'เพิ่ม ' + done + ' คำ' + where + (skip ? ' · ข้ามคำซ้ำ ' + skip : '') + (fail ? ' · ไม่สำเร็จ ' + fail : ''));
+    await wmLoad();
+  } finally { wmAdding = false; btn.disabled = false; wmAddLabel(); }
 };
-$('wmNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmAdd').click(); });
+$('wmNew').addEventListener('input', wmAddLabel);
+$('wmNew').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('wmAdd').click(); } });
 $('wmSelBtn').onclick = () => { wmSelMode = !wmSelMode; wmSel.clear(); wmEdit = null; wmRender(); };
 $('wmSelAll').onclick = () => { const all = wmShown.every(x => wmSel.has(x.word)); wmShown.forEach(x => all ? wmSel.delete(x.word) : wmSel.add(x.word)); wmRender(); };
 $('wmList').addEventListener('change', e => { const c = e.target.closest('input[data-k]'); if (!c) return; const w = wmShown[+c.dataset.k].word; c.checked ? wmSel.add(w) : wmSel.delete(w); $('wmSelDel').textContent = 'ลบที่เลือก (' + wmSel.size + ')'; $('wmSelDel').disabled = !wmSel.size; });
@@ -2725,6 +2762,7 @@ window.addEventListener('online', () => {
 });
 
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+  if (e.target !== d || !e.detail) return;
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
 }));
@@ -2814,6 +2852,22 @@ document.addEventListener('submit', async e => {
 document.addEventListener('click', e => { if (e.target.closest('.chnew')) renderChat(true); });
 
 addEventListener('scroll', () => { document.querySelector('.wrap>.top').classList.toggle('sc', scrollY > 4); }, { passive: true });
+/* ปุ่ม × ล้างช่องพิมพ์ */
+function addClear(id){
+  const inp = $(id); if (!inp || inp.dataset.clr) return; inp.dataset.clr = 1;
+  const w = document.createElement('span'); w.className = 'clrw'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'clr'; b.setAttribute('aria-label', 'ล้าง'); b.tabIndex = -1; b.hidden = true;
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  w.appendChild(b);
+  const sync = () => { b.hidden = !inp.value; };
+  inp.addEventListener('input', sync); inp.addEventListener('change', sync);
+  b.addEventListener('pointerdown', e => e.preventDefault());
+  b.onclick = () => { inp.value = ''; inp.style.height = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); sync(); inp.focus(); };
+  const d = Object.getOwnPropertyDescriptor((inp.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement).prototype, 'value');
+  Object.defineProperty(inp, 'value', { get(){ return d.get.call(this); }, set(v){ d.set.call(this, v); sync(); } });
+  sync();
+}
+['nameIn', 'roomQ', 'rPass', 'rsPass', 'passIn', 'wmQ', 'wmNew', 'wmCatNew', 'cWord'].forEach(addClear);
 PL.draw();
 boot();
 </script>
