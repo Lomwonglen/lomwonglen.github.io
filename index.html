@@ -1009,12 +1009,16 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .hh{font-size:16px;font-weight:600;color:#3a4254}
 .hh small{font-size:13px}
 .hmk{height:36px;font-size:13.5px;padding:0 14px}
+/* ===== v49 ===== */
+.wsort{flex:0 0 auto;margin:0 6px 0 0;min-width:112px}
+#wmDlg .wsort .ddb{padding:5px 12px;font-size:13px;background:var(--line2);border:0}
+#wmDlg .wsort .ddl{left:auto;right:0;min-width:140px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v47</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v49</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1146,7 +1150,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
     <div class="addw wmadd"><input type="text" id="wmNew" maxlength="40" autocomplete="off" placeholder="เพิ่มคำใหม่"><button class="pri" id="wmAdd">เพิ่ม</button></div>
     <div class="sub" id="wmAddLab" hidden></div>
     <div class="srch wms"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="wmQ" placeholder="ค้นหาคำ" autocomplete="off"></div>
-    <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1"></div><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือกลบ</button></div>
+    <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1;min-width:0"></div><div class="dd wsort" id="wmSortDd"></div><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือกลบ</button></div>
     <div class="row" id="wmSelBar" hidden style="margin-bottom:4px"><button class="ghost" id="wmSelAll">เลือกทั้งหน้า</button><button id="wmSelDel" class="pri" style="background:var(--bad);border-color:var(--bad)">ลบที่เลือก</button></div>
     <div id="wmList"></div>
     <div class="wmpg" id="wmPgr" hidden></div>
@@ -2543,15 +2547,22 @@ function wmPickers(){
 async function wmLoad(){
   wmEdit = null;
   const t = wmTaboo();
-  const r = await (t ? fetchAll(() => db.from('taboo_words').select('word').order('word')) : fetchAll(() => db.from('words').select('category,word').order('category').order('word')));
+  const q = cols => t ? fetchAll(() => db.from('taboo_words').select(cols).order('word')) : fetchAll(() => db.from('words').select('category,' + cols).order('category').order('word'));
+  let r = await q('word,created_at');
+  if (r.error) r = await q('word');
   if (r.error) return showErr('อ่านคำไม่ได้', r.error);
   wmRows = r.data;
   if (!t){ const cs = wmCats(); if (!cs.includes(wmC)) wmC = cs[0] || null; wmExtra = wmExtra.filter(c => !wmRows.some(x => x.category === c) || c === wmC); }
   wmPickers(); wmRender();
 }
+let wmSort = (() => { try { return localStorage.getItem('pg_wmsort') || 'az'; } catch (e) { return 'az'; } })();
+function wmSortDd(){ ddRender('wmSortDd', [{ v: 'az', t: 'ก-ฮ' }, { v: 'new', t: 'ใหม่ → เก่า' }, { v: 'old', t: 'เก่า → ใหม่' }], wmSort, '', v => { wmSort = v; try { localStorage.setItem('pg_wmsort', v); } catch (e) {} wmPg = 0; wmEdit = null; wmRender(); }, null, wmSortDd); }
 function wmRender(){
+  wmSortDd();
   const t = wmTaboo(), q = $('wmQ').value.trim().toLowerCase(), cat = wmC;
-  let rows = t ? wmRows : wmRows.filter(x => x.category === cat);
+  let rows = (t ? wmRows : wmRows.filter(x => x.category === cat)).slice();
+  const az = (a, b) => a.word.localeCompare(b.word, 'th'), tm = x => x.created_at ? new Date(x.created_at).getTime() : 0;
+  rows.sort(wmSort === 'new' ? (a, b) => tm(b) - tm(a) || az(a, b) : wmSort === 'old' ? (a, b) => tm(a) - tm(b) || az(a, b) : az);
   const total = rows.length;
   if (q) rows = rows.filter(x => x.word.toLowerCase().includes(q));
   const pages = Math.max(1, Math.ceil(rows.length / WM_PS)); if (wmPg >= pages) wmPg = pages - 1;
@@ -2582,7 +2593,7 @@ $('wmCatOk').onclick = () => {
   const c = $('wmCatNew').value.trim(); if (!c) return;
   if (!wmCats().includes(c)) wmExtra.push(c);
   wmC = c; wmPg = 0; $('wmCatNew').value = ''; $('wmCatRow').hidden = true; ddOpen = null; wmEdit = null; wmPickers(); wmRender();
-  toast('เพิ่มหมวดแล้ว พิมพ์คำแรกเพื่อบันทึกหมวด');
+  toast('สร้างหมวด "' + c + '" แล้ว เพิ่มคำแรกเพื่อบันทึก');
 };
 $('wmCatNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmCatOk').click(); });
 $('wmCatDel').onclick = () => {
@@ -2590,7 +2601,7 @@ $('wmCatDel').onclick = () => {
   const c = wmC;
   ask('ลบหมวด "' + c + '" พร้อมคำทั้งหมด?', 'ลบหมวด', 'ยกเลิก', async () => {
     if (!wmRows.some(x => x.category === c)){ wmExtra = wmExtra.filter(x => x !== c); wmC = null; return wmLoad(); }
-    if (await wmCall('gw_delcat', { p_cat: c })){ wmExtra = wmExtra.filter(x => x !== c); wmC = null; await wmLoad(); }
+    if (await wmCall('gw_delcat', { p_cat: c })){ toast('ลบหมวด "' + c + '" แล้ว'); wmExtra = wmExtra.filter(x => x !== c); wmC = null; await wmLoad(); }
   });
 };
 $('wmAdd').onclick = async () => {
@@ -2601,7 +2612,7 @@ $('wmAdd').onclick = async () => {
   if (wmRows.some(x => x.word === w && (t || x.category === wmC))) return toast('มีคำนี้แล้ว');
   if (t) ok = await wmCall('tw_add', { p_word: w });
   else ok = await wmCall('gw_add', { p_cat: wmC, p_word: w });
-  if (ok){ $('wmNew').value = ''; toast('เพิ่มแล้ว'); await wmLoad(); }
+  if (ok){ $('wmNew').value = ''; toast('เพิ่ม "' + w + '"' + (t ? '' : ' ในหมวด ' + wmC) + ' แล้ว'); await wmLoad(); }
 };
 $('wmNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmAdd').click(); });
 $('wmSelBtn').onclick = () => { wmSelMode = !wmSelMode; wmSel.clear(); wmEdit = null; wmRender(); };
@@ -2627,12 +2638,12 @@ $('wmList').addEventListener('click', async e => {
     const old = wmShown[+b.dataset.s].word, nw = $('wmList').querySelector('.wme').value.trim();
     if (!nw || nw === old){ wmEdit = null; return wmRender(); }
     if (wmRows.some(x => x.word === nw && (t || x.category === cat))) return toast('มีคำนี้แล้ว');
-    if (await (t ? wmCall('tw_edit', { p_old: old, p_new: nw }) : wmCall('gw_edit', { p_cat: cat, p_old: old, p_new: nw }))) await wmLoad();
+    if (await (t ? wmCall('tw_edit', { p_old: old, p_new: nw }) : wmCall('gw_edit', { p_cat: cat, p_old: old, p_new: nw }))){ toast('แก้ "' + old + '" เป็น "' + nw + '" แล้ว'); await wmLoad(); }
     return;
   }
   if (b.dataset.d !== undefined){
     const w = wmShown[+b.dataset.d].word;
-    ask('ลบ "' + w + '" ?', 'ลบ', 'ยกเลิก', async () => { if (await (t ? wmCall('tw_del', { p_word: w }) : wmCall('gw_del', { p_cat: cat, p_word: w }))) await wmLoad(); });
+    ask('ลบ "' + w + '" ?', 'ลบ', 'ยกเลิก', async () => { if (await (t ? wmCall('tw_del', { p_word: w }) : wmCall('gw_del', { p_cat: cat, p_word: w }))){ toast('ลบ "' + w + '" แล้ว'); await wmLoad(); } });
   }
 });
 $('rsDlg').addEventListener('click', e => { const b = e.target.closest('[data-rs]'); if (!b) return; $('rsDlg').close(); doEnd(b.dataset.rs); });
