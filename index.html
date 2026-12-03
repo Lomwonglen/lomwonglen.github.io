@@ -1031,12 +1031,22 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .wmadd{align-items:flex-start}
 .wmadd .clr{top:20px}
 .wmhint{font-size:12px;color:var(--mu);margin:6px 2px 0;line-height:1.5}
+/* ===== v52 ===== */
+.ddl button .ddn{float:right;font-style:normal;font-size:12px;font-weight:500;color:var(--mu);background:var(--line2);border-radius:999px;padding:0 8px;margin-left:8px;line-height:20px}
+.ddl button.on .ddn{color:var(--pb-t);background:#fff}
+.wsc{flex:0 0 auto;padding:5px 12px!important;font-size:13px!important;border-radius:999px!important;border:0!important;background:var(--line2)!important;color:var(--tx)!important;box-shadow:none!important;margin-left:6px}
+.wsc.bad{background:var(--bads)!important;color:var(--bad)!important}
+.wsc:disabled{opacity:.45}
+#wmCnt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmr input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border-radius:50%;border:2px solid #c9d1de;background:#fff;cursor:pointer;animation:ckin .18s ease-out;transition:background .15s,border-color .15s}
+.wmr input[type=checkbox]:checked{border-color:var(--pb);background:var(--pb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+@keyframes ckin{from{transform:scale(.3);opacity:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v51</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v52</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1168,8 +1178,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
     <div class="addw wmadd"><textarea id="wmNew" rows="1" autocomplete="off" placeholder="เพิ่มคำใหม่"></textarea><button class="pri" id="wmAdd">เพิ่ม</button></div><div class="wmhint">เพิ่มทีละหลายคำได้ วางรายการคำโดยขึ้นบรรทัดใหม่ หรือคั่นด้วย , ระบบข้ามคำซ้ำให้เอง</div>
     <div class="sub" id="wmAddLab" hidden></div>
     <div class="srch wms"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="wmQ" placeholder="ค้นหาคำ" autocomplete="off"></div>
-    <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1;min-width:0"></div><div class="dd wsort" id="wmSortDd"></div><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือก</button></div>
-    <div class="row" id="wmSelBar" hidden style="margin-bottom:4px"><button class="ghost" id="wmSelAll">เลือกทั้งหน้า</button><button id="wmSelDel" class="pri" style="background:var(--bad);border-color:var(--bad)">ลบที่เลือก</button></div>
+    <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1;min-width:0"></div><div class="dd wsort" id="wmSortDd"></div><button type="button" class="wsc" id="wmSelAll" hidden>เลือกทั้งหมด</button><button type="button" class="wsc bad" id="wmSelDel" hidden>ลบ</button><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือก</button></div>
     <div id="wmList"></div>
     <div class="wmpg" id="wmPgr" hidden></div>
     <button class="ghost full" id="wmOut" style="margin-top:10px">ออกจากโหมดมาสเตอร์</button>
@@ -2238,7 +2247,7 @@ function ddRender(id, opts, val, ph, onPick, mode, rr){
     el.querySelectorAll('.chips button').forEach(b => b.onclick = () => { onPick(opts.find(o => String(o.v) === b.dataset.v).v); rr(); });
     return;
   }
-  el.innerHTML = `<button type="button" class="ddb"><span>${cur ? esc(cur.t) : '<i>' + ph + '</i>'}</span><b>${open ? '▴' : '▾'}</b></button><div class="ddl${open ? ' open' : ''}">${opts.map(o => `<button type="button" data-v="${esc(String(o.v))}" class="${o.v === val ? 'on' : ''}"${o.d ? ' disabled' : ''}>${esc(o.t)}${o.s ? '<small>' + esc(o.s) + '</small>' : ''}</button>`).join('')}</div>`;
+  el.innerHTML = `<button type="button" class="ddb"><span>${cur ? esc(cur.t) : '<i>' + ph + '</i>'}</span><b>${open ? '▴' : '▾'}</b></button><div class="ddl${open ? ' open' : ''}">${opts.map(o => `<button type="button" data-v="${esc(String(o.v))}" class="${o.v === val ? 'on' : ''}"${o.d ? ' disabled' : ''}>${esc(o.t)}${o.s ? '<small>' + esc(o.s) + '</small>' : ''}${o.n !== undefined ? '<em class="ddn">' + o.n + '</em>' : ''}</button>`).join('')}</div>`;
   el.querySelector('.ddb').onclick = () => { ddOpen = open ? null : id; rr(); };
   el.querySelectorAll('.ddl button').forEach(b => b.onclick = () => { ddOpen = null; onPick(opts.find(o => String(o.v) === b.dataset.v).v); rr(); });
 }
@@ -2550,7 +2559,14 @@ $('wmGo').onclick = async () => {
 };
 $('wmPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmGo').click(); });
 $('wmOut').onclick = () => { try { localStorage.removeItem('pg_master'); } catch (e) {} wmGate(); $('wmDlg').close(); };
-let wmSel = new Set(), wmSelMode = false;
+let wmSel = new Set(), wmSelMode = false, wmAll = [];
+function wmSelUi(){
+  $('wmSelAll').hidden = $('wmSelDel').hidden = !wmSelMode; $('wmSortDd').hidden = wmSelMode;
+  const all = wmAll.length && wmAll.every(x => wmSel.has(x.word));
+  $('wmSelAll').textContent = all ? 'ไม่เลือก' : 'เลือกทั้งหมด';
+  $('wmSelDel').textContent = 'ลบ' + (wmSel.size ? ' ' + wmSel.size : ''); $('wmSelDel').disabled = !wmSel.size;
+  if (wmSelMode) $('wmCnt').textContent = 'เลือก ' + wmSel.size + '/' + wmAll.length;
+}
 let wmG = 'guess', wmC = null, wmExtra = [], wmPg = 0;
 const WM_PS = 20;
 const wmTaboo = () => wmG === 'taboo';
@@ -2560,7 +2576,7 @@ function wmPickers(){
   ddRender('wmGameDd', [{ v: 'guess', t: 'Who am I' }, { v: 'taboo', t: 'คำต้องห้าม' }], wmG, '', v => { if (v !== wmG){ wmG = v; $('wmQ').value = ''; wmPg = 0; wmSel.clear(); wmSelMode = false; wmLoad(); } }, null, wmPickers);
   const t = wmTaboo();
   $('wmCatDd').hidden = t; $('wmCatBtns').hidden = t; if (t) $('wmCatRow').hidden = true;
-  if (!t) ddRender('wmCatDd', wmCats().map(c => ({ v: c, t: c })), wmC, 'เลือกหมวด', v => { wmC = v; wmEdit = null; wmPg = 0; wmSel.clear(); wmSelMode = false; wmRender(); }, null, wmPickers);
+  if (!t) ddRender('wmCatDd', wmCats().map(c => ({ v: c, t: c, n: wmRows.filter(x => x.category === c).length })), wmC, 'เลือกหมวด', v => { wmC = v; wmEdit = null; wmPg = 0; wmSel.clear(); wmSelMode = false; wmRender(); }, null, wmPickers);
 }
 async function wmLoad(){
   wmEdit = null;
@@ -2587,10 +2603,10 @@ function wmRender(){
   const off = wmPg * WM_PS; wmShown = rows.slice(off, off + WM_PS);
   $('wmAddLab').textContent = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด : ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
   $('wmNew').placeholder = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
-  $('wmCnt').textContent = total + ' คำ' + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
+  wmAll = rows;
+  $('wmCnt').textContent = wmSelMode ? 'เลือกแล้ว ' + wmSel.size : total + ' คำ' + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
   $('wmPgr').hidden = pages <= 1; $('wmPgr').innerHTML = pages > 1 ? `<button class="ghost" data-p="-1"${wmPg <= 0 ? ' disabled' : ''}>‹</button><span>หน้า ${wmPg + 1} / ${pages}</span><button class="ghost" data-p="1"${wmPg >= pages - 1 ? ' disabled' : ''}>›</button>` : '';
-  $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือก'; $('wmSelBar').hidden = !wmSelMode;
-  $('wmSelDel').textContent = 'ลบที่เลือก (' + wmSel.size + ')'; $('wmSelDel').disabled = !wmSel.size;
+  $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือก'; wmSelUi();
   if (wmSelMode) $('wmList').innerHTML = wmShown.map((x, i) => `<label class="wmr"><b class="wmn">${off + i + 1}</b><input type="checkbox" data-k="${i}"${wmSel.has(x.word) ? ' checked' : ''}><span>${esc(x.word)}</span></label>`).join('');
   else $('wmList').innerHTML = wmShown.map((x, i) => wmEdit === i
     ? `<div class="wmr"><b class="wmn">${off + i + 1}</b><input type="text" class="wme" value="${esc(x.word)}" maxlength="40"><button class="pri" data-s="${i}">บันทึก</button><button data-c="1">ยกเลิก</button></div>`
@@ -2653,8 +2669,8 @@ $('wmAdd').onclick = async () => {
 $('wmNew').addEventListener('input', wmAddLabel);
 $('wmNew').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('wmAdd').click(); } });
 $('wmSelBtn').onclick = () => { wmSelMode = !wmSelMode; wmSel.clear(); wmEdit = null; wmRender(); };
-$('wmSelAll').onclick = () => { const all = wmShown.every(x => wmSel.has(x.word)); wmShown.forEach(x => all ? wmSel.delete(x.word) : wmSel.add(x.word)); wmRender(); };
-$('wmList').addEventListener('change', e => { const c = e.target.closest('input[data-k]'); if (!c) return; const w = wmShown[+c.dataset.k].word; c.checked ? wmSel.add(w) : wmSel.delete(w); $('wmSelDel').textContent = 'ลบที่เลือก (' + wmSel.size + ')'; $('wmSelDel').disabled = !wmSel.size; });
+$('wmSelAll').onclick = () => { const all = wmAll.every(x => wmSel.has(x.word)); wmAll.forEach(x => all ? wmSel.delete(x.word) : wmSel.add(x.word)); wmRender(); };
+$('wmList').addEventListener('change', e => { const c = e.target.closest('input[data-k]'); if (!c) return; const w = wmShown[+c.dataset.k].word; c.checked ? wmSel.add(w) : wmSel.delete(w); wmSelUi(); });
 $('wmSelDel').onclick = () => {
   const ws = [...wmSel]; if (!ws.length) return;
   const t = wmTaboo(), cat = wmC;
