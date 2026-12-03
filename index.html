@@ -998,12 +998,18 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .hello .avwrap{margin-top:24px}
 .about{margin:22px 0 8px}
 .about p{font-size:15px;line-height:1.75}
+/* ===== v44 ===== */
+.pseat>.rcr{top:-9px;left:-9px;right:auto;bottom:auto;transform:none;width:22px;height:22px;border-width:2px}
+.pseat>.rcr svg{width:12px;height:12px}
+.pseat{padding-top:8px}
+.pseat>.pts{top:6px;right:6px}
+.pseat.turn:before,.pseat.ansing:after{left:16px!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v43</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v45</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1982,7 +1988,7 @@ function renderPlay(room, ps, mine, isOwner){
     if (dead && !deadSeen.has(gk + p.id)){ deadSeen.add(gk + p.id); if (deadInit){ toast(p.name + ' ตุยแล้ว'); if (isMe) vib([200, 80, 200]); } }
     return `<div class="pseat${isMe ? ' me' : ''}${done ? ' done' : ''}${turn ? ' turn' : ''}${p.missed ? ' miss' : ''}${dead ? ' dead' : ''}${ansing ? ' ansing' : ''}${fresh(p) ? '' : ' off'}" data-seat="${esc(p.id)}">
       ${!tb && !A && isMe && ph === 'play' && s.last === myId ? '<button type="button" class="undo" aria-label="ย้อนข้อล่าสุด">↶</button>' : ''}
-      <span class="pts">${p.rpts || 0}</span><div class="av"${rs(p.ring)}>${avc(p.avatar)}${roleB(roleOf(room, ps, p.id))}</div>
+      <span class="pts">${p.rpts || 0}</span>${roleB(roleOf(room, ps, p.id))}<div class="av"${rs(p.ring)}>${avc(p.avatar)}</div>
       <div class="sname">${esc(p.name)}${isMe ? ' (คุณ)' : ''}${done ? ' ✓' : p.missed && !dead ? ' ✗' : ''}</div>
       ${p.word ? `<div class="sword${hide ? ' hid' : ''}">${hide ? '???' : esc(p.word)}</div>${tb ? '' : `<div class="hs">${[...p.log].slice(-6).map(c => `<i class="h ${c}">${ICON[c]}</i>`).join('')}</div>`}` : ''}
     </div>`;
