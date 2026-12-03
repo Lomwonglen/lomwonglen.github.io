@@ -1009,7 +1009,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v45</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v46</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1338,9 +1338,7 @@ const pid = r => r + '_' + me.id;
 async function boot(){
   if (!window.supabase){ setConn('err'); showErr('โหลดไลบรารีไม่ได้', 'เช็คอินเทอร์เน็ตแล้วเปิดใหม่'); return; }
   db = supabase.createClient(SB_URL, SB_KEY);
-  const { error } = await db.from('rooms').select('id').limit(1);
-  if (error){ setConn('err'); showErr('อ่านตาราง rooms ไม่ได้', error); }
-  else setConn('on');
+  db.from('rooms').select('id').limit(1).then(({ error }) => { if (error){ setConn('err'); showErr('อ่านตาราง rooms ไม่ได้', error); } else setConn('on'); });
 
   me = loadMe();
   if (me){ selAv = me.av || selAv; selRg = me.rg || 'rb'; paintMe(); }
