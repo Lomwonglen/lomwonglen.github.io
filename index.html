@@ -852,12 +852,20 @@ button.pri.danger{background:var(--bad)}
 input:focus{border-color:#7fb8f2;box-shadow:0 0 0 3px #e2effd}
 .tabs button.on{color:var(--tx)}
 .sw.on{background:var(--ac)}
+/* ===== v30 ===== */
+.modbar{display:flex;align-items:center;justify-content:center;gap:10px}
+.modbar .mbt{flex:1;min-width:0}
+.modbar.wc{padding:5px 5px 5px 14px;text-align:left}
+.ansc{flex:0 0 auto;height:32px;padding:0 18px;border:0;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:var(--ac-g);box-shadow:var(--ac-sh)}
+.ansc:active{transform:scale(.96)}
+.ansc:disabled{background:#e6ebf3;color:#97a1b5;box-shadow:none;opacity:1}
+.ansc.ansx{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px #f3b4bb}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v29</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v30</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1562,12 +1570,21 @@ function tone(f, at, d, o){
   g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(v, at + .006); if (o.flat){ g.gain.setValueAtTime(v, at + d - .03); g.gain.exponentialRampToValueAtTime(.0001, at + d); } else g.gain.exponentialRampToValueAtTime(.0001, at + d);
   let out = g;
   if (o.lp){ const fl = actx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = o.lp; g.connect(fl); out = fl; }
-  o1.connect(g); out.connect(actx.destination); o1.start(at); o1.stop(at + d + .05);
+  o1.connect(g); out.connect(master()); o1.start(at); o1.stop(at + d + .05);
 }
+let mGain = null;
+function master(){ if (!mGain || mGain.context !== actx){ mGain = actx.createGain(); mGain.gain.value = .5; mGain.connect(actx.destination); } return mGain; }
 const SFX = {
-  y(){ const t = actx.currentTime; tone(1975.5, t, .55, { v: .14 }); tone(1975.5 * 2.76, t, .22, { v: .035 }); tone(2959.9, t + .005, .3, { v: .04 }); },
-  n(){ const t = actx.currentTime; tone(138, t, .26, { type: 'square', v: .11, lp: 1100, flat: 1 }); tone(143.5, t, .26, { type: 'square', v: .09, lp: 1100, flat: 1 }); },
-  u(){ const t = actx.currentTime; tone(740, t, .09, { v: .16, to: 554 }); }
+  /* ถูก: ติ๊ง-ติ๊ง 2 โน้ตไล่ขึ้น สั้น ใส (สไตล์แอปเรียนภาษา) */
+  y(){ const t = actx.currentTime; tone(1318.5, t, .16, { v: .12 }); tone(2637, t, .08, { v: .02 }); tone(1760, t + .085, .3, { v: .12 }); tone(3520, t + .085, .1, { v: .02 }); },
+  /* ผิด: บัซเซอร์ตืดต่ำสั้นๆ แบบเกมโชว์ */
+  n(){ const t = actx.currentTime, d = .3, g = actx.createGain(), lp = actx.createBiquadFilter(), lfo = actx.createOscillator(), lg = actx.createGain();
+    lp.type = 'lowpass'; lp.frequency.value = 650; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.13, t + .008); g.gain.setValueAtTime(.13, t + d - .04); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    lfo.frequency.value = 34; lg.gain.value = .05; lfo.connect(lg); lg.connect(g.gain);
+    [110, 116.5].forEach(f => { const o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(t); o.stop(t + d + .02); });
+    lp.connect(g); g.connect(master()); lfo.start(t); lfo.stop(t + d + .02); },
+  /* ไม่แน่ใจ: ต๊อก สั้นๆ แบบเสียงแตะ */
+  u(){ const t = actx.currentTime; tone(880, t, .06, { v: .1, to: 620 }); tone(1760, t, .025, { v: .03 }); }
 };
 function sfx(k){
   if (!sndOn || !SFX[k]) return;
@@ -1580,7 +1597,7 @@ function beep(f, d){
     actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
     const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime, L = d || .22;
     o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.28, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + L);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + L + .03);
+    o.connect(g); g.connect(master()); o.start(t); o.stop(t + L + .03);
   } catch (e) {}
 }
 let vibOn = (() => { try { return localStorage.getItem('pg_vib') !== '0'; } catch (e) { return true; } })();
@@ -1593,7 +1610,7 @@ function paintSnd(){
 $('sndBtn').onclick = () => { sndOn = !sndOn; try { localStorage.setItem('pg_snd', sndOn ? '1' : '0'); } catch (e) {} paintSnd(); if (sndOn) beep(660, .15); };
 $('vibBtn').onclick = () => { vibOn = !vibOn; try { localStorage.setItem('pg_vib', vibOn ? '1' : '0'); } catch (e) {} paintSnd(); vib(80); };
 paintSnd();
-const CD_LEN = 6400;
+const CD_LEN = 6100;
 const ovEnd = s => s && s.cdTo && (s.phase === 'play' || s.phase === 'custom') ? new Date(s.cdTo).getTime() : 0;
 let cdPlan = [], cdRaf = 0, cdTips = [], cdTipI = -1, cdTotal = CD_LEN;
 /* แผนโหลดของแต่ละคน: เดินไม่เท่ากัน มีสะดุด แล้วไปจบ 100% ก่อนเวลาหมด */
@@ -1818,8 +1835,9 @@ function renderPlay(room, ps, mine, isOwner){
   wasMyTurn = myTurn;
   let ap = '';
   if (A && jid === myId) ap = `<div class="jcard"><div class="jt"><span class="av xs"${rs(ansP.ring)}>${avc(ansP.avatar)}</span><b>${esc(ansP.name)}</b><span>ตอบ</span><em>เฉลย : ${esc(ansP.word || '')}</em></div><div class="jbar sm"><button class="jb jy" data-a="jok">${IC.y}<span>ถูก</span></button><button class="jb jn" data-a="jno">${IC.n}<span>ผิด</span></button></div></div>`;
-  else if (A && A.id === myId) ap = `<button type="button" class="ansb ansx" data-a="ansx">ยกเลิกการตอบ</button>`;
-  else if (isAlive(me) && ansOk(s)) ap = `<button type="button" class="ansb" data-a="ans"${A ? ' disabled' : ''}>ตอบ</button>`;
+  let chip = '';
+  if (A && A.id === myId) chip = `<button type="button" class="ansc ansx" data-a="ansx">ยกเลิก</button>`;
+  else if (!(A && jid === myId) && isAlive(me) && ansOk(s)) chip = `<button type="button" class="ansc" data-a="ans"${A ? ' disabled' : ''}>ตอบ</button>`;
   $('myPanel').innerHTML = (myTurn ? `<div class="jbar"><button class="jb jy" data-a="y">${IC.y}<span>ถูก</span></button><button class="jb jn" data-a="n">${IC.n}<span>ผิด</span></button><button class="jb ju" data-a="u">${IC.u}<span>ไม่แน่ใจ</span></button></div>` : '') + ap;
   let o = '';
   const rsLab = 'เริ่มใหม่', bar = (...x) => '<div class="opn">' + x.filter(Boolean).join('') + '</div>';
@@ -1856,7 +1874,7 @@ function renderPlay(room, ps, mine, isOwner){
       } else if (myTurn){ act = true; t = 'ตาคุณ ถามเพื่อนแล้วกดผล'; }
       else if (who) t = 'รอ ' + who.name + ' ถามเพื่อน';
     }
-    const mb = $('modBar'); mb.hidden = !t; mb.textContent = t; mb.classList.toggle('act', act); }
+    const mb = $('modBar'); mb.hidden = !t && !chip; mb.innerHTML = '<span class="mbt">' + esc(t) + '</span>' + chip; mb.classList.toggle('act', act); mb.classList.toggle('wc', !!chip); }
   $('ownerPanel').innerHTML = o;
 }
 async function doUndo(){
@@ -1864,6 +1882,7 @@ async function doUndo(){
   await db.rpc('unask', { p_id: me_ });
   setState({ turn: s.order.indexOf(me_), last: null });
 }
+$('modBar').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (b.dataset.a === 'ans') ansClaim(); else if (b.dataset.a === 'ansx') ansClear(); });
 $('table').addEventListener('click', e => { const b = e.target.closest('.undo'); if (!b) return; e.stopPropagation(); doUndo(); });
 $('myPanel').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
