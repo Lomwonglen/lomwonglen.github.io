@@ -991,12 +991,19 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .rno{cursor:pointer}
 /* ===== v42 ===== */
 .room.busy{opacity:.6}
+/* ===== v43 ===== */
+.hello .eyb{margin:22px 0 2px;font-size:15px;color:#6c7790}
+.hello .hero{margin:0;font-size:42px;line-height:1.2}
+.hello .tagl{margin:4px 0 0;font-size:18px;font-weight:600;color:var(--tx)}
+.hello .avwrap{margin-top:24px}
+.about{margin:22px 0 8px}
+.about p{font-size:15px;line-height:1.75}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v42</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v43</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1005,8 +1012,9 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
   <!-- 1 ชื่อ -->
 <section id="s-name" hidden>
     <div class="hello">
+      <p class="eyb">วงเหล้า เม้ามอย ปาร์ตี้ หรือเดินทางไกล</p>
       <h1 class="hero">ล้อมวง<i>เล่น</i></h1>
-      <p class="sub">เกมปาร์ตี้สำหรับวงเพื่อน</p>
+      <p class="tagl">บอร์ดเกมสุดง่าย บนมือถือ</p>
       <div class="avwrap"><button class="av big" id="bigAv" aria-label="ดูรูปโปรไฟล์"></button><button class="cam" id="camBtn" aria-label="เปลี่ยนรูปโปรไฟล์"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
       <input type="file" id="photoIn" accept="image/*,application/pdf" class="vh">
       <div style="height:14px"></div>
@@ -1014,10 +1022,8 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
       <div style="height:16px"></div>
       <div class="row"><button class="pri" id="nameGo">เข้าไปเลย</button><button id="nameNo" hidden>ยกเลิก</button></div>
       <div class="about">
-        <p>วงเหล้า วงอาหาร ปาร์ตี้ หรือเดินทางไกล</p>
         <p>ไม่ต้องพกการ์ด หรือจดคะแนนให้วุ่นวาย</p>
-        <p>ล้อมวงเล่นบอร์ดเกมง่ายๆ บนมือถือ</p>
-        <p>สร้างห้อง ส่งเลขให้เพื่อน แล้วเริ่มสนุกได้ทันที</p>
+        <p>สร้างห้อง เลือกเกม แล้วไปสนุกกันเล้ยยย</p>
       </div>
     </div>
   </section>
