@@ -1046,7 +1046,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v52</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v53</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2558,7 +2558,7 @@ $('wmGo').onclick = async () => {
   wmStart();
 };
 $('wmPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmGo').click(); });
-$('wmOut').onclick = () => { try { localStorage.removeItem('pg_master'); } catch (e) {} wmGate(); $('wmDlg').close(); };
+$('wmOut').onclick = () => ask('ออกจากโหมดมาสเตอร์?\nครั้งหน้าต้องใส่รหัสใหม่', 'ออก', 'ยกเลิก', () => { try { localStorage.removeItem('pg_master'); } catch (e) {} wmGate(); $('wmDlg').close(); });
 let wmSel = new Set(), wmSelMode = false, wmAll = [];
 function wmSelUi(){
   $('wmSelAll').hidden = $('wmSelDel').hidden = !wmSelMode; $('wmSortDd').hidden = wmSelMode;
@@ -2567,7 +2567,9 @@ function wmSelUi(){
   $('wmSelDel').textContent = 'ลบ' + (wmSel.size ? ' ' + wmSel.size : ''); $('wmSelDel').disabled = !wmSel.size;
   if (wmSelMode) $('wmCnt').textContent = 'เลือก ' + wmSel.size + '/' + wmAll.length;
 }
-let wmG = 'guess', wmC = null, wmExtra = [], wmPg = 0;
+let wmG = 'guess', wmC = null, wmPg = 0;
+let wmExtra = (() => { try { return JSON.parse(localStorage.getItem('pg_wm_extra')) || []; } catch (e) { return []; } })();
+const wmKeep = c => { if (c && !wmExtra.includes(c)) wmExtra.push(c); try { localStorage.setItem('pg_wm_extra', JSON.stringify(wmExtra)); } catch (e) {} };
 const WM_PS = 20;
 const wmTaboo = () => wmG === 'taboo';
 async function wmStart(){ $('wmGate').hidden = true; $('wmMain').hidden = false; await wmLoad(); }
@@ -2586,7 +2588,7 @@ async function wmLoad(){
   if (r.error) r = await q('word');
   if (r.error) return showErr('อ่านคำไม่ได้', r.error);
   wmRows = r.data;
-  if (!t){ const cs = wmCats(); if (!cs.includes(wmC)) wmC = cs[0] || null; wmExtra = wmExtra.filter(c => !wmRows.some(x => x.category === c) || c === wmC); }
+  if (!t){ const cs = wmCats(); if (!cs.includes(wmC)) wmC = cs[0] || null; wmExtra = wmExtra.filter(c => !wmRows.some(x => x.category === c)); try { localStorage.setItem('pg_wm_extra', JSON.stringify(wmExtra)); } catch (e) {} }
   wmPickers(); wmRender();
 }
 let wmSort = (() => { try { return localStorage.getItem('pg_wmsort') || 'az'; } catch (e) { return 'az'; } })();
@@ -2625,7 +2627,7 @@ $('wmPgr').addEventListener('click', e => { const b = e.target.closest('button')
 $('wmCatAdd').onclick = () => { $('wmCatRow').hidden = !$('wmCatRow').hidden; if (!$('wmCatRow').hidden) $('wmCatNew').focus(); };
 $('wmCatOk').onclick = () => {
   const c = $('wmCatNew').value.trim(); if (!c) return;
-  if (!wmCats().includes(c)) wmExtra.push(c);
+  if (!wmCats().includes(c)) wmKeep(c);
   wmC = c; wmPg = 0; $('wmCatNew').value = ''; $('wmCatRow').hidden = true; ddOpen = null; wmEdit = null; wmPickers(); wmRender();
   toast('สร้างหมวด "' + c + '" แล้ว เพิ่มคำแรกเพื่อบันทึก');
 };
@@ -2679,6 +2681,7 @@ $('wmSelDel').onclick = () => {
     const er = rs.find(r => r.error);
     if (er){ if (/bad password/i.test(er.error.message || '')){ try { localStorage.removeItem('pg_master'); } catch (e) {} return wmGate('รหัสไม่ถูกต้อง'); } showErr('ลบไม่ครบ', er.error); }
     else toast('ลบแล้ว ' + ws.length + ' คำ');
+    if (!t) wmKeep(cat);
     wmSel.clear(); wmSelMode = false; await wmLoad();
   });
 };
@@ -2696,7 +2699,7 @@ $('wmList').addEventListener('click', async e => {
   }
   if (b.dataset.d !== undefined){
     const w = wmShown[+b.dataset.d].word;
-    ask('ลบ "' + w + '" ?', 'ลบ', 'ยกเลิก', async () => { if (await (t ? wmCall('tw_del', { p_word: w }) : wmCall('gw_del', { p_cat: cat, p_word: w }))){ toast('ลบ "' + w + '" แล้ว'); await wmLoad(); } });
+    ask('ลบ "' + w + '" ?', 'ลบ', 'ยกเลิก', async () => { if (await (t ? wmCall('tw_del', { p_word: w }) : wmCall('gw_del', { p_cat: cat, p_word: w }))){ if (!t) wmKeep(cat); toast('ลบ "' + w + '" แล้ว'); await wmLoad(); } });
   }
 });
 $('rsDlg').addEventListener('click', e => { const b = e.target.closest('[data-rs]'); if (!b) return; $('rsDlg').close(); doEnd(b.dataset.rs); });
