@@ -7,7 +7,7 @@
 <title>ล้อมวงเล่น</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f5fb; --card:#ffffff; --line:#e3dcef; --tx:#2a2238; --mu:#7d7295;
@@ -1041,12 +1041,16 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .wmr input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border-radius:50%;border:2px solid #c9d1de;background:#fff;cursor:pointer;animation:ckin .18s ease-out;transition:background .15s,border-color .15s}
 .wmr input[type=checkbox]:checked{border-color:var(--pb);background:var(--pb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
 @keyframes ckin{from{transform:scale(.3);opacity:0}}
+/* ===== v54 ===== */
+*{font-family:'Playpen Sans Thai','Noto Sans Thai',system-ui,sans-serif!important}
+#toast.toast.nw{white-space:nowrap}
+.wmpg{gap:6px}.wmpg button{min-width:38px}.wmpg span{margin:0 6px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v53</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v55</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1211,7 +1215,8 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
 const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
-const ROOM_TTL_MS = 30*60*1000; // ห้องที่ไม่มีใครเกินนี้ลบทิ้ง
+const ROOM_TTL_MS = 30*60*1000;
+const CAP_MS = 3*60*1000;       // กัปตันหายเกินนี้ถึงโอนตำแหน่ง // ห้องที่ไม่มีใครเกินนี้ลบทิ้ง
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1231,7 +1236,7 @@ function show(name){
 }
 let tt;
 function toast(msg){
-  const t = $('toast'); t.textContent = msg; clearTimeout(tt);
+  const t = $('toast'); t.textContent = msg; t.classList.toggle('nw', String(msg).length <= 40); clearTimeout(tt);
   try { if (t.showPopover){ if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); } } catch (e) {}
   t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
   tt = setTimeout(() => { t.classList.remove('show'); tt = setTimeout(() => { try { t.hidePopover && t.hidePopover(); } catch (e) {} }, 260); }, 1900);
@@ -1627,7 +1632,7 @@ async function fetchRoom(){
 async function maybeTakeOver(room, ps){
   if (room.owner_id === me.id) return;
   const owner = ps.find(x => x.id === room.id + '_' + room.owner_id);
-  if (owner && fresh(owner)) return;
+  if (owner && Date.now() - new Date(owner.last_seen).getTime() < CAP_MS) return;
   const vh = viceOf(room, ps), heir = vh && fresh(vh) ? vh : ps.find(x => x.status === 'in' && fresh(x) && x.id !== room.id + '_' + room.owner_id);
   if (heir && heir.id === pid(roomId)){
     const { data } = await db.from('rooms').update({ owner_id: me.id }).eq('id', room.id).eq('owner_id', room.owner_id).select();
@@ -1957,7 +1962,7 @@ const roleB = r => r ? `<b class="rcr r${r}" title="${r === 'h' ? 'กัปต�
 const isAlive = p => !!(p && p.status === 'in' && p.word && !p.done_at && !p.missed);
 const judgeOf = (room, ps, aid) => aid === oidOf(room) ? (viceOf(room, ps) || {}).id : oidOf(room);
 const ansOk = s => !!s && (s.game === 'taboo' ? s.phase === 'final' : (s.phase === 'play' && cdLeft(s) <= 0) || s.phase === 'final');
-let ansBusy = false;
+let ansBusy = false, asking = false;
 async function ansClaim(){
   if (ansBusy) return; const s = lastRoom.state, id = pid(roomId);
   if (lastRoom.ans) return toast('มีคนกดตอบอยู่');
@@ -2048,7 +2053,7 @@ function renderPlay(room, ps, mine, isOwner){
   let chip = '';
   if (A && A.id === myId) chip = `<button type="button" class="ansc ansx" data-a="ansx">ยกเลิก</button>`;
   else if (!(A && jid === myId) && isAlive(me) && ansOk(s)) chip = `<button type="button" class="ansc" data-a="ans"${A ? ' disabled' : ''}>ตอบ</button>`;
-  const chipBar = chip; if (myTurn) chip = '';
+  const chipBar = '';
   $('myPanel').innerHTML = (myTurn ? `<div class="jbar"><button class="jb jy" data-a="y"><span>ถูก</span></button><button class="jb jn" data-a="n"><span>ผิด</span></button><button class="jb ju" data-a="u"><span>ไม่แน่ใจ</span></button>${chipBar ? '<button class="jb ja" data-a="ans"><span>ตอบ</span></button>' : ''}</div>` : '') + ap;
   let o = '';
   const rsLab = 'เริ่มใหม่', bar = (...x) => '<div class="opn">' + x.filter(Boolean).join('') + '</div>';
@@ -2107,15 +2112,20 @@ $('myPanel').addEventListener('click', async e => {
     await db.rpc('unask', { p_id: me_ });
     return setState({ turn: s.order.indexOf(me_), last: null });
   }
-  if (tid !== me_) return;
-  const { error } = await db.rpc('ask', { p_id: me_, p_ch: b.dataset.a });
-  if (error) return showErr('บันทึกไม่ได้', error);
-  setState({ turn: nextTurn({ ...s, turn: curTurn(s) }), last: me_ });
+  if (tid !== me_ || asking) return;
+  asking = true; $('myPanel').querySelectorAll('.jb').forEach(x => x.disabled = true);
+  try {
+    const f = await db.from('rooms').select('state,ans').eq('id', roomId).maybeSingle(), fs = f.data && f.data.state;
+    if (!fs || fs.phase !== 'play' || (f.data && f.data.ans) || fs.order[curTurn(fs)] !== me_) return fetchRoom();
+    const { error } = await db.rpc('ask', { p_id: me_, p_ch: b.dataset.a });
+    if (error) return showErr('บันทึกไม่ได้', error);
+    await setState(c => ({ turn: nextTurn({ ...c, turn: curTurn(c) }), last: me_ }), c => c.order[curTurn(c)] === me_);
+  } finally { asking = false; }
 });
 $('ownerPanel').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const s = lastRoom.state;
-  if (b.id === 'pauseBtn') setState(s.runStart ? { elapsed: s.elapsed + Math.max(0, Date.now() - startMs(s)), runStart: null } : { runStart: new Date().toISOString() });
+  if (b.id === 'pauseBtn') setState(c => c.runStart ? { elapsed: c.elapsed + Math.max(0, Date.now() - startMs(c)), runStart: null } : { runStart: new Date().toISOString() });
   else if (b.id === 'endRound') toFinal();
   else if (b.id === 'nextRound'){ await beginRound(s.cat, s.round + 1, s.rounds, s.dur, s.used || [], s.hist, s.gid, { noCd: true }); fetchRoom(); }
   else if (b.id === 'restartBtn'){
@@ -2607,7 +2617,7 @@ function wmRender(){
   $('wmNew').placeholder = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
   wmAll = rows;
   $('wmCnt').textContent = wmSelMode ? 'เลือกแล้ว ' + wmSel.size : total + ' คำ' + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
-  $('wmPgr').hidden = pages <= 1; $('wmPgr').innerHTML = pages > 1 ? `<button class="ghost" data-p="-1"${wmPg <= 0 ? ' disabled' : ''}>‹</button><span>หน้า ${wmPg + 1} / ${pages}</span><button class="ghost" data-p="1"${wmPg >= pages - 1 ? ' disabled' : ''}>›</button>` : '';
+  $('wmPgr').hidden = pages <= 1; $('wmPgr').innerHTML = pages > 1 ? `<button class="ghost" data-g="0"${wmPg <= 0 ? ' disabled' : ''} aria-label="หน้าแรก">«</button><button class="ghost" data-p="-1"${wmPg <= 0 ? ' disabled' : ''} aria-label="หน้าก่อน">‹</button><span>หน้า ${wmPg + 1} / ${pages}</span><button class="ghost" data-p="1"${wmPg >= pages - 1 ? ' disabled' : ''} aria-label="หน้าถัดไป">›</button><button class="ghost" data-g="${pages - 1}"${wmPg >= pages - 1 ? ' disabled' : ''} aria-label="หน้าสุดท้าย">»</button>` : '';
   $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือก'; wmSelUi();
   if (wmSelMode) $('wmList').innerHTML = wmShown.map((x, i) => `<label class="wmr"><b class="wmn">${off + i + 1}</b><input type="checkbox" data-k="${i}"${wmSel.has(x.word) ? ' checked' : ''}><span>${esc(x.word)}</span></label>`).join('');
   else $('wmList').innerHTML = wmShown.map((x, i) => wmEdit === i
@@ -2623,7 +2633,8 @@ async function wmCall(fn, args){
   return true;
 }
 $('wmQ').addEventListener('input', () => { wmEdit = null; wmPg = 0; wmRender(); });
-$('wmPgr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; wmPg += +b.dataset.p; wmEdit = null; wmRender(); $('wmList').scrollIntoView({ block: 'nearest' }); });
+$('wmPgr').addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
+$('wmPgr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = $('wmDlg'), y0 = $('wmPgr').getBoundingClientRect().top; wmPg = b.dataset.g !== undefined ? +b.dataset.g : wmPg + +b.dataset.p; wmEdit = null; wmRender(); d.scrollTop += $('wmPgr').getBoundingClientRect().top - y0; });
 $('wmCatAdd').onclick = () => { $('wmCatRow').hidden = !$('wmCatRow').hidden; if (!$('wmCatRow').hidden) $('wmCatNew').focus(); };
 $('wmCatOk').onclick = () => {
   const c = $('wmCatNew').value.trim(); if (!c) return;
