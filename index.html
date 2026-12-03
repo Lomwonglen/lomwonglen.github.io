@@ -947,12 +947,19 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 #avDlg .rings{margin-top:0;grid-template-columns:repeat(9,1fr);gap:6px}
 .avup{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;height:44px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--tx);font-size:14px;font-weight:600;cursor:pointer}
 #avOk{flex:0 0 96px}
+/* ===== v35 ===== */
+dialog.avv{position:fixed;inset:0;margin:auto;background:none;border:0;box-shadow:none;padding:0;width:min(260px,70vw);height:min(260px,70vw);max-width:none;max-height:none;overflow:visible;border-radius:50%}
+dialog.avv[open]{animation:dlgpop .22s ease-out}
+dialog.avv::backdrop{background:rgba(18,22,34,.6)}
+#avView{width:min(260px,70vw);height:min(260px,70vw);font-size:min(150px,40vw);margin:0;border-width:6px;cursor:zoom-out}
+.avwrap .cam{width:38px;height:38px}
+input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input:focus{border-color:var(--pb)!important;box-shadow:inset 0 0 0 1px var(--pb)!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v34</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v36</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -963,11 +970,10 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
     <div class="hello">
       <h1 class="hero">ล้อมวง<i>เล่น</i></h1>
       <p class="sub">เกมปาร์ตี้สำหรับวงเพื่อน</p>
-      <div class="avwrap"><button class="av big" id="bigAv" aria-label="เปลี่ยนรูปโปรไฟล์"></button><button class="cam" id="camBtn" aria-label="เปลี่ยนรูปโปรไฟล์"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
-      <button class="avhint" id="avHint">แตะเพื่อเปลี่ยนรูป</button>
+      <div class="avwrap"><button class="av big" id="bigAv" aria-label="ดูรูปโปรไฟล์"></button><button class="cam" id="camBtn" aria-label="เปลี่ยนรูปโปรไฟล์"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
       <input type="file" id="photoIn" accept="image/*,application/pdf" class="vh">
-      <label for="nameIn">ชื่อของคุณ</label>
-      <input type="text" id="nameIn" maxlength="14" autocomplete="off" placeholder="เช่น หอม" style="text-align:center">
+      <div style="height:14px"></div>
+      <input type="text" id="nameIn" maxlength="14" autocomplete="off" placeholder="ชื่อของคุณ" aria-label="ชื่อของคุณ" style="text-align:center">
       <div style="height:16px"></div>
       <div class="row"><button class="pri" id="nameGo">เข้าไปเลย</button><button id="nameNo" hidden>ยกเลิก</button></div>
     </div>
@@ -1056,6 +1062,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
   <div class="row" style="margin-top:10px"><button class="pri" id="passOk">ขอเข้าร่วม</button><button id="passCancel">ยกเลิก</button></div>
 </dialog>
 <dialog id="avDlg" class="cdlg"><h3 style="text-align:center">เลือกรูปโปรไฟล์</h3><div class="avpv"><div class="av" id="avPrev"></div></div><div class="avsec">อิโมจิ</div><div class="avs" id="avs"></div><div class="avsec">สีขอบ</div><div class="rings" id="rings"></div><div class="row" style="margin-top:16px"><label class="avup" for="photoIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg>ใช้รูปจากมือถือ</label><button class="pri" id="avOk">เสร็จ</button></div></dialog>
+<dialog id="avvDlg" class="avv"><div class="av" id="avView"></div></dialog>
 <dialog id="mkDlg" class="cdlg"><h3 style="margin-bottom:2px">สร้างห้องใหม่</h3><div class="sub" style="margin:0 0 4px;font-size:13px">ได้เลขห้อง 4 หลักให้เพื่อนค้นหา</div><label for="rPass">รหัสผ่าน</label><input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="ไม่บังคับ"><div class="row" style="margin-top:16px"><button class="pri" id="mk">สร้างห้อง</button><button id="mkNo">ยกเลิก</button></div></dialog>
 <dialog id="kickDlg" class="alert"><h3>คุณถูกเชิญออกจากห้อง</h3><p class="sub">กัปตันเชิญคุณออก</p><button class="pri full" id="kickOk">ตกลง</button></dialog>
 
@@ -1263,7 +1270,9 @@ $('cropOk').onclick = () => {
 function saveDraft(){ try { sessionStorage.setItem('pg_draft', JSON.stringify({ name: $('nameIn').value, av: selAv, rg: selRg, edit: editFrom })); } catch (e) {} }
 function clearDraft(){ try { sessionStorage.removeItem('pg_draft'); } catch (e) {} }
 const openAv = () => { drawAvs(); $('avDlg').showModal(); };
-$('bigAv').onclick = openAv; $('camBtn').onclick = openAv; $('avHint').onclick = openAv; $('avOk').onclick = () => $('avDlg').close();
+$('camBtn').onclick = openAv;
+$('bigAv').onclick = () => { const v = $('avView'); v.innerHTML = avc(selAv); setRing(v, selRg); $('avvDlg').showModal(); };
+$('avvDlg').onclick = () => $('avvDlg').close(); $('avOk').onclick = () => $('avDlg').close();
 function paintMe(){ $('whoAv').innerHTML = avc(me.av); $('whoNm').textContent = me.name; $('whoChip').hidden = false; setRing($('whoAv'), me.rg); }
 function loadMe(){ try { return JSON.parse(localStorage.getItem('pg_me')); } catch(e){ return null; } }
 function saveMe(){ try { localStorage.setItem('pg_me', JSON.stringify(me)); } catch(e){} }
@@ -2404,10 +2413,14 @@ const wmGet = () => { try { return localStorage.getItem('pg_master'); } catch (e
 async function wmCheck(pw){ const { data, error } = await db.rpc('master_ok', { p_pw: pw }); return !error && data === true; }
 function wmGate(msg){ wmPw = null; $('wmGate').hidden = false; $('wmMain').hidden = true; $('wmErr').textContent = msg || ''; $('wmPw').value = ''; }
 async function wmOpen(){
-  $('wmDlg').showModal();
   const k = wmGet();
-  if (k && await wmCheck(k)){ wmPw = k; return wmStart(); }
-  wmGate();
+  if (k){
+    wmPw = k; $('wmGate').hidden = true; $('wmMain').hidden = false; $('wmDlg').showModal();
+    const [ok] = await Promise.all([wmCheck(k), wmLoad()]);
+    if (!ok){ try { localStorage.removeItem('pg_master'); } catch (e) {} wmGate(); }
+    return;
+  }
+  wmGate(); $('wmDlg').showModal();
 }
 $('wmBtn').onclick = wmOpen;
 $('wmX').onclick = () => $('wmDlg').close();
