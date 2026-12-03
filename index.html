@@ -1045,15 +1045,45 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 *{font-family:'Playpen Sans Thai','Noto Sans Thai',system-ui,sans-serif!important}
 #toast.toast.nw{white-space:nowrap}
 .wmpg{gap:6px}.wmpg button{min-width:38px}.wmpg span{margin:0 6px}
+/* ===== v56 ลาน ===== */
+.pzh{display:flex;align-items:center;gap:8px;margin:6px 0 10px}.pzh .sp{flex:1}
+.pzon{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-size:12.5px;color:var(--mu);font-weight:500;white-space:nowrap}
+.pzon i{width:7px;height:7px;border-radius:50%;background:#3ccb8c;box-shadow:0 0 0 3px #3ccb8c2e}.pzon b{color:#3a4254;font-weight:700}
+.pz{position:relative;height:clamp(300px,46vh,420px);border-radius:22px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 1px 1px,#5aaef224 1.2px,transparent 1.7px) 0 0/18px 18px,linear-gradient(180deg,#f4faff,#e5f1fe);box-shadow:inset 0 0 0 1.5px #d9eafa;margin-bottom:20px;cursor:pointer;isolation:isolate}
+.pz button.mat{position:absolute;width:118px;height:62px;margin:-31px 0 0 -59px;border-radius:50%;border:0;padding:0;background:repeating-linear-gradient(90deg,#fcecc9 0 7px,#f7dfb0 7px 9px);box-shadow:inset 0 0 0 2px #efcc8f,0 3px 0 #e6c28455;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a5a24;z-index:1;min-height:0;font-weight:600}
+.pz .mat .mn{font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:3px;line-height:1.15}.pz .mat .mn .ic{width:12px;height:12px}
+.pz .mat .mg{font-size:10.5px;font-weight:500;opacity:.85;line-height:1.2;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz .mat.busy{filter:saturate(.35);opacity:.72}.pz .mat.full:not(.busy){opacity:.8}
+.pz .mat .sa{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;font-size:13px;border-width:2px;box-shadow:0 1px 3px #2a223822}
+.pp{position:absolute;left:0;top:0;width:72px;margin:-47px 0 0 -36px;display:flex;flex-direction:column;align-items:center;pointer-events:none;will-change:transform}
+.pp[hidden]{display:none}
+.pp .pzav{width:40px;height:40px;font-size:22px;margin:0;border-width:3px;transform-origin:50% 100%;box-shadow:0 2px 6px #2a223820}
+.pp .sh{width:26px;height:6px;border-radius:50%;background:#2a22381f;margin-top:-1px}
+.pp .nm{font-size:10.5px;font-weight:600;color:#5b6475;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px;background:#ffffffd9;padding:0 6px;border-radius:99px;line-height:1.5}
+.pp.me .nm{color:#fff;background:var(--pb)}
+.pp.gh{opacity:.45}
+.pp .bub{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translate(-50%,8px) scale(.5);opacity:0;font-size:22px;line-height:1;background:#fff;border-radius:14px;padding:5px 7px;box-shadow:0 4px 12px #2a223826;transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.pp .bub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.pz .pzemo{position:absolute;right:10px;bottom:10px;z-index:1000;width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;line-height:1;background:#fff;border:0;box-shadow:0 3px 10px #2a223822;display:flex;align-items:center;justify-content:center}
+.pzpick{position:absolute;right:10px;bottom:62px;z-index:1001;background:#fff;border-radius:18px;box-shadow:0 8px 24px #2a223833;padding:8px;display:grid;grid-template-columns:repeat(5,38px);gap:2px;cursor:default}
+.pzpick[hidden]{display:none}
+.pz .pzpick button{width:38px;height:38px;font-size:22px;padding:0;background:none;box-shadow:none;border:0;border-radius:10px;line-height:1}
+.pz .pzpick button:active{background:var(--acs)}
+.pzmore{position:absolute;left:10px;bottom:10px;z-index:1000;height:28px;padding:0 10px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-size:12.5px;font-weight:700;color:#5b6475;display:flex;align-items:center}
+.pzmore[hidden]{display:none}
+.pzt{position:absolute;width:24px;height:10px;margin:-5px 0 0 -12px;border-radius:50%;border:2px solid var(--pb);pointer-events:none;z-index:5;animation:pzt .6s ease-out forwards}
+@keyframes pzt{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pzt{animation:none;opacity:.6}.pp .bub{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v55</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v56</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
-  <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
+  <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="hideBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
   <div class="err-box" id="errBox"></div>
 
   <!-- 1 ชื่อ -->
@@ -1077,7 +1107,9 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 
   <!-- 2 หน้าหลัก -->
   <section id="s-home" hidden>
-    <div class="hhead"><h2 class="hh">วงเล่นที่เปิดอยู่ <small id="rCount"></small></h2><button class="pri hmk" id="openMk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>สร้างห้อง</button></div>
+    <div class="pzh"><h2 class="hh">ลาน</h2><span class="pzon" id="pzOn"><i></i>ออนไลน์ <b id="pzN">1</b></span><span class="sp"></span><button class="pri hmk" id="openMk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>สร้างห้อง</button></div>
+    <div class="pz" id="pz"><div id="pzMats"></div><div id="pzPpl"></div><div class="pzmore" id="pzMore" hidden></div><button type="button" class="pzemo" id="pzEmo" aria-label="ส่งอีโมจิ">😊</button><div class="pzpick" id="pzPick" hidden></div></div>
+    <div class="hhead"><h2 class="hh">วงเล่นที่เปิดอยู่ <small id="rCount"></small></h2></div>
     <div class="sec" id="pPick"><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="roomQ" placeholder="ค้นหาเลขห้อง" inputmode="numeric" autocomplete="off"></div>
       <div id="rooms"></div>
     </div>
@@ -1432,12 +1464,13 @@ $('pcOut').onclick = () => {
 async function logout(){
   if (roomId) await leaveRoom();
   if (chHome){ db.removeChannel(chHome); chHome = null; }
+  pzOff();
   try { localStorage.removeItem('pg_me'); localStorage.removeItem('pg_room'); } catch (e) {}
   clearDraft(); me = null; selAv = '🐶'; selRg = 'rb'; editFrom = null;
   $('nameIn').value = ''; $('whoChip').hidden = true; $('nameGo').textContent = 'เข้าไปเลย'; $('avDlg').open && $('avDlg').close();
   drawAvs(); show('name');
 }
-$('pcEdit').onclick = () => { editFrom = roomId ? 'room' : 'home'; $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; $('profCard').hidden = true; $('nameIn').value = me.name; selAv = me.av || selAv; selRg = me.rg || 'rb'; $('avDlg').open && $('avDlg').close(); saveDraft(); drawAvs(); show('name'); };
+$('pcEdit').onclick = () => { if (!roomId) pzOff(); editFrom = roomId ? 'room' : 'home'; $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; $('profCard').hidden = true; $('nameIn').value = me.name; selAv = me.av || selAv; selRg = me.rg || 'rb'; $('avDlg').open && $('avDlg').close(); saveDraft(); drawAvs(); show('name'); };
 
 /* ---------- หน้าหลัก ---------- */
 function tab(){}
@@ -1459,7 +1492,7 @@ function goHome(){
   roomId = null; leaving = false; localStorage.removeItem('pg_room'); stopRoom();
   paintMe(); tab('mk');
   show('home'); clearErr(); drawRooms();
-  fetchHome(); subHome();
+  fetchHome(); subHome(); pzOn();
 }
 function subHome(){
   if (chHome) db.removeChannel(chHome);
@@ -1504,9 +1537,188 @@ async function fetchHome(){
     const newest = ps.reduce((m, x) => Math.max(m, new Date(x.last_seen).getTime()), 0);
     const base = newest || new Date(room.created_at).getTime();
     if (Date.now() - base > ROOM_TTL_MS){ db.from('rooms').delete().eq('id', room.id).then(()=>{}); db.from('chat').delete().eq('room_id', room.id).then(() => {}, () => {}); continue; }
-    live.push({ room, n: ps.filter(x => x.status === 'in' && fresh(x)).length, host: ps.find(x => x.id === room.id + '_' + room.owner_id) });
+    const inn = ps.filter(x => x.status === 'in' && fresh(x));
+    live.push({ room, n: inn.length, ps: inn, host: ps.find(x => x.id === room.id + '_' + room.owner_id) });
   }
-  homeRooms = live; homeLoaded = true; drawRooms();
+  homeRooms = live; homeLoaded = true; drawRooms(); pzMatsDraw();
+}
+
+/* ---------- ลาน ---------- */
+const PZ_MAX = 24, PZ_IDLE = 7000, PZ_SLOTS = [[.3, .27], [.7, .69], [.72, .27], [.28, .69], [.5, .48]];
+let pzTrT = null, pzCh = null, pzRaf = 0, pzT0 = 0, pzPpl = new Map(), pzPos = null, pzLastMv = 0, pzMvT = null, pzEmoAt = 0, pzGoal = null, pzMatXY = [], pzKey = '';
+const pzHide = () => { try { return localStorage.getItem('pg_hide') === '1'; } catch (e) { return false; } };
+const pzRed = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pzSz = () => { const e = $('pz'); return [e.clientWidth || 1, e.clientHeight || 1]; };
+const pzClamp = (x, y) => [Math.min(.93, Math.max(.07, x)), Math.min(.95, Math.max(.16, y))];
+function pzInMat(x, y){
+  const [W, H] = pzSz();
+  return pzMatXY.some(m => ((x - m.x) * W / 66) ** 2 + ((y - m.y) * H / 40) ** 2 < 1);
+}
+function pzFree(){
+  for (let i = 0; i < 12; i++){ const x = .08 + Math.random() * .84, y = .18 + Math.random() * .76; if (!pzInMat(x, y)) return [x, y]; }
+  return [.5, .9];
+}
+const pzSees = p => p.me || !p.h || !!wmGet();
+function pzMeta(){
+  const a = me.av || '🙂';
+  return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: me.rg || 'rb', h: pzHide() ? 1 : 0, x: pzPos[0], y: pzPos[1] };
+}
+function pzOn(){
+  if (!me || roomId || document.hidden || !db) return;
+  if (!pzPos) pzPos = pzFree();
+  pzMe();
+  if (!pzCh){
+    const c = db.channel('plaza', { config: { presence: { key: me.id }, broadcast: { self: false } } }); pzCh = c;
+    c.on('presence', { event: 'sync' }, () => { if (c === pzCh) pzSync(); })
+      .on('broadcast', { event: 'mv' }, pl => { if (c === pzCh) pzOnMv(pl.payload); })
+      .on('broadcast', { event: 'emo' }, pl => { if (c === pzCh) pzOnEmo(pl.payload); })
+      .subscribe(st => {
+        if (c !== pzCh) return;
+        if (st === 'SUBSCRIBED') c.track(pzMeta());
+        else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED'){ pzCh = null; db.removeChannel(c); setTimeout(() => { if (!pzCh && !roomId && !$('s-home').hidden) pzOn(); }, 3000); }
+      });
+  } else try { pzCh.track(pzMeta()); } catch (e) {}
+  pzCount();
+  if (!pzRaf){ pzT0 = performance.now(); pzRaf = requestAnimationFrame(pzTick); }
+}
+function pzOff(){
+  cancelAnimationFrame(pzRaf); pzRaf = 0; clearTimeout(pzMvT); clearTimeout(pzTrT); pzMvT = null; pzGoal = null;
+  $('pzPick').hidden = true;
+  if (pzCh){ const c = pzCh; pzCh = null; try { db.removeChannel(c); } catch (e) {} }
+  pzPpl.forEach((p, k) => { if (!p.me){ p.el.remove(); pzPpl.delete(k); } });
+  pzCount();
+}
+function pzEl(p){
+  const e = document.createElement('div'); e.className = 'pp'; e.dataset.id = p.id;
+  e.innerHTML = '<div class="bub"></div><span class="av pzav"></span><i class="sh"></i><b class="nm"></b>';
+  p.el = e; p.b = e.querySelector('.pzav'); p.bub = e.querySelector('.bub');
+  $('pzPpl').appendChild(e); return p;
+}
+function pzPaint(p){
+  const k = p.a + '|' + p.r + '|' + p.n + '|' + p.h;
+  if (p.pk === k) return; p.pk = k;
+  p.b.innerHTML = avc(p.a); setRing(p.b, p.r); p.el.querySelector('.nm').textContent = p.n;
+  p.el.classList.toggle('me', !!p.me); p.el.classList.toggle('gh', !!p.h);
+}
+function pzMe(){
+  let p = pzPpl.get(me.id);
+  if (!p){ p = pzEl({ id: me.id, me: true, x: pzPos[0], y: pzPos[1], tx: pzPos[0], ty: pzPos[1], ph: 0, dir: 1, wait: 0, mvAt: 0 }); pzPpl.set(me.id, p); }
+  Object.assign(p, { n: me.name, a: me.av || '🙂', r: me.rg || 'rb', h: pzHide() ? 1 : 0 });
+  pzPaint(p); return p;
+}
+function pzSync(){
+  const st = pzCh.presenceState(), seen = new Set([me.id]);
+  Object.keys(st).forEach(k => {
+    const m = st[k][st[k].length - 1]; if (!m || k === me.id || typeof m.n !== 'string') return;
+    seen.add(k);
+    let p = pzPpl.get(k);
+    if (!p){ const [x, y] = pzClamp(+m.x || .5, +m.y || .5); p = pzEl({ id: k, x, y, tx: x, ty: y, ph: Math.random() * 6, dir: 1, wait: 1 + Math.random() * 3, mvAt: 0 }); pzPpl.set(k, p); }
+    Object.assign(p, { n: m.n.slice(0, 24), a: String(m.a || '🙂'), r: String(m.r || 'rb'), h: m.h ? 1 : 0 });
+    pzPaint(p);
+  });
+  pzPpl.forEach((p, k) => { if (!seen.has(k)){ p.el.remove(); pzPpl.delete(k); } });
+  pzCount();
+}
+function pzCount(){
+  const vis = [...pzPpl.values()].filter(pzSees), oth = vis.filter(p => !p.me);
+  $('pzN').textContent = vis.length || 1;
+  const show = new Set(oth.slice(0, PZ_MAX).map(p => p.id));
+  pzPpl.forEach(p => { p.el.hidden = !(p.me || show.has(p.id)); });
+  const more = oth.length - PZ_MAX; $('pzMore').hidden = more <= 0; if (more > 0) $('pzMore').textContent = '+' + more;
+}
+function pzOnMv(d){
+  const p = d && pzPpl.get(d.id); if (!p || p.me) return;
+  const [x, y] = pzClamp(+d.x, +d.y); if (!isFinite(x) || !isFinite(y)) return;
+  p.tx = x; p.ty = y; p.mvAt = Date.now(); p.fast = true;
+}
+function pzOnEmo(d){
+  const p = d && pzPpl.get(d.id); if (!p || p.me || !EMO.includes(d.e) || !pzSees(p)) return;
+  pzSay(p, d.e);
+}
+function pzSay(p, e){
+  p.bub.textContent = e; p.bub.classList.remove('on'); void p.bub.offsetWidth; p.bub.classList.add('on');
+  clearTimeout(p.bt); p.bt = setTimeout(() => p.bub.classList.remove('on'), 2200);
+}
+function pzSend(){
+  clearTimeout(pzMvT); pzMvT = null;
+  const wait = 650 - (Date.now() - pzLastMv);
+  if (wait > 0){ pzMvT = setTimeout(pzSend, wait); return; }
+  pzLastMv = Date.now();
+  const p = pzPpl.get(me.id); if (!p || !pzCh) return;
+  try { pzCh.send({ type: 'broadcast', event: 'mv', payload: { id: me.id, x: +p.tx.toFixed(3), y: +p.ty.toFixed(3) } }); } catch (e) {}
+  clearTimeout(pzTrT); pzTrT = setTimeout(() => { if (pzCh) try { pzCh.track(pzMeta()); } catch (e) {} }, 4000);
+}
+function pzWalk(x, y, goal){
+  const p = pzPpl.get(me.id); if (!p) return;
+  [p.tx, p.ty] = pzClamp(x, y); pzPos = [p.tx, p.ty]; pzGoal = goal || null;
+  pzSend();
+}
+$('pz').addEventListener('click', e => {
+  if (e.target.closest('#pzEmo,#pzPick')) return;
+  if (!$('pzPick').hidden){ $('pzPick').hidden = true; return; }
+  const r = $('pz').getBoundingClientRect(), mt = e.target.closest('.mat');
+  if (mt){ const m = pzMatXY.find(q => q.id === mt.dataset.id); if (m) return pzWalk(m.x, m.y + .01, m.id); }
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top + 14) / r.height;
+  pzWalk(x, y);
+  const t = document.createElement('i'); t.className = 'pzt'; t.style.left = (e.clientX - r.left) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+  $('pz').appendChild(t); setTimeout(() => t.remove(), 650);
+});
+$('pzEmo').onclick = () => {
+  const k = $('pzPick');
+  if (k.hidden && !k.children.length) k.innerHTML = EMO.map(g => `<button type="button" data-e="${g}">${g}</button>`).join('');
+  k.hidden = !k.hidden;
+};
+$('pzPick').addEventListener('click', e => {
+  const b = e.target.closest('[data-e]'); if (!b) return;
+  $('pzPick').hidden = true;
+  if (Date.now() - pzEmoAt < 2000) return toast('รอแป๊บนึงนะ');
+  pzEmoAt = Date.now();
+  const p = pzPpl.get(me.id); if (p) pzSay(p, b.dataset.e);
+  try { pzCh && pzCh.send({ type: 'broadcast', event: 'emo', payload: { id: me.id, e: b.dataset.e } }); } catch (x) {}
+});
+$('hideBtn').onclick = () => {
+  const v = !pzHide(); try { localStorage.setItem('pg_hide', v ? '1' : '0'); } catch (e) {}
+  paintSnd();
+  if (me && pzPpl.get(me.id)){ pzMe(); if (pzCh) try { pzCh.track(pzMeta()); } catch (e) {} pzCount(); }
+};
+function pzMatsDraw(){
+  const pub = homeRooms.filter(x => x.room.mode !== 'private').slice().sort((a, b) => String(a.room.created_at).localeCompare(String(b.room.created_at))).slice(0, PZ_SLOTS.length);
+  const key = JSON.stringify(pub.map(x => [x.room.id, x.n, x.room.maxp, x.room.password ? 1 : 0, isBusy(x.room), gameOf(cfgOf(x.room)), x.ps.map(p => p.id + (p.avatar || '').length + p.ring)]));
+  pzMatXY = pub.map((x, i) => ({ id: x.room.id, x: PZ_SLOTS[i][0], y: PZ_SLOTS[i][1] }));
+  if (key === pzKey) return; pzKey = key;
+  $('pzMats').innerHTML = pub.map((x, i) => {
+    const r = x.room, mx = r.maxp || 8, gk = gameOf(cfgOf(r)), bz = isBusy(r), [cx, cy] = PZ_SLOTS[i];
+    const ps = x.ps.slice(0, 8), seats = ps.map((p, j) => {
+      const a = -Math.PI / 2 + (j + .5) * 2 * Math.PI / Math.max(ps.length, 3), rg = p.ring && p.ring !== 'rb' ? `--ring:linear-gradient(${dk(p.ring)},${dk(p.ring)});` : '';
+      return `<span class="av sa" style="${rg}left:${(50 + 52 * Math.cos(a)).toFixed(1)}%;top:${(50 + 58 * Math.sin(a)).toFixed(1)}%">${avc(p.avatar)}</span>`;
+    }).join('');
+    return `<button type="button" class="mat${bz ? ' busy' : ''}${x.n >= mx ? ' full' : ''}" data-id="${esc(r.id)}" style="left:${cx * 100}%;top:${cy * 100}%"><b class="mn">${r.password ? LOCK : ''}${esc(roomLabel(r))}</b><span class="mg">${bz ? 'กำลังเล่น' : gk ? esc(gameName(gk)) : x.n + '/' + mx}</span>${seats}</button>`;
+  }).join('');
+}
+function pzTick(t){
+  pzRaf = 0;
+  if (document.hidden || roomId || $('s-home').hidden) return;
+  const dt = Math.min(.05, (t - pzT0) / 1000); pzT0 = t;
+  const [W, H] = pzSz(), red = pzRed(), now = Date.now();
+  pzPpl.forEach(p => {
+    if (p.el.hidden) return;
+    const dx = (p.tx - p.x) * W, dy = (p.ty - p.y) * H, d = Math.hypot(dx, dy), sp = p.me || p.fast ? 125 : 42;
+    if (d > 1.5){
+      const k = Math.min(1, sp * dt / d); p.x += dx * k / W; p.y += dy * k / H;
+      if (Math.abs(dx) > 1) p.dir = dx > 0 ? 1 : -1; p.ph += dt * (sp > 60 ? 14 : 10);
+      const h = red ? 0 : Math.abs(Math.sin(p.ph)) * 6, s = red ? 1 : 1 + Math.sin(p.ph * 2) * .05;
+      p.b.style.transform = `translateY(${-h}px) scale(${2 - s},${s})`;
+    } else {
+      p.fast = false;
+      p.b.style.transform = red ? '' : `translateY(${(Math.sin(t / 650 + p.ph) * 1.2).toFixed(2)}px)`;
+      if (p.me){
+        if (pzGoal){ const g = pzGoal; pzGoal = null; const it = homeRooms.find(x => x.room.id === g); if (it) joinRoom(it.room, it.n); }
+      } else if (now - p.mvAt > PZ_IDLE){ p.wait -= dt; if (p.wait <= 0){ [p.tx, p.ty] = pzFree(); p.wait = 3 + Math.random() * 5; } }
+    }
+    p.el.style.transform = `translate(${(p.x * W).toFixed(1)}px,${(p.y * H).toFixed(1)}px)`;
+    p.el.style.zIndex = 10 + Math.round(p.y * 800);
+  });
+  pzRaf = requestAnimationFrame(pzTick);
 }
 
 let creating = false;
@@ -1569,6 +1781,7 @@ async function enterRoom(r){
   chatReset();
   localStorage.setItem('pg_room', r);
   if (chHome){ db.removeChannel(chHome); chHome = null; }
+  pzOff();
   $('inRoom').hidden = true; $('waiting').hidden = !wasPending;
   show('room'); clearErr();
   beat(); wlOn();
@@ -1819,6 +2032,7 @@ document.addEventListener('pointerdown', () => { try { actx = actx || new (windo
 function paintSnd(){
   $('sndBtn').innerHTML = '<span>เสียง</span><i class="sw' + (sndOn ? ' on' : '') + '"></i>'; $('sndBtn').setAttribute('aria-pressed', sndOn);
   $('vibBtn').innerHTML = '<span>สั่น</span><i class="sw' + (vibOn ? ' on' : '') + '"></i>'; $('vibBtn').setAttribute('aria-pressed', vibOn);
+  const hd = pzHide(); $('hideBtn').innerHTML = '<span>ซ่อนตัวในลาน</span><i class="sw' + (hd ? ' on' : '') + '"></i>'; $('hideBtn').setAttribute('aria-pressed', hd);
 }
 $('sndBtn').onclick = () => { sndOn = !sndOn; try { localStorage.setItem('pg_snd', sndOn ? '1' : '0'); } catch (e) {} paintSnd(); if (sndOn) beep(660, .15); };
 $('vibBtn').onclick = () => { vibOn = !vibOn; try { localStorage.setItem('pg_vib', vibOn ? '1' : '0'); } catch (e) {} paintSnd(); vib(80); };
@@ -2783,12 +2997,13 @@ $('rno').onclick = () => {
 
 /* ---------- กลับมาจากล็อกหน้าจอ ---------- */
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !db) return;
-  if (roomId){ beat(); fetchRoom(); subRoom(); wlOn(); } else if (me){ fetchHome(); subHome(); }
+  if (!db) return;
+  if (document.hidden){ pzOff(); return; }
+  if (roomId){ beat(); fetchRoom(); subRoom(); wlOn(); } else if (me){ fetchHome(); subHome(); if (!$('s-home').hidden) pzOn(); }
 });
 window.addEventListener('online', () => {
   if (!db) return;
-  if (roomId){ beat(); fetchRoom(); subRoom(); } else if (me){ fetchHome(); subHome(); }
+  if (roomId){ beat(); fetchRoom(); subRoom(); } else if (me){ fetchHome(); subHome(); if (!$('s-home').hidden){ pzOff(); pzOn(); } }
 });
 
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
