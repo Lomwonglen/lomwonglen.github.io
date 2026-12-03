@@ -1045,45 +1045,82 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 *{font-family:'Playpen Sans Thai','Noto Sans Thai',system-ui,sans-serif!important}
 #toast.toast.nw{white-space:nowrap}
 .wmpg{gap:6px}.wmpg button{min-width:38px}.wmpg span{margin:0 6px}
-/* ===== v56 ลาน ===== */
+/* ===== v57 ลานโลกกว้าง ===== */
 .pzh{display:flex;align-items:center;gap:8px;margin:6px 0 10px}.pzh .sp{flex:1}
 .pzon{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-size:12.5px;color:var(--mu);font-weight:500;white-space:nowrap}
 .pzon i{width:7px;height:7px;border-radius:50%;background:#3ccb8c;box-shadow:0 0 0 3px #3ccb8c2e}.pzon b{color:#3a4254;font-weight:700}
-.pz{position:relative;height:clamp(300px,46vh,420px);border-radius:22px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 1px 1px,#5aaef224 1.2px,transparent 1.7px) 0 0/18px 18px,linear-gradient(180deg,#f4faff,#e5f1fe);box-shadow:inset 0 0 0 1.5px #d9eafa;margin-bottom:20px;cursor:pointer;isolation:isolate}
-.pz button.mat{position:absolute;width:118px;height:62px;margin:-31px 0 0 -59px;border-radius:50%;border:0;padding:0;background:repeating-linear-gradient(90deg,#fcecc9 0 7px,#f7dfb0 7px 9px);box-shadow:inset 0 0 0 2px #efcc8f,0 3px 0 #e6c28455;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a5a24;z-index:1;min-height:0;font-weight:600}
-.pz .mat .mn{font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:3px;line-height:1.15}.pz .mat .mn .ic{width:12px;height:12px}
-.pz .mat .mg{font-size:10.5px;font-weight:500;opacity:.85;line-height:1.2;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pz .mat.busy{filter:saturate(.35);opacity:.72}.pz .mat.full:not(.busy){opacity:.8}
-.pz .mat .sa{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;font-size:13px;border-width:2px;box-shadow:0 1px 3px #2a223822}
-.pp{position:absolute;left:0;top:0;width:72px;margin:-47px 0 0 -36px;display:flex;flex-direction:column;align-items:center;pointer-events:none;will-change:transform}
+.pz{position:relative;width:100%;height:clamp(380px,62vh,860px);border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#e6f3ea;box-shadow:inset 0 0 0 1.5px #d6ecdd;margin-bottom:20px;isolation:isolate}
+@media (min-width:560px){.pz{width:min(calc(100vw - 32px),1200px);margin-left:calc((100% - min(calc(100vw - 32px),1200px)) / 2)}}
+.pzw{position:absolute;left:0;top:0;width:1800px;height:1400px;transform-origin:0 0;will-change:transform;background:radial-gradient(circle at 2px 2px,#7cc79a30 1.6px,transparent 2px) 0 0/28px 28px,linear-gradient(160deg,#eef9f0,#e3f2ff)}
+.pzedge{position:absolute;inset:6px;border:3px dashed #a6d8b9;border-radius:30px;pointer-events:none}
+.pzo{position:absolute;display:block;pointer-events:none}
+.pzo.tr{width:calc(64px * var(--s));height:calc(64px * var(--s));margin:calc(-32px * var(--s)) 0 0 calc(-32px * var(--s));border-radius:50%;background:#bfe6c9;box-shadow:inset -7px -7px 0 #a5d9b3,0 10px 0 -4px #2a22380f}
+.pzo.bu{width:76px;height:34px;margin:-17px 0 0 -38px;z-index:5}
+.pzo.bu b{position:absolute;bottom:0;border-radius:50%;background:#c9ecd2;box-shadow:inset -4px -4px 0 #b0dfbd}
+.pzo.bu b:nth-child(1){left:0;width:34px;height:28px}.pzo.bu b:nth-child(2){left:20px;width:38px;height:34px}.pzo.bu b:nth-child(3){right:0;width:30px;height:24px}
+.pzo.plz{width:440px;height:340px;margin:-170px 0 0 -220px;border-radius:50%;background:#f6f1e6;box-shadow:inset 0 0 0 10px #f1eadb;z-index:1}
+.pzo.ftn{width:168px;height:132px;margin:-66px 0 0 -84px;border-radius:50%;background:#e9e2d2;z-index:3}
+.pzo.ftn b{position:absolute;border-radius:50%}
+.pzo.ftn b:nth-child(1){inset:10px;background:#bfe3f7}
+.pzo.ftn b:nth-child(2){inset:30px 40px;background:#a9d8f5}
+.pzo.ftn b:nth-child(3){left:66px;top:46px;width:36px;height:30px;background:#e9f6ff;box-shadow:0 -10px 0 -6px #fff}
+.tbl{position:absolute;width:150px;height:124px;margin:-64px 0 0 -75px;cursor:pointer}
+.tbl>svg,.tbl .sit{position:absolute;left:0;top:0}
+.tbl .sit{width:30px;height:40px;pointer-events:none}.tbl .sit .chs{width:30px;height:40px}
+.tbl .ttag{position:absolute;left:50%;top:-26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;white-space:nowrap;background:#fff;border-radius:99px;padding:2px 9px;color:#5b6475;box-shadow:0 2px 6px #2a22381c}
+.tbl .ttag b{color:var(--pb-t)}.tbl .ttag .ic{width:11px;height:11px}
+.tbl.busy{filter:saturate(.4);opacity:.75}
+.pp{position:absolute;left:0;top:0;width:80px;height:72px;margin:-68px 0 0 -40px;pointer-events:none;will-change:transform}
 .pp[hidden]{display:none}
-.pp .pzav{width:40px;height:40px;font-size:22px;margin:0;border-width:3px;transform-origin:50% 100%;box-shadow:0 2px 6px #2a223820}
-.pp .sh{width:26px;height:6px;border-radius:50%;background:#2a22381f;margin-top:-1px}
-.pp .nm{font-size:10.5px;font-weight:600;color:#5b6475;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px;background:#ffffffd9;padding:0 6px;border-radius:99px;line-height:1.5}
+.pp .chw{position:absolute;left:13px;top:0;width:54px;height:72px}.pp .chs{display:block;overflow:visible}
+.pp .nm{position:absolute;left:50%;top:72px;transform:translateX(-50%);font-size:11px;font-weight:600;color:#5b6475;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#ffffffe0;padding:0 7px;border-radius:99px;line-height:1.55}
 .pp.me .nm{color:#fff;background:var(--pb)}
 .pp.gh{opacity:.45}
-.pp .bub{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translate(-50%,8px) scale(.5);opacity:0;font-size:22px;line-height:1;background:#fff;border-radius:14px;padding:5px 7px;box-shadow:0 4px 12px #2a223826;transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.pp .bub{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,10px) scale(.5);opacity:0;font-size:24px;line-height:1;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 4px 12px #2a223826;transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.pp .bub::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;transform:rotate(45deg);border-radius:2px}
 .pp .bub.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.pz .pzemo{position:absolute;right:10px;bottom:10px;z-index:1000;width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;line-height:1;background:#fff;border:0;box-shadow:0 3px 10px #2a223822;display:flex;align-items:center;justify-content:center}
-.pzpick{position:absolute;right:10px;bottom:62px;z-index:1001;background:#fff;border-radius:18px;box-shadow:0 8px 24px #2a223833;padding:8px;display:grid;grid-template-columns:repeat(5,38px);gap:2px;cursor:default}
+.pz .pztool{position:absolute;z-index:3;background:#fff;border:0;box-shadow:0 3px 10px #2a22381f;padding:0;display:flex;align-items:center;justify-content:center;color:#5b6475}
+.pz .pzemo{right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+.pz .pzzm{right:16px;bottom:66px;flex-direction:column;border-radius:12px;overflow:hidden}
+.pz .pzzm button{width:36px;height:34px;padding:0;border:0;border-radius:0;background:#fff;color:#5b6475;display:flex;align-items:center;justify-content:center}
+.pz .pzzm button+button{border-top:1px solid #eef0f4}.pz .pzzm button:disabled{opacity:.35}
+.pz .pzhd{right:12px;top:12px;width:36px;height:36px;border-radius:50%}
+.pz .pzhd.on{background:var(--pb);color:#fff}
+.pzjoy{position:absolute;left:14px;bottom:14px;width:76px;height:76px;border-radius:50%;background:#ffffffa8;box-shadow:inset 0 0 0 1.5px #fff,0 3px 10px #2a22381c;z-index:3;touch-action:none;cursor:grab}
+.pzjoy svg{position:absolute;inset:0;pointer-events:none}
+.pzknob{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--pb);box-shadow:0 2px 6px #2a223844;pointer-events:none}
+.pzpick{position:absolute;right:12px;bottom:64px;z-index:4;background:#fff;border-radius:18px;box-shadow:0 8px 24px #2a223833;padding:8px;display:grid;grid-template-columns:repeat(5,38px);gap:2px}
 .pzpick[hidden]{display:none}
 .pz .pzpick button{width:38px;height:38px;font-size:22px;padding:0;background:none;box-shadow:none;border:0;border-radius:10px;line-height:1}
 .pz .pzpick button:active{background:var(--acs)}
-.pzmore{position:absolute;left:10px;bottom:10px;z-index:1000;height:28px;padding:0 10px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-size:12.5px;font-weight:700;color:#5b6475;display:flex;align-items:center}
+.pzmore{position:absolute;left:12px;top:12px;z-index:3;height:28px;padding:0 10px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-size:12.5px;font-weight:700;color:#5b6475;display:flex;align-items:center}
 .pzmore[hidden]{display:none}
-.pzt{position:absolute;width:24px;height:10px;margin:-5px 0 0 -12px;border-radius:50%;border:2px solid var(--pb);pointer-events:none;z-index:5;animation:pzt .6s ease-out forwards}
-@keyframes pzt{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){.pzt{animation:none;opacity:.6}.pp .bub{transition:none}}
-
+.pzcard{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:#fff;border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 8px 24px #2a223833;display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap;max-width:calc(100% - 120px)}
+.pzcard[hidden]{display:none}
+.pzcard .av{width:40px;height:40px;font-size:22px;margin:0;border-width:3px;flex:0 0 auto}
+.pzcard b{overflow:hidden;text-overflow:ellipsis}
+/* ตัวละครหน้าตั้งชื่อ */
+.chpk{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px auto 0;max-width:216px}
+.chpk button{width:48px;height:56px;padding:0;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.chpk button .chs{width:40px;height:54px;margin-top:1px}
+.chpk button.on{border-color:var(--pb);box-shadow:0 0 0 3px #5aaef233}
+/* เชิญ */
+.gs.inv{background:none;border:0;padding:0;cursor:pointer}
+.gs.inv .av{background:#f3f8fe;border:2px dashed #b9d7f3;color:var(--pb-t);font-size:26px;font-weight:400;box-shadow:none}
+.invl{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:10px 0 12px}
+.invr{display:flex;align-items:center;gap:10px;padding:6px 4px}.invr b{flex:1;min-width:0;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.invr .c1{flex:0 0 auto;height:32px;padding:0 14px;border-radius:99px;background:var(--pb);border:0;color:#fff;font-size:13px}
+.invr .c1.off{background:#eef1f5;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.pp .bub{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v56</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v57</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
-  <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="hideBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
+  <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
   <div class="err-box" id="errBox"></div>
 
   <!-- 1 ชื่อ -->
@@ -1094,6 +1131,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
       <p class="tagl">บอร์ดเกมสุดง่าย บนมือถือ</p>
       <div class="avwrap"><button class="av big" id="bigAv" aria-label="ดูรูปโปรไฟล์"></button><button class="cam" id="camBtn" aria-label="เปลี่ยนรูปโปรไฟล์"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
       <input type="file" id="photoIn" accept="image/*,application/pdf" class="vh">
+      <div class="chpk" id="chPk" role="radiogroup" aria-label="ตัวละครในลาน"></div>
       <div style="height:14px"></div>
       <input type="text" id="nameIn" maxlength="14" autocomplete="off" placeholder="ใส่ชื่อของคุณ เพื่อเข้าเล่น" aria-label="ชื่อของคุณ" style="text-align:center">
       <div style="height:16px"></div>
@@ -1108,7 +1146,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
   <!-- 2 หน้าหลัก -->
   <section id="s-home" hidden>
     <div class="pzh"><h2 class="hh">ลาน</h2><span class="pzon" id="pzOn"><i></i>ออนไลน์ <b id="pzN">1</b></span><span class="sp"></span><button class="pri hmk" id="openMk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>สร้างห้อง</button></div>
-    <div class="pz" id="pz"><div id="pzMats"></div><div id="pzPpl"></div><div class="pzmore" id="pzMore" hidden></div><button type="button" class="pzemo" id="pzEmo" aria-label="ส่งอีโมจิ">😊</button><div class="pzpick" id="pzPick" hidden></div></div>
+    <div class="pz" id="pz"><div class="pzw" id="pzWorld"><div id="pzTables"></div></div><div class="pzmore" id="pzMore" hidden></div><div class="pzcard" id="pzCard" hidden></div><button type="button" class="pztool pzhd" id="pzHide" aria-label="ซ่อนตัวในลาน"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.2M6.3 7.6C4.2 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg></button><div class="pztool pzzm"><button type="button" id="pzZin" aria-label="ซูมเข้า"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="pzZout" aria-label="ซูมออก"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><button type="button" class="pztool pzemo" id="pzEmo" aria-label="ส่งอีโมจิ">😊</button><div class="pzpick" id="pzPick" hidden></div><div class="pzjoy" id="pzJoy" aria-label="ปุ่มเดิน"><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="#5aaef2" opacity=".55"><path d="M38 6l5 6h-10z"/><path d="M38 70l5-6h-10z"/><path d="M6 38l6-5v10z"/><path d="M70 38l-6-5v10z"/></g></svg><i class="pzknob" id="pzKnob"></i></div></div>
     <div class="hhead"><h2 class="hh">วงเล่นที่เปิดอยู่ <small id="rCount"></small></h2></div>
     <div class="sec" id="pPick"><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="roomQ" placeholder="ค้นหาเลขห้อง" inputmode="numeric" autocomplete="off"></div>
       <div id="rooms"></div>
@@ -1191,6 +1229,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 </dialog>
 <dialog id="avDlg" class="cdlg"><h3 style="text-align:center">เลือกรูปโปรไฟล์</h3><div class="avpv"><div class="av" id="avPrev"></div></div><div class="avsec">อิโมจิ</div><div class="avs" id="avs"></div><div class="avsec">สีขอบ</div><div class="rings" id="rings"></div><div class="row" style="margin-top:16px"><label class="avup" for="photoIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg>ใช้รูปจากมือถือ</label><button class="pri" id="avOk">เสร็จ</button></div></dialog>
 <dialog id="avvDlg" class="avv"><div class="av" id="avView"></div></dialog>
+<dialog id="invDlg" class="cdlg"><h3>เชิญเพื่อนจากลาน</h3><div class="invl" id="invList"></div><div class="row"><button id="invX">ปิด</button></div></dialog>
 <dialog id="mkDlg" class="cdlg"><h3 style="margin-bottom:2px">สร้างห้องใหม่</h3><div class="sub" style="margin:0 0 12px;font-size:13px">ได้เลขห้อง 4 หลักให้เพื่อนค้นหา</div><div class="mseg" id="mkSeg"><button type="button" data-m="open" class="on">เปิด</button><button type="button" data-m="pw">รหัสผ่าน</button><button type="button" data-m="private">ส่วนตัว</button></div><div class="mnote" id="mkNote"></div><input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="ตั้งรหัสผ่าน" hidden><div class="row" style="margin-top:16px"><button class="pri" id="mk">สร้างห้อง</button><button id="mkNo">ยกเลิก</button></div></dialog>
 <dialog id="rmSetDlg" class="cdlg"><div class="row" style="align-items:center;margin-bottom:12px"><h3 style="flex:1">ห้อง <span id="rsNum"></span></h3><button class="rcopy" id="rsCopy">คัดลอกเลข</button></div><div class="mseg" id="rsSeg"><button type="button" data-m="open" class="on">เปิด</button><button type="button" data-m="pw">รหัสผ่าน</button><button type="button" data-m="private">ส่วนตัว</button></div><div class="mnote" id="rsNote"></div><input type="text" id="rsPass" maxlength="12" autocomplete="off" placeholder="ตั้งรหัสผ่าน" hidden><div class="row" style="margin-top:16px"><button class="pri" id="rsSave">บันทึก</button><button id="rsCancel">ยกเลิก</button></div></dialog>
 <dialog id="kickDlg" class="alert"><h3>คุณถูกเชิญออกจากห้อง</h3><p class="sub">กัปตันเชิญคุณออก</p><button class="pri full" id="kickOk">ตกลง</button></dialog>
@@ -1259,6 +1298,7 @@ let db, me, roomId = null, wasPending = false;
 let chRoom = null, chHome = null, hb = null, poll = null, busy = false, queued = false;
 let nfs = [], nfUnread = 0, prevIn = null, kicked = new Set(), ddOpen = null, photoBusy = false, limKey = '', homeRooms = [], leaving = false, editFrom = null, pickRounds = 3, selRg = 'rb', selAv = '🐶', resolving = false, pickDur = 600000, picking = false, pickCat = null, catCounts = {}, lastPS = [], lastRoom = null, autoEnding = false, timerIv = null;
 
+let selCh = null;
 let lobbySince = 0, expiring = false, prevOwner = null, prevVice = null, seenEv = null, prevFresh = null, cdN = null, cdHide = 0, actx = null, lastArea = '', wasMyTurn = false, wl = null;
 
 /* ---------- ตัวช่วยหน้าจอ ---------- */
@@ -1304,6 +1344,7 @@ const RB = 'conic-gradient(from 20deg,' + ['#ffb3c7', '#ffe3a3', '#b9ecb5', '#a8
 const rs = k => (!k || k === 'rb') ? '' : ` style="--ring:linear-gradient(${dk(k)},${dk(k)})"`;
 const setRing = (el, k) => { if (!k || k === 'rb') el.style.removeProperty('--ring'); else el.style.setProperty('--ring', `linear-gradient(${dk(k)},${dk(k)})`); };
 function drawAvs(){
+  if (window.chSvg){ if (!selCh) selCh = (me && me.ch) || CHK[Math.floor(Math.random() * CHK.length)]; $('chPk').innerHTML = CHK.map(k => `<button type="button" role="radio" aria-checked="${k === selCh}" class="${k === selCh ? 'on' : ''}" data-ch="${k}">${chSvg(k)}</button>`).join(''); }
   $('bigAv').innerHTML = avc(selAv); setRing($('bigAv'), selRg); $('avPrev').innerHTML = avc(selAv); setRing($('avPrev'), selRg);
   $('avs').innerHTML = AVS.map(a => `<button class="${a === selAv ? 'sel' : ''}" data-a="${a}">${a}</button>`).join('');
   $('avs').querySelectorAll('button').forEach(b => b.onclick = () => { selAv = b.dataset.a; saveDraft(); drawAvs(); });
@@ -1396,7 +1437,8 @@ $('cropOk').onclick = () => {
   t.onerror = () => PL.add('รูปครอปโหลดไม่ได้') || showErr('รูปที่ครอปเปิดไม่ขึ้น [len ' + url.length + ']', '');
   t.src = url;
 };
-function saveDraft(){ try { sessionStorage.setItem('pg_draft', JSON.stringify({ name: $('nameIn').value, av: selAv, rg: selRg, edit: editFrom })); } catch (e) {} }
+function saveDraft(){ try { sessionStorage.setItem('pg_draft', JSON.stringify({ name: $('nameIn').value, av: selAv, rg: selRg, ch: selCh, edit: editFrom })); } catch (e) {} }
+$('chPk').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (!b) return; selCh = b.dataset.ch; saveDraft(); drawAvs(); });
 function clearDraft(){ try { sessionStorage.removeItem('pg_draft'); } catch (e) {} }
 const openAv = () => { drawAvs(); $('avDlg').showModal(); };
 $('camBtn').onclick = openAv;
@@ -1414,10 +1456,10 @@ async function boot(){
   db.from('rooms').select('id').limit(1).then(({ error }) => { if (error){ setConn('err'); showErr('อ่านตาราง rooms ไม่ได้', error); } else setConn('on'); });
 
   me = loadMe();
-  if (me){ selAv = me.av || selAv; selRg = me.rg || 'rb'; paintMe(); }
+  if (me){ selAv = me.av || selAv; selRg = me.rg || 'rb'; selCh = me.ch || null; paintMe(); }
   let dr = null; try { dr = JSON.parse(sessionStorage.getItem('pg_draft')); } catch (e) {}
   if (dr && me && !dr.edit){ clearDraft(); dr = null; }
-  if (dr){ selAv = dr.av || selAv; selRg = dr.rg || selRg; $('nameIn').value = dr.name || ''; editFrom = dr.edit || null; if (editFrom) $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; }
+  if (dr){ selAv = dr.av || selAv; selRg = dr.rg || selRg; selCh = dr.ch || selCh; $('nameIn').value = dr.name || ''; editFrom = dr.edit || null; if (editFrom) $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; }
   drawAvs();
   if (!me || dr){ show('name'); return; }
   const last = localStorage.getItem('pg_room');
@@ -1436,11 +1478,12 @@ async function tryRejoin(r){
 $('nameGo').onclick = () => {
   const v = $('nameIn').value.trim();
   if (!v) return toast('ใส่ชื่อก่อนนะ');
-  me = { id: me && me.id || rid(10), name: v, av: selAv, rg: selRg };
+  me = { id: me && me.id || rid(10), name: v, av: selAv, rg: selRg, ch: CHARS[selCh] ? selCh : chOf(null, me && me.id) };
   saveMe(); paintMe(); clearDraft();
   const wasEdit = editFrom, last = localStorage.getItem('pg_room'), r = roomId || last;
   editFrom = null; $('nameGo').textContent = 'เข้าไปเลย'; $('nameNo').hidden = true;
   if (wasEdit === 'room' && r){
+    db.from('players').update({ ch: me.ch }).eq('id', pid(r)).then(() => {}, () => {});
     db.from('players').update({ name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb' }).eq('id', pid(r)).then(async () => {
       if (roomId){ show('room'); fetchRoom(); } else if (!(await tryRejoin(r))) goHome();
     });
@@ -1466,11 +1509,11 @@ async function logout(){
   if (chHome){ db.removeChannel(chHome); chHome = null; }
   pzOff();
   try { localStorage.removeItem('pg_me'); localStorage.removeItem('pg_room'); } catch (e) {}
-  clearDraft(); me = null; selAv = '🐶'; selRg = 'rb'; editFrom = null;
+  clearDraft(); me = null; selAv = '🐶'; selRg = 'rb'; selCh = null; editFrom = null; pzPos = null; pzPpl.forEach(p => p.el.remove()); pzPpl.clear();
   $('nameIn').value = ''; $('whoChip').hidden = true; $('nameGo').textContent = 'เข้าไปเลย'; $('avDlg').open && $('avDlg').close();
   drawAvs(); show('name');
 }
-$('pcEdit').onclick = () => { if (!roomId) pzOff(); editFrom = roomId ? 'room' : 'home'; $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; $('profCard').hidden = true; $('nameIn').value = me.name; selAv = me.av || selAv; selRg = me.rg || 'rb'; $('avDlg').open && $('avDlg').close(); saveDraft(); drawAvs(); show('name'); };
+$('pcEdit').onclick = () => { if (!roomId) pzOff(); editFrom = roomId ? 'room' : 'home'; $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; $('profCard').hidden = true; $('nameIn').value = me.name; selAv = me.av || selAv; selRg = me.rg || 'rb'; selCh = me.ch || selCh; $('avDlg').open && $('avDlg').close(); saveDraft(); drawAvs(); show('name'); };
 
 /* ---------- หน้าหลัก ---------- */
 function tab(){}
@@ -1527,7 +1570,7 @@ async function fetchHome(){
   if (roomId) return;
   const [r, p] = await Promise.all([
     db.from('rooms').select('*').order('created_at', { ascending:false }),
-    db.from('players').select('id,room_id,status,last_seen,name,avatar,ring')
+    db.from('players').select('*')
   ]);
   if (r.error){ setConn('err'); return showErr('อ่านห้องไม่ได้', r.error); }
   if (p.error){ return showErr('อ่านผู้เล่นไม่ได้', p.error); }
@@ -1544,34 +1587,77 @@ async function fetchHome(){
 }
 
 /* ---------- ลาน ---------- */
-const PZ_MAX = 24, PZ_IDLE = 7000, PZ_SLOTS = [[.3, .27], [.7, .69], [.72, .27], [.28, .69], [.5, .48]];
-let pzTrT = null, pzCh = null, pzRaf = 0, pzT0 = 0, pzPpl = new Map(), pzPos = null, pzLastMv = 0, pzMvT = null, pzEmoAt = 0, pzGoal = null, pzMatXY = [], pzKey = '';
+const CHARS = {
+  bear:  { c: '#e9b98f', d: '#d49c70' }, cat:   { c: '#f6c3d6', d: '#e9a2be' },
+  bunny: { c: '#ece8fb', d: '#cfc6f2' }, frog:  { c: '#a8e0b0', d: '#82cc8e' },
+  chick: { c: '#ffe08a', d: '#f4c752' }, panda: { c: '#f7f7fa', d: '#4a4a5c' },
+  fox:   { c: '#ffc497', d: '#f39d5e' }, pig:   { c: '#ffcfd2', d: '#f4a7ae' }
+};
+const CHK = Object.keys(CHARS);
+const chOf = (c, id) => CHARS[c] ? c : CHK[[...String(id || '')].reduce((a, x) => a + x.charCodeAt(0), 0) % CHK.length];
+function chSvg(t){
+  const { c, d } = CHARS[t] || CHARS.bear;
+  const ears = {
+    bear: `<circle cx="16" cy="12" r="6.5" fill="${d}"/><circle cx="44" cy="12" r="6.5" fill="${d}"/>`,
+    panda: `<circle cx="16" cy="12" r="6.5" fill="${d}"/><circle cx="44" cy="12" r="6.5" fill="${d}"/>`,
+    pig: `<path d="M12 17 L15 5 L24 11Z" fill="${d}"/><path d="M48 17 L45 5 L36 11Z" fill="${d}"/>`,
+    cat: `<path d="M11 18 L13 3 L25 11Z" fill="${c}"/><path d="M49 18 L47 3 L35 11Z" fill="${c}"/><path d="M14 14 L15 7 L20 11Z" fill="${d}"/><path d="M46 14 L45 7 L40 11Z" fill="${d}"/>`,
+    fox: `<path d="M10 19 L12 1 L26 11Z" fill="${d}"/><path d="M50 19 L48 1 L34 11Z" fill="${d}"/>`,
+    bunny: `<rect x="17" y="-9" width="9" height="24" rx="4.5" fill="${c}"/><rect x="34" y="-9" width="9" height="24" rx="4.5" fill="${c}"/><rect x="19.5" y="-5" width="4" height="15" rx="2" fill="#f6c3d6"/><rect x="36.5" y="-5" width="4" height="15" rx="2" fill="#f6c3d6"/>`,
+    frog: `<circle cx="19" cy="10" r="7" fill="${c}"/><circle cx="41" cy="10" r="7" fill="${c}"/>`,
+    chick: `<path d="M30 6 q-4 -8 2 -9 q-1 5 3 6z" fill="${d}"/>`
+  }[t] || '';
+  const eyes = t === 'panda' ? `<ellipse cx="22.5" cy="25" rx="4.5" ry="5.5" fill="${d}"/><ellipse cx="37.5" cy="25" rx="4.5" ry="5.5" fill="${d}"/><circle cx="23" cy="25" r="1.8" fill="#fff"/><circle cx="37" cy="25" r="1.8" fill="#fff"/>`
+    : t === 'frog' ? `<circle cx="19" cy="10" r="2.6" fill="#3a3550"/><circle cx="41" cy="10" r="2.6" fill="#3a3550"/>`
+    : `<circle cx="23" cy="25" r="2.4" fill="#3a3550"/><circle cx="37" cy="25" r="2.4" fill="#3a3550"/>`;
+  const mouth = t === 'chick' ? `<path d="M27 29.5 l3 3 l3 -3z" fill="#f39d5e"/>` : t === 'pig' ? `<ellipse cx="30" cy="31" rx="5" ry="3.4" fill="${d}"/><circle cx="28.4" cy="31" r=".9" fill="#b9707a"/><circle cx="31.6" cy="31" r=".9" fill="#b9707a"/>` : `<path d="M27.5 30.5 q2.5 2.4 5 0" stroke="#3a3550" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="chs" width="54" height="72" viewBox="0 -12 60 84" aria-hidden="true"><ellipse cx="30" cy="70" rx="12" ry="3.4" fill="#2a22381c"/><g class="bob">`
+    + `<g class="ll"><rect x="22.5" y="53" width="7" height="14" rx="3.5" fill="${d}"/></g><g class="lr"><rect x="30.5" y="53" width="7" height="14" rx="3.5" fill="${d}"/></g>`
+    + `<g class="al"><rect x="13" y="43" width="7" height="13" rx="3.5" fill="${d}"/></g><g class="ar"><rect x="40" y="43" width="7" height="13" rx="3.5" fill="${d}"/></g>`
+    + `<rect x="18.5" y="39" width="23" height="20" rx="9.5" fill="${c}"/>${ears}<circle cx="30" cy="24" r="18.5" fill="${c}"/>${eyes}`
+    + `<ellipse cx="17.5" cy="30" rx="3.3" ry="2" fill="#ff9fb4" opacity=".6"/><ellipse cx="42.5" cy="30" rx="3.3" ry="2" fill="#ff9fb4" opacity=".6"/>${mouth}</g></svg>`;
+}
+const PZ_W = 1800, PZ_H = 1400, PZ_MAX = 24, PZ_SP = 190, PZ_ZS = [.6, .8, 1];
+const PZ_SLOTS = [[560, 430], [1240, 430], [560, 980], [1240, 980], [900, 280], [900, 1130], [330, 705], [1470, 705]];
+const PZ_TREES = [[170, 160, 1.3], [330, 110, 1], [1480, 140, 1.2], [1640, 300, .9], [120, 1180, 1.2], [300, 1290, .9], [1500, 1250, 1.3], [1680, 1060, 1], [700, 1300, 1], [1120, 120, 1], [90, 520, .9], [1720, 600, 1.1]];
+const PZ_BUSH = [[760, 520], [1050, 520], [760, 900], [1050, 900], [420, 230], [1380, 1200], [230, 920], [1580, 470]];
+let pzCh = null, pzRaf = 0, pzT0 = 0, pzPpl = new Map(), pzPos = null, pzLastMv = 0, pzMvT = null, pzTrT = null, pzEmoAt = 0, pzKey = '', pzTbls = [], pzJx = 0, pzJy = 0, pzZi = 1, pzZ = .8, pzCardT = null, pzBuilt = false, pzObs = [];
+try { const z = localStorage.getItem('pg_zoom'); if (z !== null && +z >= 0 && +z < PZ_ZS.length) pzZi = +z; } catch (e) {}
+pzZ = PZ_ZS[pzZi];
 const pzHide = () => { try { return localStorage.getItem('pg_hide') === '1'; } catch (e) { return false; } };
+const pzNoInv = () => { try { return localStorage.getItem('pg_noinv') === '1'; } catch (e) { return false; } };
 const pzRed = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pzSz = () => { const e = $('pz'); return [e.clientWidth || 1, e.clientHeight || 1]; };
-const pzClamp = (x, y) => [Math.min(.93, Math.max(.07, x)), Math.min(.95, Math.max(.16, y))];
-function pzInMat(x, y){
-  const [W, H] = pzSz();
-  return pzMatXY.some(m => ((x - m.x) * W / 66) ** 2 + ((y - m.y) * H / 40) ** 2 < 1);
-}
-function pzFree(){
-  for (let i = 0; i < 12; i++){ const x = .08 + Math.random() * .84, y = .18 + Math.random() * .76; if (!pzInMat(x, y)) return [x, y]; }
-  return [.5, .9];
-}
 const pzSees = p => p.me || !p.h || !!wmGet();
+function pzBuild(){
+  if (pzBuilt) return; pzBuilt = true;
+  const tree = ([x, y, s]) => `<i class="pzo tr" style="left:${x}px;top:${y}px;--s:${s};z-index:${Math.round(y + 26 * s) + 40}"></i>`;
+  const bush = ([x, y]) => `<i class="pzo bu" style="left:${x}px;top:${y}px"><b></b><b></b><b></b></i>`;
+  $('pzWorld').insertAdjacentHTML('afterbegin', `<i class="pzedge"></i><i class="pzo plz" style="left:900px;top:705px"></i><i class="pzo ftn" style="left:900px;top:700px"><b></b><b></b><b></b></i>` + PZ_TREES.map(tree).join('') + PZ_BUSH.map(bush).join(''));
+  pzObs = [{ x: 900, y: 712, rx: 82, ry: 66 }].concat(PZ_TREES.map(([x, y, s]) => ({ x, y: y + 18 * s, rx: 22 * s, ry: 14 * s })));
+}
+function pzSpawn(){ const a = Math.random() * Math.PI * 2; return [900 + Math.cos(a) * 150, 705 + Math.sin(a) * 125]; }
+function pzCollide(p){
+  p.x = Math.min(PZ_W - 30, Math.max(30, p.x)); p.y = Math.min(PZ_H - 20, Math.max(80, p.y));
+  for (const o of pzObs.concat(pzTbls)){
+    const nx = (p.x - o.x) / o.rx, ny = (p.y - o.y) / o.ry, d = Math.hypot(nx, ny);
+    if (d < 1){ const k = d < .001 ? 1 : 1 / d; p.x = o.x + (d < .001 ? o.rx : nx * k * o.rx); p.y = o.y + ny * k * o.ry; }
+  }
+}
 function pzMeta(){
-  const a = me.av || '🙂';
-  return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: me.rg || 'rb', h: pzHide() ? 1 : 0, x: pzPos[0], y: pzPos[1] };
+  const a = me.av || '🙂', p = pzPpl.get(me.id) || {};
+  return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: me.rg || 'rb', c: chOf(me.ch, me.id), h: pzHide() ? 1 : 0, x: Math.round(p.x || pzPos[0]), y: Math.round(p.y || pzPos[1]) };
 }
 function pzOn(){
   if (!me || roomId || document.hidden || !db) return;
-  if (!pzPos) pzPos = pzFree();
+  pzBuild(); pzMatsDraw(); pzTools();
+  if (!pzPos) pzPos = pzSpawn();
   pzMe();
   if (!pzCh){
     const c = db.channel('plaza', { config: { presence: { key: me.id }, broadcast: { self: false } } }); pzCh = c;
     c.on('presence', { event: 'sync' }, () => { if (c === pzCh) pzSync(); })
       .on('broadcast', { event: 'mv' }, pl => { if (c === pzCh) pzOnMv(pl.payload); })
       .on('broadcast', { event: 'emo' }, pl => { if (c === pzCh) pzOnEmo(pl.payload); })
+      .on('broadcast', { event: 'inv' }, pl => { if (c === pzCh) pzOnInv(pl.payload); })
       .subscribe(st => {
         if (c !== pzCh) return;
         if (st === 'SUBSCRIBED') c.track(pzMeta());
@@ -1582,28 +1668,31 @@ function pzOn(){
   if (!pzRaf){ pzT0 = performance.now(); pzRaf = requestAnimationFrame(pzTick); }
 }
 function pzOff(){
-  cancelAnimationFrame(pzRaf); pzRaf = 0; clearTimeout(pzMvT); clearTimeout(pzTrT); pzMvT = null; pzGoal = null;
-  $('pzPick').hidden = true;
+  cancelAnimationFrame(pzRaf); pzRaf = 0; clearTimeout(pzMvT); clearTimeout(pzTrT); pzMvT = null;
+  pzJx = pzJy = 0; $('pzKnob').style.transform = ''; $('pzPick').hidden = true; $('pzCard').hidden = true;
+  const m = pzPpl.get(me && me.id); if (m) pzPos = [m.x, m.y];
   if (pzCh){ const c = pzCh; pzCh = null; try { db.removeChannel(c); } catch (e) {} }
   pzPpl.forEach((p, k) => { if (!p.me){ p.el.remove(); pzPpl.delete(k); } });
   pzCount();
 }
 function pzEl(p){
   const e = document.createElement('div'); e.className = 'pp'; e.dataset.id = p.id;
-  e.innerHTML = '<div class="bub"></div><span class="av pzav"></span><i class="sh"></i><b class="nm"></b>';
-  p.el = e; p.b = e.querySelector('.pzav'); p.bub = e.querySelector('.bub');
-  $('pzPpl').appendChild(e); return p;
+  e.innerHTML = '<div class="bub"></div><div class="chw"></div><b class="nm"></b>';
+  p.el = e; p.bub = e.querySelector('.bub'); p.ox = 0; p.oy = 0; p.vx = 0; p.vy = 0; p.ph = Math.random() * 6;
+  $('pzWorld').appendChild(e); return p;
 }
 function pzPaint(p){
-  const k = p.a + '|' + p.r + '|' + p.n + '|' + p.h;
+  const k = p.c + '|' + p.n + '|' + p.h;
   if (p.pk === k) return; p.pk = k;
-  p.b.innerHTML = avc(p.a); setRing(p.b, p.r); p.el.querySelector('.nm').textContent = p.n;
+  const w = p.el.querySelector('.chw'); w.innerHTML = chSvg(p.c);
+  ['bob', 'll', 'lr', 'al', 'ar'].forEach(s => p[s] = w.querySelector('.' + s));
+  p.el.querySelector('.nm').textContent = p.n;
   p.el.classList.toggle('me', !!p.me); p.el.classList.toggle('gh', !!p.h);
 }
 function pzMe(){
   let p = pzPpl.get(me.id);
-  if (!p){ p = pzEl({ id: me.id, me: true, x: pzPos[0], y: pzPos[1], tx: pzPos[0], ty: pzPos[1], ph: 0, dir: 1, wait: 0, mvAt: 0 }); pzPpl.set(me.id, p); }
-  Object.assign(p, { n: me.name, a: me.av || '🙂', r: me.rg || 'rb', h: pzHide() ? 1 : 0 });
+  if (!p){ p = pzEl({ id: me.id, me: true, x: pzPos[0], y: pzPos[1] }); pzPpl.set(me.id, p); }
+  Object.assign(p, { n: me.name, a: me.av || '🙂', r: me.rg || 'rb', c: chOf(me.ch, me.id), h: pzHide() ? 1 : 0 });
   pzPaint(p); return p;
 }
 function pzSync(){
@@ -1612,8 +1701,8 @@ function pzSync(){
     const m = st[k][st[k].length - 1]; if (!m || k === me.id || typeof m.n !== 'string') return;
     seen.add(k);
     let p = pzPpl.get(k);
-    if (!p){ const [x, y] = pzClamp(+m.x || .5, +m.y || .5); p = pzEl({ id: k, x, y, tx: x, ty: y, ph: Math.random() * 6, dir: 1, wait: 1 + Math.random() * 3, mvAt: 0 }); pzPpl.set(k, p); }
-    Object.assign(p, { n: m.n.slice(0, 24), a: String(m.a || '🙂'), r: String(m.r || 'rb'), h: m.h ? 1 : 0 });
+    if (!p){ p = pzEl({ id: k, x: +m.x || 900, y: +m.y || 760 }); pzCollide(p); pzPpl.set(k, p); }
+    Object.assign(p, { n: m.n.slice(0, 24), a: String(m.a || '🙂'), r: String(m.r || 'rb'), c: chOf(m.c, k), h: m.h ? 1 : 0 });
     pzPaint(p);
   });
   pzPpl.forEach((p, k) => { if (!seen.has(k)){ p.el.remove(); pzPpl.delete(k); } });
@@ -1628,8 +1717,11 @@ function pzCount(){
 }
 function pzOnMv(d){
   const p = d && pzPpl.get(d.id); if (!p || p.me) return;
-  const [x, y] = pzClamp(+d.x, +d.y); if (!isFinite(x) || !isFinite(y)) return;
-  p.tx = x; p.ty = y; p.mvAt = Date.now(); p.fast = true;
+  const x = +d.x, y = +d.y, dx = +d.dx || 0, dy = +d.dy || 0; if (!isFinite(x) || !isFinite(y)) return;
+  const sx = p.x + p.ox, sy = p.y + p.oy;
+  p.x = x; p.y = y; pzCollide(p);
+  if (Math.hypot(sx - p.x, sy - p.y) < 160){ p.ox = sx - p.x; p.oy = sy - p.y; } else { p.ox = p.oy = 0; }
+  const l = Math.hypot(dx, dy); p.vx = l ? dx / l : 0; p.vy = l ? dy / l : 0;
 }
 function pzOnEmo(d){
   const p = d && pzPpl.get(d.id); if (!p || p.me || !EMO.includes(d.e) || !pzSees(p)) return;
@@ -1641,28 +1733,49 @@ function pzSay(p, e){
 }
 function pzSend(){
   clearTimeout(pzMvT); pzMvT = null;
-  const wait = 650 - (Date.now() - pzLastMv);
+  const wait = 160 - (Date.now() - pzLastMv);
   if (wait > 0){ pzMvT = setTimeout(pzSend, wait); return; }
   pzLastMv = Date.now();
   const p = pzPpl.get(me.id); if (!p || !pzCh) return;
-  try { pzCh.send({ type: 'broadcast', event: 'mv', payload: { id: me.id, x: +p.tx.toFixed(3), y: +p.ty.toFixed(3) } }); } catch (e) {}
-  clearTimeout(pzTrT); pzTrT = setTimeout(() => { if (pzCh) try { pzCh.track(pzMeta()); } catch (e) {} }, 4000);
+  try { pzCh.send({ type: 'broadcast', event: 'mv', payload: { id: me.id, x: Math.round(p.x), y: Math.round(p.y), dx: pzJx, dy: pzJy } }); } catch (e) {}
+  clearTimeout(pzTrT); if (!pzJx && !pzJy) pzTrT = setTimeout(() => { if (pzCh) try { pzCh.track(pzMeta()); } catch (e) {} }, 3000);
 }
-function pzWalk(x, y, goal){
-  const p = pzPpl.get(me.id); if (!p) return;
-  [p.tx, p.ty] = pzClamp(x, y); pzPos = [p.tx, p.ty]; pzGoal = goal || null;
-  pzSend();
+function pzDir(x, y){
+  const r = v => Math.round(v * 1000) / 1000;
+  x = r(x); y = r(y); if (x === pzJx && y === pzJy) return;
+  pzJx = x; pzJy = y; pzSend();
 }
-$('pz').addEventListener('click', e => {
-  if (e.target.closest('#pzEmo,#pzPick')) return;
-  if (!$('pzPick').hidden){ $('pzPick').hidden = true; return; }
-  const r = $('pz').getBoundingClientRect(), mt = e.target.closest('.mat');
-  if (mt){ const m = pzMatXY.find(q => q.id === mt.dataset.id); if (m) return pzWalk(m.x, m.y + .01, m.id); }
-  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top + 14) / r.height;
-  pzWalk(x, y);
-  const t = document.createElement('i'); t.className = 'pzt'; t.style.left = (e.clientX - r.left) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
-  $('pz').appendChild(t); setTimeout(() => t.remove(), 650);
-});
+/* จอย */
+{
+  const joy = $('pzJoy'), knob = $('pzKnob'); let drag = null;
+  const mv = e => {
+    const r = joy.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R;
+    const d = Math.hypot(dx, dy), mx = R * .55; if (d > mx){ dx *= mx / d; dy *= mx / d; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    if (Math.hypot(dx, dy) < 6) return pzDir(0, 0);
+    const a = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4); pzDir(Math.cos(a), Math.sin(a));
+  };
+  joy.addEventListener('pointerdown', e => { e.preventDefault(); drag = e.pointerId; try { joy.setPointerCapture(e.pointerId); } catch (x) {} mv(e); });
+  joy.addEventListener('pointermove', e => { if (drag === e.pointerId) mv(e); });
+  const end = e => { if (drag !== e.pointerId) return; drag = null; knob.style.transform = ''; pzDir(0, 0); };
+  joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
+  const keys = new Set(), K = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+  const kd = () => { let x = 0, y = 0; keys.forEach(k => { x += K[k][0]; y += K[k][1]; }); const l = Math.hypot(x, y); pzDir(l ? x / l : 0, l ? y / l : 0); };
+  addEventListener('keydown', e => { if (!K[e.key] || $('s-home').hidden || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '') || document.querySelector('dialog[open]')) return; e.preventDefault(); keys.add(e.key); kd(); });
+  addEventListener('keyup', e => { if (keys.delete(e.key)) kd(); });
+  addEventListener('blur', () => { keys.clear(); if (pzJx || pzJy) pzDir(0, 0); });
+}
+function pzTools(){
+  $('pzHide').classList.toggle('on', pzHide()); $('pzHide').setAttribute('aria-pressed', pzHide());
+  $('pzZin').disabled = pzZi >= PZ_ZS.length - 1; $('pzZout').disabled = pzZi <= 0;
+}
+const pzZoom = d => { pzZi = Math.max(0, Math.min(PZ_ZS.length - 1, pzZi + d)); try { localStorage.setItem('pg_zoom', pzZi); } catch (e) {} pzTools(); };
+$('pzZin').onclick = () => pzZoom(1); $('pzZout').onclick = () => pzZoom(-1);
+$('pzHide').onclick = () => {
+  const v = !pzHide(); try { localStorage.setItem('pg_hide', v ? '1' : '0'); } catch (e) {}
+  pzTools(); toast(v ? 'ซ่อนตัวแล้ว คนอื่นไม่เห็นคุณในลาน' : 'เลิกซ่อนตัวแล้ว');
+  if (me && pzPpl.get(me.id)){ pzMe(); if (pzCh) try { pzCh.track(pzMeta()); } catch (e) {} pzCount(); }
+};
 $('pzEmo').onclick = () => {
   const k = $('pzPick');
   if (k.hidden && !k.children.length) k.innerHTML = EMO.map(g => `<button type="button" data-e="${g}">${g}</button>`).join('');
@@ -1676,49 +1789,119 @@ $('pzPick').addEventListener('click', e => {
   const p = pzPpl.get(me.id); if (p) pzSay(p, b.dataset.e);
   try { pzCh && pzCh.send({ type: 'broadcast', event: 'emo', payload: { id: me.id, e: b.dataset.e } }); } catch (x) {}
 });
-$('hideBtn').onclick = () => {
-  const v = !pzHide(); try { localStorage.setItem('pg_hide', v ? '1' : '0'); } catch (e) {}
-  paintSnd();
-  if (me && pzPpl.get(me.id)){ pzMe(); if (pzCh) try { pzCh.track(pzMeta()); } catch (e) {} pzCount(); }
-};
+function pzShowCard(p){
+  const c = $('pzCard');
+  c.innerHTML = `<span class="av"${rs(p.r)}>${avc(p.a)}</span><b>${esc(p.n)}</b>`;
+  c.hidden = false; clearTimeout(pzCardT); pzCardT = setTimeout(() => c.hidden = true, 2600);
+}
+$('pz').addEventListener('click', e => {
+  if (e.target.closest('.pztool,#pzPick,#pzJoy')) return;
+  if (!$('pzPick').hidden){ $('pzPick').hidden = true; return; }
+  const tb = e.target.closest('.tbl');
+  if (tb){ const it = homeRooms.find(x => x.room.id === tb.dataset.id); if (it) joinRoom(it.room, it.n); return; }
+  const r = $('pz').getBoundingClientRect(), wr = $('pzWorld').getBoundingClientRect(), z = pzZ;
+  const wx = (e.clientX - wr.left) / z, wy = (e.clientY - wr.top) / z;
+  let best = null, bd = 1e9;
+  pzPpl.forEach(p => { if (p.el.hidden) return; const dx = wx - (p.x + p.ox), dy = wy - (p.y + p.oy) + 34, d = Math.hypot(dx, dy * .8); if (d < 34 && d < bd){ bd = d; best = p; } });
+  if (best) pzShowCard(best); else $('pzCard').hidden = true;
+});
 function pzMatsDraw(){
+  if (!pzBuilt) return;
   const pub = homeRooms.filter(x => x.room.mode !== 'private').slice().sort((a, b) => String(a.room.created_at).localeCompare(String(b.room.created_at))).slice(0, PZ_SLOTS.length);
-  const key = JSON.stringify(pub.map(x => [x.room.id, x.n, x.room.maxp, x.room.password ? 1 : 0, isBusy(x.room), gameOf(cfgOf(x.room)), x.ps.map(p => p.id + (p.avatar || '').length + p.ring)]));
-  pzMatXY = pub.map((x, i) => ({ id: x.room.id, x: PZ_SLOTS[i][0], y: PZ_SLOTS[i][1] }));
+  const key = JSON.stringify(pub.map(x => [x.room.id, x.n, x.room.maxp, x.room.password ? 1 : 0, isBusy(x.room), gameOf(cfgOf(x.room)), x.ps.map(p => p.id + chOf(p.ch, p.id))]));
+  pzTbls = pub.map((x, i) => ({ id: x.room.id, x: PZ_SLOTS[i][0], y: PZ_SLOTS[i][1] + 6, rx: 62, ry: 40 }));
   if (key === pzKey) return; pzKey = key;
-  $('pzMats').innerHTML = pub.map((x, i) => {
-    const r = x.room, mx = r.maxp || 8, gk = gameOf(cfgOf(r)), bz = isBusy(r), [cx, cy] = PZ_SLOTS[i];
-    const ps = x.ps.slice(0, 8), seats = ps.map((p, j) => {
-      const a = -Math.PI / 2 + (j + .5) * 2 * Math.PI / Math.max(ps.length, 3), rg = p.ring && p.ring !== 'rb' ? `--ring:linear-gradient(${dk(p.ring)},${dk(p.ring)});` : '';
-      return `<span class="av sa" style="${rg}left:${(50 + 52 * Math.cos(a)).toFixed(1)}%;top:${(50 + 58 * Math.sin(a)).toFixed(1)}%">${avc(p.avatar)}</span>`;
-    }).join('');
-    return `<button type="button" class="mat${bz ? ' busy' : ''}${x.n >= mx ? ' full' : ''}" data-id="${esc(r.id)}" style="left:${cx * 100}%;top:${cy * 100}%"><b class="mn">${r.password ? LOCK : ''}${esc(roomLabel(r))}</b><span class="mg">${bz ? 'กำลังเล่น' : gk ? esc(gameName(gk)) : x.n + '/' + mx}</span>${seats}</button>`;
+  const box = $('pzTables');
+  box.innerHTML = pub.map((x, i) => {
+    const r = x.room, mx = Math.max(2, r.maxp || 8), gk = gameOf(cfgOf(r)), bz = isBusy(r), [cx, cy] = PZ_SLOTS[i];
+    const seat = j => { const a = -Math.PI / 2 + (j + .5) * 2 * Math.PI / mx; return [75 + 66 * Math.cos(a), 64 + 44 * Math.sin(a)]; };
+    let back = '', front = '', stools = '';
+    for (let j = 0; j < mx; j++){
+      const [sx, sy] = seat(j), p = x.ps[j];
+      if (!p){ stools += `<ellipse cx="${sx.toFixed(1)}" cy="${(sy + 5).toFixed(1)}" rx="10" ry="6" fill="#dcc3a2"/><ellipse cx="${sx.toFixed(1)}" cy="${(sy + 2).toFixed(1)}" rx="10" ry="6" fill="#efdcc0"/>`; continue; }
+      const h = `<i class="sit" style="left:${(sx - 15).toFixed(1)}px;top:${(sy - 34).toFixed(1)}px">${chSvg(chOf(p.ch, p.id))}</i>`;
+      if (sy < 64) back += h; else front += h;
+    }
+    const tag = (bz ? 'กำลังเล่น' : gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม') + ` · <b>${x.n}/${mx}</b>`;
+    return `<div class="tbl${bz ? ' busy' : ''}${x.n >= mx ? ' full' : ''}" data-id="${esc(r.id)}" style="left:${cx}px;top:${cy}px;z-index:${cy + 40}">`
+      + `<span class="ttag">${r.password ? LOCK : ''}${tag}</span>`
+      + `<svg width="150" height="124" viewBox="0 0 150 124" aria-hidden="true">${stools}</svg>${back}`
+      + `<svg class="ttop" width="150" height="124" viewBox="0 0 150 124" aria-hidden="true"><ellipse cx="75" cy="72" rx="48" ry="28" fill="#2a22381a"/><ellipse cx="75" cy="68" rx="48" ry="28" fill="#c99868"/><ellipse cx="75" cy="64" rx="48" ry="28" fill="#e6bb88"/><rect x="53" y="55" width="44" height="19" rx="9.5" fill="#fff8ec"/><text x="75" y="69" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a5a24">${esc(roomLabel(r))}</text></svg>${front}</div>`;
   }).join('');
 }
 function pzTick(t){
   pzRaf = 0;
   if (document.hidden || roomId || $('s-home').hidden) return;
   const dt = Math.min(.05, (t - pzT0) / 1000); pzT0 = t;
-  const [W, H] = pzSz(), red = pzRed(), now = Date.now();
+  const red = pzRed(), vw = $('pz').clientWidth, vh = $('pz').clientHeight;
+  pzZ += (PZ_ZS[pzZi] - pzZ) * Math.min(1, dt * 9);
   pzPpl.forEach(p => {
+    let vx = 0, vy = 0;
+    if (p.me){ vx = pzJx; vy = pzJy; } else { vx = p.vx; vy = p.vy; }
+    const moving = !!(vx || vy);
+    if (moving){ p.x += vx * PZ_SP * dt; p.y += vy * PZ_SP * dt; pzCollide(p); p.ph += dt * 13; }
+    if (p.ox || p.oy){ const k = Math.max(0, 1 - dt * 8); p.ox *= k; p.oy *= k; if (Math.abs(p.ox) < .3 && Math.abs(p.oy) < .3) p.ox = p.oy = 0; }
     if (p.el.hidden) return;
-    const dx = (p.tx - p.x) * W, dy = (p.ty - p.y) * H, d = Math.hypot(dx, dy), sp = p.me || p.fast ? 125 : 42;
-    if (d > 1.5){
-      const k = Math.min(1, sp * dt / d); p.x += dx * k / W; p.y += dy * k / H;
-      if (Math.abs(dx) > 1) p.dir = dx > 0 ? 1 : -1; p.ph += dt * (sp > 60 ? 14 : 10);
-      const h = red ? 0 : Math.abs(Math.sin(p.ph)) * 6, s = red ? 1 : 1 + Math.sin(p.ph * 2) * .05;
-      p.b.style.transform = `translateY(${-h}px) scale(${2 - s},${s})`;
-    } else {
-      p.fast = false;
-      p.b.style.transform = red ? '' : `translateY(${(Math.sin(t / 650 + p.ph) * 1.2).toFixed(2)}px)`;
-      if (p.me){
-        if (pzGoal){ const g = pzGoal; pzGoal = null; const it = homeRooms.find(x => x.room.id === g); if (it) joinRoom(it.room, it.n); }
-      } else if (now - p.mvAt > PZ_IDLE){ p.wait -= dt; if (p.wait <= 0){ [p.tx, p.ty] = pzFree(); p.wait = 3 + Math.random() * 5; } }
+    const s = red || !moving ? 0 : Math.sin(p.ph), L = s * 30, A = s * 36;
+    if (p.ll){
+      p.ll.setAttribute('transform', `rotate(${L.toFixed(1)} 26 54)`); p.lr.setAttribute('transform', `rotate(${(-L).toFixed(1)} 34 54)`);
+      p.al.setAttribute('transform', `rotate(${(-A).toFixed(1)} 16.5 44)`); p.ar.setAttribute('transform', `rotate(${A.toFixed(1)} 43.5 44)`);
+      const b = red ? 0 : moving ? Math.abs(Math.cos(p.ph)) * 3 : Math.sin(t / 700 + p.x) * .8;
+      p.bob.setAttribute('transform', `translate(0 ${(-b).toFixed(2)})`);
     }
-    p.el.style.transform = `translate(${(p.x * W).toFixed(1)}px,${(p.y * H).toFixed(1)}px)`;
-    p.el.style.zIndex = 10 + Math.round(p.y * 800);
+    p.el.style.transform = `translate(${(p.x + p.ox).toFixed(1)}px,${(p.y + p.oy).toFixed(1)}px)`;
+    p.el.style.zIndex = Math.round(p.y) + 40;
   });
+  const m = pzPpl.get(me.id), W = vw / pzZ, H = vh / pzZ;
+  if (m){
+    const cx = W >= PZ_W ? (PZ_W - W) / 2 : Math.max(0, Math.min(PZ_W - W, m.x - W / 2));
+    const cy = H >= PZ_H ? (PZ_H - H) / 2 : Math.max(0, Math.min(PZ_H - H, m.y - 30 - H / 2));
+    $('pzWorld').style.transform = `scale(${pzZ.toFixed(4)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`;
+  }
   pzRaf = requestAnimationFrame(pzTick);
+}
+/* ---------- เชิญจากในห้อง ---------- */
+let invCh = null, invSent = new Map();
+function invOpen(){
+  $('invList').innerHTML = '<div class="empty" style="padding:18px 0">กำลังดูคนในลาน…</div>';
+  $('invDlg').showModal();
+  if (invCh) return;
+  const c = db.channel('plaza', { config: { presence: { key: 'v_' + me.id }, broadcast: { self: false } } }); invCh = c;
+  c.on('presence', { event: 'sync' }, () => { if (c === invCh) invDraw(); }).subscribe(st => { if (c === invCh && st === 'SUBSCRIBED') invDraw(); });
+}
+function invClose(){ if (invCh){ const c = invCh; invCh = null; try { db.removeChannel(c); } catch (e) {} } }
+function invDraw(){
+  if (!invCh) return;
+  const st = invCh.presenceState(), ms = Object.keys(st).map(k => st[k][st[k].length - 1]).filter(m => m && typeof m.n === 'string' && m.id && m.id !== me.id && (!m.h || wmGet()));
+  if (!ms.length){ $('invList').innerHTML = '<div class="empty" style="padding:18px 0">ตอนนี้ไม่มีใครอยู่ในลาน</div>'; return; }
+  $('invList').innerHTML = ms.map(m => {
+    const sent = Date.now() - (invSent.get(m.id) || 0) < 20000;
+    return `<div class="invr"><span class="av sm"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span><b>${esc(m.n.slice(0, 24))}</b><button type="button" class="c1${sent ? ' off' : ''}" data-inv="${esc(m.id)}"${sent ? ' disabled' : ''}>${sent ? 'ส่งแล้ว' : 'เชิญ'}</button></div>`;
+  }).join('');
+}
+$('invList').addEventListener('click', e => {
+  const b = e.target.closest('[data-inv]'); if (!b || !invCh || !roomId) return;
+  const to = b.dataset.inv; invSent.set(to, Date.now());
+  try { invCh.send({ type: 'broadcast', event: 'inv', payload: { to, fid: me.id, from: me.name, room: roomId } }); } catch (x) {}
+  invDraw(); setTimeout(invDraw, 20100);
+});
+$('invX').onclick = () => $('invDlg').close();
+$('invDlg').addEventListener('close', invClose);
+function pzOnInv(d){
+  if (!d || d.to !== me.id || roomId || pzNoInv() || !/^\d{4}$/.test(String(d.room)) || document.querySelector('dialog[open]')) return;
+  const from = String(d.from || '?').slice(0, 24);
+  vib([60, 40, 60]);
+  ask(from + ' ชวนเล่นห้อง ' + d.room, 'เข้าห้อง', 'ไม่ล่ะ', () => invJoin(String(d.room)));
+}
+async function invJoin(r){
+  const [a, b] = await Promise.all([db.from('rooms').select('*').eq('id', r).maybeSingle(), db.from('players').select('*').eq('room_id', r)]);
+  const room = a.data; if (!room) return toast('ห้องนี้ปิดไปแล้ว');
+  if (isBusy(room)) return toast('ห้องนี้กำลังเล่นอยู่ เข้าได้ตอนจบเกม');
+  const ps = b.data || [], mine = ps.find(x => x.id === pid(r));
+  if (!(mine && mine.status === 'in') && ps.filter(x => x.status === 'in' && fresh(x)).length >= (room.maxp || 8)) return toast('ห้องเต็มแล้ว');
+  const { error } = await db.from('players').upsert({ id: pid(r), room_id: r, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() });
+  if (error) return showErr('เข้าห้องไม่ได้', error);
+  wasPending = false; enterRoom(r);
 }
 
 let creating = false;
@@ -1785,6 +1968,7 @@ async function enterRoom(r){
   $('inRoom').hidden = true; $('waiting').hidden = !wasPending;
   show('room'); clearErr();
   beat(); wlOn();
+  db.from('players').update({ ch: chOf(me.ch, me.id) }).eq('id', pid(r)).then(() => {}, () => {});
   await fetchRoom();
   subRoom(); fetchChat(true);
   clearInterval(hb); clearInterval(poll);
@@ -1905,7 +2089,7 @@ function render(room, ps, mine){
     };
     $('lobAct').innerHTML = isOwner ? `<button type="button" class="lact st${canStart ? '' : ' dis'}" data-act="start">เริ่มเกม</button>`
       : hasR ? `<button type="button" class="lact ${mine.ready ? 'off' : 'go'}" data-act="ready">${mine.ready ? 'ยกเลิกพร้อม' : 'พร้อม'}</button>` : '';
-    $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('');
+    $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('') + (area === 'lobby' && mine.status === 'in' && inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv" id="invTile"><div class="avw"><div class="av">+</div></div><div class="gn">เชิญ</div></button>' : '');
     const gk0 = gameOf(cfg);
     drawGameDd(); $('gamePick').hidden = !isOwner || !gk0;
     $('cfgSum').innerHTML = cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
@@ -2032,9 +2216,10 @@ document.addEventListener('pointerdown', () => { try { actx = actx || new (windo
 function paintSnd(){
   $('sndBtn').innerHTML = '<span>เสียง</span><i class="sw' + (sndOn ? ' on' : '') + '"></i>'; $('sndBtn').setAttribute('aria-pressed', sndOn);
   $('vibBtn').innerHTML = '<span>สั่น</span><i class="sw' + (vibOn ? ' on' : '') + '"></i>'; $('vibBtn').setAttribute('aria-pressed', vibOn);
-  const hd = pzHide(); $('hideBtn').innerHTML = '<span>ซ่อนตัวในลาน</span><i class="sw' + (hd ? ' on' : '') + '"></i>'; $('hideBtn').setAttribute('aria-pressed', hd);
+  const iv = !pzNoInv(); $('invBtn').innerHTML = '<span>รับคำชวน</span><i class="sw' + (iv ? ' on' : '') + '"></i>'; $('invBtn').setAttribute('aria-pressed', iv);
 }
 $('sndBtn').onclick = () => { sndOn = !sndOn; try { localStorage.setItem('pg_snd', sndOn ? '1' : '0'); } catch (e) {} paintSnd(); if (sndOn) beep(660, .15); };
+$('invBtn').onclick = () => { try { localStorage.setItem('pg_noinv', pzNoInv() ? '0' : '1'); } catch (e) {} paintSnd(); };
 $('vibBtn').onclick = () => { vibOn = !vibOn; try { localStorage.setItem('pg_vib', vibOn ? '1' : '0'); } catch (e) {} paintSnd(); vib(80); };
 paintSnd();
 const CD_LEN = 5900;
@@ -2947,6 +3132,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#cnt') && !e.target.closest('#limPop')) $('limPop').hidden = true;
   const pc = $('profCard');
   if (!pc.hidden && !pc.contains(e.target) && !e.target.closest('#whoChip')) pc.hidden = true;
+  if (e.target.closest('#invTile')) return invOpen();
   const el = e.target.closest('[data-seat]');
   if (el && roomId && !e.target.closest('.spill,.undo')) seatMenu(el.dataset.seat);
 });
