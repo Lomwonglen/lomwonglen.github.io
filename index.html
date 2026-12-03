@@ -904,12 +904,29 @@ button:focus-visible,input:focus-visible{outline:none}
 button:focus-visible{box-shadow:0 0 0 3px rgba(109,125,255,.35)}
 input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus{border-color:#a7afff!important;box-shadow:0 0 0 3px rgba(109,125,255,.16)!important;outline:none}
 .srch input:focus{box-shadow:0 0 0 3px rgba(109,125,255,.16)!important}
+/* ===== v33 ===== */
+/* center dialogs (no bottom sheets) */
+dialog.cdlg{margin:auto;width:min(380px,calc(100vw - 32px));max-width:none;max-height:min(85vh,720px);overflow:auto;overscroll-behavior:contain;border-radius:20px;padding:18px}
+dialog.cdlg[open]{animation:dlgpop .2s ease-out}
+#wmDlg.cdlg{padding:16px;max-height:88vh}
+#histDlg.cdlg{max-height:80vh}
+/* home */
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.hh{font-size:20px;font-weight:700;margin:0}.hh small{font-size:14px;font-weight:500;color:var(--mu)}
+.hmk{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;font-size:14px;flex:0 0 auto}
+#pPick{margin-top:0}
+/* settings icon */
+.gamerow .gset{color:#3a4254}
+/* softer glow on gradient buttons */
+button.pri,.ansb,.ansc:not(.ansx):not(:disabled),.lact.st:not(.dis),#ownerPanel .opn button.pri,.jbar .ja,.chi .send{box-shadow:0 3px 8px -4px rgba(109,125,255,.5),inset 0 1px 0 rgba(255,255,255,.4)!important}
+button.pri.danger{box-shadow:0 3px 8px -4px rgba(229,72,77,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.lact.go{box-shadow:0 3px 8px -4px rgba(34,184,132,.5),inset 0 1px 0 rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v32</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v33</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -932,14 +949,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus{border-colo
 
   <!-- 2 หน้าหลัก -->
   <section id="s-home" hidden>
-    <div class="tabs"><button id="tabMk">สร้างห้อง</button><button id="tabPick" class="on">เลือกห้อง <small id="rCount"></small></button></div>
-    <div class="sec card" id="pMk" hidden>
-      <label for="rPass">รหัสผ่าน</label>
-      <input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="ไม่บังคับ">
-      <div style="height:14px"></div>
-      <button class="pri full" id="mk">สร้างห้อง</button>
-    </div>
-
+    <div class="hhead"><h2 class="hh">วงที่เปิดอยู่ <small id="rCount"></small></h2><button class="pri hmk" id="openMk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>สร้างห้อง</button></div>
     <div class="sec" id="pPick"><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="roomQ" placeholder="ค้นหาเลขห้อง" inputmode="numeric" autocomplete="off"></div>
       <div id="rooms"></div>
     </div>
@@ -968,7 +978,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus{border-colo
             <button class="lv" id="leave2">ออกห้อง</button>
           </div>
           <div class="seatrow" id="barGuests"></div>
-          <div class="gamerow"><div class="dd gdd" id="ddGame"></div><button class="gset" id="gamePick" aria-label="ตั้งค่าเกม" title="ตั้งค่าเกม"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="8.5" cy="6.5" r="2.3" fill="#fff"/><circle cx="15" cy="12" r="2.3" fill="#fff"/><circle cx="10.5" cy="17.5" r="2.3" fill="#fff"/></svg></button><button class="ghost" id="histBtn">ประวัติ</button></div>
+          <div class="gamerow"><div class="dd gdd" id="ddGame"></div><button class="gset" id="gamePick" aria-label="ตั้งค่าเกม" title="ตั้งค่าเกม"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button class="ghost" id="histBtn">ประวัติ</button></div>
           <div class="lstat"><div class="lsum"><div class="cfgsum" id="cfgSum"></div><div class="rsum" id="readySum"></div></div><div id="lobAct"></div></div>
         </div>
         <div class="chatslot"></div>
@@ -1012,23 +1022,24 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus{border-colo
   </section>
 </div>
 
-<dialog id="passDlg" class="sheet">
+<dialog id="passDlg" class="cdlg">
   <h3 id="passTitle"></h3>
   <p class="sub" id="passNote" style="margin-bottom:10px"></p>
   <input type="password" id="passIn" autocomplete="off" placeholder="รหัสผ่าน">
   <div class="sub" id="passErr" style="color:var(--bad);margin:8px 0 0;min-height:24px"></div>
   <div class="row" style="margin-top:10px"><button class="pri" id="passOk">ขอเข้าร่วม</button><button id="passCancel">ยกเลิก</button></div>
 </dialog>
+<dialog id="mkDlg" class="cdlg"><h3 style="margin-bottom:2px">สร้างห้องใหม่</h3><div class="sub" style="margin:0 0 4px;font-size:13px">ได้เลขห้อง 5 หลักให้เพื่อนค้นหา</div><label for="rPass">รหัสผ่าน</label><input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="ไม่บังคับ"><div class="row" style="margin-top:16px"><button class="pri" id="mk">สร้างห้อง</button><button id="mkNo">ยกเลิก</button></div></dialog>
 <dialog id="kickDlg" class="alert"><h3>คุณถูกเชิญออกจากห้อง</h3><p class="sub">กัปตันเชิญคุณออก</p><button class="pri full" id="kickOk">ตกลง</button></dialog>
 
 <div id="tray" hidden><div id="trayBd"></div><div id="trayRing"></div><div id="trayBox"></div></div>
-<dialog id="seatDlg" class="sheet"><h3 id="sdName" style="text-align:center"></h3><div id="sdBtns" style="margin-top:12px"></div></dialog>
-<dialog id="histDlg" class="sheet" style="max-height:80vh;overflow:auto"><div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">ประวัติการเล่น</h3><button class="x" id="histX" aria-label="ปิด">✕</button></div><div id="histList"></div></dialog>
-<dialog id="reqDlg" class="sheet"><div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">คำขอเข้าห้อง</h3><button class="x" id="reqX" aria-label="ปิด">✕</button></div><div id="reqs"></div><div id="nfList"></div></dialog>
+<dialog id="seatDlg" class="cdlg"><h3 id="sdName" style="text-align:center"></h3><div id="sdBtns" style="margin-top:12px"></div></dialog>
+<dialog id="histDlg" class="cdlg" style="max-height:80vh;overflow:auto"><div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">ประวัติการเล่น</h3><button class="x" id="histX" aria-label="ปิด">✕</button></div><div id="histList"></div></dialog>
+<dialog id="reqDlg" class="cdlg"><div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">คำขอเข้าห้อง</h3><button class="x" id="reqX" aria-label="ปิด">✕</button></div><div id="reqs"></div><div id="nfList"></div></dialog>
 <dialog id="cropDlg"><h3 style="text-align:center;margin-bottom:10px">จัดรูปโปรไฟล์</h3><canvas id="cropCv" width="260" height="260"></canvas><input type="range" id="cropZ" min="1" max="4" step="0.01" value="1" style="width:100%"><div style="height:14px"></div><div class="row"><button class="pri" id="cropOk">ตกลง</button><button id="cropNo">ยกเลิก</button></div></dialog>
-<dialog id="killDlg" class="sheet"><h3 id="kdT" style="text-align:center;margin-bottom:2px"></h3><div class="sub" style="text-align:center;margin:0 0 10px">ใครคิล?</div><div id="kdList" class="kdl"></div><button class="ghost full" id="kdNone" style="margin-top:8px">ไม่มีใครคิล</button><button class="ghost full" id="kdNo" style="margin-top:4px">ยกเลิก</button></dialog>
+<dialog id="killDlg" class="cdlg"><h3 id="kdT" style="text-align:center;margin-bottom:2px"></h3><div class="sub" style="text-align:center;margin:0 0 10px">ใครคิล?</div><div id="kdList" class="kdl"></div><button class="ghost full" id="kdNone" style="margin-top:8px">ไม่มีใครคิล</button><button class="ghost full" id="kdNo" style="margin-top:4px">ยกเลิก</button></dialog>
 
-<dialog id="wmDlg" class="sheet" style="max-height:88vh;overflow:auto">
+<dialog id="wmDlg" class="cdlg" style="max-height:88vh;overflow:auto">
   <div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">จัดการคำ</h3><button class="x" id="wmX" aria-label="ปิด">✕</button></div>
   <div id="wmGate"><input type="password" id="wmPw" autocomplete="off" placeholder="รหัสมาสเตอร์"><div class="sub" id="wmErr" style="color:var(--bad);margin:6px 0;min-height:20px"></div><button class="pri full" id="wmGo">เข้า</button></div>
   <div id="wmMain" hidden>
@@ -1047,7 +1058,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus{border-colo
     <button class="ghost full" id="wmOut" style="margin-top:10px">ออกจากโหมดมาสเตอร์</button>
   </div>
 </dialog>
-<dialog id="rsDlg" class="sheet"><h3 style="text-align:center;margin-bottom:12px">เริ่มใหม่</h3>
+<dialog id="rsDlg" class="cdlg"><h3 style="text-align:center;margin-bottom:12px">เริ่มใหม่</h3>
   <button class="eo" id="rsRound" data-rs="round"></button>
   <button class="eo" data-rs="all">เริ่มใหม่ทั้งหมด</button>
   <button class="ghost full" id="rsNo" style="margin-top:4px">ยกเลิก</button></dialog>
@@ -1297,11 +1308,10 @@ async function logout(){
 $('pcEdit').onclick = () => { editFrom = roomId ? 'room' : 'home'; $('nameGo').textContent = 'ตกลง'; $('nameNo').hidden = false; $('profCard').hidden = true; $('nameIn').value = me.name; selAv = me.av || selAv; selRg = me.rg || 'rb'; $('picker').hidden = true; saveDraft(); drawAvs(); show('name'); };
 
 /* ---------- หน้าหลัก ---------- */
-function tab(t){
-  $('pMk').hidden = t !== 'mk'; $('pPick').hidden = t !== 'pick';
-  $('tabMk').classList.toggle('on', t === 'mk'); $('tabPick').classList.toggle('on', t === 'pick');
-}
-$('tabMk').onclick = () => tab('mk'); $('tabPick').onclick = () => tab('pick');
+function tab(){}
+function openMk(){ $('rPass').value = ''; $('mkDlg').showModal(); }
+$('openMk').onclick = openMk; $('mkNo').onclick = () => $('mkDlg').close();
+$('rPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('mk').click(); });
 function goHome(){
   roomId = null; leaving = false; localStorage.removeItem('pg_room'); stopRoom();
   paintMe(); tab('mk');
@@ -1324,7 +1334,7 @@ function drawRooms(){
   $('rCount').textContent = live.length ? '(' + live.length + ')' : '';
   const box = $('rooms'), list = live.filter(x => roomLabel(x.room).toLowerCase().includes(q) || x.room.name.toLowerCase().includes(q));
   if (!homeLoaded){ box.innerHTML = '<div class="room sk"></div><div class="room sk"></div><div class="room sk"></div>'; return; }
-  if (!list.length){ box.innerHTML = live.length ? '<div class="empty">ไม่พบห้องที่ค้นหา</div>' : '<div class="empty"><div class="emi">' + ICO_ROOM + '</div><b>ยังไม่มีห้อง</b><button class="pri" id="emptyMk">สร้างห้อง</button></div>'; const em = $('emptyMk'); if (em) em.onclick = () => tab('mk'); return; }
+  if (!list.length){ box.innerHTML = live.length ? '<div class="empty">ไม่พบห้องที่ค้นหา</div>' : '<div class="empty"><div class="emi">' + ICO_ROOM + '</div><b>ยังไม่มีห้อง</b><button class="pri" id="emptyMk">สร้างห้อง</button></div>'; const em = $('emptyMk'); if (em) em.onclick = openMk; return; }
   box.innerHTML = list.map(({ room, n, host }) => {
     const mx = room.maxp || 8, st = room.state || {}, ph = st.phase, gk = gameOf(cfgOf(room));
     const live2 = ph === 'play' || ph === 'final' || ph === 'end' || ph === 'custom';
@@ -1365,7 +1375,7 @@ $('mk').onclick = async () => {
     }
     const pw = $('rPass').value.trim() || null;
     let id = null;
-    for (let i = 0; i < 25 && !id; i++){ const c = String(1000 + Math.floor(Math.random() * 9000)); const { data: ex } = await db.from('rooms').select('id').eq('id', c).maybeSingle(); if (!ex) id = c; }
+    for (let i = 0; i < 25 && !id; i++){ const c = String(10000 + Math.floor(Math.random() * 90000)); const { data: ex } = await db.from('rooms').select('id').eq('id', c).maybeSingle(); if (!ex) id = c; }
     if (!id) return toast('สร้างห้องไม่ได้ ลองใหม่อีกที');
     const name = id;
     let { error } = await db.from('rooms').insert({ id, name, password: pw, owner_id: me.id });
@@ -1401,6 +1411,7 @@ $('passIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('passOk'
 $('kickOk').onclick = () => $('kickDlg').close();
 
 async function enterRoom(r){
+  if ($('mkDlg').open) $('mkDlg').close();
   roomId = r; prevOwner = null; prevVice = null; picking = false; nfs = nfLoad(r); nfUnread = 0; prevIn = null; kicked.clear(); seenEv = null; prevFresh = null; lastArea = ''; wasMyTurn = false;
   avCache = {}; avN = 0; avCss = ''; deadSeen = new Set(); deadInit = false;
   chatReset();
@@ -2382,7 +2393,7 @@ $('wmPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmGo').cl
 $('wmOut').onclick = () => { try { localStorage.removeItem('pg_master'); } catch (e) {} wmGate(); $('wmDlg').close(); };
 let wmSel = new Set(), wmSelMode = false;
 let wmG = 'guess', wmC = null, wmExtra = [], wmPg = 0;
-const WM_PS = 30;
+const WM_PS = 20;
 const wmTaboo = () => wmG === 'taboo';
 async function wmStart(){ $('wmGate').hidden = true; $('wmMain').hidden = false; await wmLoad(); }
 function wmCats(){ return [...new Set([...wmRows.map(x => x.category), ...wmExtra])]; }
