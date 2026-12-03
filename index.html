@@ -954,12 +954,15 @@ dialog.avv::backdrop{background:rgba(18,22,34,.6)}
 #avView{width:min(260px,70vw);height:min(260px,70vw);font-size:min(150px,40vw);margin:0;border-width:6px;cursor:zoom-out}
 .avwrap .cam{width:38px;height:38px}
 input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input:focus{border-color:var(--pb)!important;box-shadow:inset 0 0 0 1px var(--pb)!important}
+/* ===== v37 ===== */
+.pseat .rcr{top:-11px;bottom:auto;left:50%;transform:translateX(-50%);width:20px;height:20px}.pseat .rcr svg{width:12px;height:12px}
+.pseat{padding-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v36</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v37</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1371,7 +1374,7 @@ function drawRooms(){
   $('rCount').textContent = live.length ? '(' + live.length + ')' : '';
   const box = $('rooms'), list = live.filter(x => roomLabel(x.room).toLowerCase().includes(q) || x.room.name.toLowerCase().includes(q));
   if (!homeLoaded){ box.innerHTML = '<div class="room sk"></div><div class="room sk"></div><div class="room sk"></div>'; return; }
-  if (!list.length){ box.innerHTML = live.length ? '<div class="empty">ไม่พบห้องที่ค้นหา</div>' : '<div class="empty"><div class="emi">' + ICO_ROOM + '</div><b>ยังไม่มีห้อง</b><button class="pri" id="emptyMk">สร้างห้อง</button></div>'; const em = $('emptyMk'); if (em) em.onclick = openMk; return; }
+  if (!list.length){ box.innerHTML = live.length ? '<div class="empty">ไม่พบห้องที่ค้นหา</div>' : '<div class="empty"><div class="emi">' + ICO_ROOM + '</div><b style="margin:0">ยังไม่มีห้อง</b></div>'; return; }
   box.innerHTML = list.map(({ room, n, host }) => {
     const mx = room.maxp || 8, st = room.state || {}, ph = st.phase, gk = gameOf(cfgOf(room));
     const live2 = ph === 'play' || ph === 'final' || ph === 'end' || ph === 'custom';
@@ -1770,7 +1773,7 @@ function cdTick(s){
 }
 const warned = new Set();
 function timeWarn(s, r){
-  const k = (s.gid || '') + ':' + s.round + ':', hit = (n, f) => { if (!warned.has(k + n)){ warned.add(k + n); f(); } };
+  const k = (s.gid || '') + ':' + s.round + ':' + (s.rs || '') + ':', hit = (n, f) => { if (!warned.has(k + n)){ warned.add(k + n); f(); } };
   if (r <= 0) hit('0', () => { beep(330, .6); vib([200, 100, 200]); });
   else if (r <= 10000) hit('10', () => { beep(700, .15); setTimeout(() => beep(700, .15), 220); vib([60, 60, 60]); });
   else if (r <= 60000) hit('60', () => { beep(600, .2); vib(80); });
@@ -1797,18 +1800,20 @@ async function setState(patch, cond){
 const resolved = id => { const p = lastPS.find(x => x.id === id); return !p || p.done_at || p.missed; };
 function nextTurn(s){ const n = s.order.length; for (let k = 1; k <= n; k++){ const i = (s.turn + k) % n; if (!resolved(s.order[i])) return i; } return s.turn; }
 const curTurn = s => resolved(s.order[s.turn]) ? nextTurn(s) : s.turn;
-const finalDone = new Set();
+const finalDone = new Map();
 async function toFinal(){
   if (autoEnding) return;
-  const st = lastRoom.state, key = roomId + ':' + (st.gid || '') + ':' + st.round;
-  if (st.phase !== 'play' || finalDone.has(key)) return;
-  autoEnding = true; finalDone.add(key);
+  const st = lastRoom.state, key = roomId + ':' + (st.gid || '') + ':' + st.round + ':' + (st.rs || '');
+  if (st.phase !== 'play' || Date.now() - (finalDone.get(key) || 0) < 4000) return;
+  autoEnding = true; finalDone.set(key, Date.now());
   try {
+    const f = await db.from('rooms').select('state').eq('id', roomId).maybeSingle();
+    if (!f.data || !f.data.state || f.data.state.phase !== 'play') return;
     if (st.game === 'taboo'){
       const alive = lastPS.filter(x => x.status === 'in' && x.word && !x.missed && !x.done_at);
       await Promise.all(alive.map(x => db.from('players').update({ rpts: (x.rpts || 0) + 1, score: (x.score || 0) + 1 }).eq('id', x.id)));
     }
-    await setState({ phase: 'final', runStart: null });
+    await setState({ phase: 'final', runStart: null }, c => c.phase === 'play');
   } finally { autoEnding = false; }
 }
 const doneEnd = new Map();
@@ -1898,7 +1903,7 @@ function renderPlay(room, ps, mine, isOwner){
   const center = ph === 'final' ? '<div class="turnl">' + (tb ? 'ทายคำตัวเอง' : 'ตอบสุดท้าย') + '</div>' : ended ? '<div class="turnl">' + (lastRd && top ? 'ผู้ชนะ ' + esc(top.name) : 'จบรอบ') + '</div>' : (ph === 'play' && !s.runStart ? '<div class="turnl">' + (A ? 'รอเฉลย' : 'หยุดเวลา') + '</div>' : '');
   const cols = n <= 2 ? 2 : n === 3 ? 3 : n === 4 ? 2 : n <= 6 ? 3 : 4;
   $('table').style.setProperty('--cols', cols);
-  const gk = (s.gid || '') + ':' + s.round;
+  const gk = (s.gid || '') + ':' + s.round + ':' + (s.rs || '');
   $('table').innerHTML = ring.map(p => {
     const isMe = p.id === myId, done = !!p.done_at, dead = tb && p.missed && p.log === 'd', turn = !tb && ph === 'play' && !A && p.id === tid && !!p.word, ansing = A && A.id === p.id;
     const hide = isMe && !done && !p.missed && !ended;
@@ -1911,7 +1916,7 @@ function renderPlay(room, ps, mine, isOwner){
     </div>`;
   }).join('');
   deadInit = true;
-  { const sk = roomId + ':' + (s.gid || '') + ':' + s.round, init = sfxKey === sk; if (!init){ sfxKey = sk; sfxPrev = new Map(); }
+  { const sk = roomId + ':' + (s.gid || '') + ':' + s.round + ':' + (s.rs || ''), init = sfxKey === sk; if (!init){ sfxKey = sk; sfxPrev = new Map(); }
     let snd = '';
     ring.forEach(p => {
       const L = (p.log || '').length, st = p.done_at ? 'd' : p.missed ? 'm' : '', pv = sfxPrev.get(p.id);
@@ -2072,7 +2077,7 @@ $('cCancel').onclick = async () => { await db.from('rooms').update({ state: keep
 const cfgOf = r => (r && r.state && r.state.cfg) || null;
 const keepCfg = () => { const c = cfgOf(lastRoom), v = lastRoom && lastRoom.state && lastRoom.state.vice; return { ...(c ? { cfg: c } : {}), ...(v ? { vice: v } : {}) }; };
 const durTxt = ms => (ms / 60000) + ' นาที';
-const catLabel = c => c === '__custom' ? 'สร้างคำเอง' : c === '__taboo' ? 'สุ่มคำ' : c;
+const catLabel = c => c === '__custom' ? 'สร้างคำเอง' : c === '__taboo' ? 'สุ่มคำ' : c === '__rand' ? 'สุ่มหมวด' : c;
 let pickGame = 'guess';
 const GAMES = [{ k: 'guess', n: 'Who am I', d: 'ทายคำบนหัวตัวเอง ถามเพื่อนได้' }, { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามพูดคำของตัวเอง ล่อเพื่อนให้พลาด' }];
 const gameName = k => (GAMES.find(g => g.k === k) || {}).n || '';
@@ -2154,7 +2159,7 @@ function renderCats(){
   $('catLab').textContent = tb ? 'โหมด' : 'หมวด';
   $('catNote').textContent = tb ? '' : '(ต้องมีคำอย่างน้อยเท่าจำนวนผู้เล่น)';
   const copts = tb ? [{ v: '__taboo', t: 'สุ่มคำให้' }, { v: '__custom', t: 'คิดคำให้กัน' }]
-    : [{ v: '__custom', t: 'สร้างคำเอง (เพื่อนคิดให้กัน)' }].concat(Object.keys(catCounts).map(c => ({ v: c, t: c + ' · ' + catCounts[c] + ' คำ', d: catCounts[c] < n })));
+    : [{ v: '__rand', t: 'สุ่มหมวด (เปลี่ยนทุกรอบ)' }, { v: '__custom', t: 'สร้างคำเอง (เพื่อนคิดให้กัน)' }].concat(Object.keys(catCounts).map(c => ({ v: c, t: c + ' · ' + catCounts[c] + ' คำ', d: catCounts[c] < n })));
   ddRender('ddCat', copts, pickCat, tb ? 'เลือกโหมด' : 'เลือกหมวด', v => { pickCat = v; });
   ddRender('ddRnd', [1, 2, 3, 4, 5].map(r => ({ v: r, t: r + ' รอบ' })), pickRounds, '', v => { pickRounds = v; });
   ddRender('ddDur', [3, 5, 10, 15, 20].map(m => ({ v: m * 60000, t: m + ' นาที' })), pickDur, '', v => { pickDur = v; });
@@ -2169,14 +2174,24 @@ async function beginRound(cat, round, rounds, dur, used, hist, gid, opt){
   const ord = shuffle(players.map(p => p.id)), pf = lastRoom && lastRoom.state && lastRoom.state.order && lastRoom.state.order[0];
   if (ord.length > 1 && ord[0] === pf) ord.push(ord.shift());
   const gm = (cfgOf(lastRoom) || {}).game === 'taboo' ? 'taboo' : 'guess', isT = cat === '__taboo';
-  const base = { ...keepCfg(), cdLen: null, game: gm, cat, category: cat === '__custom' ? 'สร้างคำเอง' : isT ? 'สุ่มคำ' : cat, round, rounds, dur, used, hist: hist || {}, gid: gid || rid(8), order: ord, nocd: !!opt.noCd };
+  let wcat = cat;
+  if (cat === '__rand'){
+    const { data: all, error: e0 } = await fetchAll(() => db.from('words').select('category').order('category'));
+    if (e0) return showErr('อ่านหมวดไม่ได้', e0);
+    const c = {}; all.forEach(w => { c[w.category] = (c[w.category] || 0) + 1; });
+    let cs = Object.keys(c).filter(k => c[k] >= players.length); const prev = lastRoom && lastRoom.state && lastRoom.state.category;
+    if (cs.length > 1) cs = cs.filter(k => k !== prev);
+    if (!cs.length) return toast('ไม่มีหมวดที่คำพอสำหรับทุกคน');
+    wcat = cs[Math.floor(Math.random() * cs.length)];
+  }
+  const base = { ...keepCfg(), cdLen: null, game: gm, cat, category: cat === '__custom' ? 'สร้างคำเอง' : isT ? 'สุ่มคำ' : wcat, round, rounds, dur, used, hist: hist || {}, gid: gid || rid(8), rs: rid(5), order: ord, nocd: !!opt.noCd };
   const wipe = { rpts: 0, word: null, log: '', missed: false, done_at: null, proposal: null, votes: {} };
   if (round === 1){ wipe.score = 0; if (!opt.restart && lastPS.some(x => 'ready' in x)) wipe.ready = false; }
   let r = await db.from('players').update(wipe).eq('room_id', roomId);
   if (r.error) return showErr('เตรียมรอบไม่ได้', r.error);
   if (cat === '__custom') r = await db.from('rooms').update({ state: { ...base, phase: 'custom', ...(opt.noCd ? {} : { cdTo: new Date(Date.now() + CD_LEN).toISOString(), cdKind: 'intro' }) } }).eq('id', roomId);
   else {
-    const { data: ws, error } = await (isT ? fetchAll(() => db.from('taboo_words').select('word').order('word')) : fetchAll(() => db.from('words').select('word,added_by').eq('category', cat).order('word')));
+    const { data: ws, error } = await (isT ? fetchAll(() => db.from('taboo_words').select('word').order('word')) : fetchAll(() => db.from('words').select('word,added_by').eq('category', wcat).order('word')));
     if (error) return showErr(isT ? 'อ่านคำไม่ได้ (รัน SQL คลังคำต้องห้ามแล้วหรือยัง?)' : 'อ่านคำไม่ได้', error);
     let pool = ws.filter(w => !used.includes(w.word));
     if (pool.length < players.length) pool = ws;
@@ -2249,8 +2264,8 @@ function seatMenu(id){
   let h = rl ? `<div class="rank r${rl}"><i>${CROWN}</i><b>${rl === 'h' ? 'กัปตัน' : 'มือขวา'}</b></div>` : '';
   h += `<div class="tbg">${(self ? EMO : GIFTS).map(g => `<button type="button" data-gift="${g}">${g}</button>`).join('')}</div>`;
   const acts = (kill ? '<button type="button" class="c1 no" data-act="kill">ตุย</button>' : '')
-    + (own && !self && rl !== 'v' ? '<button type="button" class="c1" data-act="vice">ตั้งมือขวา</button>' : '')
-    + (own && !self ? '<button type="button" class="c1" data-act="cap">โอนกัปตัน</button>' : '')
+    + (own && !self && !inPlay && rl !== 'v' ? '<button type="button" class="c1" data-act="vice">ตั้งมือขวา</button>' : '')
+    + (own && !self && !inPlay ? '<button type="button" class="c1" data-act="cap">โอนกัปตัน</button>' : '')
     + (own && !self ? '<button type="button" class="c1 kk" data-act="kick">เชิญออก</button>' : '');
   if (acts) h += `<div class="tba">${acts}</div>`;
   const box = $('trayBox'); box.className = ''; box.innerHTML = h; trayId = id; $('tray').hidden = false;
