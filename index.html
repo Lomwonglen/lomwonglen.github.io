@@ -872,12 +872,44 @@ input:focus{border-color:#a7afff;box-shadow:0 0 0 3px #e9ebff}
 .gset{flex:0 0 40px;width:40px;height:40px;padding:0;border:0;border-radius:50%!important;display:flex;align-items:center;justify-content:center;background:#fff;color:#6d7dff;box-shadow:0 1px 2px rgba(25,18,40,.06)}
 .gamerow{align-items:center}
 .gset svg{width:22px;height:22px;stroke-width:2.2}
+/* ===== v32 ===== */
+/* 1 gradient buttons: no edge seam + same gloss everywhere */
+button{background-origin:border-box}
+button.pri,.ansb,.ansc:not(.ansx):not(:disabled),.lact.st:not(.dis),#ownerPanel .opn button.pri,.jbar .ja,.chi .send{border:0!important;background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 55%),var(--ac-g)!important;box-shadow:0 6px 16px -6px rgba(109,125,255,.55),inset 0 1px 0 rgba(255,255,255,.4)!important}
+button.pri.danger{background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(var(--bad),var(--bad))!important;box-shadow:0 6px 16px -6px rgba(229,72,77,.5),inset 0 1px 0 rgba(255,255,255,.35)!important}
+#wmSelDel.pri{background-image:linear-gradient(var(--bad),var(--bad))!important;box-shadow:none!important}
+.jbar .jy,.jbar .jn,.jbar .ju,.lact.go{background-origin:border-box;border:0}
+.jbar .jy{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(145deg,#4ade9a,#14b87a)}
+.jbar .jn{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(145deg,#ff8a9a,#f0485f)}
+.jbar .ju{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(145deg,#b9a6ff,#8b72f0)}
+#nameGo{padding:12px 0}
+/* 2 settings icon */
+.gamerow .gset{padding:0!important;flex:0 0 40px;width:40px;height:40px;color:#6d7dff}
+.gset svg{flex:0 0 22px;width:22px!important;height:22px!important}
+/* 3 text-only answer row */
+.jbar .jb{gap:0;font-size:14.5px;font-weight:600}
+/* 5 word manager header */
+.wmbox{background:var(--bg);border-radius:16px;padding:10px;display:grid;gap:8px}
+.wmf{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px}
+.wml{font-size:13px;font-weight:600;color:var(--mu)}
+.wmcr{display:flex;gap:6px;align-items:center;min-width:0}.wmcr .dd{flex:1;min-width:0;margin:0}
+#wmDlg .wmf .ddb{background:#fff;border:0;box-shadow:0 1px 2px rgba(25,18,40,.06)}
+.wmi{flex:0 0 36px;width:36px;height:36px;padding:0!important;border:0;border-radius:50%!important;display:flex;align-items:center;justify-content:center;background:#fff;color:#6d7dff;box-shadow:0 1px 2px rgba(25,18,40,.06)}
+.wmi.bad{color:var(--bad)}
+#wmCatRow .addw input{background:#fff}
+.wmadd{margin-top:12px}
+.wms{margin:8px 0 0}.wms input{background:var(--bg)!important;box-shadow:none!important;border:0!important;padding:8px 12px 8px 38px!important}
+/* 6 focus: new tone */
+button:focus-visible,input:focus-visible{outline:none}
+button:focus-visible{box-shadow:0 0 0 3px rgba(109,125,255,.35)}
+input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus{border-color:#a7afff!important;box-shadow:0 0 0 3px rgba(109,125,255,.16)!important;outline:none}
+.srch input:focus{box-shadow:0 0 0 3px rgba(109,125,255,.16)!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v31</span></div>
+    <div class="brand">ล้อมวง<i>เล่น</i> <span class="ver">v32</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -936,7 +968,7 @@ input:focus{border-color:#a7afff;box-shadow:0 0 0 3px #e9ebff}
             <button class="lv" id="leave2">ออกห้อง</button>
           </div>
           <div class="seatrow" id="barGuests"></div>
-          <div class="gamerow"><div class="dd gdd" id="ddGame"></div><button class="gset" id="gamePick" aria-label="ตั้งค่าเกม" title="ตั้งค่าเกม"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#fff"/><circle cx="8" cy="17" r="2.2" fill="#fff"/></svg></button><button class="ghost" id="histBtn">ประวัติ</button></div>
+          <div class="gamerow"><div class="dd gdd" id="ddGame"></div><button class="gset" id="gamePick" aria-label="ตั้งค่าเกม" title="ตั้งค่าเกม"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="8.5" cy="6.5" r="2.3" fill="#fff"/><circle cx="15" cy="12" r="2.3" fill="#fff"/><circle cx="10.5" cy="17.5" r="2.3" fill="#fff"/></svg></button><button class="ghost" id="histBtn">ประวัติ</button></div>
           <div class="lstat"><div class="lsum"><div class="cfgsum" id="cfgSum"></div><div class="rsum" id="readySum"></div></div><div id="lobAct"></div></div>
         </div>
         <div class="chatslot"></div>
@@ -1000,13 +1032,14 @@ input:focus{border-color:#a7afff;box-shadow:0 0 0 3px #e9ebff}
   <div class="row" style="align-items:center;margin-bottom:8px"><h3 style="flex:1">จัดการคำ</h3><button class="x" id="wmX" aria-label="ปิด">✕</button></div>
   <div id="wmGate"><input type="password" id="wmPw" autocomplete="off" placeholder="รหัสมาสเตอร์"><div class="sub" id="wmErr" style="color:var(--bad);margin:6px 0;min-height:20px"></div><button class="pri full" id="wmGo">เข้า</button></div>
   <div id="wmMain" hidden>
-    <div class="dd" id="wmGameDd"></div>
-    <div class="dd" id="wmCatDd" style="margin-top:8px"></div>
-    <div class="row" id="wmCatBtns" style="margin-top:6px"><button class="ghost" id="wmCatAdd">เพิ่มหมวด</button><button class="ghost" id="wmCatDel" style="color:var(--bad)">ลบหมวด</button></div>
-    <div class="addw" id="wmCatRow" style="margin-top:8px" hidden><input type="text" id="wmCatNew" maxlength="30" autocomplete="off" placeholder="ชื่อหมวดใหม่"><button class="pri" id="wmCatOk">ตกลง</button></div>
-    <input type="text" id="wmQ" placeholder="ค้นหา" style="margin-top:8px">
-    <div class="sub" id="wmAddLab" style="margin:10px 0 0"></div>
-    <div class="addw" style="margin-top:4px"><input type="text" id="wmNew" maxlength="40" autocomplete="off" placeholder="เพิ่มคำใหม่"><button class="pri" id="wmAdd">เพิ่ม</button></div>
+    <div class="wmbox">
+      <div class="wmf"><span class="wml">เกม</span><div class="dd" id="wmGameDd"></div></div>
+      <div class="wmf" id="wmCatBtns"><span class="wml">หมวด</span><div class="wmcr"><div class="dd" id="wmCatDd"></div><button class="wmi" id="wmCatAdd" aria-label="เพิ่มหมวด" title="เพิ่มหมวด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="wmi bad" id="wmCatDel" aria-label="ลบหมวด" title="ลบหมวด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>
+      <div class="wmf" id="wmCatRow" hidden><span class="wml"></span><div class="addw"><input type="text" id="wmCatNew" maxlength="30" autocomplete="off" placeholder="ชื่อหมวดใหม่"><button class="pri" id="wmCatOk">สร้าง</button></div></div>
+    </div>
+    <div class="addw wmadd"><input type="text" id="wmNew" maxlength="40" autocomplete="off" placeholder="เพิ่มคำใหม่"><button class="pri" id="wmAdd">เพิ่ม</button></div>
+    <div class="sub" id="wmAddLab" hidden></div>
+    <div class="srch wms"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="wmQ" placeholder="ค้นหาคำ" autocomplete="off"></div>
     <div class="row" style="align-items:center;margin:8px 0 4px"><div class="sub" id="wmCnt" style="margin:0;flex:1"></div><button class="ghost" id="wmSelBtn" style="flex:0 0 auto;padding:5px 12px;font-size:13px;border-radius:10px">เลือกลบ</button></div>
     <div class="row" id="wmSelBar" hidden style="margin-bottom:4px"><button class="ghost" id="wmSelAll">เลือกทั้งหน้า</button><button id="wmSelDel" class="pri" style="background:var(--bad);border-color:var(--bad)">ลบที่เลือก</button></div>
     <div id="wmList"></div>
@@ -1846,12 +1879,12 @@ function renderPlay(room, ps, mine, isOwner){
   if (myTurn && !wasMyTurn){ beep(660, .16); setTimeout(() => beep(880, .2), 190); vib([80, 60, 80]); }
   wasMyTurn = myTurn;
   let ap = '';
-  if (A && jid === myId) ap = `<div class="jcard"><div class="jt"><span class="av xs"${rs(ansP.ring)}>${avc(ansP.avatar)}</span><b>${esc(ansP.name)}</b><span>ตอบ</span><em>เฉลย : ${esc(ansP.word || '')}</em></div><div class="jbar sm"><button class="jb jy" data-a="jok">${IC.y}<span>ถูก</span></button><button class="jb jn" data-a="jno">${IC.n}<span>ผิด</span></button></div></div>`;
+  if (A && jid === myId) ap = `<div class="jcard"><div class="jt"><span class="av xs"${rs(ansP.ring)}>${avc(ansP.avatar)}</span><b>${esc(ansP.name)}</b><span>ตอบ</span><em>เฉลย : ${esc(ansP.word || '')}</em></div><div class="jbar sm"><button class="jb jy" data-a="jok"><span>ถูก</span></button><button class="jb jn" data-a="jno"><span>ผิด</span></button></div></div>`;
   let chip = '';
   if (A && A.id === myId) chip = `<button type="button" class="ansc ansx" data-a="ansx">ยกเลิก</button>`;
   else if (!(A && jid === myId) && isAlive(me) && ansOk(s)) chip = `<button type="button" class="ansc" data-a="ans"${A ? ' disabled' : ''}>ตอบ</button>`;
   const chipBar = chip; if (myTurn) chip = '';
-  $('myPanel').innerHTML = (myTurn ? `<div class="jbar"><button class="jb jy" data-a="y">${IC.y}<span>ถูก</span></button><button class="jb jn" data-a="n">${IC.n}<span>ผิด</span></button><button class="jb ju" data-a="u">${IC.u}<span>ไม่แน่ใจ</span></button>${chipBar ? '<button class="jb ja" data-a="ans">' + IC.a + '<span>ตอบ</span></button>' : ''}</div>` : '') + ap;
+  $('myPanel').innerHTML = (myTurn ? `<div class="jbar"><button class="jb jy" data-a="y"><span>ถูก</span></button><button class="jb jn" data-a="n"><span>ผิด</span></button><button class="jb ju" data-a="u"><span>ไม่แน่ใจ</span></button>${chipBar ? '<button class="jb ja" data-a="ans"><span>ตอบ</span></button>' : ''}</div>` : '') + ap;
   let o = '';
   const rsLab = 'เริ่มใหม่', bar = (...x) => '<div class="opn">' + x.filter(Boolean).join('') + '</div>';
   if (isOwner){
@@ -2167,8 +2200,7 @@ function seatMenu(id){
   const rl = roleOf(room, lastPS, id);
   let h = rl ? `<div class="rank r${rl}"><i>${CROWN}</i><b>${rl === 'h' ? 'กัปตัน' : 'มือขวา'}</b></div>` : '';
   h += `<div class="tbg">${(self ? EMO : GIFTS).map(g => `<button type="button" data-gift="${g}">${g}</button>`).join('')}</div>`;
-  const acts = (judge ? '<button type="button" class="c1 ok" data-act="ok">ถูก</button><button type="button" class="c1 no" data-act="miss">ผิด</button>' : '')
-    + (kill ? '<button type="button" class="c1 no" data-act="kill">ตุย</button>' : '')
+  const acts = (kill ? '<button type="button" class="c1 no" data-act="kill">ตุย</button>' : '')
     + (own && !self && rl !== 'v' ? '<button type="button" class="c1" data-act="vice">ตั้งมือขวา</button>' : '')
     + (own && !self ? '<button type="button" class="c1" data-act="cap">โอนกัปตัน</button>' : '')
     + (own && !self ? '<button type="button" class="c1 kk" data-act="kick">เชิญออก</button>' : '');
@@ -2377,6 +2409,7 @@ function wmRender(){
   const pages = Math.max(1, Math.ceil(rows.length / WM_PS)); if (wmPg >= pages) wmPg = pages - 1;
   const off = wmPg * WM_PS; wmShown = rows.slice(off, off + WM_PS);
   $('wmAddLab').textContent = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด : ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
+  $('wmNew').placeholder = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
   $('wmCnt').textContent = total + ' คำ' + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
   $('wmPgr').hidden = pages <= 1; $('wmPgr').innerHTML = pages > 1 ? `<button class="ghost" data-p="-1"${wmPg <= 0 ? ' disabled' : ''}>‹</button><span>หน้า ${wmPg + 1} / ${pages}</span><button class="ghost" data-p="1"${wmPg >= pages - 1 ? ' disabled' : ''}>›</button>` : '';
   $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือกลบ'; $('wmSelBar').hidden = !wmSelMode;
