@@ -1132,12 +1132,15 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 /* ===== v61 ===== */
 .gamerow .gset svg.gear{width:21px!important;height:21px!important;stroke-width:1.9!important;flex:0 0 21px}
 .gamerow .gset{color:#4b5568}
+/* ===== v62 ===== */
+.tbg{grid-template-columns:repeat(7,1fr);gap:4px}
+.tbg button{height:38px;font-size:22px;border-radius:11px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v61</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v62</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1595,7 +1598,7 @@ const pzNoInv = () => { try { return localStorage.getItem('pg_noinv') === '1'; }
 const pzMeta = () => { const a = me.av || '🙂'; return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: me.rg || 'rb', h: pzHide() ? 1 : 0 }; };
 function pzConn(){
   if (pzCh || !me || !db || document.hidden) return;
-  const c = db.channel('plaza', { config: { presence: { key: me.id }, broadcast: { self: false } } }); pzCh = c;
+  const c = db.channel('plaza', { config: { presence: { key: me.id, enabled: true }, broadcast: { self: false } } }); pzCh = c;
   c.on('presence', { event: 'sync' }, () => { if (c === pzCh) pzSync(); })
     .on('broadcast', { event: 'inv' }, pl => { if (c === pzCh) pzOnInv(pl.payload); })
     .subscribe(st => {
@@ -2573,7 +2576,7 @@ $('lobAct').addEventListener('click', e => {
 });
 
 /* ---------- เมนูผู้เล่น (เจ้าห้อง) ---------- */
-const GIFTS = ['❤️', '🌹', '💐', '🎁', '💰', '🍻', '🥂', '👍', '👏', '🙏', '👊', '💔', '😘', '💋', '😂', '😭', '😡', '🔥', '🤡', '💩'], EMO = ['😊', '😂', '🤣', '😍', '🥰', '😘', '😎', '🥳', '😜', '😝', '🤔', '😱', '😨', '😒', '😡', '😭', '🥺', '🥴', '🙄', '💀'];
+const GIFTS = ['😊', '😁', '😆', '😂', '🤣', '😍', '🥰', '😘', '😎', '🤩', '🥳', '😜', '😇', '🤗', '😏', '😳', '🥺', '😭', '😡', '🤯', '😴', '🙄', '❤️', '🌹', '🎁', '👍', '👏', '🙏', '👊', '👋', '💯', '🎉', '⭐', '💪', '🍀'], EMO = ['😊', '😂', '🤣', '😅', '😆', '😍', '🥰', '😘', '😎', '🥳', '😜', '😝', '🤭', '🤫', '🤔', '🤓', '😇', '🤠', '😱', '😨', '😬', '😮', '😒', '😤', '😡', '😭', '🥺', '🥴', '🥱', '😴', '🤯', '🙄', '😈', '🙈', '💀'];
 let lastGiftAt = 0, trayId = null, chGift = null;
 function closeTray(){ trayId = null; const t = $('tray'); if (t) t.hidden = true; }
 function seatMenu(id){
@@ -2593,7 +2596,7 @@ function seatMenu(id){
     + (own && !self ? '<button type="button" class="c1 kk" data-act="kick">เชิญออก</button>' : '');
   if (acts) h += `<div class="tba">${acts}</div>`;
   const box = $('trayBox'); box.className = ''; box.innerHTML = h; trayId = id; $('tray').hidden = false;
-  const r = (anchor.querySelector('.av') || anchor).getBoundingClientRect(), W = Math.min(300, innerWidth - 16), bh = box.offsetHeight, cx = r.left + r.width / 2;
+  const r = (anchor.querySelector('.av') || anchor).getBoundingClientRect(), W = Math.min(320, innerWidth - 16), bh = box.offsetHeight, cx = r.left + r.width / 2;
   let top = r.bottom + 12, up = false; if (top + bh > innerHeight - 8){ top = Math.max(8, r.top - bh - 12); up = true; }
   const left = Math.min(Math.max(8, cx - W / 2), innerWidth - W - 8);
   box.style.width = W + 'px'; box.style.left = left + 'px'; box.style.top = top + 'px'; box.style.setProperty('--cx', Math.min(W - 18, Math.max(18, cx - left)) + 'px'); if (up) box.className = 'up';
