@@ -1135,12 +1135,52 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 /* ===== v62 ===== */
 .tbg{grid-template-columns:repeat(7,1fr);gap:4px}
 .tbg button{height:38px;font-size:22px;border-radius:11px}
+/* ===== v63 หน้าแรก ===== */
+.sth{font-size:26px;font-weight:800;line-height:1.3;margin:8px 0 16px;letter-spacing:-.2px}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 10px 14px;border:0;border-radius:22px;background:#fff;box-shadow:var(--sh1);text-align:left;font-weight:600;color:var(--tx)}
+.gcard:active{transform:scale(.97)}
+.gimg{display:flex;align-items:center;justify-content:center;background:var(--gbg,#eef1f5);border-radius:16px}
+.gimg svg{width:100%;height:100%}
+.gcard .gimg{width:100%;aspect-ratio:4/3;margin-bottom:8px}
+.gcard b{font-size:16.5px;font-weight:800;padding:0 4px}.gcard small{font-size:12.5px;color:var(--mu);font-weight:500;padding:0 4px}
+.stact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.sta{display:flex;align-items:center;gap:10px;padding:12px;border:0;border-radius:18px;background:#fff;box-shadow:var(--sh1);text-align:left;color:var(--tx);min-width:0}
+.sta i{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--acs);color:var(--pb-t);display:flex;align-items:center;justify-content:center}
+.sta span{min-width:0;display:flex;flex-direction:column}.sta b{font-size:14.5px;font-weight:700}.sta small{font-size:11.5px;color:var(--mu);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:700px){.gcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.stact{max-width:560px}}
+.fh{justify-content:flex-start;gap:6px}
+.bk{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:var(--sh1);display:flex;align-items:center;justify-content:center;color:var(--tx);flex:0 0 auto}
+.gflt{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.gflt button{flex:0 0 auto;height:32px;padding:0 14px;font-size:13px;font-weight:600;border-radius:99px;background:#fff;border:1px solid #e3e8ef;color:#5b6475}
+.gflt button.on{background:var(--pb);border-color:var(--pb);color:#fff}
+.room.rr .rsub .rst{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px;white-space:nowrap}
+.fh .hh{font-size:20px;font-weight:700}
+.room.rr.full{opacity:.7}
+.rst.wait{background:#e3f6ee;color:#12805c}.rst.play{background:#fff1e0;color:#c46a12}.rst.full{background:#fff0f2;color:var(--bad)}
+.room.rr .go{background:var(--pb);color:#fff}
+.mklab{font-size:13px;font-weight:600;color:var(--mu);margin:0 0 6px}
+.mkgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mkg{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:16px;background:#fff;border:2px solid #eef1f5;font-weight:700;font-size:13.5px;color:var(--tx)}
+.mkg .gimg{width:100%;aspect-ratio:4/3;border-radius:12px}
+.mkg.on{border-color:var(--pb);box-shadow:0 0 0 3px #5aaef22e}
+.gmd{text-align:center}
+.gmimg{width:100%;aspect-ratio:16/9;margin:0 0 12px;border-radius:18px}.gmimg svg{height:86%}
+.gmd h3{font-size:22px;margin:0}
+.gmpl{margin:6px 0 12px}.gmpl span{display:inline-block;font-size:12.5px;font-weight:600;color:var(--pb-t);background:var(--acs);border-radius:99px;padding:2px 10px}
+.gmhow{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.gmhow li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.gmhow i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--acs);color:var(--pb-t);font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.wrh{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.wrimg{width:56px;height:56px;flex:0 0 56px;border-radius:16px}.wrimg svg{width:90%}.wrimg.none svg{display:none}
+.wrt{flex:1;min-width:0}.wrt h2{font-size:19px;margin:0;line-height:1.3}.wrt small{font-size:12.5px;color:var(--mu);font-weight:500}
+.wrsh{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-size:13px;font-weight:700;color:var(--pb-t)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v62</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v63</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1166,9 +1206,15 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
   </section>
 
   <!-- 2 หน้าหลัก -->
+  <section id="s-start" hidden>
+    <h1 class="sth">วันนี้อยากเล่นเกมอะไร?</h1>
+    <div class="gcards" id="gCards"></div>
+    <div class="stact"><button type="button" class="sta" id="openMk"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span><b>สร้างห้อง</b><small>เลือกเกม ชวนเพื่อน</small></span></button><button type="button" class="sta" id="goFind"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></i><span><b>หาห้องเล่น</b><small id="fCnt">ดูห้องที่เปิดอยู่</small></span></button></div>
+  </section>
   <section id="s-home" hidden>
-    <div class="hhead"><h2 class="hh">ล็อบบี้</h2><button class="pri hmk" id="openMk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>สร้างห้อง</button></div>
+    <div class="hhead fh"><button type="button" class="bk" id="findBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="hh">หาห้องเล่น</h2></div>
     <div class="olrow"><button type="button" class="olst" id="olBtn"><i class="dot2"></i><span class="olav" id="olAv"></span><span class="oltx">ออนไลน์ <b id="pzN">1</b></span><span class="olmore">ดูทั้งหมด<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button type="button" class="olhd" id="olHide" aria-label="ซ่อนตัว" title="ซ่อนตัว"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.2M6.3 7.6C4.2 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg></button></div>
+    <div class="gflt" id="gFlt"></div>
     <div class="sec" id="pPick"><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="roomQ" placeholder="ค้นหาเลขห้อง" inputmode="numeric" autocomplete="off"></div>
       <div id="rooms"></div>
     </div>
@@ -1187,6 +1233,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
       </div>
 
       <div id="lobbyArea">
+        <div class="wrh"><span class="gimg wrimg" id="wrImg"></span><div class="wrt"><h2>ห้องรอเริ่มเกม</h2><small id="wrGame"></small></div><button type="button" class="wrsh" id="shareBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>แชร์ห้อง</button></div>
         <div class="sec">
           <small id="pCount" hidden></small>
           <div class="lob">
@@ -1255,7 +1302,8 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 <dialog id="avvDlg" class="avv"><div class="av" id="avView"></div></dialog>
 <dialog id="olDlg" class="cdlg"><h3 id="olT">ออนไลน์</h3><div class="invl" id="olList"></div><div class="row" style="margin-top:12px"><button id="olX">ปิด</button></div></dialog>
 <dialog id="invDlg" class="cdlg"><h3>เชิญเพื่อนจากล็อบบี้</h3><div class="invl" id="invList"></div><div class="row"><button id="invX">ปิด</button></div></dialog>
-<dialog id="mkDlg" class="cdlg"><h3 style="margin-bottom:2px">สร้างห้องใหม่</h3><div class="sub" style="margin:0 0 12px;font-size:13px">ได้เลขห้อง 4 หลักให้เพื่อนค้นหา</div><div class="mseg" id="mkSeg"><button type="button" data-m="open" class="on">เปิด</button><button type="button" data-m="pw">รหัสผ่าน</button><button type="button" data-m="private">ส่วนตัว</button></div><div class="mnote" id="mkNote"></div><input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="ตั้งรหัสผ่าน" hidden><div class="row" style="margin-top:16px"><button class="pri" id="mk">สร้างห้อง</button><button id="mkNo">ยกเลิก</button></div></dialog>
+<dialog id="gmDlg" class="cdlg gmd"><div class="gmimg gimg" id="gmImg"></div><h3 id="gmT"></h3><div class="gmpl"><span id="gmPl"></span></div><ol class="gmhow" id="gmHow"></ol><div class="row"><button class="pri" id="gmGo">สร้างห้องเกมนี้</button><button id="gmNo">ยกเลิก</button></div></dialog>
+<dialog id="mkDlg" class="cdlg"><h3 style="margin-bottom:10px">สร้างห้อง</h3><div class="mklab">เลือกเกม</div><div class="mkgs" id="mkGame"></div><div class="mklab">แบบห้อง</div><div class="mseg" id="mkSeg"><button type="button" data-m="open" class="on">เปิด</button><button type="button" data-m="pw">รหัสผ่าน</button><button type="button" data-m="private">ส่วนตัว</button></div><div class="mnote" id="mkNote"></div><input type="text" id="rPass" maxlength="12" autocomplete="off" placeholder="ตั้งรหัสผ่าน" hidden><div class="row" style="margin-top:16px"><button class="pri" id="mk">สร้างห้อง</button><button id="mkNo">ยกเลิก</button></div></dialog>
 <dialog id="rmSetDlg" class="cdlg"><div class="row" style="align-items:center;margin-bottom:12px"><h3 style="flex:1">ห้อง <span id="rsNum"></span></h3><button class="rcopy" id="rsCopy">คัดลอกเลข</button></div><div class="mseg" id="rsSeg"><button type="button" data-m="open" class="on">เปิด</button><button type="button" data-m="pw">รหัสผ่าน</button><button type="button" data-m="private">ส่วนตัว</button></div><div class="mnote" id="rsNote"></div><input type="text" id="rsPass" maxlength="12" autocomplete="off" placeholder="ตั้งรหัสผ่าน" hidden><div class="row" style="margin-top:16px"><button class="pri" id="rsSave">บันทึก</button><button id="rsCancel">ยกเลิก</button></div></dialog>
 <dialog id="kickDlg" class="alert"><h3>คุณถูกเชิญออกจากห้อง</h3><p class="sub">กัปตันเชิญคุณออก</p><button class="pri full" id="kickOk">ตกลง</button></dialog>
 
@@ -1329,7 +1377,7 @@ let lobbySince = 0, expiring = false, prevOwner = null, prevVice = null, seenEv 
 /* ---------- ตัวช่วยหน้าจอ ---------- */
 function show(name){
   document.querySelector('.brand').style.visibility = name === 'name' ? 'hidden' : 'visible';
-  ['s-name','s-home','s-room'].forEach(s => $(s).hidden = (s !== 's-'+name));
+  ['s-name','s-start','s-home','s-room'].forEach(s => $(s).hidden = (s !== 's-'+name));
 }
 let tt;
 function toast(msg){
@@ -1550,14 +1598,26 @@ const roomMode = r => r && r.mode === 'private' ? 'private' : r && r.password ? 
 const isBusy = r => !!(r && r.state && ['play', 'final', 'end', 'custom'].includes(r.state.phase));
 const EYEOFF = '<svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.2M6.3 7.6C4.2 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>';
 const modeIco = r => roomMode(r) === 'private' ? EYEOFF : roomMode(r) === 'pw' ? LOCK : '';
-function openMk(){ $('rPass').value = ''; mkSet('open'); $('mkDlg').showModal(); try { document.activeElement && document.activeElement.blur(); } catch (e) {} }
+function openMk(){ $('rPass').value = ''; mkSet('open'); drawGames(); $('mkDlg').showModal(); try { document.activeElement && document.activeElement.blur(); } catch (e) {} }
 $('openMk').onclick = openMk; $('mkNo').onclick = () => $('mkDlg').close();
 $('rPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('mk').click(); });
-function goHome(){
+function goHome(page){
   roomId = null; leaving = false; localStorage.removeItem('pg_room'); stopRoom();
   paintMe(); tab('mk');
-  show('home'); clearErr(); drawRooms();
+  show(page === 'find' ? 'home' : 'start'); clearErr(); drawGames(); drawRooms();
   fetchHome(); subHome(); pzOn();
+  if (pendingLink){ const id = pendingLink; pendingLink = null; linkJoin(id); }
+}
+const goFind = () => { show('home'); drawRooms(); pzDraw(); scrollTo(0, 0); };
+$('goFind').onclick = goFind;
+$('findBack').onclick = () => { show('start'); scrollTo(0, 0); };
+let pendingLink = (() => { const m = /^#(\d{4})$/.exec(location.hash || ''); return m ? m[1] : null; })();
+if (pendingLink) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+async function linkJoin(id){
+  const [a, b] = await Promise.all([db.from('rooms').select('*').eq('id', id).maybeSingle(), db.from('players').select('*').eq('room_id', id)]);
+  if (!a.data) return toast('ไม่พบห้อง ' + id + ' อาจปิดไปแล้ว');
+  const n = (b.data || []).filter(x => x.status === 'in' && fresh(x)).length;
+  joinRoom(a.data, n);
 }
 function subHome(){
   if (chHome) db.removeChannel(chHome);
@@ -1592,7 +1652,9 @@ async function fetchHome(){
 }
 
 /* ---------- ล็อบบี้: คนออนไลน์ ---------- */
-let pzCh = null, pzOnl = [];
+let pzCh = null, pzOnl = [], gFlt = 'all';
+function drawFlt(){ $('gFlt').innerHTML = [{ k: 'all', n: 'ทุกเกม' }].concat(GAMES).map(g => `<button type="button" data-f="${g.k}" class="${gFlt === g.k ? 'on' : ''}">${esc(g.n)}</button>`).join(''); }
+$('gFlt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; gFlt = b.dataset.f; drawRooms(); });
 const pzHide = () => { try { return localStorage.getItem('pg_hide') === '1'; } catch (e) { return false; } };
 const pzNoInv = () => { try { return localStorage.getItem('pg_noinv') === '1'; } catch (e) { return false; } };
 const pzMeta = () => { const a = me.av || '🙂'; return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: me.rg || 'rb', h: pzHide() ? 1 : 0 }; };
@@ -1609,7 +1671,7 @@ function pzConn(){
 }
 function pzSet(){
   if (!pzCh) return;
-  try { if (!roomId && !$('s-home').hidden) pzCh.track(pzMeta()); else pzCh.untrack(); } catch (e) {}
+  try { if (!roomId && $('s-name').hidden) pzCh.track(pzMeta()); else pzCh.untrack(); } catch (e) {}
 }
 function pzOn(){ if (!me || document.hidden || !db) return; pzDraw(); if (pzCh) pzSet(); else pzConn(); }
 function pzOff(){ if (pzCh) try { pzCh.untrack(); } catch (e) {} }
@@ -1648,15 +1710,16 @@ function ringHtml(x){
 }
 function drawRooms(){
   const live = homeRooms, q = ($('roomQ').value || '').trim().toLowerCase();
+  drawFlt(); if ($('fCnt')) drawGames();
   const rank = x => isBusy(x.room) ? 2 : x.n >= (x.room.maxp || 8) ? 1 : 0;
-  const box = $('rooms'), list = live.filter(x => (x.room.mode !== 'private' || q === String(x.room.id)) && (!q || roomLabel(x.room).toLowerCase().includes(q))).sort((a, b) => rank(a) - rank(b));
+  const box = $('rooms'), list = live.filter(x => (x.room.mode !== 'private' || q === String(x.room.id)) && (!q || roomLabel(x.room).toLowerCase().includes(q)) && (q || gFlt === 'all' || gameOf(cfgOf(x.room)) === gFlt)).sort((a, b) => rank(a) - rank(b));
   if (!homeLoaded){ box.innerHTML = '<div class="room sk"></div><div class="room sk"></div><div class="room sk"></div>'; return; }
-  if (!list.length){ box.innerHTML = q ? '<div class="empty">ไม่พบห้อง</div>' : '<div class="empty"><div class="emi">' + ICO_ROOM + '</div><b style="margin:0">ยังไม่มีห้อง</b></div>'; return; }
+  if (!list.length){ box.innerHTML = q || gFlt !== 'all' ? '<div class="empty">ไม่พบห้อง</div>' : '<div class="empty"><div class="emi">' + ICO_ROOM + '</div><b style="margin:0">ยังไม่มีห้อง</b></div>'; return; }
   box.innerHTML = list.map(x => {
     const { room, n, host } = x, mx = room.maxp || 8, bz = isBusy(room), full = n >= mx, gk = gameOf(cfgOf(room));
     if (host) x.ps = [host].concat(x.ps.filter(p => p.id !== host.id && p.status === 'in'));
-    const sub = bz ? 'กำลังเล่น' : [gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม', host ? 'กัปตัน ' + esc(host.name) : ''].filter(Boolean).join(' · ');
-    return `<button type="button" class="room rr${bz ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}">${ringHtml(x)}<div class="rinf"><b>${modeIco(room)}ห้อง ${esc(roomLabel(room))}</b><span class="rsub">${sub}</span><div class="rbar"><i style="width:${Math.min(100, n / mx * 100).toFixed(0)}%"></i></div></div>${bz || full ? '' : '<span class="go">ขอเข้า</span>'}</button>`;
+    const sub = [gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม', host ? 'กัปตัน ' + esc(host.name) : ''].filter(Boolean).join(' · '), stc = bz ? '<em class="rst play">กำลังเล่น</em>' : full ? '<em class="rst full">ห้องเต็ม</em>' : '<em class="rst wait">รอเริ่มเกม</em>';
+    return `<button type="button" class="room rr${bz ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}">${ringHtml(x)}<div class="rinf"><b>${modeIco(room)}ห้อง ${esc(roomLabel(room))}</b><span class="rsub">${stc}${sub}</span><div class="rbar"><i style="width:${Math.min(100, n / mx * 100).toFixed(0)}%"></i></div></div>${bz || full ? '' : '<span class="go">เข้าร่วม</span>'}</button>`;
   }).join('');
   box.querySelectorAll('.room').forEach(b => b.onclick = () => { const it = live.find(x => x.room.id === b.dataset.id); joinRoom(it.room, it.n); });
 }
@@ -1701,8 +1764,13 @@ async function invJoin(r){
 }
 
 let creating = false;
-$('mk').onclick = async () => {
-  if (creating) return; creating = true; $('mk').disabled = true;
+$('mk').onclick = () => {
+  const md = $('mkSeg').dataset.m || 'open', pw = md === 'pw' ? ($('rPass').value.trim() || null) : null;
+  if (md === 'pw' && !pw) return toast('ตั้งรหัสผ่านก่อน');
+  createRoom(md, pw, mkGk);
+};
+async function createRoom(md, pw, gk){
+  if (creating) return; creating = true; $('mk').disabled = true; $('gmGo').disabled = true;
   try {
     const mineRoom = await db.from('rooms').select('id').eq('owner_id', me.id).limit(1);
     if (mineRoom.data && mineRoom.data.length){
@@ -1710,19 +1778,18 @@ $('mk').onclick = async () => {
       await db.from('players').upsert({ id: pid(id0), room_id: id0, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() });
       toast('คุณมีห้องอยู่แล้ว'); return enterRoom(id0);
     }
-    const md = $('mkSeg').dataset.m || 'open', pw = md === 'pw' ? ($('rPass').value.trim() || null) : null;
-    if (md === 'pw' && !pw) return toast('ตั้งรหัสผ่านก่อน');
     let id = null;
     for (let i = 0; i < 25 && !id; i++){ const c = String(1000 + Math.floor(Math.random() * 9000)); const { data: ex } = await db.from('rooms').select('id').eq('id', c).maybeSingle(); if (!ex) id = c; }
     if (!id) return toast('สร้างห้องไม่ได้ ลองใหม่อีกที');
     const name = id;
-    let { error } = await db.from('rooms').insert({ id, name, password: pw, owner_id: me.id, ...(md === 'private' ? { mode: 'private' } : {}) });
+    const cfg = gk ? await defCfg(gk) : null;
+    let { error } = await db.from('rooms').insert({ id, name, password: pw, owner_id: me.id, ...(md === 'private' ? { mode: 'private' } : {}), ...(cfg ? { state: { cfg } } : {}) });
     if (!error) ({ error } = await db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() }));
     if (error) return showErr('สร้างห้องไม่ได้', error);
     $('rPass').value = '';
     await enterRoom(id);
-  } finally { creating = false; $('mk').disabled = false; }
-};
+  } finally { creating = false; $('mk').disabled = false; $('gmGo').disabled = false; }
+}
 
 /* ---------- เข้าห้อง ---------- */
 let pendingRoom = null;
@@ -1884,6 +1951,8 @@ function render(room, ps, mine){
     };
     $('lobAct').innerHTML = isOwner ? `<button type="button" class="lact st${canStart ? '' : ' dis'}" data-act="start">เริ่มเกม</button>`
       : hasR ? `<button type="button" class="lact ${mine.ready ? 'off' : 'go'}" data-act="ready">${mine.ready ? 'ยกเลิกพร้อม' : 'พร้อม'}</button>` : '';
+    { const gk1 = gameOf(cfgOf(room)), g1 = GAMES.find(x => x.k === gk1); $('wrImg').innerHTML = g1 ? GIMG[g1.k] : ''; $('wrImg').style.setProperty('--gbg', g1 ? g1.bg : '#eef1f5'); $('wrImg').classList.toggle('none', !g1); $('wrGame').textContent = g1 ? g1.n + ' · ห้อง ' + roomLabel(room) : 'ยังไม่เลือกเกม · ห้อง ' + roomLabel(room); }
+    if ($('invDlg').open && inn.some(x => invSent.has(x.id.slice(room.id.length + 1)))) $('invDlg').close();
     $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('') + (area === 'lobby' && mine.status === 'in' && inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv" id="invTile"><div class="avw"><div class="av">+</div></div><div class="gn">เชิญ</div></button>' : '');
     const gk0 = gameOf(cfg);
     drawGameDd(); $('gamePick').hidden = !isOwner || !gk0;
@@ -2406,7 +2475,38 @@ const keepCfg = () => { const c = cfgOf(lastRoom), v = lastRoom && lastRoom.stat
 const durTxt = ms => (ms / 60000) + ' นาที';
 const catLabel = c => c === '__custom' ? 'สร้างคำเอง' : c === '__taboo' ? 'สุ่มคำ' : c === '__rand' ? 'สุ่มหมวด' : c;
 let pickGame = 'guess';
-const GAMES = [{ k: 'guess', n: 'Who am I', d: 'ทายคำบนหัวตัวเอง ถามเพื่อนได้' }, { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามพูดคำของตัวเอง ล่อเพื่อนให้พลาด' }];
+const GIMG = {
+  guess: '<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="58" r="24" fill="#ffd9b8"/><circle cx="51" cy="60" r="2.6" fill="#3a3550"/><circle cx="69" cy="60" r="2.6" fill="#3a3550"/><path d="M53 69q7 5 14 0" stroke="#3a3550" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="45" cy="66" r="3.6" fill="#ff9fb4" opacity=".55"/><circle cx="75" cy="66" r="3.6" fill="#ff9fb4" opacity=".55"/><rect x="40" y="14" width="40" height="27" rx="6" fill="#fff" stroke="#5aaef2" stroke-width="3"/><text x="60" y="35" text-anchor="middle" font-size="20" font-weight="800" fill="#2f86d6" font-family="sans-serif">?</text><path d="M60 41v-2" stroke="#5aaef2" stroke-width="3"/><circle cx="96" cy="22" r="5" fill="#ffd36e"/><circle cx="22" cy="30" r="3.5" fill="#a99af5"/></svg>',
+  taboo: '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M22 18h62a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H50l-14 12v-12H22a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" fill="#fff" stroke="#f2637a" stroke-width="3"/><rect x="26" y="31" width="40" height="6" rx="3" fill="#ffc7d1"/><rect x="26" y="44" width="28" height="6" rx="3" fill="#ffc7d1"/><circle cx="88" cy="58" r="17" fill="#fff" stroke="#f2637a" stroke-width="4"/><path d="M76 70l24-24" stroke="#f2637a" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="20" r="4" fill="#ffd36e"/><circle cx="14" cy="76" r="3.5" fill="#5aaef2"/></svg>'
+};
+const GAMES = [
+  { k: 'guess', n: 'Who am I', d: 'ทายคำบนหัวตัวเอง', pl: '2–10 คน', bg: '#eaf5ff', how: ['ทุกคนได้คำบนหัว เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ถึงตาเรา ถามเพื่อนได้ 1 ข้อ หรือจะกดตอบเลยก็ได้', 'ทายถูกเร็วกว่าเพื่อน ได้คะแนนมากกว่า'] },
+  { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามเผลอพูดคำตัวเอง', pl: '2–10 คน', bg: '#fff0f3', how: ['ทุกคนได้คำต้องห้าม เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ชวนคุยล่อให้เพื่อนเผลอพูดคำของเขาออกมา', 'ใครเผลอพูดคำตัวเองตุย รอดจนจบได้คะแนน'] }
+];
+let gmK = null, mkGk = 'guess';
+function drawGames(){
+  $('gCards').innerHTML = GAMES.map(g => `<button type="button" class="gcard" data-g="${g.k}" style="--gbg:${g.bg}"><span class="gimg">${GIMG[g.k] || ''}</span><b>${esc(g.n)}</b><small>${esc(g.d)}</small></button>`).join('');
+  $('mkGame').innerHTML = GAMES.map(g => `<button type="button" class="mkg${g.k === mkGk ? ' on' : ''}" data-g="${g.k}" style="--gbg:${g.bg}"><span class="gimg">${GIMG[g.k] || ''}</span><b>${esc(g.n)}</b></button>`).join('');
+  const live = homeRooms.filter(x => x.room.mode !== 'private').length;
+  $('fCnt').textContent = live ? 'เปิดอยู่ ' + live + ' ห้อง' : 'ดูห้องที่เปิดอยู่';
+}
+$('gCards').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const g = GAMES.find(x => x.k === b.dataset.g); if (!g) return; gmK = g.k;
+  $('gmImg').innerHTML = GIMG[g.k] || ''; $('gmImg').style.setProperty('--gbg', g.bg);
+  $('gmT').textContent = g.n; $('gmPl').textContent = g.pl;
+  $('gmHow').innerHTML = g.how.map((h, i) => `<li><i>${i + 1}</i><span>${esc(h)}</span></li>`).join('');
+  $('gmDlg').showModal();
+});
+$('gmNo').onclick = () => $('gmDlg').close();
+$('gmGo').onclick = async () => { const k = gmK; await createRoom('open', null, k); if ($('gmDlg').open) $('gmDlg').close(); };
+$('mkGame').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; mkGk = b.dataset.g; drawGames(); });
+async function defCfg(k){
+  if (k === 'taboo') return { game: k, cat: '__taboo', rounds: 3, dur: 300000 };
+  const { data } = await fetchAll(() => db.from('words').select('category').order('category'));
+  const c = {}; (data || []).forEach(w => { c[w.category] = (c[w.category] || 0) + 1; });
+  return { game: k, cat: Object.keys(c).sort((a, b) => c[b] - c[a])[0] || '__custom', rounds: 3, dur: 600000 };
+}
 const gameName = k => (GAMES.find(g => g.k === k) || {}).n || '';
 const gameOf = c => c ? (c.game || (c.cat ? 'guess' : null)) : null;
 function drawGameDd(){
@@ -2972,6 +3072,11 @@ async function setLim(d){
 $('cnt').onclick = () => { if (lastRoom && lastRoom.owner_id === me.id) $('limPop').hidden = !$('limPop').hidden; };
 $('limPop').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; $('limPop').hidden = true; setLim(+b.dataset.n - (lastRoom.maxp || 8)); };
 $('cancelWait').onclick = leaveRoom;
+$('shareBtn').onclick = async () => {
+  const id = roomLabel(lastRoom), url = location.origin + location.pathname + '#' + id, txt = 'มาเล่นเกมด้วยกัน ห้อง ' + id;
+  try { if (navigator.share){ await navigator.share({ title: 'ล้อมวงเล่น', text: txt, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์ห้องแล้ว'); } catch (e) { toast(url); }
+};
 function copyRoomNo(){ const v = roomLabel(lastRoom); try { navigator.clipboard.writeText(v).then(() => toast('คัดลอกเลขห้อง ' + v + ' แล้ว'), () => toast('เลขห้อง ' + v)); } catch (e) { toast('เลขห้อง ' + v); } }
 $('rsCopy').onclick = copyRoomNo; $('rsCancel').onclick = () => $('rmSetDlg').close();
 $('rsSave').onclick = async () => {
@@ -2991,11 +3096,11 @@ $('rno').onclick = () => {
 document.addEventListener('visibilitychange', () => {
   if (!db) return;
   if (document.hidden){ pzKill(); return; }
-  if (roomId){ beat(); fetchRoom(); subRoom(); wlOn(); pzConn(); } else if (me){ fetchHome(); subHome(); if (!$('s-home').hidden) pzOn(); }
+  if (roomId){ beat(); fetchRoom(); subRoom(); wlOn(); pzConn(); } else if (me){ fetchHome(); subHome(); if ($('s-name').hidden) pzOn(); }
 });
 window.addEventListener('online', () => {
   if (!db) return;
-  if (roomId){ beat(); fetchRoom(); subRoom(); } else if (me){ fetchHome(); subHome(); if (!$('s-home').hidden){ pzKill(); pzOn(); } }
+  if (roomId){ beat(); fetchRoom(); subRoom(); } else if (me){ fetchHome(); subHome(); if ($('s-name').hidden){ pzKill(); pzOn(); } }
 });
 
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
