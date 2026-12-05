@@ -1402,6 +1402,36 @@ html.noscr,html.noscr body{overflow:hidden}
 .onb-ic{border-radius:50%;overflow:visible;box-shadow:0 18px 40px -18px rgba(43,120,208,.55)}.onb-ic svg{overflow:visible}
 /* ===== v86 ===== */
 .bk{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(27,35,51,.12),0 0 0 1px rgba(27,35,51,.06)}
+/* ===== v87 ===== */
+button.pri,.ansb,.ansc:not(.ansx):not(:disabled),.lact.st:not(.dis),#ownerPanel .opn button.pri,.jbar .ja,.chi .send,button.pri.danger,.gchip.none,.spill,.spill.st{box-shadow:none!important}
+button:focus-visible{box-shadow:none!important;outline:none!important}
+.bk{box-shadow:0 0 0 1px rgba(27,35,51,.1)}
+.wrap>.top .brand{font-size:26px;gap:0}.wrap>.top .brand .bico{display:none}
+#lobbyArea .gamerow{margin-top:40px}
+.chclr{position:absolute;top:4px;right:34px;z-index:2;width:26px;height:26px;padding:0;border-radius:50%;background:#ffffffd9;border:0;color:var(--mu);display:flex;align-items:center;justify-content:center}.chclr[hidden]{display:none}
+.chat.col .chclr{display:none}
+.sumd{width:min(360px,calc(100vw - 32px));padding:18px 18px 16px}
+.sm-hd{margin-bottom:2px}.sm-ht h3{font-size:18px}.sm-ht small{font-size:12px}
+.pod{gap:8px;margin:12px 0 0;align-items:flex-end}
+.pd{flex:0 1 92px;gap:3px}
+.pd .av{width:44px;height:44px;font-size:24px;position:relative}.pd.k1 .av{width:54px;height:54px;font-size:30px}
+.pd .av:after{content:'';position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
+.pd.k1 .av:after{background:radial-gradient(circle at 35% 30%,#ffe69a,#f2b51c 70%)}
+.pd.k2 .av:after{background:radial-gradient(circle at 35% 30%,#f4f6fa,#a9b4c4 70%)}
+.pd.k3 .av:after{background:radial-gradient(circle at 35% 30%,#f6d2b0,#c9824b 70%)}
+.pd b{font-size:12px;margin-top:4px}.pd em{font-size:15px;font-weight:700}
+.pd i{border:0!important;border-radius:10px 10px 0 0;padding:0;margin-top:2px}
+.pd.k1 i{height:46px;background:linear-gradient(#fff1c2,#ffe7a0)}.pd.k2 i{height:32px;background:linear-gradient(#eef2f7,#e2e8f0)}.pd.k3 i{height:22px;background:linear-gradient(#fbeadb,#f6dcc6)}
+.smrk{border-top:1px solid var(--line2)!important;margin-bottom:14px}
+.smr{padding:7px 6px;gap:9px}.smr .av.xs{width:28px;height:28px;font-size:16px}.smr>i{font-size:13px}.smr em{font-size:15px;font-weight:700}
+.smn b{font-size:13.5px}
+#smAct button{padding:11px 0;font-size:15px}
+.pd .av:after{display:none}
+.pd .md{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 10px/1 'IBM Plex Sans Thai Looped',sans-serif;text-decoration:none;color:#fff;z-index:1}
+.pd.k1 .md{background:radial-gradient(circle at 35% 30%,#ffd85c,#e9a90f 75%);color:#6b4a00}
+.pd.k2 .md{background:radial-gradient(circle at 35% 30%,#e3e8ef,#9aa6b8 75%);color:#3c4656}
+.pd.k3 .md{background:radial-gradient(circle at 35% 30%,#efc29a,#bf7740 75%);color:#5a2f0e}
+.pd.k1 i{background:linear-gradient(#ffe9a3,#ffdc78)}.pd.k2 i{background:linear-gradient(#e9eef5,#d9e0ea)}.pd.k3 i{background:linear-gradient(#f8e0cb,#f0cdae)}
 </style>
 </head>
 <body>
@@ -1410,7 +1440,7 @@ html.noscr,html.noscr body{overflow:hidden}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ga-ht" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.3" cy="1.3" r=".6" fill="#1b2333"/></pattern><pattern id="ga-hw" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.3" cy="1.3" r=".55" fill="#fbf3e4"/></pattern><clipPath id="ga-cf"><path d="M37 53c0-10 5.5-16.5 13-16.5S63 43 63 53c0 10-5 18-13 18.5C42 71 37 63 37 53z"/></clipPath><clipPath id="ga-cs"><path d="M15 104c1-14 8.5-21 21-23.5 4 4 9 5.5 14 5.5s10-1.5 14-5.5c12.5 2.5 20 9.5 21 23.5z"/></clipPath><clipPath id="ga-cb"><path d="M21 27.5c17-2.6 36-3.2 54-1.4 5 .5 8 3.8 8 8.6l-.3 21.5c0 4.6-3.2 7.6-7.8 7.9-9.6.6-19.2.8-28.8.6L31.5 76l3.3-11.8c-4.4-.2-8.7-.5-12.8-1-4.3-.5-6.9-3.6-7-8.1l-.3-19.7c0-4.4 2.4-7.4 6.3-7.9z"/></clipPath></defs></svg>
 <div class="wrap">
   <div class="top">
-    <div class="brand" style="visibility:hidden" aria-label="ล้อมวงเล่น"><span class="bico" aria-hidden="true"><svg viewBox="0 0 100 100" overflow="visible" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50" fill="#ffc21f"/><defs><path id="ilg3" d="M540 180L540 -70L450 -70L450 30L150 30L150 -70L60 -70L60 120L450 120L450 180Q450 243 406.5 286.5Q363 330 300.0 330.0Q237 330 193.5 286.5Q150 243 150 235L60 235Q60 279 130.5 349.5Q201 420 300.0 420.0Q399 420 469.5 349.5Q540 279 540 180Z"/></defs><use href="#ilg3" transform="translate(50.93 54.93) scale(0.10775 -0.10775) translate(-300.0 -175.0)" fill="#2b78d0"/><use href="#ilg3" transform="translate(48.00 52.00) scale(0.10775 -0.10775) translate(-300.0 -175.0)" fill="#fff"/><g transform="translate(72.2 17.2) rotate(-10) scale(1.25)"><path d="M-12 -1 C-6 -3 -3 -2 0 1 C3 -3 6 -5 12 -7 C7 -2 4 2 1 4 L3 9 L0 6 L-3 9 L-1 4 C-4 2 -8 0 -12 -1Z" fill="#2b78d0"/></g><g transform="translate(70 15) rotate(-10) scale(1.25)"><path d="M-12 -1 C-6 -3 -3 -2 0 1 C3 -3 6 -5 12 -7 C7 -2 4 2 1 4 L3 9 L0 6 L-3 9 L-1 4 C-4 2 -8 0 -12 -1Z" fill="#fff"/></g></svg></span><span aria-hidden="true">อมวง<i>เล่น</i></span> <span class="ver">v86</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v87</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -1562,10 +1592,10 @@ html.noscr,html.noscr body{overflow:hidden}
 <dialog id="stDlg" class="cdlg"><div class="row" style="align-items:center;margin-bottom:10px"><h3 style="flex:1">สถิติ</h3><button class="x" id="stX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mseg" id="stSeg"><button type="button" data-d="7">7 วัน</button><button type="button" data-d="14">14 วัน</button><button type="button" data-d="30">30 วัน</button></div><div id="stBody"></div></dialog>
 <dialog id="shDlg" class="cdlg shd"><div class="dlgh"><h3>ชวนเพื่อนเข้าห้อง</h3><button class="x" id="shX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shqr" id="shQr"></div><div class="shno" id="shNo"></div><div class="row"><button class="pri" id="shSend">ส่งลิงก์</button><button id="shCopy">คัดลอกลิงก์</button></div></dialog>
 <dialog id="scanDlg" class="cdlg scd"><div class="dlgh"><h3>สแกน QR เข้าห้อง</h3><button class="x" id="scanX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scv"><video id="scanV" playsinline muted></video><i></i></div></dialog>
-<dialog id="sumDlg" class="cdlg sumd"><div class="sm-hd"><span class="gimg sm-gi" id="smGi"></span><div class="sm-ht"><small id="smG"></small><h3>จบเกม</h3></div><button class="x sm-sh" id="smShare" aria-label="แชร์ผล"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div><div class="pod" id="smPod"></div><div class="smrk" id="smList"></div><div class="row" id="smAct"></div></dialog>
+<dialog id="sumDlg" class="cdlg sumd"><div class="sm-hd"><div class="sm-ht"><small id="smG"></small><h3>จบเกม</h3></div><button class="x sm-sh" id="smShare" aria-label="แชร์ผล"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div><div class="pod" id="smPod"></div><div class="smrk" id="smList"></div><div class="row" id="smAct"></div></dialog>
 <dialog id="fbDlg" class="cdlg"><div class="dlgh"><h3>แจ้งปัญหา / เสนอแนะ</h3><button class="x" id="fbX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><textarea id="fbTx" rows="5" maxlength="500" placeholder="เล่าให้ฟังได้เลย"></textarea><div class="row" style="margin-top:12px"><button class="pri" id="fbGo">ส่ง</button><button id="fbNo">ยกเลิก</button></div></dialog>
 <dialog id="docDlg" class="cdlg docd"><div class="dlgh"><h3 id="docT"></h3><button class="x" id="docX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="docb" id="docB"></div></dialog>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe"><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rule-guess"><span>กติกาทายคำบนหัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="rule-taboo"><span>กติกาคำห้ามพูด</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v86</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out"><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe"><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rule-guess"><span>กติกาทายคำบนหัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="rule-taboo"><span>กติกาคำห้ามพูด</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v87</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out"><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div id="onb" class="onb" hidden><div class="onb-in"><div class="onb-top"><div class="onb-bars" id="onbBars"></div></div><div class="onb-vp" id="onbVp"><div class="onb-tr" id="onbTr"></div></div><button type="button" class="onb-skip" id="onbSkip">ข้าม</button></div></div>
 <dialog id="rsDlg" class="cdlg"><h3 style="text-align:center;margin-bottom:12px">เริ่มใหม่</h3>
   <button class="eo" id="rsRound" data-rs="round"></button>
@@ -1843,6 +1873,7 @@ $('rPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('mk').cli
 const lastPg = () => { try { return sessionStorage.getItem('pg_page') || ''; } catch (e) { return ''; } };
 const setPg = v => { try { sessionStorage.setItem('pg_page', v); } catch (e) {} };
 function goHome(page){
+  if (roomId) try { chvClose(); } catch (e) {}
   setPg(page === 'find' ? 'find' : '');
   roomId = null; leaving = false; localStorage.removeItem('pg_room'); stopRoom();
   paintMe(); tab('mk');
@@ -1920,9 +1951,14 @@ function pzConn(){
     .on('broadcast', { event: 'inv' }, pl => { if (c === pzCh) pzOnInv(pl.payload); })
     .subscribe(st => {
       if (c !== pzCh) return;
-      if (st === 'SUBSCRIBED') pzSet();
+      if (st === 'SUBSCRIBED'){ pzSet(); const q = pzQ.splice(0); q.forEach(pl => { try { c.send({ type: 'broadcast', event: 'inv', payload: pl }); } catch (x) {} }); }
       else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED'){ pzCh = null; try { db.removeChannel(c); } catch (e) {} setTimeout(() => { if (!pzCh && me && !document.hidden) pzConn(); }, 3000); }
     });
+}
+let pzQ = [];
+function pzSend(pl){
+  if (pzCh && pzCh.state === 'joined'){ try { pzCh.send({ type: 'broadcast', event: 'inv', payload: pl }); } catch (x) {} }
+  else { pzQ.push(pl); if (!pzCh) pzConn(); }
 }
 function pzSet(){
   if (!pzCh) return;
@@ -1990,22 +2026,33 @@ function invDraw(){
   const st = pzCh.presenceState(), ms = Object.keys(st).map(k => st[k][st[k].length - 1]).filter(m => m && typeof m.n === 'string' && m.id && m.id !== me.id && (!m.h || wmGet()));
   if (!ms.length){ $('invList').innerHTML = '<div class="empty" style="padding:18px 0">ตอนนี้ไม่มีใครอยู่ในล็อบบี้</div>'; return; }
   $('invList').innerHTML = ms.map(m => {
-    const sent = Date.now() - (invSent.get(m.id) || 0) < 20000;
+    const sent = Date.now() - (invSent.get(m.id) || 0) < 6000;
     return `<div class="invr"><span class="av sm"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span><b>${esc(m.n.slice(0, 24))}</b><button type="button" class="c1${sent ? ' off' : ''}" data-inv="${esc(m.id)}"${sent ? ' disabled' : ''}>${sent ? 'ส่งแล้ว' : 'เชิญ'}</button></div>`;
   }).join('');
 }
 $('invList').addEventListener('click', e => {
   const b = e.target.closest('[data-inv]'); if (!b || !pzCh || !roomId) return;
   const to = b.dataset.inv; invSent.set(to, Date.now());
-  try { pzCh.send({ type: 'broadcast', event: 'inv', payload: { to, fid: me.id, from: me.name, room: roomId } }); } catch (x) {}
-  invDraw(); setTimeout(invDraw, 20100);
+  pzSend({ to, fid: me.id, from: me.name, room: roomId });
+  invDraw(); setTimeout(invDraw, 6100);
 });
 $('invX').onclick = () => $('invDlg').close();
+let invQ = null;
 function pzOnInv(d){
-  if (!d || d.to !== me.id || roomId || pzNoInv() || !/^\d{4}$/.test(String(d.room)) || document.querySelector('dialog[open]')) return;
+  if (!d || d.to !== me.id || roomId || pzNoInv() || !/^\d{4}$/.test(String(d.room))) return;
+  invQ = { d, at: Date.now() }; invShow();
+}
+function invShow(){
+  if (!invQ) return;
+  if (roomId || Date.now() - invQ.at > 90000){ invQ = null; return; }
+  const o = document.querySelector('dialog[open]');
+  if (o && !(o.id === 'cfDlg' && $('cfMsg').dataset.inv === '1')){ setTimeout(invShow, 700); return; }
+  const d = invQ.d; invQ = null;
   const from = String(d.from || '?').slice(0, 24);
   vib([60, 40, 60]);
+  if (o) o.close();
   ask(from + ' ชวนเล่นห้อง ' + d.room, 'เข้าห้อง', 'ไม่ล่ะ', () => invJoin(String(d.room)));
+  $('cfMsg').dataset.inv = '1';
 }
 async function invJoin(r){
   const [a, b] = await Promise.all([db.from('rooms').select('*').eq('id', r).maybeSingle(), db.from('players').select('*').eq('room_id', r)]);
@@ -2167,6 +2214,9 @@ function render(room, ps, mine){
   $('rmSub').textContent = ''; $('rmTitle').classList.remove('pl');
   lastRoom = room; lastPS = ps;
   syncAv(ps);
+  document.querySelectorAll('.chclr').forEach(b => { b.hidden = !isOwner; });
+  { const cf = (room.state && room.state.chatClr) || 0; if (cf > chatFloor){ chatFloor = cf; chat = chat.filter(m => m.id > cf); renderChat(true); } }
+  if (mine.status === 'in' && chatOk && !chvPend && !chvGet().some(x => x[1] == null)){ chvPend = true; fetchChat(true).finally(() => { chvPend = false; }); }
   if (trayId && !ps.some(x => x.id === trayId && x.status === 'in')) closeTray();
   const phase = room.state && room.state.phase;
   const playing = phase === 'play' || phase === 'final' || phase === 'end';
@@ -2346,7 +2396,7 @@ $('sndBtn').onclick = () => { sndOn = !sndOn; try { localStorage.setItem('pg_snd
 $('invBtn').onclick = () => { try { localStorage.setItem('pg_noinv', pzNoInv() ? '0' : '1'); } catch (e) {} paintSnd(); };
 $('vibBtn').onclick = () => { vibOn = !vibOn; try { localStorage.setItem('pg_vib', vibOn ? '1' : '0'); } catch (e) {} paintSnd(); vib(80); };
 paintSnd();
-const CD_LEN = 5900;
+const CD_LEN = 7400;
 const ovEnd = s => s && s.cdTo && (s.phase === 'play' || s.phase === 'custom') ? new Date(s.cdTo).getTime() : 0;
 let cdPlan = [], cdRaf = 0, cdTips = [], cdTipI = -1, cdTotal = CD_LEN;
 /* แผนโหลดของแต่ละคน: เดินไม่เท่ากัน มีสะดุด แล้วไปจบ 100% ก่อนเวลาหมด */
@@ -2700,7 +2750,7 @@ async function resolveCustom(){
   if (resolving) return; resolving = true;
   try {
     const s = lastRoom.state, o = s.order, n = o.length;
-    if (o.every(id => (lastPS.find(x => x.id === id) || {}).word)) { const cd = (s.round || 1) > 1 || s.nocd ? 0 : 3000, t = new Date(Date.now() + cd).toISOString(); return setState({ phase: 'play', elapsed: 0, runStart: t, cdTo: cd ? t : null, cdKind: 'go', cdLen: cd || null, turn: 0 }); }
+    if (o.every(id => (lastPS.find(x => x.id === id) || {}).word)) { const cd = (s.round || 1) > 1 || s.nocd ? 0 : CD_LEN, t = new Date(Date.now() + cd).toISOString(), ws = o.map(id => (lastPS.find(x => x.id === id) || {}).word).filter(Boolean); return setState({ phase: 'play', elapsed: 0, runStart: t, cdTo: cd ? t : null, cdKind: 'intro', cdLen: cd || null, turn: 0, used: (s.used || []).concat(ws) }); }
     let changed = false;
     for (let i = 0; i < n; i++){
       const w = o[i], t = o[(i + 1) % n], tp = lastPS.find(x => x.id === t);
@@ -2718,6 +2768,9 @@ async function resolveCustom(){
 $('cWordGo').onclick = async () => {
   const w = $('cWord').value.trim(); if (!w) return;
   const o = lastRoom.state.order, t = o[(o.indexOf(pid(roomId)) + 1) % o.length];
+  { const nz = x => String(x || '').replace(/\s+/g, '').toLowerCase(), k = nz(w);
+    const taken = (lastRoom.state.used || []).concat(lastPS.filter(x => o.includes(x.id) && x.id !== t).flatMap(x => [x.word, x.proposal]));
+    if (taken.some(x => x && nz(x) === k)) return toast('คำนี้ใช้ไปแล้ว ลองคำอื่น'); }
   const { error } = await db.from('players').update({ proposal: w, votes: {} }).eq('id', t);
   if (error) return showErr('ส่งคำไม่ได้', error);
   $('cWord').value = ''; fetchRoom();
@@ -2826,7 +2879,9 @@ function ddRender(id, opts, val, ph, onPick, mode, rr){
     el.querySelectorAll('.chips button').forEach(b => b.onclick = () => { onPick(opts.find(o => String(o.v) === b.dataset.v).v); rr(); });
     return;
   }
+  const oldL = el.querySelector('.ddl'), oldT = oldL ? oldL.scrollTop : 0;
   el.innerHTML = `<button type="button" class="ddb"><span>${cur ? esc(cur.t) : '<i>' + ph + '</i>'}</span><b>${open ? '▴' : '▾'}</b></button><div class="ddl${open ? ' open' : ''}">${opts.map(o => `<button type="button" data-v="${esc(String(o.v))}" class="${o.v === val ? 'on' : ''}"${o.d ? ' disabled' : ''}>${esc(o.t)}${o.s ? '<small>' + esc(o.s) + '</small>' : ''}${o.n !== undefined ? '<em class="ddn">' + o.n + '</em>' : ''}</button>`).join('')}</div>`;
+  if (oldT && open){ const nl = el.querySelector('.ddl'); if (nl) nl.scrollTop = oldT; }
   el.querySelector('.ddb').onclick = () => { ddOpen = open ? null : id; rr(); };
   el.querySelectorAll('.ddl button').forEach(b => b.onclick = () => { ddOpen = null; onPick(opts.find(o => String(o.v) === b.dataset.v).v); rr(); });
 }
@@ -3110,6 +3165,7 @@ function burst(x, y, em){
 }
 function ask(msg, yes, no, fn){
   const [h, ...rest] = String(msg).split('\n');
+  $('cfMsg').dataset.inv = '';
   $('cfMsg').innerHTML = '<b>' + esc(h) + '</b>' + (rest.length ? '<span>' + esc(rest.join('\n')) + '</span>' : '');
   $('cfYes').textContent = yes; $('cfNo').textContent = no;
   $('cfYes').classList.toggle('danger', /ออก|ลบ/.test(yes));
@@ -3391,7 +3447,7 @@ async function wlOn(){ try { if (!navigator.wakeLock || wl || document.hidden) r
 function wlOff(){ try { if (wl) wl.release(); } catch (e) {} wl = null; }
 
 /* ---------- แชท ---------- */
-const CHAT_HTML = `<div class="chat"><button type="button" class="chbar"><span>แชท</span><i class="chcnt" hidden>0</i><em>แตะเพื่อเปิด</em></button><div class="chwrap"><div class="chl" role="log" aria-live="polite"></div><button type="button" class="chnew" hidden>ข้อความใหม่ ↓</button><button type="button" class="chhide" aria-label="ซ่อนแชท">⌄</button></div><form class="chi" autocomplete="off"><input type="text" maxlength="200" placeholder="พิมพ์ข้อความ..." enterkeyhint="send" aria-label="ข้อความ"><button type="submit" class="send" aria-label="ส่ง"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.01 6.5L15 12 3.41 13.9z"/></svg></button></form></div>`;
+const CHAT_HTML = `<div class="chat"><button type="button" class="chbar"><span>แชท</span><i class="chcnt" hidden>0</i><em>แตะเพื่อเปิด</em></button><div class="chwrap"><div class="chl" role="log" aria-live="polite"></div><button type="button" class="chnew" hidden>ข้อความใหม่ ↓</button><button type="button" class="chhide" aria-label="ซ่อนแชท">⌄</button><button type="button" class="chclr" hidden aria-label="ล้างแชท"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div><form class="chi" autocomplete="off"><input type="text" maxlength="200" placeholder="พิมพ์ข้อความ..." enterkeyhint="send" aria-label="ข้อความ"><button type="submit" class="send" aria-label="ส่ง"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.01 6.5L15 12 3.41 13.9z"/></svg></button></form></div>`;
 document.querySelectorAll('.chatslot').forEach(el => { el.innerHTML = CHAT_HTML; });
 let chatUnread = 0;
 function paintUnread(){ document.querySelectorAll('.chat').forEach(c => { c.classList.toggle('unr', chatUnread > 0); const k = c.querySelector('.chcnt'); k.hidden = !chatUnread; k.textContent = chatUnread > 99 ? '99+' : chatUnread; }); }
@@ -3407,8 +3463,32 @@ document.addEventListener('click', e => {
   else if (e.target.closest('.chbar')){ chatCol = false; applyCol(); }
 });
 applyCol();
-let chat = [], chatSeen = new Set(), chatOk = true, chatNew = false, lastChatId = 0, lastSendAt = 0;
-function chatReset(){ chat = []; chatSeen = new Set(); lastChatId = 0; chatOk = true; chatNew = false; document.querySelectorAll('.chat').forEach(e => { e.hidden = false; }); renderChat(true); }
+let chvPend = false;
+let chat = [], chatSeen = new Set(), chatOk = true, chatNew = false, lastChatId = 0, lastSendAt = 0, chatFloor = 0;
+const chvKey = () => lastRoom && roomId ? 'pg_chv_' + roomId + '_' + (lastRoom.created_at || '') : '';
+const chvGet = () => { const k = chvKey(); if (!k) return []; try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+const chvPut = a => { const k = chvKey(); if (k) try { localStorage.setItem(k, JSON.stringify(a.slice(-20))); } catch (e) {} };
+async function chvEnsure(){
+  if (!lastRoom || lastRoom.id !== roomId) return false;
+  const a = chvGet(); if (a.length && a[a.length - 1][1] == null) return true;
+  const mine = lastPS.find(x => x.id === pid(roomId)); if (!mine || mine.status !== 'in') return false;
+  const r = await db.from('chat').select('id').eq('room_id', roomId).order('id', { ascending: false }).limit(1);
+  if (r.error) return false;
+  const b = chvGet(); if (b.length && b[b.length - 1][1] == null) return true;
+  b.push([r.data && r.data[0] ? r.data[0].id : 0, null]); chvPut(b); return true;
+}
+function chvClose(){ const a = chvGet(); if (a.length && a[a.length - 1][1] == null){ a[a.length - 1][1] = lastChatId; chvPut(a); } }
+const chvOk = (id, a) => id > chatFloor && a.some(([x, y]) => id > x && (y == null || id <= y));
+async function chatClear(){
+  if (!roomId) return;
+  const r = await db.from('chat').select('id').eq('room_id', roomId).order('id', { ascending: false }).limit(1);
+  const mx = r.data && r.data[0] ? r.data[0].id : lastChatId;
+  const d = await db.from('chat').delete().eq('room_id', roomId).lte('id', mx);
+  if (d.error) return showErr('ล้างแชทไม่ได้', d.error);
+  chatFloor = Math.max(chatFloor, mx); chat = []; renderChat(true);
+  await setState({ chatClr: mx }); toast('ล้างแชทแล้ว');
+}
+function chatReset(){ chat = []; chatSeen = new Set(); lastChatId = 0; chatFloor = 0; chatOk = true; chatNew = false; document.querySelectorAll('.chat').forEach(e => { e.hidden = false; }); renderChat(true); }
 let avCache = {}, avN = 0, avCss = '';
 function syncAv(ps){
   let ch = false;
@@ -3444,12 +3524,14 @@ function renderChat(force){
   chatNew = false;
 }
 function addChat(rows, force){
-  rows.forEach(m => { if (!m || chatSeen.has(m.id)) return; chatSeen.add(m.id); chat.push(m); lastChatId = Math.max(lastChatId, m.id); if (roomId && m.sender !== pid(roomId)){ chatNew = true; if (chatCol){ chatUnread++; paintUnread(); } } });
+  const va = chvGet();
+  rows.forEach(m => { if (!m || chatSeen.has(m.id)) return; chatSeen.add(m.id); lastChatId = Math.max(lastChatId, m.id); if (!chvOk(m.id, va)) return; chat.push(m); lastChatId = Math.max(lastChatId, m.id); if (roomId && m.sender !== pid(roomId)){ chatNew = true; if (chatCol){ chatUnread++; paintUnread(); } } });
   chat.sort((a, b) => a.id - b.id); if (chat.length > 80) chat = chat.slice(-80);
   renderChat(!!force);
 }
 async function fetchChat(first){
   if (!roomId || !chatOk) return;
+  if (!(await chvEnsure())) return;
   const q = db.from('chat').select('*').eq('room_id', roomId);
   const r = first ? await q.order('id', { ascending: false }).limit(60) : await q.gt('id', lastChatId).order('id', { ascending: true });
   if (r.error){
@@ -3469,7 +3551,7 @@ document.addEventListener('submit', async e => {
   if (error) return showErr('ส่งข้อความไม่ได้ (รัน SQL แชทแล้วหรือยัง?)', error);
   addChat([data], true); try { inp.focus(); } catch (x) {}
 });
-document.addEventListener('click', e => { if (e.target.closest('.chnew')) renderChat(true); });
+document.addEventListener('click', e => { if (e.target.closest('.chnew')) renderChat(true); if (e.target.closest('.chclr')) ask('ล้างแชททั้งหมด?\nทุกคนในห้องจะไม่เห็นข้อความเก่าอีก', 'ล้างแชท', 'ยกเลิก', chatClear); });
 
 addEventListener('scroll', () => { document.querySelector('.wrap>.top').classList.toggle('sc', scrollY > 4); }, { passive: true });
 /* ปุ่ม × ล้างช่องพิมพ์ */
@@ -3718,7 +3800,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v86' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v87' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
@@ -3746,9 +3828,9 @@ function sumRank(){
 }
 function sumDraw(){
   const { room, myId, isOwner } = sumData, s = room.state, g = GAMES.find(x => x.k === (s.game === 'taboo' ? 'taboo' : 'guess')) || GAMES[0];
-  $('smGi').innerHTML = GIMG[g.k] || ''; $('smG').textContent = g.n + (s.game !== 'taboo' && s.category ? ' · ' + s.category : '') + ' · ' + s.rounds + ' รอบ';
+  $('smG').textContent = g.n + (s.game !== 'taboo' && s.category ? ' · ' + s.category : '') + ' · ' + s.rounds + ' รอบ';
   const R = sumRank(), top = R.slice(0, 3), ord = top.length === 3 ? [top[1], top[0], top[2]] : top.length === 2 ? [top[1], top[0]] : top;
-  $('smPod').innerHTML = ord.map(({ p, rk }) => `<div class="pd k${Math.min(rk, 3)}${p.id === myId ? ' me' : ''}"><span class="av"${rs(p.ring)}>${avc(p.avatar)}</span><b>${esc(p.name)}</b><em>${p.score || 0}</em><i>${rk}</i></div>`).join('');
+  $('smPod').innerHTML = ord.map(({ p, rk }) => `<div class="pd k${Math.min(rk, 3)}${p.id === myId ? ' me' : ''}"><span class="av"${rs(p.ring)}>${avc(p.avatar)}<s class="md">${rk}</s></span><b>${esc(p.name)}</b><em>${p.score || 0}</em><i></i></div>`).join('');
   $('smList').innerHTML = R.map(({ p, rk }) => `<div class="smr${p.id === myId ? ' me' : ''}"><i>${rk}</i><span class="av xs"${rs(p.ring)}>${avc(p.avatar)}</span><span class="smn"><b>${esc(p.name)}${p.id === myId ? ' (คุณ)' : ''}</b>${p.word ? `<small>${esc(p.word)}</small>` : ''}</span><em>${p.score || 0}</em></div>`).join('');
   $('smAct').innerHTML = isOwner ? '<button class="pri" data-m="again">เล่นอีกครั้ง</button><button data-m="lobby">กลับห้องรอ</button>' : '<button class="pri" data-m="share">แชร์ผล</button><button data-m="close">ปิด</button>';
 }
@@ -3767,24 +3849,23 @@ async function sumShare(){
   const R = sumRank().slice(0, 8), W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), INK = '#1b2333', F = (w, px) => `${w} ${px}px "IBM Plex Sans Thai Looped",sans-serif`;
   try { await document.fonts.load('104px SOV_wong'); await document.fonts.load('700 40px "IBM Plex Sans Thai Looped"'); await document.fonts.ready; } catch (e) {}
-  c.fillStyle = '#fbf3e4'; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(W - 150, 170, 250, 0, Math.PI * 2); c.fill();
-  c.fillStyle = INK; c.font = '104px "SOV_wong",sans-serif'; c.fillText('ล้อมวงเล่น', 80, 170);
+  c.fillStyle = '#f2f6fc'; c.fillRect(0, 0, W, H);
+  c.fillStyle = INK; c.font = '104px "SOV_wong",sans-serif'; c.fillText('ล้อมวงเล่น', 80, 170); c.lineWidth = 5; c.strokeStyle = INK; c.lineJoin = 'round'; c.strokeText('ล้อมวงเล่น', 80, 170);
   c.font = F(600, 40); c.fillStyle = '#5d6880'; c.fillText(g.n + (s.game !== 'taboo' && s.category ? ' · ' + s.category : '') + ' · ' + s.rounds + ' รอบ', 80, 238);
   let y = 320; const rowH = R.length > 6 ? 108 : 128;
   for (const { p, rk } of R){
-    c.fillStyle = rk === 1 ? '#ffd34d' : rk === 2 ? '#bfe0ff' : rk === 3 ? '#ffc7cf' : '#ffffff';
-    rrect(c, 86, y + 6, W - 160, rowH - 20, 28); c.fill();
-    c.fillStyle = '#ffffff'; rrect(c, 80, y, W - 160, rowH - 20, 28); c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
-    c.fillStyle = INK; c.font = F(800, 44); c.textAlign = 'center'; c.fillText(String(rk), 140, y + rowH / 2 + 4); c.textAlign = 'left';
+    c.fillStyle = '#ffffff'; rrect(c, 80, y, W - 160, rowH - 20, 28); c.fill(); c.lineWidth = 2; c.strokeStyle = '#e3e8f0'; c.stroke();
+    { const my = y + (rowH - 20) / 2, md = rk === 1 ? ['#ffd85c', '#e9a90f', '#6b4a00'] : rk === 2 ? ['#e3e8ef', '#9aa6b8', '#3c4656'] : rk === 3 ? ['#efc29a', '#bf7740', '#5a2f0e'] : null;
+      if (md){ const gr = c.createRadialGradient(132, my - 8, 2, 140, my, 30); gr.addColorStop(0, md[0]); gr.addColorStop(1, md[1]); c.fillStyle = gr; c.beginPath(); c.arc(140, my, 28, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = md ? md[2] : '#5d6880'; c.font = F(700, 36); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(rk), 140, my + 2); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
     const ax = 230, ay = y + (rowH - 20) / 2, ar = (rowH - 44) / 2;
     c.save(); c.beginPath(); c.arc(ax, ay, ar, 0, Math.PI * 2); c.fillStyle = '#f4f7fc'; c.fill(); c.clip();
     if (okImg(p.avatar)){ const im = await loadImg(p.avatar); if (im) c.drawImage(im, ax - ar, ay - ar, ar * 2, ar * 2); }
     else { c.font = `${Math.round(ar * 1.15)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.avatar || '🙂', ax, ay + 2); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
-    c.restore(); c.beginPath(); c.arc(ax, ay, ar, 0, Math.PI * 2); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+    c.restore(); c.beginPath(); c.arc(ax, ay, ar, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = '#e3e8f0'; c.stroke();
     c.fillStyle = INK; c.font = F(700, 42); let nm = String(p.name || ''); while (c.measureText(nm).width > 520 && nm.length > 1) nm = nm.slice(0, -1); if (nm !== String(p.name || '')) nm += '…';
     c.fillText(nm, 300, y + rowH / 2 + 2);
-    c.font = F(800, 52); c.textAlign = 'right'; c.fillText(String(p.score || 0), W - 120, y + rowH / 2 + 6); c.textAlign = 'left';
+    c.font = F(700, 50); c.textAlign = 'right'; c.fillText(String(p.score || 0), W - 120, y + rowH / 2 + 6); c.textAlign = 'left';
     y += rowH;
   }
   c.fillStyle = '#5d6880'; c.font = F(600, 34); c.fillText(location.host || 'lomwonglen.github.io', 80, H - 70);
@@ -3793,6 +3874,38 @@ async function sumShare(){
   try { if (navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], title: 'ล้อมวงเล่น' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'lomwonglen.png'; document.body.appendChild(a); a.click(); a.remove(); toast('บันทึกรูปแล้ว');
 }
+
+/* ---------- ปุ่มย้อนกลับของมือถือ ---------- */
+let navG = false, navSkip = false;
+function navDepth(){
+  if (document.querySelector('dialog[open]')) return 1;
+  if (!$('onb').hidden) return 0;
+  if (!$('setPg').hidden || !$('profCard').hidden) return 1;
+  if (!$('s-name').hidden) return editFrom ? 1 : 0;
+  if (roomId) return 1;
+  if (!$('s-home').hidden) return 1;
+  return 0;
+}
+function navBack(){
+  const d = document.querySelector('dialog[open]');
+  if (d){ if (d.id === 'cfDlg') $('cfNo').click(); else d.close(); return; }
+  if (!$('profCard').hidden){ $('profCard').hidden = true; return; }
+  if (!$('setPg').hidden){ closeSet(); return; }
+  if (!$('s-name').hidden){ if (editFrom) $('nameNo').click(); return; }
+  if (roomId){ $('leave').onclick(); return; }
+  if (!$('s-home').hidden){ $('findBack').click(); return; }
+}
+function navSync(){
+  const dp = navDepth();
+  if (dp && !navG){ try { history.pushState({ lwl: 1 }, ''); navG = true; } catch (e) {} }
+  else if (!dp && navG){ navG = false; navSkip = true; try { history.back(); } catch (e) { navSkip = false; } }
+}
+addEventListener('popstate', () => {
+  if (navSkip){ navSkip = false; return; }
+  navG = false; navBack(); setTimeout(navSync, 120);
+});
+document.addEventListener('click', () => setTimeout(navSync, 80), true);
+document.addEventListener('close', () => setTimeout(navSync, 80), true);
 if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 PL.draw();
 boot().finally(() => setTimeout(splashOff, Math.max(0, 250 - performance.now())));
