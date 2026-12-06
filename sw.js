@@ -1,6 +1,6 @@
 // ล้อมวงเล่น service worker: โหลดจากเน็ตก่อนเสมอ ใช้แคชเฉพาะตอนออฟไลน์
-const C = 'lwl-v101';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'plex-thai-400.woff2', 'plex-thai-500.woff2', 'plex-thai-600.woff2', 'plex-thai-700.woff2', 'plex-latin-400.woff2', 'plex-latin-500.woff2', 'plex-latin-600.woff2', 'plex-latin-700.woff2', 'SOV_wong.ttf', 'sfx/howl1.mp3', 'sfx/howl2.mp3', 'sfx/night.mp3', 'sfx/rooster.mp3']).catch(() => {}))); });
+const C = 'lwl-v103';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'plex-thai-400.woff2', 'plex-thai-500.woff2', 'plex-thai-600.woff2', 'plex-thai-700.woff2', 'plex-latin-400.woff2', 'plex-latin-500.woff2', 'plex-latin-600.woff2', 'plex-latin-700.woff2', 'SOV_wong.ttf', 'howl1.mp3', 'howl2.mp3', 'night.mp3', 'rooster.mp3']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request;
