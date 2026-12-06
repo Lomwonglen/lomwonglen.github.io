@@ -1,5 +1,5 @@
 // ล้อมวงเล่น service worker: โหลดจากเน็ตก่อนเสมอ ใช้แคชเฉพาะตอนออฟไลน์
-const C = 'lwl-v98';
+const C = 'lwl-v99';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'plex-thai-400.woff2', 'plex-thai-500.woff2', 'plex-thai-600.woff2', 'plex-thai-700.woff2', 'plex-latin-400.woff2', 'plex-latin-500.woff2', 'plex-latin-600.woff2', 'plex-latin-700.woff2', 'SOV_wong.ttf']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
