@@ -2146,6 +2146,26 @@ body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px #d9e0ea,0 0 60px rgba(27
 .wwdc{left:calc(50% - 228px)!important;right:calc(50% - 228px)!important}
 .drw-p{max-width:380px}
 }
+/* ===== v120 ===== */
+.inct{display:inline-flex!important;gap:0!important;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #e3e8ef;margin-top:3px}
+.inct i{border-radius:0!important;padding:1px 8px!important;font-size:12.5px!important;min-width:24px;text-align:center}
+.inct i.y{background:#dff5ea!important;color:#13845a!important}.inct i.n{background:#fde4e9!important;color:#c23a52!important}.inct i.u{background:#fff1c2!important;color:#8a5a00!important}
+.indrg{display:flex;justify-content:center;gap:18px;margin-bottom:6px}
+.indrg span{width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 8px 18px -8px rgba(27,35,51,.45)}
+.indrg span b{font-size:34px;font-weight:800;line-height:1}
+.indrg .y{background:#2fae7d}.indrg .n{background:#e0566d}.indrg .u{background:#f0b429}
+.indrg span.drag{opacity:.35}
+.indg-g{position:fixed;left:0;top:0;width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;z-index:200;pointer-events:none;box-shadow:0 14px 30px -10px rgba(27,35,51,.6)}
+.indg-g.y{background:#2fae7d}.indg-g.n{background:#e0566d}.indg-g.u{background:#f0b429}.indg-g b{font-size:30px;font-weight:800}
+.ingd .wwcl.indg-on .wwav{transform:scale(1.12);box-shadow:0 0 0 4px #5aaef2;border-radius:50%;transition:transform .12s}
+.indh{display:block;text-align:center;font-size:12px;color:var(--mut);margin-bottom:8px}
+.inbd.scsec2{padding:10px 8px}
+.inbd .sc-h{padding:0 8px 6px}
+.sc-r u.inu{position:relative}
+.inic{position:absolute;right:-3px;top:-5px;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+.inic.ins{background:#d94c63}.inic.mod{background:#2f86d6}
+.sc-r u.inu .inic.mod{position:static;margin:auto;width:20px;height:20px}
+.inbd-f{display:flex!important;align-items:center;justify-content:center;gap:6px}.inbd-f .inic{position:static}
 </style>
 </head>
 <body>
@@ -2155,7 +2175,7 @@ body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px #d9e0ea,0 0 60px rgba(27
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v119</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v120</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2341,7 +2361,7 @@ body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px #d9e0ea,0 0 60px rgba(27
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v119</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v120</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -4876,7 +4896,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v119' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v120' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
@@ -5776,7 +5796,7 @@ $('wwCfgBox').addEventListener('click', e => {
 });
 
 /* ===================== INSIDER ===================== */
-const IN_DEF = { rounds: 3, tAsk: 300 };
+const IN_DEF = { rounds: 3, tAsk: 300, tTalk: 120 };
 function inSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_incfg') || 'null'); if (v) return { ...IN_DEF, ...v }; } catch (e) {} return { ...IN_DEF }; }
 let pickIN = inSaved();
 const inW = () => lastRoom && lastRoom.state && lastRoom.state.phase === 'ins' ? lastRoom.state.ins : null;
@@ -5784,7 +5804,7 @@ const inIn = id => { const p = wwP(id); return !!p && p.status === 'in'; };
 const inPl = I => I.order.filter(id => id !== I.mod && inIn(id));
 const inSub = (I, id) => { const p = wwP(id); return p && p.votes && p.votes.k === I.pk ? p.votes : null; };
 const inNext = (I, o) => ({ ...I, pz: null, ...o, pk: rid(6), t0: wwIso(0) });
-let inSel = { pk: '', id: '' }, inSent = '', inPeek = false, inPrevSt = '', inFxSeen = new Set(), inPend = 0, inLoc = null, inBusy = false;
+let inModLoc = null, inModPend = 0, inSel = { pk: '', id: '' }, inSent = '', inPeek = false, inPrevSt = '', inFxSeen = new Set(), inPend = 0, inLoc = null, inBusy = false;
 async function inWordsGet(){
   const { data, error } = await fetchAll(() => db.from('words').select('word').eq('category', '__insider'));
   if (error){ showErr('อ่านคำ Insider ไม่ได้ (รัน SQL แล้วหรือยัง?)', error); return null; }
@@ -5815,6 +5835,7 @@ async function inStart(restart){
   statEv('game', 'g' + gid, { g: 'ins', n });
 }
 async function inRound(){
+  await inQ.catch(() => {}); await fetchRoom();
   const I = inW(); if (!I || I.st !== 'modq') return;
   if (!I.mod || !inIn(I.mod)) return toast('เลือกคนดำเนินเกมก่อน');
   const pl = inPl(I); if (pl.length < 3) return toast('ต้องมีผู้เล่นอย่างน้อย 3 คน ไม่นับคนดำเนินเกม');
@@ -5855,27 +5876,27 @@ function inEnd(I, fail){
   if (caught) I.order.forEach(id => { if (id !== I.mod && id !== I.ins) pts[id] = 1; });
   else { pts[I.ins] = 1; Object.entries(v).forEach(([a, t]) => { if (t === I.ins && a !== I.ins) pts[a] = 1; }); }
   const sc = { ...(I.sc || {}) }; Object.entries(pts).forEach(([id, n]) => { sc[id] = (sc[id] || 0) + n; });
-  return inNext(I, { st: 'res', to: null, res: { v, caught, tie: top.length > 1, top, pts }, sc, last: { ins: I.ins, mod: I.mod }, hist: hist({ caught }) });
+  return inNext(I, { st: 'res', to: null, res: { v, caught, tie: top.length > 1, top, pts }, sc, last: { ins: I.ins, mod: I.mod }, hist: hist({ caught, pts }) });
 }
 async function inTick(){
   const I = inW(); if (!I || !lastRoom || lastRoom.owner_id !== me.id || inBusy || I.pz != null) return;
   const left = wwLeft(I); let nx = null;
   if (I.st === 'ask' && left <= 0) nx = inEnd(I, true);
-  else if (I.st === 'talk' && left <= 0) nx = inNext(I, { st: 'vote', to: wwIso(60000) });
-  else if (I.st === 'vote'){ const pl = inPl(I); if (left <= 0 || (pl.length && pl.every(id => inSub(I, id)))) nx = inEnd(I, false); }
+  else if (I.st === 'talk' && left <= 0) nx = inNext(I, { st: 'vote', to: null });
+  else if (I.st === 'vote'){ const pl = inPl(I); if (pl.length && pl.every(id => inSub(I, id))) nx = inEnd(I, false); }
   if (!nx) return;
   inBusy = true; try { await setState({ ins: nx }, cur => cur.phase === 'ins' && cur.ins && cur.ins.pk === I.pk); } finally { inBusy = false; }
 }
 function inAct(a, x){
   const I = inW(); if (!I) return;
   const my = pid(roomId), own = lastRoom.owner_id === me.id, mod = my === I.mod, ctl = own || mod, same = J => J.pk === I.pk;
-  if (a === 'mod' && own && I.st === 'modq'){ vib(8); I.mod = x; insDraw(); return inPut(() => ({ mod: x }), J => J.st === 'modq'); }
+  if (a === 'mod' && own && I.st === 'modq'){ vib(8); inModLoc = x; inModPend++; insDraw(); return inPut(() => ({ mod: x }), J => J.st === 'modq').finally(() => { inModPend = Math.max(0, inModPend - 1); if (!inModPend) inModLoc = null; insDraw(); }); }
   if (a === 'round' && own) return inRound();
   if (a === 'swap' && (mod || my === I.ins)) return inSwap();
   if (a === 'start' && mod && I.st === 'see'){ vib(15); return inPut(J => inNext(J, { st: 'ask', to: wwIso((J.cfg.tAsk || 300) * 1000), tq: (J.cfg.tAsk || 300) * 1000 }), J => J.st === 'see' && same(J)); }
-  if (a === 'got' && mod && I.st === 'ask'){ vib(20); return ask('มีคนทายถูกแล้ว?\nจะเข้าสู่ช่วงคุยหาตัว Insider', 'ถูกแล้ว', 'ยกเลิก', () => inPut(J => { const used = Math.max(0, (J.tq || 0) - Math.max(0, wwLeft(J))); return inNext(J, { st: 'talk', to: wwIso(Math.min(180000, Math.max(60000, Math.round(used / 1000) * 1000))) }); }, J => J.st === 'ask' && same(J))); }
+  if (a === 'got' && mod && I.st === 'ask'){ vib(20); return ask('มีคนทายถูกแล้ว?\nจะเข้าสู่ช่วงคุยหาตัว Insider', 'ถูกแล้ว', 'ยกเลิก', () => inPut(J => { const used = Math.max(0, (J.tq || 0) - Math.max(0, wwLeft(J))); return inNext(J, { st: 'talk', to: wwIso((J.cfg.tTalk || 120) * 1000), used }); }, J => J.st === 'ask' && same(J))); }
   if (a === 'undo') return inUndo();
-  if (a === 'tovote' && ctl && I.st === 'talk') return inPut(J => inNext(J, { st: 'vote', to: wwIso(60000) }), J => J.st === 'talk' && same(J));
+  if (a === 'tovote' && ctl && I.st === 'talk') return inPut(J => inNext(J, { st: 'vote', to: null }), J => J.st === 'talk' && same(J));
   if (a === 'close' && own && I.st === 'vote') return inPut(J => inEnd(J, false), J => J.st === 'vote' && same(J));
   if (a === 'pause' && ctl) return inPut(J => J.pz != null || !J.to ? {} : { pz: Math.max(0, wwLeft(J)) }, same);
   if (a === 'play' && ctl) return inPut(J => J.pz == null ? {} : { to: wwIso(J.pz), pz: null }, same);
@@ -5902,25 +5923,25 @@ function inGrid(I, my, mode){
   const ids = I.order.filter(id => id !== I.mod && wwP(id)), mk = inMk(I), reveal = ['res', 'fail', 'over'].includes(I.st);
   const arw = I.st === 'res' && I.res && I.res.v ? esc(JSON.stringify(I.res.v)) : '', vby = {};
   if (arw) Object.values(I.res.v).forEach(t => { vby[t] = (vby[t] || 0) + 1; });
-  const hid = wwHideMine && !reveal, showCnt = ['ask', 'talk', 'vote', 'res', 'fail'].includes(I.st);
+  const showCnt = ['ask', 'talk', 'vote', 'res', 'fail'].includes(I.st);
   return `<div class="wwgd ingd n${Math.min(ids.length, 9)}"${arw ? ` data-arw="${arw}"` : ''}>${ids.map(id => {
     const p = wwP(id), o = mk[id] || {}, pick = mode === 'pick' && id !== my, on = pick && inSel.pk === I.pk && inSel.id === id, dn = I.st === 'vote' && !!inSub(I, id);
-    let tag = '';
-    if (reveal && id === I.ins) tag = '<em class="wrt tw">Insider</em>';
-    else if (id === my && I.ins && !reveal) tag = (hid ? '<em class="wrt whid">••••</em>' : id === I.ins ? '<em class="wrt tw">Insider</em>' : '<em class="wrt tv">คนทั่วไป</em>') + IN_EYE(hid);
-    if (I.last && I.last.ins === id && I.st === 'modq') tag += '<em class="wrt inlast">Insider รอบที่แล้ว</em>';
-    const cnt = !showCnt ? '' : mode === 'mark'
-      ? `<span class="inmk"><button type="button" class="y" data-imk="${esc(id)}:y" aria-label="ใช่">✓<small>${o.y || 0}</small></button><button type="button" class="n" data-imk="${esc(id)}:n" aria-label="ไม่ใช่">✗<small>${o.n || 0}</small></button><button type="button" class="u" data-imk="${esc(id)}:u" aria-label="ไม่แน่ใจ">?<small>${o.u || 0}</small></button></span>`
-      : `<span class="inct"><i class="y">✓${o.y || 0}</i><i class="n">✗${o.n || 0}</i><i class="u">?${o.u || 0}</i></span>`;
+    const tag = reveal && id === I.ins ? '<em class="wrt tw">Insider</em>' : '';
+    const cnt = !showCnt ? '' : `<span class="inct"><i class="y">${o.y || 0}</i><i class="n">${o.n || 0}</i><i class="u">${o.u || 0}</i></span>`;
     const pts = reveal && I.res && I.res.pts && I.res.pts[id] ? '<i class="inpt">+1</i>' : '';
     return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${mode === 'pick' && id === my ? ' off' : ''}${id === my ? ' me' : ''}${reveal && id === I.ins ? ' hot' : ''}"${pick ? ` data-ipk="${esc(id)}"` : ''}>${vby[id] ? `<i class="wvc">${vby[id]}</i>` : ''}<span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${esc(p.name)}</b>${tag}${cnt}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
+const IN_IC = { ins: '<i class="inic ins" title="Insider"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></i>', mod: '<i class="inic mod" title="คนดำเนินเกม"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg></i>' };
 function inBoard(I, my){
-  const ids = I.order.filter(id => wwP(id)).sort((a, b) => ((I.sc || {})[b] || 0) - ((I.sc || {})[a] || 0));
+  const R = I.rds, hist = I.hist || [], ids = I.order.filter(id => wwP(id)).sort((a, b) => ((I.sc || {})[b] || 0) - ((I.sc || {})[a] || 0));
+  const cw = R > 4 ? 24 : 28, g = `grid-template-columns:30px minmax(0,1fr) repeat(${R},${cw}px) 34px`, cur = I.st === 'over' ? -1 : I.rd - 1;
   let rk = 0, prev = null;
-  return `<div class="inbd"><div class="inbd-h"><b>คะแนนรวม</b><small>${I.st === 'over' ? 'จบ ' + I.rds + ' รอบ' : 'รอบ ' + I.rd + '/' + I.rds}</small></div>${ids.map((id, i) => { const s = (I.sc || {})[id] || 0; if (s !== prev){ rk = i + 1; prev = s; }
-    return `<div class="inbr${id === my ? ' me' : ''}"><b class="rk">${rk}</b>${wwAv(id)}<span class="nm">${esc(wwNm(id))}${I.last && I.last.ins === id ? '<i class="mk" title="Insider รอบที่แล้ว">🕵️</i>' : ''}${I.last && I.last.mod === id ? '<i class="mk" title="คนดำเนินเกมรอบที่แล้ว">🎙️</i>' : ''}</span><b class="pt">${s}</b></div>`; }).join('')}${I.last ? '<small class="inbd-f">🕵️ Insider รอบที่แล้ว · 🎙️ คนดำเนินเกมรอบที่แล้ว</small>' : ''}</div>`;
+  return `<div class="inbd scsec2"><div class="sc-h"><b>คะแนน</b></div><div class="sc-g sc-hd" style="${g}"><span></span><span>รอบที่</span>${Array.from({ length: R }, (_, k) => `<em class="${k === cur ? 'cur' : ''}">${k + 1}</em>`).join('')}<em>รวม</em></div>`
+    + ids.map((id, i) => { const sc = (I.sc || {})[id] || 0; if (sc !== prev){ rk = i + 1; prev = sc; } const p = wwP(id);
+      return `<div class="sc-g sc-r${rk === 1 && sc > 0 ? ' top' : ''}${id === my ? ' me' : ''}" style="${g}"><span class="sc-av"><span class="av"${rs(p.ring)}>${avc(p.avatar)}</span><b class="rkb k${rk}">${rk}</b></span><span class="sc-n">${esc(p.name)}${id === my ? ' (คุณ)' : ''}</span>${Array.from({ length: R }, (_, k) => { const h = hist.find(x => x.rd === k + 1), v = h ? ((h.pts || {})[id] || 0) : '·', ic = h ? (h.ins === id ? IN_IC.ins : h.mod === id ? IN_IC.mod : '') : '';
+        return `<u class="${k === cur ? 'cur' : ''}${v === '·' ? ' dim' : ''}${ic ? ' inu' : ''}">${h && h.mod === id ? '' : v}${ic}</u>`; }).join('')}<b class="sc-t">${sc}</b></div>`; }).join('')
+    + (hist.length ? `<small class="inbd-f">${IN_IC.ins} Insider ${IN_IC.mod} คนดำเนินเกม</small>` : '') + '</div>';
 }
 function inStats(I){
   const mk = I.mk || {}, ids = I.order.filter(id => id !== I.mod && wwP(id)), sh = I.res && !I.res.fail;
@@ -5949,24 +5970,24 @@ function insDraw(){
   const modLine = I.mod && I.st !== 'over' && I.st !== 'modq' ? `<div class="inmd">${wwAv(I.mod)}<span><small>คนดำเนินเกม</small><b>${esc(wwNm(I.mod))}${isMod ? ' (คุณ)' : ''}</b></span></div>` : '';
   if (I.st === 'modq'){
     nar = [I.rd > 1 ? 'รอบที่ ' + I.rd : 'เลือกคนดำเนินเกม', own ? 'แตะเลือกคนที่จะดำเนินเกมรอบนี้ แล้วกดเริ่มรอบ' : 'รอกัปตันเลือกคนดำเนินเกม'];
-    const ids = I.order.filter(id => wwP(id) && inIn(id) && !isBot(id));
-    field = `<div class="wwgd inmq n${Math.min(ids.length, 9)}">${ids.map(id => { const on = id === I.mod;
+    const ids = I.order.filter(id => wwP(id) && inIn(id) && !isBot(id)), cm = inModPend && inModLoc ? inModLoc : I.mod;
+    field = `<div class="wwgd inmq n${Math.min(ids.length, 9)}">${ids.map(id => { const on = id === cm;
       return `<${own ? 'button type="button"' : 'div'} class="wwcl${on ? ' on' : ''}${id === my ? ' me' : ''}"${own ? ` data-imod="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">🎙️</i>' : ''}</span><b>${esc(wwNm(id))}</b>${on ? '<em class="wrt inmt">ดำเนินเกม</em>' : ''}${I.last && I.last.mod === id ? '<em class="wrt inlast">ดำเนินเกมรอบที่แล้ว</em>' : ''}</${own ? 'button' : 'div'}>`; }).join('')}</div>` + (I.rd > 1 ? inBoard(I, my) : '');
     if (own) bt = `<button type="button" class="pri" data-in="round">เริ่มรอบ ${I.rd}</button>`;
   } else if (I.st === 'see'){
     if (isMod){ nar = ['คุณคือคนดำเนินเกม', 'จำคำให้ดี คอยตอบ ใช่ / ไม่ใช่ / ไม่แน่ใจ']; field = inWordCard(I.word) + '<p class="innote">ไม่เข้าใจคำนี้ กดเปลี่ยนได้</p>';
       bt = `<button type="button" class="pri" data-in="start">เริ่มจับเวลา</button><button type="button" data-in="swap"${(I.wc || 0) >= 3 ? ' disabled' : ''}>เปลี่ยนคำ (เหลือ ${3 - (I.wc || 0)})</button>`; }
     else if (isIns){ const h = wwHideMine; nar = ['ดูบทของคุณเงียบๆ', 'คำจะหายไปเมื่อเริ่มจับเวลา'];
-      field = h ? `<div class="wwo-card inhid"><b>ซ่อนอยู่</b><p>กดรูปตาที่ช่องของคุณเพื่อดู</p></div>` : `<div class="wwo-card tw inrc"><span class="wwo-e">🕵️</span><em class="wwo-you">คุณคือ</em><b>Insider</b><small>แอบรู้คำ</small>${inWordCard(I.word, 'คำคือ')}<p>ช่วยเพื่อนทายให้ถูกแบบเนียนๆ อย่าให้ใครจับได้</p></div>`;
+      field = `<div class="wwo-card tw inrc"><span class="wwo-e">🕵️</span><em class="wwo-you">คุณคือ</em><b>Insider</b><small>แอบรู้คำ</small>${inWordCard(I.word, 'คำคือ')}<p>ช่วยเพื่อนทายให้ถูกแบบเนียนๆ อย่าให้ใครจับได้</p></div>`;
       field += inGrid(I, my, 'see'); bt = `<button type="button" data-in="swap"${(I.wc || 0) >= 3 ? ' disabled' : ''}>ไม่เข้าใจคำ ขอเปลี่ยน</button>`; }
     else if (inG){ nar = ['ดูบทของคุณ', 'รอคนดำเนินเกมกดเริ่ม'];
-      field = (wwHideMine ? `<div class="wwo-card inhid"><b>ซ่อนอยู่</b><p>กดรูปตาที่ช่องของคุณเพื่อดู</p></div>` : `<div class="wwo-card tv inrc"><span class="wwo-e">🙋</span><em class="wwo-you">คุณคือ</em><b>คนทั่วไป</b><small>ไม่รู้คำ</small><p>ถามคำถามที่ตอบได้ว่า ใช่ / ไม่ใช่ ช่วยกันหาคำให้เจอ แล้วจับตัว Insider</p></div>`) + inGrid(I, my, 'see'); }
+      field = (`<div class="wwo-card tv inrc"><span class="wwo-e">🙋</span><em class="wwo-you">คุณคือ</em><b>คนทั่วไป</b><small>ไม่รู้คำ</small><p>ถามคำถามที่ตอบได้ว่า ใช่ / ไม่ใช่ ช่วยกันหาคำให้เจอ แล้วจับตัว Insider</p></div>`) + inGrid(I, my, 'see'); }
     else { nar = ['กำลังเตรียมรอบ', 'คุณดูอยู่']; field = inGrid(I, my, 'see'); }
     field = modLine + field;
   } else if (I.st === 'ask'){
-    nar = ['ถามได้เลย!', isMod ? 'แตะ ✓ ✗ ? ใต้ชื่อคนที่ถาม' : 'ถามปากเปล่า คนดำเนินเกมตอบ ใช่ / ไม่ใช่ / ไม่แน่ใจ'];
-    field = (isMod ? inWordCard(I.word) : modLine) + inGrid(I, my, isMod ? 'mark' : 'see');
-    if (isMod){ const ml = inLoc && inLoc.pk === I.pk ? inLoc.ml : I.ml || []; bt = `<div class="row"><button type="button" class="pri" data-in="got">ทายถูกแล้ว!</button><button type="button" data-in="undo"${ml.length ? '' : ' disabled'}>ย้อน</button></div>`; }
+    nar = ['ถามได้เลย!', isMod ? 'ฟังคำถาม แล้วลากคำตอบไปใส่คนที่ถาม' : 'ถามปากเปล่า คนดำเนินเกมตอบ ใช่ / ไม่ใช่ / ไม่แน่ใจ'];
+    field = (isMod ? inWordCard(I.word) : modLine) + inGrid(I, my, 'see');
+    if (isMod) bt = `<div class="indrg"><span class="y" data-idg="y" aria-label="ใช่"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="n" data-idg="n" aria-label="ไม่ใช่"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="u" data-idg="u" aria-label="ไม่แน่ใจ"><b>?</b></span></div><small class="indh">ลากเครื่องหมายไปวางบนรูปคนที่ถาม</small><button type="button" class="pri" data-in="got">ทายถูกแล้ว!</button>`;
   } else if (I.st === 'talk'){
     nar = ['ใครคือ Insider ?', 'คุยกันในวง แล้วโหวตชี้ตัว'];
     field = inWordCard(I.word, 'คำที่ทายถูก') + inGrid(I, my, 'see');
@@ -6031,12 +6052,27 @@ document.addEventListener('click', e => {
   if (a === 'peek') return inAct('sc');
   if (a === 'leave') return $('leave').onclick();
 });
+let inDg = null;
+document.addEventListener('pointerdown', e => {
+  const t = e.target.closest('[data-idg]'); if (!t || !inW()) return; e.preventDefault();
+  const g = t.cloneNode(true); g.classList.add('indg-g'); document.body.appendChild(g);
+  inDg = { k: t.dataset.idg, g, src: t, hit: null }; t.classList.add('drag'); vib(6);
+  const mv = ev => { const x = ev.clientX, y = ev.clientY; g.style.transform = `translate(${x - 32}px,${y - 32}px) scale(1.1)`;
+    g.style.visibility = 'hidden'; const el = document.elementFromPoint(x, y); g.style.visibility = '';
+    const c = el && el.closest('#wwoF .ingd [data-cid]'); if (inDg.hit !== c){ if (inDg.hit) inDg.hit.classList.remove('indg-on'); inDg.hit = c; if (c){ c.classList.add('indg-on'); vib(4); } } };
+  mv(e);
+  const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    const d = inDg; inDg = null; g.remove(); d.src.classList.remove('drag');
+    if (d.hit){ d.hit.classList.remove('indg-on'); inMark(d.hit.dataset.cid, d.k); } };
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+});
 function inCfgDraw(){
   const c = pickIN, seg = (k, arr, f) => `<div class="seg">${arr.map(v => `<button type="button" data-icf="${k}:${v}" class="${c[k] === v ? 'on' : ''}">${f(v)}</button>`).join('')}</div>`;
   $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า Insider</div>
     <label>จำนวนรอบ</label>${seg('rounds', [1, 2, 3, 4, 5], v => v + ' รอบ')}
     <label>เวลาถาม</label>${seg('tAsk', [180, 300, 420], v => v / 60 + ' นาที')}
-    <small class="wsn" style="display:block;margin-top:10px">ต้องมีอย่างน้อย 4 คน (คนดำเนินเกม 1 + ผู้เล่น 3) เวลาคุยหาตัวเท่ากับเวลาที่ใช้ถามไปจริง (1–3 นาที)</small>`;
+    <label>เวลาคุยหาตัว</label>${seg('tTalk', [60, 120, 180, 300], v => v / 60 + ' นาที')}
+    <small class="wsn" style="display:block;margin-top:10px">ต้องมีอย่างน้อย 4 คน (คนดำเนินเกม 1 + ผู้เล่น 3) ช่วงโหวตไม่จับเวลา</small>`;
 }
 $('wwCfgBox').addEventListener('click', e => {
   if (pickGame !== 'ins') return;
