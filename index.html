@@ -2042,6 +2042,21 @@ body.gfs #playArea .chl{height:34svh!important}
 .pedlg .row{gap:8px}.pedlg .row button{height:46px;flex:1}
 .pe-x svg,.drw-x svg{width:20px!important;height:20px!important;flex:0 0 auto;display:block}
 .pe-x,.drw-x{padding:0!important;min-width:36px}
+/* ===== v115 ===== */
+.wwo-f:has(>.wwgd){padding-bottom:12vh}
+.wfx-dp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#fff;max-width:300px;margin:auto;animation:wdpIn .5s ease both}
+.wdp-r{display:flex;align-items:center;gap:14px;margin-bottom:8px;color:#c7d6ff}
+.wdp-a,.wdp-b{font-size:60px;line-height:1}
+.wdp-a{animation:wdpOut 1.6s ease .4s both}
+.wdp-b{animation:wdpPop .6s cubic-bezier(.3,1.6,.5,1) 1.2s both}
+.wfx-dp em{font-style:normal;font-size:15px;opacity:.85}
+.wfx-dp b{font-size:28px;font-weight:800}
+.wfx-dp small{font-size:14px;color:#ffd34d;font-weight:700}
+.wfx-dp p{font-size:14px;line-height:1.5;opacity:.85;margin:6px 0 0}
+@keyframes wdpIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes wdpOut{to{opacity:.35;transform:scale(.8)}}
+@keyframes wdpPop{from{opacity:0;transform:scale(.3)}}
+.wwfx.dp{background:rgba(16,21,42,.9)!important}
 </style>
 </head>
 <body>
@@ -2051,7 +2066,7 @@ body.gfs #playArea .chl{height:34svh!important}
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v114</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v115</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2237,7 +2252,7 @@ body.gfs #playArea .chl{height:34svh!important}
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v114</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v115</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme wwhd" data-ww="hide" id="wwHideB" aria-label="ซ่อนบทของฉัน"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eo" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle class="eo" cx="12" cy="12" r="3"/><path class="ec" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -4754,7 +4769,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v114' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v115' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
@@ -4993,7 +5008,7 @@ function wwStepDone(W, done){
 }
 function wwDp(W, alive, d){
   if (!W.dpId || !W.dpT || W.dpDone || !d.includes(W.dpT) || !alive[W.dpId]) return {};
-  return { roles: { ...W.roles, [W.dpId]: W.roles[W.dpT] }, dpDone: 1 };
+  return { roles: { ...W.roles, [W.dpId]: W.roles[W.dpT] }, dpDone: 1, dpNew: W.roles[W.dpT] };
 }
 function wwArrows(){
   const g = document.querySelector('#wwoF .wwgd[data-arw]'); if (!g || g.querySelector('svg.warw')) return;
@@ -5012,28 +5027,45 @@ function wwArrows(){
       segs.push({ a, b, sx: p[0] + dx / L * (p[2] + 3), sy: p[1] + dy / L * (p[2] + 3), ex, ey, bend: 0 });
     });
   });
-  const cross = (A, B) => { const d = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-    const d1 = d(A.sx, A.sy, A.ex, A.ey, B.sx, B.sy), d2 = d(A.sx, A.sy, A.ex, A.ey, B.ex, B.ey), d3 = d(B.sx, B.sy, B.ex, B.ey, A.sx, A.sy), d4 = d(B.sx, B.sy, B.ex, B.ey, A.ex, A.ey);
-    return d1 * d2 < 0 && d3 * d4 < 0; };
-  const segPt = (S, x, y) => { const vx = S.ex - S.sx, vy = S.ey - S.sy, l2 = vx * vx + vy * vy || 1; let t = ((x - S.sx) * vx + (y - S.sy) * vy) / l2; t = Math.max(0, Math.min(1, t)); return Math.hypot(S.sx + vx * t - x, S.sy + vy * t - y); };
-  const near = (A, B) => Math.min(segPt(A, B.sx, B.sy), segPt(A, B.ex, B.ey), segPt(B, A.sx, A.sy), segPt(B, A.ex, A.ey)) < 7 && !(A.b === B.b);
-  segs.forEach((A, i) => {
-    const hitAv = Object.entries(pos).some(([id, c]) => id !== A.a && id !== A.b && segPt(A, c[0], c[1]) < c[2] + 4);
-    const hitSeg = segs.some((B, j) => j < i && !B.bend && (cross(A, B) || near(A, B)));
-    if (hitAv || hitSeg) A.bend = (i % 2 ? 1 : -1);
-  });
+  const X = (p1, p2, p3, p4) => { const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    return d(p1, p2, p3) * d(p1, p2, p4) < 0 && d(p3, p4, p1) * d(p3, p4, p2) < 0; };
+  const dPS = (a, b, c) => { const vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy || 1; let t = ((c[0] - a[0]) * vx + (c[1] - a[1]) * vy) / l2; t = Math.max(0, Math.min(1, t)); return Math.hypot(a[0] + vx * t - c[0], a[1] + vy * t - c[1]); };
+  const rim = (c, ux, uy, pad) => { const l = Math.hypot(ux, uy) || 1; return [c[0] + ux / l * (c[2] + pad), c[1] + uy / l * (c[2] + pad)]; };
+  const has = new Set(segs.map(S => S.a + '>' + S.b));
+  segs.forEach(S => { S.mu = has.has(S.b + '>' + S.a); });
+  const geo = (S, sg) => {
+    const A = pos[S.a], B = pos[S.b];
+    let sx = S.sx, sy = S.sy, ex = S.ex, ey = S.ey;
+    if (S.mu){ const ux = B[0] - A[0], uy = B[1] - A[1], l = Math.hypot(ux, uy) || 1, u = [ux / l, uy / l], n = [-u[1], u[0]], o = .5;
+      [sx, sy] = rim(A, u[0] + n[0] * o, u[1] + n[1] * o, 3); [ex, ey] = rim(B, -u[0] + n[0] * o, -u[1] + n[1] * o, 5); }
+    const dx = ex - sx, dy = ey - sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    if (!sg) return { sx, sy, ex, ey, cx: null, pts: [[sx, sy], [ex, ey]] };
+    const bd = (S.mu ? Math.min(34, L * .24) : Math.min(70, L * .3)) * sg, cx = (sx + ex) / 2 - uy * bd, cy = (sy + ey) / 2 + ux * bd, pts = [];
+    for (let i = 0; i <= 16; i++){ const t = i / 16; pts.push([(1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex, (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey]); }
+    return { sx, sy, ex, ey, cx, cy, pts };
+  };
+  const hits = (P, Q) => { let n = 0; for (let i = 1; i < P.length; i++) for (let j = 1; j < Q.length; j++) if (X(P[i - 1], P[i], Q[j - 1], Q[j])) n++; return n; };
+  const near = (P, Q) => { let m = 1e9; P.forEach(p => { for (let j = 1; j < Q.length; j++) m = Math.min(m, dPS(Q[j - 1], Q[j], p)); }); return m; };
+  const avHit = (S, P) => Object.entries(pos).reduce((n, [id, c]) => n + (id !== S.a && id !== S.b && P.some((p, i) => i && dPS(P[i - 1], p, c) < c[2] + 4) ? 1 : 0), 0);
+  segs.forEach(S => { S.sg = S.mu ? 1 : 0; S.G = geo(S, S.sg); });
+  segs.forEach((S, i) => { if (S.mu) return;
+    const bad = avHit(S, S.G.pts) || segs.some((T, j) => j !== i && (hits(S.G.pts, T.G.pts) || (T.b !== S.b && near(S.G.pts, T.G.pts) < 7)));
+    if (bad){ S.sg = i % 2 ? 1 : -1; S.G = geo(S, S.sg); } });
+  const cost = (S, i, G) => avHit(S, G.pts) * 5 + segs.reduce((n, T, j) => n + (j === i ? 0 : hits(G.pts, T.G.pts) * 3 + (T.b !== S.b && near(G.pts, T.G.pts) < 8 ? 1 : 0)), 0);
+  for (let r = 0; r < 3; r++) segs.forEach((S, i) => { if (!S.sg || S.mu) return;
+    const best = [1, -1, 0].map(sg => { const G = geo(S, sg); return { sg, G, c: cost(S, i, G) + (sg ? 0 : .5) }; }).sort((a, b) => a.c - b.c)[0];
+    if (best.sg !== 0 || best.c < cost(S, i, S.G)){ S.sg = best.sg; S.G = best.G; } });
   let h = '', k = 0;
   const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
-  segs.forEach(S => {
-    const dx = S.ex - S.sx, dy = S.ey - S.sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  segs.forEach(S0 => {
+    const S = S0.G, dx = S.ex - S.sx, dy = S.ey - S.sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
     let d;
-    if (!S.bend){
+    if (S.cx == null){
       const nx = -uy, ny = ux, hx = S.ex - ux * 13, hy = S.ey - uy * 13;
       d = `M${P(S.sx + nx * .8, S.sy + ny * .8)}L${P(hx + nx * 2.6, hy + ny * 2.6)}L${P(hx + nx * 7, hy + ny * 7)}L${P(S.ex, S.ey)}L${P(hx - nx * 7, hy - ny * 7)}L${P(hx - nx * 2.6, hy - ny * 2.6)}L${P(S.sx - nx * .8, S.sy - ny * .8)}Z`;
     } else {
-      const bd = Math.min(70, L * .3) * S.bend, cx = (S.sx + S.ex) / 2 - uy * bd, cy = (S.sy + S.ey) / 2 + ux * bd;
-      let tx = S.ex - cx, ty = S.ey - cy; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
-      const hx = S.ex - tx * 13, hy = S.ey - ty * 13, ncx = cx, ncy = cy;
+      let tx = S.ex - S.cx, ty = S.ey - S.cy; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const hx = S.ex - tx * 13, hy = S.ey - ty * 13, ncx = S.cx, ncy = S.cy;
       const qp = t => [(1 - t) * (1 - t) * S.sx + 2 * (1 - t) * t * ncx + t * t * hx, (1 - t) * (1 - t) * S.sy + 2 * (1 - t) * t * ncy + t * t * hy];
       const qd = t => { const x = 2 * (1 - t) * (ncx - S.sx) + 2 * t * (hx - ncx), y = 2 * (1 - t) * (ncy - S.sy) + 2 * t * (hy - ncy), l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
       const Lf = [], Rt = [];
@@ -5486,6 +5518,9 @@ function wwFxRun(W, my){
     : [`<div class="wfx-gh"><div class="wg-b">${wwAv(id)}</div><svg class="wg-g" viewBox="0 0 60 72" aria-hidden="true"><path d="M30 3C15 3 7 15 7 30v36l7-6 8 6 8-6 8 6 8-6 7 6V30C53 15 45 3 30 3z" fill="#fff" stroke="#cfd8e6" stroke-width="1.5"/><ellipse cx="22" cy="29" rx="3.6" ry="4.6" fill="#33415c"/><ellipse cx="38" cy="29" rx="3.6" ry="4.6" fill="#33415c"/><ellipse cx="30" cy="42" rx="4" ry="5" fill="#33415c" opacity=".7"/></svg><small>เสียใจด้วย</small><b>เราได้สูญเสีย${r ? esc(wwRN(r)) : 'เพื่อนบ้าน'}</b><span>${esc(wwNm(id))}</span></div>`, 6100, 'ghost', 'bell'];
   const claw = (id, t) => [`<div class="wfx-kill"><div class="wk-a">${wwAv(id)}<svg class="wk-cl" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a0a0e"/><stop offset=".5" stop-color="#a3141b"/><stop offset="1" stop-color="#5a0a0e"/></linearGradient></defs>${[0, 22, 44].map((d, i) => `<path class="wks s${i}" d="M${18 + d} ${8 + i * 3}C${34 + d} ${34 + i * 2} ${42 + d} ${66 - i * 2} ${58 + d} ${110 - i * 4}C${54 + d} ${72 - i * 2} ${48 + d} ${38 + i * 2} ${18 + d} ${8 + i * 3}Z" fill="url(#wkg)"/>`).join('')}${[0, 1, 2, 3].map(i => `<ellipse class="wkd d${i}" cx="${40 + i * 15}" cy="${70 + (i % 2) * 14}" rx="2.4" ry="3.6" fill="#8d1016"/>`).join('')}</svg></div><b>${esc(wwNm(id))}</b><small>${t}</small></div>`, 3200, 'kill', 'scratch'];
   if (W.st === 'nwarn') wwSnd('howl2');
+  if ((W.st === 'nwarn' || W.st === 'night') && W.dpDone && my === W.dpId && W.alive[my]){ const kk = 'pg_dpn' + W.t0 + my; let sn = 0; try { sn = localStorage.getItem(kk); } catch (e) {}
+    if (!sn){ try { localStorage.setItem(kk, '1'); } catch (e) {} const r = W.roles[my], R = WR[r] || WR.vill;
+      wwFxShow(`<div class="wfx-dp"><div class="wdp-r"><span class="wdp-a">👻</span><svg viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><path d="M2 10h30M24 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wdp-b">${R.e}</span></div><em>ร่างของ ${esc(wwNm(W.dpT))} ตายแล้ว</em><b>คุณกลายเป็น${esc(wwRN(r))}</b><small>${esc(WTEAM[wwRT(r)])}</small><p>${esc(R.d)}</p></div>`, 6000, 'dp'); } }
   if (W.st === 'stand'){ wwFxShow(wwScene(W, W.res.acc, false), 2600, 'scene'); wwSnd('gong'); wwSnd('fire'); }
   if (W.st === 'vres' && W.res && W.res.out){
     const id = W.res.out, r = W.res.r, q = [[wwScene(W, id, true), 3800, 'scene burnt', 'fire']];
