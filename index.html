@@ -2023,6 +2023,25 @@ body.gfs #playArea .chl{height:34svh!important}
 #setMe[hidden]{display:none!important}
 /* ===== v113 ===== */
 .drw-lg{display:block;width:52px;height:52px}.drw-lg svg{width:100%;height:100%;display:block}
+/* ===== v114 ===== */
+.wrap>.top .brand{font-size:30px!important}
+.drw-h{display:flex;align-items:center;justify-content:space-between;padding:0 4px 18px 8px!important}
+.drw-lg{width:34px!important;height:34px!important}
+.drw-x{width:38px;height:38px;border:0;background:none;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5b6478}
+.drw-x:active{background:#eef3fa}
+.wwic{width:40px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+.wws-top{gap:6px}
+.wws-ph{min-width:0;flex:1}
+.pedlg{width:min(340px,calc(100vw - 32px));padding:22px 20px 18px!important;text-align:center;position:relative}
+.pedlg h3{margin:0 0 14px;font-size:18px}
+.pe-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f9;display:flex;align-items:center;justify-content:center;color:#5b6478}
+.pe-av{position:relative;width:104px;height:104px;margin:0 auto 16px}
+.pe-av .av{width:104px;height:104px;font-size:56px;cursor:pointer}
+.pe-av .cam{position:absolute;right:-2px;bottom:2px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(27,35,51,.18);display:flex;align-items:center;justify-content:center;color:#2f86d6}
+#peIn{width:100%;height:48px;border-radius:14px;text-align:center;font-size:16px;margin-bottom:12px}
+.pedlg .row{gap:8px}.pedlg .row button{height:46px;flex:1}
+.pe-x svg,.drw-x svg{width:20px!important;height:20px!important;flex:0 0 auto;display:block}
+.pe-x,.drw-x{padding:0!important;min-width:36px}
 </style>
 </head>
 <body>
@@ -2032,7 +2051,7 @@ body.gfs #playArea .chl{height:34svh!important}
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v113</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v114</span></div>
     <div class="conn"><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2203,8 +2222,12 @@ body.gfs #playArea .chl{height:34svh!important}
 <dialog id="sumDlg" class="cdlg sumd"><div class="sm-hd"><div class="sm-ht"><small id="smG"></small><h3>จบเกม</h3></div><button class="x sm-sh" id="smShare" aria-label="แชร์ผล"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div><div class="pod" id="smPod"></div><div class="smrk" id="smList"></div><div class="row" id="smAct"></div></dialog>
 <dialog id="fbDlg" class="cdlg"><div class="dlgh"><h3>แจ้งปัญหา / เสนอแนะ</h3><button class="x" id="fbX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><textarea id="fbTx" rows="5" maxlength="500" placeholder="เล่าให้ฟังได้เลย"></textarea><div class="row" style="margin-top:12px"><button class="pri" id="fbGo">ส่ง</button><button id="fbNo">ยกเลิก</button></div></dialog>
 <dialog id="docDlg" class="cdlg docd"><div class="dlgh"><h3 id="docT"></h3><button class="x" id="docX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="docb" id="docB"></div></dialog>
+<dialog id="peDlg" class="cdlg pedlg"><button type="button" class="pe-x" id="peX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>แก้ไขโปรไฟล์</h3>
+  <div class="pe-av"><div class="av" id="peAv"></div><button type="button" class="cam" id="peCam" aria-label="เปลี่ยนรูป"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
+  <input type="text" id="peIn" maxlength="14" autocomplete="off" placeholder="ชื่อของคุณ" aria-label="ชื่อของคุณ">
+  <div class="row"><button type="button" class="pri" id="peOk">บันทึก</button><button type="button" id="peNo">ยกเลิก</button></div></dialog>
 <div class="drw" id="drw" hidden><div class="drw-bd" data-dr="x"></div><nav class="drw-p" aria-label="เมนู">
-  <div class="drw-h"><span class="drw-lg" id="drLg"></span></div>
+  <div class="drw-h"><span class="drw-lg" id="drLg"></span><button type="button" class="drw-x" data-dr="x" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="drw-l">
     <button type="button" data-dr="set"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>ตั้งค่า</span></button>
     <button type="button" data-dr="rules"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>กติกาเกม</span></button>
@@ -2214,10 +2237,10 @@ body.gfs #playArea .chl{height:34svh!important}
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v113</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v114</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
-  <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme" data-ww="dc" id="wwDcB" hidden>แชทคนตาย</button><button type="button" class="wwme wwhd" data-ww="hide" id="wwHideB" aria-label="ซ่อนบทของฉัน"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eo" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle class="eo" cx="12" cy="12" r="3"/><path class="ec" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
+  <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme wwhd" data-ww="hide" id="wwHideB" aria-label="ซ่อนบทของฉัน"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eo" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle class="eo" cx="12" cy="12" r="3"/><path class="ec" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
   <div class="wwdc" id="wwDc" hidden><div class="wwdl" id="wwDl"></div><form class="wwdf" id="wwDf"><input maxlength="200" placeholder="คุยกับคนตายด้วยกัน…" autocomplete="off"><button type="submit" class="pri">ส่ง</button></form></div>
   <div class="wwfx" id="wwFx" aria-hidden="true"></div>
   <div class="wwo-bar"><i id="wwoBar"></i></div>
@@ -2477,7 +2500,18 @@ $('nameIn').addEventListener('input', saveDraft);
 $('nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('nameGo').click(); });
 const nameCntUp = () => { const n = $('nameIn').value.trim().length; if ($('nameCnt')) $('nameCnt').textContent = n + '/14'; $('s-name').classList.toggle('has', n > 0); $('nameGo').disabled = !n; };
 $('nameIn').addEventListener('input', nameCntUp); setInterval(() => { if (!$('s-name').hidden) nameCntUp(); }, 800);
-$('whoChip').onclick = e => { e.stopPropagation(); const pc = $('profCard'); pc.classList.add('lite'); $('pcAv').innerHTML = avc(me.av); setRing($('pcAv'), me.rg); $('pcNm').textContent = me.name; $('pcEdit').textContent = 'แก้ไขรูปและชื่อ'; pc.hidden = !pc.hidden; };
+$('whoChip').onclick = e => { e.stopPropagation(); peOpen(); };
+function pePaint(){ $('peAv').innerHTML = avc(selAv); setRing($('peAv'), selRg); }
+function peOpen(){ selAv = me.av || DEFAV; selRg = me.rg || 'rb'; $('peIn').value = me.name || ''; pePaint(); $('peDlg').showModal(); }
+$('peCam').onclick = () => openAv(); $('peAv').onclick = () => openAv();
+$('avDlg').addEventListener('close', () => { if ($('peDlg').open) pePaint(); });
+$('peX').onclick = $('peNo').onclick = () => $('peDlg').close();
+$('peIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('peOk').click(); });
+$('peOk').onclick = () => {
+  const v = $('peIn').value.trim(); if (!v) return toast('ใส่ชื่อก่อนนะ');
+  me = { ...me, name: v, av: selAv, rg: selRg }; saveMe(); paintMe(); $('peDlg').close();
+  if (roomId) db.from('players').update({ name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb' }).eq('id', pid(roomId)).then(() => fetchRoom());
+};
 document.addEventListener('click', e => { const pc = $('profCard'); if (pc && !pc.hidden && pc.classList.contains('lite') && !e.target.closest('#profCard')) pc.hidden = true; });
 function drwOpen(on){ const d = $('drw'); if (on){ d.hidden = false; $('drV').textContent = 'เวอร์ชัน ' + (document.querySelector('.brand .ver') || {}).textContent; requestAnimationFrame(() => d.classList.add('on')); } else { d.classList.remove('on'); setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; }, 260); } }
 $('hamb').onclick = () => { if (!$('drLg').innerHTML) $('drLg').innerHTML = APP_ART; drwOpen(true); };
@@ -4720,7 +4754,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v113' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v114' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
@@ -4967,19 +5001,46 @@ function wwArrows(){
   const gr = g.getBoundingClientRect(); if (!gr.width) return;
   const pos = {}; g.querySelectorAll('[data-cid]').forEach(c => { const a = (c.querySelector('.wwav') || c).getBoundingClientRect(); pos[c.dataset.cid] = [a.left - gr.left + a.width / 2, a.top - gr.top + a.height / 2, a.width / 2]; });
   const into = {}; Object.entries(v).forEach(([a, b]) => { if (pos[a] && pos[b] && a !== b) (into[b] = into[b] || []).push(a); });
-  let h = '', k = 0;
+  const segs = [];
   Object.entries(into).forEach(([b, src]) => {
     const q = pos[b];
     const ang = src.map(a => ({ a, t: Math.atan2(pos[a][1] - q[1], pos[a][0] - q[0]) })).sort((x, y) => x.t - y.t);
     for (let it = 0; it < 4; it++) for (let i = 1; i < ang.length; i++) if (ang[i].t - ang[i - 1].t < .7){ const m = (ang[i].t + ang[i - 1].t) / 2; ang[i - 1].t = m - .35; ang[i].t = m + .35; }
     ang.forEach(({ a, t }) => {
       const p = pos[a], ex = q[0] + Math.cos(t) * (q[2] + 5), ey = q[1] + Math.sin(t) * (q[2] + 5);
-      const dx = ex - p[0], dy = ey - p[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
-      const sx = p[0] + ux * (p[2] + 3), sy = p[1] + uy * (p[2] + 3), hx = ex - ux * 13, hy = ey - uy * 13;
-      const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
-      const d = `M${P(sx + nx * .8, sy + ny * .8)}L${P(hx + nx * 2.6, hy + ny * 2.6)}L${P(hx + nx * 7, hy + ny * 7)}L${P(ex, ey)}L${P(hx - nx * 7, hy - ny * 7)}L${P(hx - nx * 2.6, hy - ny * 2.6)}L${P(sx - nx * .8, sy - ny * .8)}Z`;
-      h += `<path d="${d}" fill="url(#warg)" style="animation-delay:${(k * .16).toFixed(2)}s;transform-origin:${P(sx, sy).replace(' ', 'px ')}px"/>`; k++;
+      const dx = ex - p[0], dy = ey - p[1], L = Math.hypot(dx, dy) || 1;
+      segs.push({ a, b, sx: p[0] + dx / L * (p[2] + 3), sy: p[1] + dy / L * (p[2] + 3), ex, ey, bend: 0 });
     });
+  });
+  const cross = (A, B) => { const d = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const d1 = d(A.sx, A.sy, A.ex, A.ey, B.sx, B.sy), d2 = d(A.sx, A.sy, A.ex, A.ey, B.ex, B.ey), d3 = d(B.sx, B.sy, B.ex, B.ey, A.sx, A.sy), d4 = d(B.sx, B.sy, B.ex, B.ey, A.ex, A.ey);
+    return d1 * d2 < 0 && d3 * d4 < 0; };
+  const segPt = (S, x, y) => { const vx = S.ex - S.sx, vy = S.ey - S.sy, l2 = vx * vx + vy * vy || 1; let t = ((x - S.sx) * vx + (y - S.sy) * vy) / l2; t = Math.max(0, Math.min(1, t)); return Math.hypot(S.sx + vx * t - x, S.sy + vy * t - y); };
+  const near = (A, B) => Math.min(segPt(A, B.sx, B.sy), segPt(A, B.ex, B.ey), segPt(B, A.sx, A.sy), segPt(B, A.ex, A.ey)) < 7 && !(A.b === B.b);
+  segs.forEach((A, i) => {
+    const hitAv = Object.entries(pos).some(([id, c]) => id !== A.a && id !== A.b && segPt(A, c[0], c[1]) < c[2] + 4);
+    const hitSeg = segs.some((B, j) => j < i && !B.bend && (cross(A, B) || near(A, B)));
+    if (hitAv || hitSeg) A.bend = (i % 2 ? 1 : -1);
+  });
+  let h = '', k = 0;
+  const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+  segs.forEach(S => {
+    const dx = S.ex - S.sx, dy = S.ey - S.sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    let d;
+    if (!S.bend){
+      const nx = -uy, ny = ux, hx = S.ex - ux * 13, hy = S.ey - uy * 13;
+      d = `M${P(S.sx + nx * .8, S.sy + ny * .8)}L${P(hx + nx * 2.6, hy + ny * 2.6)}L${P(hx + nx * 7, hy + ny * 7)}L${P(S.ex, S.ey)}L${P(hx - nx * 7, hy - ny * 7)}L${P(hx - nx * 2.6, hy - ny * 2.6)}L${P(S.sx - nx * .8, S.sy - ny * .8)}Z`;
+    } else {
+      const bd = Math.min(70, L * .3) * S.bend, cx = (S.sx + S.ex) / 2 - uy * bd, cy = (S.sy + S.ey) / 2 + ux * bd;
+      let tx = S.ex - cx, ty = S.ey - cy; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const hx = S.ex - tx * 13, hy = S.ey - ty * 13, ncx = cx, ncy = cy;
+      const qp = t => [(1 - t) * (1 - t) * S.sx + 2 * (1 - t) * t * ncx + t * t * hx, (1 - t) * (1 - t) * S.sy + 2 * (1 - t) * t * ncy + t * t * hy];
+      const qd = t => { const x = 2 * (1 - t) * (ncx - S.sx) + 2 * t * (hx - ncx), y = 2 * (1 - t) * (ncy - S.sy) + 2 * t * (hy - ncy), l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+      const Lf = [], Rt = [];
+      for (let i = 0; i <= 18; i++){ const t = i / 18, [x, y] = qp(t), [ddx, ddy] = qd(t), w = .8 + 1.8 * t; Lf.push(P(x - ddy * w, y + ddx * w)); Rt.push(P(x + ddy * w, y - ddx * w)); }
+      d = `M${Lf.join('L')}L${P(hx - ty * 7, hy + tx * 7)}L${P(S.ex, S.ey)}L${P(hx + ty * 7, hy - tx * 7)}L${Rt.reverse().join('L')}Z`;
+    }
+    h += `<path d="${d}" fill="url(#warg)" style="animation-delay:${(k * .16).toFixed(2)}s;transform-origin:${P(S.sx, S.sy).replace(' ', 'px ')}px"/>`; k++;
   });
   g.insertAdjacentHTML('afterbegin', `<svg class="warw" width="${gr.width}" height="${gr.height}" aria-hidden="true"><defs><linearGradient id="warg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a0d12"/><stop offset=".5" stop-color="#c0161e"/><stop offset="1" stop-color="#7a0d12"/></linearGradient></defs>${h}</svg>`);
 }
@@ -5532,7 +5593,8 @@ function wwAmb(on){
 let pickWW = { ...WW_DEF }, wwColl = false;
 function wwCfgDraw(){
   const c = pickWW, n = Math.max(4, lastPS.filter(x => x.status === 'in' && fresh(x)).length), d = wwDeck(n, c), er = wwDeckErr(n, c);
-  const step = k => { const v = (c.set || {})[k] || 0, mx = k === 'wolf' ? 3 : k === 'mason' ? 2 : 1; return `<div class="wst"><span>${esc(WR[k].n)}</span><div class="wsb"><button type="button" data-wc="-${k}"${v <= 0 ? ' disabled' : ''}>−</button><b>${v}</b><button type="button" data-wc="+${k}"${v >= mx ? ' disabled' : ''}>+</button></div></div>`; };
+  const used = Object.values(c.set || {}).reduce((a, b) => a + b, 0);
+  const step = k => { const v = (c.set || {})[k] || 0, mx = Math.min(k === 'wolf' ? 3 : k === 'mason' ? 2 : 1, v + Math.max(0, n - used - (k === 'mason' && !v ? 1 : 0))); return `<div class="wst"><span>${esc(WR[k].n)}</span><div class="wsb"><button type="button" data-wc="-${k}"${v <= 0 ? ' disabled' : ''}>−</button><b>${v}</b><button type="button" data-wc="+${k}"${v >= mx ? ' disabled' : ''}>+</button></div></div>`; };
   const tg = (k, on, off) => `<div class="seg"><button type="button" data-wt="${k}:1" class="${c[k] ? 'on' : ''}">${on}</button><button type="button" data-wt="${k}:0" class="${c[k] ? '' : 'on'}">${off}</button></div>`;
   const tm = (k, arr, u) => `<div class="seg">${arr.map(v => `<button type="button" data-wm="${k}:${v}" class="${c[k] === v ? 'on' : ''}">${u === 'm' ? v / 60 + ' นาที' : v + ' วิ'}</button>`).join('')}</div>`;
   $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า ล่าหมาป่า</div>
@@ -5540,7 +5602,7 @@ function wwCfgDraw(){
     <label>บทบาท</label><div class="seg"><button type="button" data-wmode="base" class="${c.mode === 'base' ? 'on' : ''}">พื้นฐาน</button><button type="button" data-wmode="custom" class="${c.mode === 'custom' ? 'on' : ''}">เลือกเอง</button></div>
     ${c.mode === 'custom' ? (wwColl ? `<div class="wsum">${WORD.filter(k => k !== 'vill' && (c.set || {})[k]).map(k => `<span class="t${wwRT(k)}">${WR[k].e} ${esc(WR[k].n)}${(c.set || {})[k] > 1 ? ' ×' + c.set[k] : ''}</span>`).join('') || '<span>ยังไม่ได้เลือกบท</span>'}<button type="button" data-wcol="0" class="wsx">แก้ไขบท<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`
       : `<div class="wsts">${WORD.filter(k => k !== 'vill').map(step).join('')}<small class="wsn">ที่เหลือเป็นชาวบ้าน</small><button type="button" data-wcol="1" class="wsx">พับรายการบท<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>`) : ''}
-    <div class="wdeck${er ? ' bad' : ''}"><small>${n} คน</small><span>${er ? esc(er) : esc(wwDeckTxt(d))}</span></div>
+    <div class="wdeck${er ? ' bad' : ''}"><small>${n} คน</small><span>${er ? esc(er) : c.mode === 'custom' ? 'ชาวบ้าน ' + Math.max(0, n - Object.values(c.set || {}).reduce((a, b) => a + b, 0)) + ' คน' : esc(wwDeckTxt(d))}</span></div>
     <label>ตายแล้วเปิดเผยบท</label>${tg('reveal', 'เปิด', 'ไม่เปิด')}
     ${wmGet() ? `<label>บทพิเศษให้คนจริงก่อนบอท</label>${tg('realFirst', 'เปิด', 'ปิด')}` : ''}
     <label>คนตายดูเหตุการณ์กลางคืน</label>${tg('deadSee', 'ดูได้', 'ไม่ได้')}
@@ -5557,7 +5619,7 @@ $('wwCfgBox').addEventListener('click', e => {
   if (b.dataset.wmode){ if (b.dataset.wmode === 'custom' && c.mode === 'custom') wwColl = !wwColl; else if (b.dataset.wmode === 'custom') wwColl = false; c.mode = b.dataset.wmode; }
   if (b.dataset.wcol) wwColl = b.dataset.wcol === '1';
   if (b.dataset.wf) c.flow = b.dataset.wf;
-  if (b.dataset.wc){ const k = b.dataset.wc.slice(1), s = { ...(c.set || {}) }; s[k] = Math.max(0, (s[k] || 0) + (b.dataset.wc[0] === '+' ? 1 : -1)); c.set = s; }
+  if (b.dataset.wc){ const k = b.dataset.wc.slice(1), s = { ...(c.set || {}) }, up = b.dataset.wc[0] === '+'; s[k] = k === 'mason' ? (up ? 2 : 0) : Math.max(0, (s[k] || 0) + (up ? 1 : -1)); if (!s[k]) delete s[k]; c.set = s; }
   if (b.dataset.wt){ const [k, v] = b.dataset.wt.split(':'); c[k] = v === '1'; }
   if (b.dataset.wm){ const [k, v] = b.dataset.wm.split(':'); c[k] = +v; }
   wwCfgDraw();
