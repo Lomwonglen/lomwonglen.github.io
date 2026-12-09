@@ -2296,6 +2296,11 @@ dialog .row>button:not(.x),dialog .row>.pri,#cfDlg button{height:42px!important;
 #cfMsg b{font-size:17px!important}
 #wwoBt button,#wwoBt .row>button{height:44px!important;min-height:0!important;font-size:15px!important;padding:0 16px!important}
 #wwoBt{gap:8px}
+
+.nban.fly-l,.nban.fly-r,.nban.fly-u{transition:transform .22s ease-in,opacity .22s ease-in!important;opacity:0!important}
+.nban.fly-l{transform:translate(-160%,0)!important}.nban.fly-r{transform:translate(60%,0)!important}.nban.fly-u{transform:translate(-50%,-140%)!important}
+#wwoBt .row{width:100%;gap:8px}#wwoBt .row>button{flex:1}
+#avDlg .row .avup{flex:1}
 </style>
 </head>
 <body>
@@ -2305,7 +2310,7 @@ dialog .row>button:not(.x),dialog .row>.pri,#cfDlg button{height:42px!important;
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v126</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v127</span></div>
     <div class="conn"><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2435,7 +2440,7 @@ dialog .row>button:not(.x),dialog .row>.pri,#cfDlg button{height:42px!important;
   <div class="sub" id="passErr" style="color:var(--bad);margin:8px 0 0;min-height:24px"></div>
   <div class="row" style="margin-top:10px"><button class="pri" id="passOk">ขอเข้าร่วม</button><button id="passCancel">ยกเลิก</button></div>
 </dialog>
-<dialog id="avDlg" class="cdlg"><button type="button" id="avLogB" class="avlogb" aria-label="บันทึก">log</button><pre id="avLog" class="avlog" hidden></pre><input type="file" id="photoIn" accept="image/*,application/pdf" class="vh" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none"><h3 style="text-align:center">เลือกรูปโปรไฟล์</h3><div class="avpv"><div class="av" id="avPrev"></div></div><div class="avsec">อิโมจิ</div><div class="avs" id="avs"></div><div class="avsec">สีขอบ</div><div class="rings" id="rings"></div><div class="row" style="margin-top:16px"><label class="avup" for="photoIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg>ใช้รูปจากมือถือ</label><button class="pri" id="avOk">เสร็จ</button></div></dialog>
+<dialog id="avDlg" class="cdlg"><button type="button" id="avLogB" class="avlogb" aria-label="บันทึก">log</button><pre id="avLog" class="avlog" hidden></pre><input type="file" id="photoIn2" accept="image/*" class="vh" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none"><input type="file" id="photoIn" accept="image/*,application/pdf" class="vh" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none"><h3 style="text-align:center">เลือกรูปโปรไฟล์</h3><div class="avpv"><div class="av" id="avPrev"></div></div><div class="avsec">อิโมจิ</div><div class="avs" id="avs"></div><div class="avsec">สีขอบ</div><div class="rings" id="rings"></div><div class="row" style="margin-top:16px"><label class="avup" for="photoIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg>ไฟล์ในเครื่อง</label><label class="avup" for="photoIn2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>อัลบั้มรูป</label></div><div class="row" style="margin-top:8px"><button class="pri" id="avOk">เสร็จ</button></div></dialog>
 <dialog id="avvDlg" class="avv"><div class="av" id="avView"></div></dialog>
 <dialog id="olDlg" class="cdlg"><h3 id="olT">ออนไลน์</h3><div class="invl" id="olList"></div><div class="row" style="margin-top:12px"><button id="olX">ปิด</button></div></dialog>
 <dialog id="invDlg" class="cdlg"><h3>เชิญเพื่อนจากล็อบบี้</h3><div class="invl" id="invList"></div><div class="row"><button id="invX">ปิด</button></div></dialog>
@@ -2490,7 +2495,7 @@ dialog .row>button:not(.x),dialog .row>.pri,#cfDlg button{height:42px!important;
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v126</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v127</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -2535,7 +2540,7 @@ dialog .row>button:not(.x),dialog .row>.pri,#cfDlg button{height:42px!important;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 126; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 127; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
 const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
@@ -2641,9 +2646,11 @@ function cropDraw(){
   c.save(); c.fillStyle = 'rgba(20,12,30,.55)'; c.beginPath(); c.rect(0, 0, CS, CS); c.arc(CS / 2, CS / 2, CR, 0, Math.PI * 2, true); c.fill('evenodd'); c.restore();
   c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.arc(CS / 2, CS / 2, CR, 0, Math.PI * 2); c.stroke();
 }
-async function onPhoto(){
+let photoSrc = 'photoIn';
+async function onPhoto(ev){
+  if (ev && ev.target && ev.target.id) photoSrc = ev.target.id;
   if (photoBusy) return PL.add('ข้าม (กำลังทำงานอยู่)');
-  const f = $('photoIn').files && $('photoIn').files[0];
+  const pin = $(photoSrc), f = pin.files && pin.files[0];
   try { sessionStorage.removeItem('pg_pick'); } catch (e) {}
   if (!f) return PL.add('ไม่มีไฟล์ในช่อง');
   photoBusy = true; PL.add('ได้ไฟล์ ' + (f.type || '?') + ' ' + Math.round(f.size / 1024) + 'KB');
@@ -2653,7 +2660,7 @@ async function onPhoto(){
     $('cropZ').value = 1; ptrs.clear(); cropDraw(); $('cropDlg').showModal(); PL.add('เปิดหน้าจัดรูป');
   } catch (e) {
     PL.add('ผิดพลาด: ' + (e && e.message)); showErr('เปิดรูปไม่ได้ [' + (f.type || 'ไม่ทราบชนิด') + ' ' + Math.round(f.size / 1024) + 'KB]', e);
-  } finally { photoBusy = false; try { $('photoIn').value = ''; } catch (e) {} }
+  } finally { photoBusy = false; try { pin.value = ''; } catch (e) {} }
 }
 const PL = {
   get(){ try { return JSON.parse(localStorage.getItem('pg_plog')) || []; } catch (e) { return []; } },
@@ -2669,6 +2676,9 @@ $('photoIn').addEventListener('cancel', () => { PL.add('ยกเลิกกา
 $('photoIn').addEventListener('change', () => PL.add('เหตุการณ์ change'));
 $('photoIn').addEventListener('input', () => PL.add('เหตุการณ์ input'));
 $('photoIn').addEventListener('change', onPhoto); $('photoIn').addEventListener('input', onPhoto);
+$('photoIn2').addEventListener('click', () => { PL.add('เปิดอัลบั้มรูป'); try { sessionStorage.setItem('pg_pick', String(Date.now())); } catch (e) {} });
+$('photoIn2').addEventListener('cancel', () => { PL.add('อัลบั้ม: ยกเลิก/ไม่ได้ไฟล์'); try { sessionStorage.removeItem('pg_pick'); } catch (e) {} });
+$('photoIn2').addEventListener('change', onPhoto); $('photoIn2').addEventListener('input', onPhoto);
 { const cv = $('cropCv');
   cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (x) {} ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (crop) crop.d0 = null; });
   cv.addEventListener('pointermove', e => {
@@ -3057,11 +3067,12 @@ function banDone(r){
   if (banQ.length) setTimeout(() => banShow(banQ.shift()), 300);
 }
 { let sw = null; const bn = () => $('nBan');
-  document.addEventListener('pointerdown', e => { if (!banCur || !e.target.closest('#nBan') || e.target.closest('button')) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId }; bn().style.transition = 'none'; });
-  document.addEventListener('pointermove', e => { if (!sw || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = Math.min(0, e.clientY - sw.y); bn().style.transform = `translate(calc(-50% + ${dx}px),${dy}px)`; bn().style.opacity = String(Math.max(0, 1 - Math.max(Math.abs(dx) / 220, -dy / 80))); });
-  const end = e => { if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null; const b = bn(); b.style.transition = ''; b.style.transform = ''; b.style.opacity = '';
-    if (Math.abs(dx) > 70 || dy < -28){ clearTimeout(banT); banDone('t'); } };
-  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); }
+  document.addEventListener('pointerdown', e => { if (!banCur || !e.target.closest('#nBan') || e.target.closest('button')) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  const end = e => { if (!sw || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
+    const ax = Math.abs(dx), dir = ax > 40 && ax > -dy ? (dx > 0 ? 'r' : 'l') : dy < -24 ? 'u' : '';
+    if (!dir) return; const b = bn(); clearTimeout(banT);
+    b.classList.add('fly-' + dir); setTimeout(() => { b.classList.remove('fly-l', 'fly-r', 'fly-u'); banDone('t'); }, 230); };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', () => { sw = null; }); }
 function banDrop(f){ banQ = banQ.filter(x => !f(x)); if (banCur && f(banCur)){ banCur.onT = () => {}; banDone('t'); } }
 /* กล่องแจ้งเตือนนอกห้อง: คำชวนที่ยังไม่ได้ตอบ เก็บ 30 นาที */
 const hInGet = () => { try { return (JSON.parse(localStorage.getItem('pg_hin')) || []).filter(x => Date.now() - x.at < 30 * 60000); } catch (e) { return []; } };
@@ -3337,7 +3348,7 @@ function render(room, ps, mine){
       : hasR ? `<button type="button" class="lact ${mine.ready ? 'off' : 'go'}" data-act="ready">${mine.ready ? 'ยกเลิกพร้อม' : 'พร้อม'}</button>` : '';
     { const gk1 = gameOf(cfgOf(room)), g1 = GAMES.find(x => x.k === gk1); $('wrImg').innerHTML = g1 ? GIMG[g1.k] : ''; $('wrImg').style.setProperty('--gbg', g1 ? g1.bg : '#eef1f5'); $('wrImg').classList.toggle('none', !g1); }
     inn.forEach(x => { const u = x.id.slice(room.id.length + 1); if (invSent.has(u)){ invSent.delete(u); if ($('invDlg').open) invDraw(); } });
-    $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('') + (area === 'lobby' && isOwner && wmGet() && cfg && (cfg.game === 'wolf' || cfg.game === 'ins') ? (inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv bott" id="botAdd"><div class="avw"><div class="av">+</div></div><div class="gn">บอท</div></button>' : '') + (inn.some(x => isBot(x.id)) ? '<button type="button" class="gs inv bott" id="botDel"><div class="avw"><div class="av">−</div></div><div class="gn">ลบบอท</div></button>' : '') : '') + (area === 'lobby' && mine.status === 'in' && inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv" id="invTile"><div class="avw"><div class="av">+</div></div><div class="gn">เชิญ</div></button>' : '');
+    $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('') + (area === 'lobby' && isOwner && wmGet() && cfg && (cfg.game === 'wolf' || cfg.game === 'ins') ? (inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv bott" id="botAdd"><div class="avw"><div class="av">+</div></div><div class="gn">บอท</div></button>' : '') + (inn.some(x => isBot(x.id)) ? '<button type="button" class="gs inv bott" id="botDel"><div class="avw"><div class="av">−</div></div><div class="gn">ลบบอท</div></button>' : '') : '') + (area === 'lobby' && isOwner && inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv" id="invTile"><div class="avw"><div class="av">+</div></div><div class="gn">เชิญ</div></button>' : '');
     const gk0 = gameOf(cfg);
     drawGameDd(); $('gamePick').hidden = !isOwner || !gk0;
     $('cfgSum').innerHTML = cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? 'บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
@@ -3986,7 +3997,7 @@ const GIMG = {
   guess: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fbf3e4"/><path d="M10 23h8M12.5 29h4.5" stroke="#1b2333" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><g transform="translate(2.2 1.8)"><path d="M15 104c1-14 8.5-21 21-23.5 4 4 9 5.5 14 5.5s10-1.5 14-5.5c12.5 2.5 20 9.5 21 23.5z" fill="#59a8ee"/><path d="M37 53c0-10 5.5-16.5 13-16.5S63 43 63 53c0 10-5 18-13 18.5C42 71 37 63 37 53z" fill="#f8b49b"/><rect x="44.4" y="68" width="11.2" height="13" fill="#f8b49b"/><g transform="rotate(-8 50 30)"><rect x="34" y="17" width="32" height="22" rx="2.2" fill="#ffd34d"/></g></g><g clip-path="url(#ga-cs)"><path d="M52 80h40v30H52z" fill="url(#ga-ht)" opacity=".3"/></g><g clip-path="url(#ga-cf)"><path d="M54 36c8 4 11 12 9 22-1 8-5 13-11 14l12 4 6-40z" fill="url(#ga-ht)" opacity=".26"/></g><path d="M15 104c1-14 8.5-21 21-23.5 4 4 9 5.5 14 5.5s10-1.5 14-5.5c12.5 2.5 20 9.5 21 23.5" fill="none" stroke="#1b2333" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.2 80.6l3.4 7 4.2-2.8M63.8 80.6l-3.4 7-4.2-2.8" fill="#fbf3e4" stroke="#1b2333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.5 92.5c1.8 3 2.4 6.8 2.2 11.5M70.5 92.5c-1.8 3-2.4 6.8-2.2 11.5" fill="none" stroke="#1b2333" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.6 69.6q.5 5.8-.4 11M55.4 69.6q-.5 5.8.4 11" fill="none" stroke="#1b2333" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.3 54.6c-2-.5-3.6.9-3.2 3.3.4 2.1 1.8 3.2 3.8 3M62.7 54.6c2-.5 3.6.9 3.2 3.3-.4 2.1-1.8 3.2-3.8 3" fill="#f8b49b" stroke="#1b2333" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 53c0-10 5.5-16.5 13-16.5S63 43 63 53c0 10-5 18-13 18.5C42 71 37 63 37 53z" fill="none" stroke="#1b2333" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.2 51.4q2.9-2.2 6-.8" fill="none" stroke="#1b2333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 48.9q3.3-1.6 6.3.9" fill="none" stroke="#1b2333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.6 56.6l-1.5 4.9 2.4.4" fill="none" stroke="#1b2333" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.8 65.4q3.8 1.5 7.2-.9" fill="none" stroke="#1b2333" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.6 61.2l1.1-1.5M42.4 61.8l1.1-1.5M58.2 61.6l1.1-1.5M60 61l1.1-1.5" stroke="#e5485f" stroke-width=".95" stroke-linecap="round" opacity=".8"/><ellipse cx="44.3" cy="55" rx="1.55" ry="1.95" fill="#1b2333"/><ellipse cx="56.3" cy="54.5" rx="1.55" ry="1.95" fill="#1b2333"/><circle cx="44.8" cy="54.3" r=".5" fill="#fbf3e4"/><circle cx="56.8" cy="53.8" r=".5" fill="#fbf3e4"/><path d="M36.6 52.4c-1.9-11 3.6-19.8 13.4-20.1 9.6-.3 15.5 6.8 13.8 19.6-1.4-4.6-3.6-7.4-7-8.8-2.8 2.2-7.8 3.3-12.6 2.4 1.6-1 2.3-2 2.6-3.1-3.8 1.8-7.6 4.6-10.2 10z" fill="#1b2333" stroke="#1b2333" stroke-width="1" stroke-linejoin="round"/><path d="M44.2 36.4c3-1.5 6.8-1.9 10.2-1.1M56.8 37.8c1.4.8 2.5 1.8 3.2 2.9" stroke="#fbf3e4" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".75"/><g transform="rotate(-8 50 30)"><rect x="34" y="17" width="32" height="22" rx="2.2" fill="#fbf3e4" stroke="#1b2333" stroke-width="2.1"/><path d="M60.2 39v-4.4c0-.8.6-1.4 1.4-1.4H66" fill="#ffd34d" stroke="#1b2333" stroke-width="1.2" stroke-linejoin="round"/><path d="M60.2 39l5.8-5.8" stroke="#1b2333" stroke-width="1.2" stroke-linecap="round"/><rect x="45" y="14.6" width="10" height="4.4" rx=".6" fill="#ff8fa0" opacity=".9" transform="rotate(4 50 17)"/><text x="51" y="35.4" text-anchor="middle" font-size="17" font-weight="700" fill="#59a8ee" font-family="Georgia,serif">?</text><text x="50.2" y="34.6" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2333" font-family="Georgia,serif">?</text></g></svg>',
   taboo: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fbf3e4"/><path d="M12.5 17.5l3.6 3M8.5 25h5M15 11.5l1.6 3.6" stroke="#1b2333" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><path d="M21 27.5c17-2.6 36-3.2 54-1.4 5 .5 8 3.8 8 8.6l-.3 21.5c0 4.6-3.2 7.6-7.8 7.9-9.6.6-19.2.8-28.8.6L31.5 76l3.3-11.8c-4.4-.2-8.7-.5-12.8-1-4.3-.5-6.9-3.6-7-8.1l-.3-19.7c0-4.4 2.4-7.4 6.3-7.9z" fill="#ff8fa0" transform="translate(2.4 2)"/><path d="M21 27.5c17-2.6 36-3.2 54-1.4 5 .5 8 3.8 8 8.6l-.3 21.5c0 4.6-3.2 7.6-7.8 7.9-9.6.6-19.2.8-28.8.6L31.5 76l3.3-11.8c-4.4-.2-8.7-.5-12.8-1-4.3-.5-6.9-3.6-7-8.1l-.3-19.7c0-4.4 2.4-7.4 6.3-7.9z" fill="#fbf3e4"/><g clip-path="url(#ga-cb)"><path d="M14 53c20 4 45 5 70 1v30H14z" fill="url(#ga-ht)" opacity=".2"/></g><path d="M21 27.5c17-2.6 36-3.2 54-1.4 5 .5 8 3.8 8 8.6l-.3 21.5c0 4.6-3.2 7.6-7.8 7.9-9.6.6-19.2.8-28.8.6L31.5 76l3.3-11.8c-4.4-.2-8.7-.5-12.8-1-4.3-.5-6.9-3.6-7-8.1l-.3-19.7c0-4.4 2.4-7.4 6.3-7.9z" fill="none" stroke="#1b2333" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 37.2c2-1.9 3.5 1.7 5.5 0s3.5-1.9 5 0 3.5 1.7 5.5 0 3.5-1.7 5 0 3.5 1.5 5.5-.2" fill="none" stroke="#1b2333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 46.2c2.2-1.9 3.6 1.7 5.6 0s3.6-1.8 5.4 0 3.4 1.7 5.4 0 3.6-1.7 5.4 0 3.6 1.6 5.6-.1 3.4-1.5 5.2.2" fill="none" stroke="#1b2333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 55.2c2-1.8 3.6 1.6 5.6 0s3.4-1.7 5.4 0" fill="none" stroke="#1b2333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.8 45c12 1.1 26.6 2.1 41.6-1.4" fill="none" stroke="#e5485f" stroke-width="2.3" stroke-linecap="round"/><g transform="rotate(-12 68 66)"><circle cx="70.2" cy="67.8" r="15" fill="#ff8fa0"/><circle cx="68" cy="66" r="15" fill="#fbf3e4" stroke="#1b2333" stroke-width="2.1"/><circle cx="68" cy="66" r="10.8" fill="none" stroke="#e5485f" stroke-width="3.4"/><path d="M60.4 73.6l15.2-15.2" stroke="#e5485f" stroke-width="3.4" stroke-linecap="round"/><circle cx="68" cy="66" r="12.6" fill="url(#ga-hw)" opacity=".3"/></g></svg>'
 };
-GIMG.wolf = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#26315c"/><circle cx="66" cy="34" r="27" fill="#fff3c4" opacity=".1"/><circle cx="66" cy="34" r="21" fill="#fff1bd"/><circle cx="60" cy="27" r="3" fill="#ecd98f" opacity=".7"/><circle cx="74" cy="40" r="2.2" fill="#ecd98f" opacity=".7"/><circle cx="72" cy="24" r="1.4" fill="#ecd98f" opacity=".7"/><g fill="#fff" opacity=".8"><circle cx="15" cy="16" r=".9"/><circle cx="28" cy="9" r=".7"/><circle cx="36" cy="22" r=".6"/><circle cx="91" cy="62" r=".8"/><circle cx="10" cy="44" r=".7"/><circle cx="92" cy="9" r=".6"/></g><path d="M0 93q30-7 58-4t42 2v9H0z" fill="#1b2448"/><g transform="translate(2 1.6)" fill="#59a8ee"><path d="M16 101l5-31 8-12-2-15 9 8 6-12 3 14 12-4 18-16 4 4-12 16 7 4-12 5-2 10 6 29z"/></g><path d="M16 101l5-31 8-12-2-15 9 8 6-12 3 14 12-4 18-16 4 4-12 16 7 4-12 5-2 10 6 29z" fill="#0f1426"/><circle cx="52" cy="57" r="2" fill="#ffd34d"/></svg>';
+GIMG.wolf = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#26315c"/><circle cx="70" cy="30" r="22" fill="#fff3c4" opacity=".1"/><circle cx="70" cy="30" r="17" fill="#fff1bd"/><circle cx="65" cy="25" r="2.5" fill="#ecd98f" opacity=".7"/><circle cx="76" cy="34" r="1.8" fill="#ecd98f" opacity=".7"/><circle cx="74" cy="21" r="1.2" fill="#ecd98f" opacity=".7"/><g fill="#fff" opacity=".8"><circle cx="15" cy="16" r=".9"/><circle cx="28" cy="9" r=".7"/><circle cx="36" cy="22" r=".6"/><circle cx="91" cy="62" r=".8"/><circle cx="10" cy="44" r=".7"/><circle cx="92" cy="9" r=".6"/></g><path d="M0 93q30-7 58-4t42 2v9H0z" fill="#1b2448"/><g transform="translate(5 10) scale(.9)"><g transform="translate(2 1.6)" fill="#59a8ee"><path d="M16 101l5-31 8-12-2-15 9 8 6-12 3 14 12-4 18-16 4 4-12 16 7 4-12 5-2 10 6 29z"/></g><path d="M16 101l5-31 8-12-2-15 9 8 6-12 3 14 12-4 18-16 4 4-12 16 7 4-12 5-2 10 6 29z" fill="#0f1426"/><circle cx="52" cy="57" r="2" fill="#ffd34d"/></g></svg>';
 GIMG.ins = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e6f5ee"/><path d="M14 22l2 2M22 15v3M84 74l-3 1" stroke="#1b2333" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><g transform="translate(2 1.6)" stroke="#59a8ee" fill="none" stroke-linecap="round"><circle cx="42" cy="50" r="19" stroke-width="7"/><path d="M56 64l20 20" stroke-width="11"/></g><circle cx="42" cy="50" r="19" fill="#fff" fill-opacity=".55" stroke="#1b2333" stroke-width="7"/><path d="M56 64l20 20" stroke="#1b2333" stroke-width="11" stroke-linecap="round"/><path d="M30 50c4-6 8-8 12-8s8 2 12 8c-4 6-8 8-12 8s-8-2-12-8z" fill="#1b2333"/><circle cx="42" cy="50" r="3.2" fill="#ffd34d"/></svg>';
 const GAMES = [
   { k: 'guess', n: 'ทายคำบนหัว', d: 'ถามเพื่อน แล้วทายคำตัวเอง', pl: '2–10 คน', bg: '#eaf5ff', how: ['ทุกคนได้คำบนหัว เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ถึงตาเรา ถามเพื่อนได้ 1 ข้อ หรือจะกดตอบเลยก็ได้', 'ทายถูกเร็วกว่าเพื่อน ได้คะแนนมากกว่า'] },
@@ -4692,7 +4703,8 @@ async function leaveClean(r){
   } else if (rm.data && wasIn) await pushEv(r, 'leave', pid(r), me.name);
   await db.from('players').delete().eq('id', pid(r));
 }
-$('leave').onclick = () => (lastRoom && lastRoom.state && lastRoom.state.phase) ? ask('ออกจากเกมนี้?\nคุณจะออกจากห้องด้วย', 'ออกเกม', 'ยกเลิก', leaveRoom) : ask('ออกจากห้องนี้?', 'ออกห้อง', 'ยกเลิก', leaveRoom);
+const capGone = () => { if (!lastRoom || lastRoom.owner_id === me.id) return false; const o = lastPS.find(x => x.id === lastRoom.id + '_' + lastRoom.owner_id); return !o || !fresh(o); };
+$('leave').onclick = () => (lastRoom && lastRoom.state && lastRoom.state.phase && capGone()) ? ask('กัปตันไม่อยู่\nจบเกมนี้แล้วกลับห้องรอเริ่มเกม', 'กลับห้องรอ', 'ยกเลิก', () => doEnd('lobby')) : (lastRoom && lastRoom.state && lastRoom.state.phase) ? ask('ออกจากเกมนี้?\nคุณจะออกจากห้องด้วย', 'ออกเกม', 'ยกเลิก', leaveRoom) : ask('ออกจากห้องนี้?', 'ออกห้อง', 'ยกเลิก', leaveRoom);
 $('leave2').onclick = () => ask('ออกจากห้องนี้?', 'ออกห้อง', 'ยกเลิก', leaveRoom);
 async function setLim(d){
   const cur = lastRoom.maxp || 8, v = Math.min(10, Math.max(2, lastPS.filter(x => x.status === 'in').length, cur + d));
@@ -4706,6 +4718,7 @@ $('limPop').onclick = e => { const b = e.target.closest('button'); if (!b || b.d
 $('cancelWait').onclick = leaveRoom;
 const roomUrl = () => location.origin + location.pathname + '#' + roomLabel(lastRoom) + '-' + ikOf(lastRoom);
 $('shareBtn').onclick = () => {
+  if (!lastRoom || lastRoom.owner_id !== me.id) return toast('กัปตันเท่านั้นที่ชวนคนเข้าห้องได้');
   const id = roomLabel(lastRoom);
   $('shQr').innerHTML = qrSvg(roomUrl()); $('shNo').innerHTML = modeIco(lastRoom) + '<b>' + esc(id) + '</b>';
   $('shDlg').showModal();
@@ -5183,7 +5196,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v126' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v127' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
@@ -6300,7 +6313,7 @@ function insDraw(){
     const rv = !!I.rv, wait = '<div class="wwo-card inwait"><span class="wwo-e">⏳</span><b>รอคนดำเนินเกมเลือกคำ</b><p>อีกเดี๋ยวจะได้รู้บทของตัวเอง</p></div>';
     if (isMod){
       if (!rv){ nar = ['คุณคือคนดำเนินเกม', 'ดูคำนี้ก่อน ถ้าไม่เข้าใจกดเปลี่ยนได้']; field = inWordCard(I.word);
-        bt = `<button type="button" class="pri" data-in="rv">ใช้คำนี้ แจกบท</button><button type="button" data-in="swap"${(I.wc || 0) >= 3 ? ' disabled' : ''}>เปลี่ยนคำ (เหลือ ${3 - (I.wc || 0)})</button>`; }
+        bt = `<div class="row"><button type="button" class="pri" data-in="rv">ใช้คำนี้ แจกบท</button><button type="button" data-in="swap"${(I.wc || 0) >= 3 ? ' disabled' : ''}>เปลี่ยนคำ (${3 - (I.wc || 0)})</button></div>`; }
       else { const lf = inAckLeft(I).length; nar = ['แจกบทแล้ว', lf ? 'รอทุกคนกดดูบทแล้ว' : 'ทุกคนดูบทแล้ว กดเริ่มจับเวลาได้']; field = inWordCard(I.word) + inGrid(I, my, 'see'); bt = `<button type="button" class="pri" data-in="start"${lf ? ' disabled' : ''}>เริ่มจับเวลา</button>`; } }
     else if (!rv){ nar = ['เตรียมรอบ', 'คนดำเนินเกมกำลังเลือกคำ']; field = wait + inGrid(I, my, 'see'); }
     else if (isIns){ nar = ['ดูบทของคุณเงียบๆ', 'คำจะหายไปเมื่อเริ่มจับเวลา'];
@@ -6314,7 +6327,7 @@ function insDraw(){
   } else if (I.st === 'ask'){
     if (inGot.pk !== I.pk) inGot = { pk: '', on: false, id: '' };
     if (isMod && inGot.on){ nar = ['ใครทายถูก?', 'แตะคนที่ทายคำถูก แล้วกดยืนยัน']; field = inWordCard(I.word) + inGrid(I, my, 'got');
-      bt = `<button type="button" class="pri" data-in="goty"${inGot.id ? '' : ' disabled'}>ยืนยัน</button><button type="button" data-in="gotx">ยกเลิก</button>`; }
+      bt = `<div class="row"><button type="button" class="pri" data-in="goty"${inGot.id ? '' : ' disabled'}>ยืนยัน</button><button type="button" data-in="gotx">ยกเลิก</button></div>`; }
     else {
     nar = ['ถามได้เลย!', isMod ? 'ฟังคำถาม แล้วลากคำตอบไปใส่คนที่ถาม' : 'ถามปากเปล่า คนดำเนินเกมตอบ ใช่ / ไม่ใช่ / ไม่แน่ใจ'];
     field = (isMod ? inWordCard(I.word) : modLine) + inGrid(I, my, 'see');
@@ -6450,6 +6463,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) verC
 /* ---------- ปุ่มย้อนกลับของมือถือ ---------- */
 let navG = false, navSkip = false;
 function navDepth(){
+  if (!$('gmPg').hidden || !$('drw').hidden) return 1;
   if (document.querySelector('dialog[open]')) return 1;
   if (!$('onb').hidden) return 0;
   if (!$('setPg').hidden || !$('profCard').hidden) return 1;
@@ -6459,6 +6473,8 @@ function navDepth(){
   return 0;
 }
 function navBack(){
+  if (!$('drw').hidden){ drwOpen(false); return; }
+  if (!$('gmPg').hidden){ $('gmBack').click(); return; }
   const d = document.querySelector('dialog[open]');
   if (d){ if (d.id === 'cfDlg') $('cfNo').click(); else d.close(); return; }
   if (!$('profCard').hidden){ $('profCard').hidden = true; return; }
