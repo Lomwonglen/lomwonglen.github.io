@@ -2356,6 +2356,33 @@ body.away #s-start{padding-bottom:96px}
 
 /* ===== v143 ===== */
 .cd{z-index:70!important}
+/* หน้าโหลดตามสีของแต่ละเกม (ชุดเดียวกับแบนเนอร์) */
+#cd{--ct:#fff;--cs:#fff3c4;--cbar:#fff;--ctr:rgba(255,255,255,.28);--r1:rgba(255,255,255,.13);--r2:rgba(255,255,255,.07);color:var(--ct)}
+#cd[data-g=guess]{--ct:#2a1d00;--cs:#6d4600;--cbar:#1b2333;--ctr:rgba(255,255,255,.55);--r1:rgba(255,255,255,.26);--r2:rgba(255,255,255,.14);background:radial-gradient(130% 75% at 82% 4%,#ffe699 0%,#ffc92e 52%,#f2a40f 100%)}
+#cd[data-g=taboo]{background:radial-gradient(130% 75% at 82% 4%,#ffab96 0%,#f06b73 50%,#d4465f 100%)}
+#cd[data-g=ins]{background:radial-gradient(130% 75% at 82% 4%,#7fdcb4 0%,#2fae7d 50%,#1a7f5b 100%)}
+#cd[data-g=wolf]{--cs:#ffd34d;background:radial-gradient(130% 75% at 82% 4%,#4a5ca8 0%,#222c5c 48%,#12172f 100%)}
+#cd .cd-hd,#cd .cd-hd span:first-child,#cd .cd-game,#cd .cd-tip,#cd .cd-pc,#cd .cd-sl,#cd .cd-k{color:var(--ct)}
+#cd .cd-hd i{background:none;color:#ffd34d}#cd[data-g=guess] .cd-hd i{color:#fff}
+#cd .cd-main{text-align:center}
+#cd .cd-main>*{flex:0 0 auto}
+#cd .cd-art{flex:1 1 0;min-height:0;max-height:268px;position:relative;container-type:size}
+.cd-art i,.cd-disc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1}
+.cd-art .r1{height:min(262px,98cqh);background:var(--r1)}.cd-art .r2{height:min(330px,123cqh);background:var(--r2)}
+.cd-disc{height:min(214px,80cqh);overflow:hidden;border:4px solid #fff;box-sizing:border-box;animation:cdpop .5s ease-out both}
+@keyframes cdpop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.cd-disc svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){#cd .cd-disc{transform:translate(-50%,-50%)}}
+@container (max-height:72px){.cd-art i,.cd-disc{display:none}}
+#cd:not(.mini) .cd-k{display:none}
+#cd .cd-game{margin:6px 0 0}
+.cd-slog{font-size:15px;font-weight:600;color:var(--cs);margin:2px 0 12px}
+#cd .cd-meta{justify-content:center}#cd .cd-meta span{color:#1b2333;font-weight:600;box-shadow:none}
+#cd .cd-sl{text-align:left;margin:18px 0 8px}#cd .cd-sl:empty{display:none}
+#cd .cd-pl{flex:0 1 auto;min-height:0;align-content:start;text-align:left}
+#cd .cdp{color:#1b2333;box-shadow:none}#cd .cdp.ok{box-shadow:inset 0 0 0 2px #8fd6b8}
+#cd .cd-bar{background:var(--ctr);height:10px;border-radius:99px}#cd .cd-bar i{background:var(--cbar);border-radius:99px}
+#cd .cd-go{background:rgba(0,0,0,.22);-webkit-backdrop-filter:none;backdrop-filter:none}#cd .cd-go b{background:none;color:#fff;-webkit-text-fill-color:#fff}
 
 /* ===== v145 ===== */
 .fbf{display:flex;gap:6px;margin:2px 0 6px;flex-wrap:wrap}.fbf button{border:0;border-radius:99px;background:#eef1f5;color:#3a4256;font:inherit;font-size:13px;font-weight:700;padding:6px 12px}.fbf button.on{background:#1b2333;color:#fff}
@@ -2460,7 +2487,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v158</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v159</span></div>
     <div class="conn"><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2650,7 +2677,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v158</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v159</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -2678,8 +2705,10 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="cd-in">
     <div class="cd-hd"><span>ล้อมวง<i>เล่น</i></span><span id="cdRd"></span></div>
     <div class="cd-main">
+      <div class="cd-art" aria-hidden="true"><i class="r2"></i><i class="r1"></i><div class="cd-disc" id="cdArt"></div></div>
       <div class="cd-k" id="cdK">กำลังโหลดเกม</div>
       <div class="cd-game" id="cdGame"></div>
+      <div class="cd-slog" id="cdSlog"></div>
       <div class="cd-meta" id="cdMeta"></div>
       <div class="cd-sl" id="cdCnt"></div>
       <div class="cd-pl" id="cdPl"></div>
@@ -2696,7 +2725,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 158; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 159; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
 const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
@@ -3800,12 +3829,15 @@ function mkPlan(){
   k.push([f, 100]); return k.sort((a, b) => a[0] - b[0]);
 }
 const planAt = (k, x) => { for (let i = 1; i < k.length; i++) if (x <= k[i][0]) { const [a, pa] = k[i - 1], [b, pb] = k[i]; return Math.floor(pa + (pb - pa) * ((x - a) / Math.max(1e-6, b - a))); } return 100; };
+const CD_SLOG = { guess: 'คำบนหัวของคุณคืออะไร?', taboo: 'ใครจะหลุดพูดคำของตัวเองก่อนกัน?', ins: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', wolf: 'ใครคือหมาป่าในวงนี้?' };
 function cdFill(s){
   const tb = s.game === 'taboo', ww = s.phase === 'ww', ins = s.phase === 'ins', G = ww ? s.ww || {} : ins ? s.ins || {} : null, mini = s.cdKind === 'go', ps = mini ? [] : ((G ? G.order : s.order) || []).map(id => lastPS.find(x => x.id === id)).filter(Boolean);
   const cd = $('cd'); cd.classList.toggle('mini', mini); cd.classList.remove('done');
   cdTotal = s.cdLen || CD_LEN;
   $('cdK').textContent = mini ? 'ได้คำครบแล้ว' : 'กำลังโหลดเกม';
-  $('cdGame').textContent = gameName(ww ? 'wolf' : ins ? 'ins' : tb ? 'taboo' : 'guess');
+  const gk = ww ? 'wolf' : ins ? 'ins' : tb ? 'taboo' : 'guess';
+  cd.dataset.g = gk; $('cdArt').innerHTML = GIMG[gk] || ''; $('cdSlog').textContent = CD_SLOG[gk];
+  $('cdGame').textContent = gameName(gk);
   $('cdRd').textContent = ww ? '' : ins ? 'รอบ 1/' + (G.rds || 1) : 'รอบ ' + s.round + '/' + s.rounds;
   if (G) $('cdMeta').innerHTML = (ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
   else $('cdMeta').innerHTML = [(tb ? 'โหมด ' : 'หมวด ') + (s.cat === '__custom' && tb ? 'คิดคำให้กัน' : s.category || ''), s.rounds + ' รอบ', durTxt(s.dur)].map(x => '<span>' + esc(x) + '</span>').join('');
@@ -5577,7 +5609,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v158' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v159' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
