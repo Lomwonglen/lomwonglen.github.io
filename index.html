@@ -2429,6 +2429,14 @@ body.away #s-start,body.away #s-home{padding-bottom:190px!important}
 .fabi i svg{width:20px;height:20px}
 .fabi span{font-size:14.5px!important;font-weight:700!important;padding:8px 16px!important}
 #scanBtn{display:none!important}
+/* ===== v154: การ์ดสร้างห้อง / หาห้องเล่น แทนปุ่ม + ===== */
+.mkr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 2px}
+.mkr button{border:0;border-radius:16px;padding:9px 8px;min-height:68px;display:flex;align-items:center;gap:8px;font:inherit;color:#1b2333;text-align:left}
+.mkr .mka{background:#dcedfd}.mkr .mkb{background:#d9f2e6}
+.mkr .mkart{width:50px;height:50px;flex:0 0 50px}
+.mkr span{display:flex;flex-direction:column;min-width:0}
+.mkr b{font-size:14.5px;font-weight:700;line-height:1.4;white-space:nowrap}
+.mkr small{font-size:11px;color:#56617a;white-space:nowrap}
 /* ===== v151: เมนู + ตามโอเนี่ยน (ไม่มีกรอบขาว) + ปุ่มหน้าหลัก ===== */
 .fab,.fabi i{box-shadow:none!important}
 @keyframes fabUp{from{opacity:0;transform:translate(-24px,36px)}to{opacity:1;transform:translateX(-24px)}}
@@ -2448,7 +2456,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v153</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v155</span></div>
     <div class="conn"><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2470,12 +2478,13 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
     </div>
   </section>
 
-  <nav class="bnav" id="bNav"><button type="button" data-bn="home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>หน้าหลัก</span></button><button type="button" data-bn="scan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>สแกน</span></button><i class="bnsp" aria-hidden="true"></i><button type="button" data-bn="fb"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></svg><span>ข้อเสนอแนะ</span></button><button type="button" data-bn="set"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>ตั้งค่า</span></button></nav><div class="fabbd" id="fabBd" hidden></div><div class="fabm" id="fabM" hidden><button type="button" class="fabi" id="fabMk"><i class="c1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>สร้างห้อง</span></button><button type="button" class="fabi" id="fabFind"><i class="c2"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></i><span>หาห้องเล่น</span></button></div><button type="button" class="fab" id="fab" aria-label="สร้างห้อง หรือ หาห้องเล่น" aria-expanded="false"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <nav class="bnav" id="bNav"><button type="button" data-bn="home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>หน้าหลัก</span></button><button type="button" data-bn="scan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>สแกน</span></button><button type="button" data-bn="fb"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></svg><span>ข้อเสนอแนะ</span></button><button type="button" data-bn="set"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>ตั้งค่า</span></button></nav>
   <div class="awb" id="awayBar" hidden><span class="gimg" id="awImg"></span><span class="awt"><b id="awT"></b><small id="awS"></small></span><button type="button" class="pri" id="awBack">กลับห้อง</button></div>
   <!-- 2 หน้าหลัก -->
   <section id="s-start" hidden>
     <div class="hban" id="hBan"></div>
     <div class="hdots" id="hDots"></div>
+    <div class="mkr"><button type="button" class="mka" id="homeMk"><svg class="mkart" aria-hidden="true" viewBox="14 4 86 84" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="46" r="40" fill="#fff"/><path d="M33 40l26-18 26 18v31H33z" fill="#5aaef2" transform="translate(3 3)"/><path d="M33 40l26-18 26 18v31H33z" fill="#fff" stroke="#1b2333" stroke-width="2.8"/><path d="M50 71V54a9 9 0 0 1 18 0v17" fill="#ffd34d" stroke="#1b2333" stroke-width="2.8"/><circle cx="31" cy="64" r="14" fill="#3f97e8" stroke="#1b2333" stroke-width="2.8"/><path d="M31 57.500v13M24.500 64h13" stroke="#fff" stroke-width="3.4"/><path d="M92 20v10M87 25h10" stroke="#1b2333" stroke-width="2.4"/></svg><span><b>สร้างห้อง</b><small>ชวนเพื่อนมาเล่น</small></span></button><button type="button" class="mkb" id="homeFind"><svg class="mkart" aria-hidden="true" viewBox="14 4 86 84" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="46" r="40" fill="#fff"/><path d="M66 56l17 17" stroke="#1b2333" stroke-width="11"/><path d="M68 58l14 14" stroke="#ffd34d" stroke-width="5.500"/><circle cx="52" cy="42" r="25" fill="#2fae7d" transform="translate(3 3)"/><circle cx="52" cy="42" r="25" fill="#fff" stroke="#1b2333" stroke-width="2.8"/><circle cx="52" cy="35" r="7" fill="#ffd34d" stroke="#1b2333" stroke-width="2.4"/><path d="M40 55c1-8 6-11 12-11s11 3 12 11" fill="#5aaef2" stroke="#1b2333" stroke-width="2.4"/><path d="M90 20v10M85 25h10" stroke="#1b2333" stroke-width="2.4"/></svg><span><b>หาห้องเล่น</b><small>ดูห้องที่เปิดอยู่</small></span></button></div>
     <div class="hst"><b>เลือกเกม</b><button type="button" class="hall" id="goGames">ดูทั้งหมด</button></div>
     <div class="gmq" id="gCards"></div>
     <div class="hst"><b id="hRt">ห้องที่เปิดอยู่ตอนนี้</b><button type="button" class="hall" id="goFind">ดูทั้งหมด<small id="fCnt"></small></button></div>
@@ -2484,7 +2493,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
     
   </section>
   <section id="s-home" hidden>
-    <div class="hhead fh"><button type="button" class="bk" id="findBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">หาห้องเล่น</h2><button type="button" class="wrsh scanx" id="scanBtn" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>สแกน QR</span></button></div>
+    <div class="hhead fh"><button type="button" class="bk" id="findBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">หาห้องเล่น</h2><button type="button" class="wrsh scanx" id="findMk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>สร้างห้อง</span></button><button type="button" class="wrsh scanx" id="scanBtn" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>สแกน QR</span></button></div>
     <div class="sec" id="pPick"><div class="frow"><button type="button" class="olc" id="olBtn" aria-label="คนออนไลน์"><span class="olav" id="olAv"></span><span class="olcn"><i class="sdot g"></i><b id="pzN">1</b></span></button><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="roomQ" placeholder="เลขห้อง" inputmode="numeric" enterkeyhint="search" autocomplete="off"><button type="button" class="srchb" id="roomGo">ค้นหา</button></div></div>
       <div id="rooms"></div>
     </div>
@@ -2637,7 +2646,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v153</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v155</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -2683,7 +2692,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 153; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 155; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
 const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
@@ -3047,13 +3056,11 @@ function awayAsk(next){
   });
 }
 $('awBack').onclick = backRoom;
-/* ปุ่ม + กลางล่าง: สร้างห้อง / หาห้องเล่น */
-function fabSet(on){ $('fabM').hidden = !on; $('fabBd').hidden = !on; $('fab').classList.toggle('on', on); $('fab').setAttribute('aria-expanded', on); }
-$('fab').onclick = () => fabSet($('fabM').hidden);
-$('fabBd').onclick = () => fabSet(false);
-$('fabMk').onclick = e => { if (e.detail && !e.target.closest('i')) return; fabSet(false); openMk(); };
-$('fabFind').onclick = e => { if (e.detail && !e.target.closest('i')) return; fabSet(false); goFind(); };
-$('bNav').addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; fabSet(false); const k = b.dataset.bn;
+/* ปุ่มสร้างห้อง / หาห้องเล่น */
+$('homeMk').onclick = () => openMk();
+$('homeFind').onclick = () => goFind();
+$('findMk').onclick = () => openMk();
+$('bNav').addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; const k = b.dataset.bn;
   if (k === 'scan') return $('hScan').onclick();
   if (k === 'home'){ if ($('s-start').hidden){ setPg(''); show('start'); } return scrollTo(0, 0); }
   if (k === 'fb'){ $('fbTx').value = ''; return $('fbDlg').showModal(); }
@@ -4821,10 +4828,15 @@ function ask(msg, yes, no, fn){
 let wmPw = null, wmRows = [], wmEdit = null, wmShown = [];
 try { localStorage.removeItem('pg_master'); } catch (e) {}
 const wmGet = () => { try { return sessionStorage.getItem('pg_master'); } catch (e) { return null; } };
+let wmWhy = '';
 async function wmCheck(pw){
+  wmWhy = '';
   const a = await db.rpc('master_login', { p_pw: pw });
-  if (!a.error) return a.data === true;
-  const { data, error } = await db.rpc('master_ok', { p_pw: pw }); return !error && data === true;
+  if (!a.error){ if (a.data !== true) wmWhy = 'master_login ตอบว่าไม่ผ่าน (' + JSON.stringify(a.data) + ')'; return a.data === true; }
+  const { data, error } = await db.rpc('master_ok', { p_pw: pw });
+  if (!error && data === true) return true;
+  wmWhy = 'master_login: ' + (a.error.message || a.error.code || 'error') + ' / master_ok: ' + (error ? error.message || error.code || 'error' : 'ไม่ผ่าน');
+  return false;
 }
 function wmGate(msg){ wmPw = null; $('wmGate').hidden = false; $('wmMain').hidden = true; $('wmErr').textContent = msg || ''; $('wmPw').value = ''; }
 async function wmOpen(){
@@ -4841,7 +4853,7 @@ $('wmBtn').onclick = wmOpen;
 $('wmX').onclick = () => $('wmDlg').close();
 $('wmGo').onclick = async () => {
   const pw = $('wmPw').value; if (!pw) return;
-  if (!(await wmCheck(pw))) return wmGate('รหัสไม่ถูกต้อง');
+  if (!(await wmCheck(pw))) return wmGate('เข้าไม่ได้ · ส่งไป ' + pw.length + ' ตัว' + (pw !== pw.trim() ? ' (มีเว้นวรรคหัว/ท้าย)' : '') + ' · ' + wmWhy);
   wmPw = pw; try { sessionStorage.setItem('pg_master', pw); } catch (e) {}
   wmStart();
 };
@@ -5543,7 +5555,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v153' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v155' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
