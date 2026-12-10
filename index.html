@@ -1237,7 +1237,23 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .srchb{flex:0 0 auto;height:36px;padding:0 18px;border:0!important;border-radius:999px!important;background:var(--pb);color:#fff;font-size:14px;font-weight:600;box-shadow:none}
 .srchb:active{background:var(--pb-h)}
 #stDlg{width:min(520px,calc(100vw - 32px))}
-#stSeg{margin-bottom:4px}
+.st-st{border-radius:16px;padding:13px 14px;font-weight:700;font-size:15px;background:var(--bg);color:var(--mu);margin-bottom:10px}
+.st-st.ok{background:#e5f6ee;color:#136c4a}.st-st.warn{background:#fff3d6;color:#8a5a00}.st-st.bad{background:#fde8e8;color:#b3261e}
+.st-card{border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.st-card h4{margin:0 2px 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.st-card h4 small{font-size:11px;font-weight:500;color:var(--mu)}
+.st-say{margin:0 2px 10px;font-size:14px}.st-hr{margin:10px 2px 0}
+.st-l{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:2px 0 5px}.st-l b{white-space:nowrap}
+.st-b{height:9px;border-radius:99px;background:var(--line2);overflow:hidden;margin-bottom:10px}.st-b i{display:block;height:100%;background:#3a87da;border-radius:99px}.st-b.warn i{background:#e9a20b}.st-b.bad i{background:#d9453b}
+.st-more summary{font-size:13px;color:var(--mu);cursor:pointer;padding:4px 2px}.st-more a{display:block;font-size:13px;margin:6px 2px;color:#2f86d6}
+.st-more label{display:block;font-size:12px;color:var(--mu);margin:8px 2px 0}.st-more input,.st-more select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--tx)}
+.st-tbw{margin-top:12px}
+#stDlg .st-seg{margin:4px 0 10px}
+#stDlg .st-btn{display:block;width:100%;border:0;border-radius:14px;padding:12px;margin-top:10px;font:inherit;font-weight:700;color:#fff;background:#3a87da;box-shadow:none}
+#stDlg .st-btn.alt{background:var(--bg);color:var(--tx)}
+.st-ch{display:flex;align-items:flex-end;gap:3px}
+#stDlg .st-ch button{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:122px;font:inherit;color:var(--mu);box-shadow:none}
+.st-ch em{font-style:normal;font-size:10px;line-height:1.6}.st-ch i{display:block;width:100%;max-width:34px;background:#a9cbf0;border-radius:4px 4px 0 0}.st-ch span{font-size:10px;line-height:1.8;white-space:nowrap}
+#stDlg .st-ch button.on{color:var(--tx);font-weight:700}.st-ch button.on i{background:#3a87da}
 .sx-sec{font-size:13px;font-weight:600;color:var(--mu);margin:16px 2px 6px}
 .sx-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sx-t{background:var(--bg);border-radius:14px;padding:8px 12px}.sx-t b{display:block;font-size:20px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.sx-t span{font-size:12px;color:var(--mu)}
@@ -2487,7 +2503,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v159</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v160</span></div>
     <div class="conn"><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2656,7 +2672,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
     <button class="ghost full" id="wmOut" style="margin-top:10px">ออกจากโหมดมาสเตอร์</button>
   </div>
 </dialog>
-<dialog id="stDlg" class="cdlg"><div class="row" style="align-items:center;margin-bottom:10px"><h3 style="flex:1">สถิติ</h3><button class="x" id="stX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mseg" id="stSeg"><button type="button" data-d="7">7 วัน</button><button type="button" data-d="14">14 วัน</button><button type="button" data-d="30">30 วัน</button></div><div id="stBody"></div></dialog>
+<dialog id="stDlg" class="cdlg"><div class="row" style="align-items:center;margin-bottom:10px"><h3 style="flex:1">สถิติ</h3><button class="x" id="stX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="stBody"></div></dialog>
 <dialog id="shDlg" class="cdlg shd"><div class="dlgh"><h3>ชวนเพื่อนเข้าห้อง</h3><button class="x" id="shX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shqr" id="shQr"></div><div class="shno" id="shNo"></div><button type="button" class="shline" id="shLine"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-5C22 6.6 17.5 3 12 3z"/><text x="12" y="13.2" text-anchor="middle" font-size="5.6" font-weight="800" font-family="Arial,sans-serif" fill="#06c755">LINE</text></svg>ส่งเข้า LINE</button><div class="row"><button class="pri" id="shSend">แอปอื่น</button><button id="shCopy">คัดลอกลิงก์</button></div></dialog>
 <dialog id="scanDlg" class="cdlg scd"><div class="dlgh"><h3>สแกน QR เข้าห้อง</h3><button class="x" id="scanX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scv"><video id="scanV" playsinline muted></video><i></i></div></dialog>
 <dialog id="sumDlg" class="cdlg sumd"><div class="sm-hd"><div class="sm-ht"><small id="smG"></small><h3>จบเกม</h3></div><button class="x sm-sh" id="smShare" aria-label="แชร์ผล"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div><div class="pod" id="smPod"></div><div class="smrk" id="smList"></div><div class="row" id="smAct"></div></dialog>
@@ -2677,7 +2693,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v159</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v160</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -2725,7 +2741,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 159; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 160; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
 const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
@@ -2931,7 +2947,7 @@ async function authInit(){
 }
 async function boot(){
   if (!window.supabase){ setConn('err'); showErr('โหลดไลบรารีไม่ได้', 'เช็คอินเทอร์เน็ตแล้วเปิดใหม่'); return; }
-  db = supabase.createClient(SB_URL, SB_KEY);
+  useWS(); db = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: useFetch } });
   const au = await Promise.race([authInit(), new Promise(ok => setTimeout(() => ok(false), 8000))]);
   if (!au) toast('เข้าระบบไม่ได้ บางอย่างอาจใช้ไม่ได้ ลองเปิดใหม่');
   if (wmGet()) wmCheck(wmGet());
@@ -5390,54 +5406,133 @@ function statPing(){
   statEv('visit', stS.id);
 }
 setInterval(statPing, 60000);
-let stDays = 7, stData = null, stTips = [];
 const fmtDur = s => { s = Math.round(s || 0); if (s < 60) return s + ' วิ'; const m = Math.round(s / 60); return m < 60 ? m + ' นาที' : Math.floor(m / 60) + ' ชม. ' + (m % 60) + ' น.'; };
 const dLab = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
-$('stBtn').onclick = () => { $('profCard').hidden = true; $('stDlg').showModal(); stLoad(); };
+/* นับข้อมูลที่โหลดจาก Supabase (ประมาณ) ไว้ดูว่าใกล้เต็มแพ็กหรือยัง */
+var useB = 0, useAt = Date.now() - 240000;
+function useFetch(u, o){ return fetch(u, o).then(r => { try { r.clone().arrayBuffer().then(b => { useB += b.byteLength + 600; }, () => {}); } catch (e) {} return r; }); }
+function useWS(){
+  const W = window.WebSocket; if (!W || W.lwCount) return;
+  window.WebSocket = class extends W { constructor(...a){ super(...a); this.addEventListener('message', e => { const d = e.data; useB += typeof d === 'string' ? d.length : (d && (d.byteLength || d.size)) || 0; }); } };
+  window.WebSocket.lwCount = true;
+}
+function useFlush(force){
+  if (!db || useB < 1 || (!force && Date.now() - useAt < 300000)) return;
+  const b = Math.round(useB); useB = 0; useAt = Date.now();
+  try { db.rpc('stat_use', { p_bytes: b }).then(() => {}, () => {}); } catch (e) {}
+}
+setInterval(useFlush, 60000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) useFlush(true); });
+
+let stU = 'day', stSel = -1, stD = {};
+const ST_UNIT = { day: { tab: 'รายวัน', now: 'วันนี้', each: 'วัน', n: 14 }, week: { tab: 'รายสัปดาห์', now: 'สัปดาห์นี้', each: 'สัปดาห์', n: 8 }, month: { tab: 'รายเดือน', now: 'เดือนนี้', each: 'เดือน', n: 6 } };
+const stN = v => Number(v || 0).toLocaleString('en-US');
+const stShort = v => v >= 10000 ? Math.round(v / 1000) + 'k' : v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v);
+const stDate = d => new Date(d + 'T00:00:00');
+const stLab = (d, u) => u === 'month' ? stDate(d).toLocaleDateString('th-TH', { month: 'short' }) : u === 'week' ? stDate(d).getDate() + '/' + (stDate(d).getMonth() + 1) : String(stDate(d).getDate());
+const stName = (d, u, last) => last ? ST_UNIT[u].now : u === 'month' ? stDate(d).toLocaleDateString('th-TH', { month: 'long', year: 'numeric' }) : u === 'week' ? 'สัปดาห์ ' + dLab(d) : dLab(d);
+async function stGet(u){
+  const { data, error } = await db.rpc('stats_get2', { p_pw: wmGet(), p_unit: u });
+  if (error || !data || !data.buckets) throw new Error(error && /bad password/i.test(error.message || '') ? 'รหัสมาสเตอร์ไม่ถูกต้อง' : 'โหลดสถิติไม่ได้ (รันไฟล์ stats-v160.sql แล้วหรือยัง?)');
+  return data;
+}
+$('stBtn').onclick = () => { $('profCard').hidden = true; stU = 'day'; stSel = -1; $('stDlg').showModal(); stLoad(); };
 $('stX').onclick = () => $('stDlg').close();
-$('stSeg').onclick = e => { const b = e.target.closest('[data-d]'); if (!b || +b.dataset.d === stDays) return; stDays = +b.dataset.d; stLoad(); };
 async function stLoad(){
-  $('stSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.d === stDays));
-  $('stBody').innerHTML = '<div class="sx-g"><div class="skc s"></div><div class="skc s"></div><div class="skc s"></div><div class="skc s"></div></div><div class="skc" style="height:140px;margin-top:16px"></div>';
-  const { data, error } = await db.rpc('stats_get', { p_pw: wmGet(), p_days: stDays });
-  if (error || !data || !data.days){ $('stBody').innerHTML = '<div class="sx-no">' + (error && /bad password/i.test(error.message || '') ? 'รหัสมาสเตอร์ไม่ถูกต้อง' : 'โหลดสถิติไม่ได้ (รัน SQL v65 แล้วหรือยัง?)') + '</div>'; return; }
-  stData = data; stDraw();
+  $('stBody').innerHTML = '<div class="skc" style="height:120px"></div><div class="sx-g" style="margin-top:12px"><div class="skc s"></div><div class="skc s"></div><div class="skc s"></div><div class="skc s"></div></div>';
+  try { const [day, r30] = await Promise.all([stGet('day'), stGet('r30')]); stD = { day, r30 }; if (stU !== 'day') stD[stU] = await stGet(stU); }
+  catch (e) { $('stBody').innerHTML = '<div class="sx-no">' + esc(e.message) + '</div>'; return; }
+  stDraw();
 }
-function stChart(title, vals, labs, tip){
-  const k = stTips.push({ vals, tip }) - 1, n = vals.length, W = 320, H = 110, mx = Math.max(1, ...vals), bw = W / n, gap = n > 20 ? 1.5 : 2;
-  const bars = vals.map((v, i) => {
-    const h = v ? Math.max(3, v / mx * H) : 0, x = i * bw + gap / 2, w = Math.max(1, bw - gap), y = H - h, r = Math.min(4, w / 2, h);
-    return `<g data-i="${i}"><rect x="${(i * bw).toFixed(2)}" y="0" width="${bw.toFixed(2)}" height="${H}" fill="transparent"/>${h ? `<path d="M${x.toFixed(2)} ${H}V${(y + r).toFixed(2)}q0 -${r} ${r} -${r}h${(w - 2 * r).toFixed(2)}q${r} 0 ${r} ${r}V${H}z"/>` : ''}</g>`;
-  }).join('');
-  const step = Math.ceil(n / 6);
-  return `<div class="sx-ch" data-k="${k}"><div class="sx-hd"><b>${esc(title)}</b><span class="sx-tip">${stTipDef(k)}</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">${bars}<path class="bl" d="M0 ${H}H${W}"/></svg><div class="sx-xl" style="grid-template-columns:repeat(${n},1fr)">${labs.map((l, i) => `<span>${i % step === 0 ? esc(l) : ''}</span>`).join('')}</div></div>`;
+function stLimits(){
+  const D = stD.day, pro = D.plan === 'pro', cap = pro ? 500 : 200, gcap = pro ? 250 : 5;
+  const peak = Math.max(D.online || 0, ...D.buckets.slice(-7).map(x => +x.peak || 0)), gb = +D.gb || 0;
+  const rp = peak / cap, rg = gb / gcap, mx = Math.max(rp, rg);
+  const over = D.cycle_days >= 3 && gb / D.cycle_days * D.cycle_len > gcap;
+  const [lv, msg] = mx >= .9 ? ['bad', pro ? 'ใกล้เต็มแพ็ก Pro แล้ว' : 'ควรอัปแพ็กตอนนี้'] : mx >= .7 ? ['warn', 'ใกล้เต็ม เตรียมอัปแพ็ก'] : over ? ['warn', 'ข้อมูลอาจเต็มก่อนหมดรอบ'] : !D.cal ? ['', 'กรอกเลขข้อมูลจาก Supabase ก่อน ถึงจะตัดสินได้'] : ['ok', '✓ ยังไม่ต้องอัปแพ็ก'];
+  const bar = (l, t, r) => `<div class="st-l"><span>${l}</span><b>${t}</b></div><div class="st-b ${r >= .9 ? 'bad' : r >= .7 ? 'warn' : ''}"><i style="width:${Math.min(100, r * 100).toFixed(1)}%"></i></div>`;
+  return `<div class="st-st ${lv}">${msg}</div><div class="st-card">`
+    + bar('ออนไลน์พร้อมกันสูงสุด (7 วัน)', stN(peak) + ' / ' + cap + ' คน', rp)
+    + bar('ข้อมูลรอบนี้ (ประมาณ)', (gb < 10 ? gb.toFixed(2) : Math.round(gb)) + ' / ' + gcap + ' GB', rg)
+    + `<details class="st-more"><summary>กรอกเลขจริง / ตั้งค่าแพ็ก</summary><a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noopener">เปิดหน้า Usage ของ Supabase ↗</a><label>Egress ที่หน้านั้นบอก (GB)<input id="stGb" type="number" step="0.001" min="0" inputmode="decimal" placeholder="เช่น 1.25"></label><label>รอบบิลเริ่มวันที่<input id="stCd" type="number" min="1" max="28" inputmode="numeric" value="${D.cycle_day}"></label><label>แพ็กที่ใช้<select id="stPl"><option value="free">ฟรี</option><option value="pro"${pro ? ' selected' : ''}>Pro</option></select></label><button type="button" class="st-btn" data-st="cal">บันทึก</button></details></div>`;
 }
-function stTipDef(k){ const t = stTips[k], mx = Math.max(...t.vals); if (!mx) return 'ยังไม่มีข้อมูล'; const i = t.vals.lastIndexOf(mx); return 'สูงสุด ' + esc(t.tip(mx, i)); }
-function stHover(e){
-  const g = e.target.closest && e.target.closest('.sx-ch g[data-i]'); if (!g) return;
-  const ch = g.closest('.sx-ch'), t = stTips[+ch.dataset.k], i = +g.dataset.i;
-  ch.querySelector('svg').classList.add('hv'); ch.querySelectorAll('g.on').forEach(x => x.classList.remove('on')); g.classList.add('on');
-  ch.querySelector('.sx-tip').textContent = t.tip(t.vals[i], i);
+function stPeriod(){
+  const u = stU, B = stD[u].buckets.slice(-ST_UNIT[u].n), n = B.length;
+  if (stSel < 0 || stSel >= n) stSel = n - 1;
+  const x = B[stSel], nm = stName(x.d, u, stSel === n - 1), users = +x.users || 0, ret = +x.ret || 0, visits = +x.visits || 0, secs = +x.secs || 0;
+  const tile = (v, l) => `<div class="sx-t"><b>${v}</b><span>${l}</span></div>`;
+  const mx = Math.max(1, ...B.map(b => +b.users || 0));
+  const bg = x.bygame || {}, gt = Math.max(0, ...Object.values(bg).map(Number));
+  return `<div class="mseg st-seg">${Object.keys(ST_UNIT).map(k => `<button type="button" data-u="${k}" class="${k === u ? 'on' : ''}">${ST_UNIT[k].tab}</button>`).join('')}</div>`
+    + `<div class="st-card"><h4>${esc(nm)}</h4><p class="st-say">${users ? `มีคนเข้า <b>${stN(users)}</b> คน เป็นคนเก่า <b>${stN(ret)}</b> คน` : 'ยังไม่มีคนเข้า'}</p><div class="sx-g">`
+    + tile(stN(users), 'คนที่เข้า') + tile(users ? Math.round(ret / users * 100) + '%' : '–', 'คนเก่ากลับมา')
+    + tile(stN(visits), 'เข้าทั้งหมด (ครั้ง)') + tile(visits ? fmtDur(secs / visits) : '–', 'อยู่เฉลี่ยครั้งละ')
+    + tile(fmtDur(secs), 'เวลาออนไลน์รวม') + tile(stN(x.games), 'เกมที่เล่น') + '</div></div>'
+    + `<div class="st-card"><h4>คนเข้าแต่ละ${ST_UNIT[u].each}<small>แตะแท่งดูย้อนหลัง</small></h4><div class="st-ch">${B.map((b, i) => `<button type="button" data-i="${i}" class="${i === stSel ? 'on' : ''}" aria-label="${esc(stName(b.d, u, i === n - 1))} ${b.users} คน"><em>${+b.users ? stShort(+b.users) : ''}</em><i style="height:${((+b.users || 0) / mx * 86).toFixed(1)}px"></i><span>${esc(stLab(b.d, u))}</span></button>`).join('')}</div></div>`
+    + `<div class="st-card"><h4>เกมฮิต<small>${esc(nm)}</small></h4>${gt ? GAMES.map(g => [g.n, +bg[g.k] || 0]).sort((a, b) => b[1] - a[1]).map(([g, c]) => `<div class="sx-gr"><span>${esc(g)}</span><i><u style="width:${(c / gt * 100).toFixed(0)}%"></u></i><b>${stN(c)}</b></div>`).join('') : '<p class="st-say">ยังไม่มีเกม</p>'}`
+    + (x.hour == null ? '' : `<p class="st-say st-hr">คนเข้าเยอะสุดช่วง <b>${x.hour}:00–${(x.hour + 1) % 24}:00 น.</b></p>`) + '</div>';
 }
-$('stBody').addEventListener('pointerover', stHover); $('stBody').addEventListener('click', stHover);
-$('stBody').addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; $('stBody').querySelectorAll('.sx-ch').forEach(ch => { ch.querySelector('svg').classList.remove('hv'); ch.querySelector('.sx-tip').innerHTML = stTipDef(+ch.dataset.k); }); });
+function stTable(){
+  return '<details class="st-more st-tbw"><summary>ดูตารางรายวัน (30 วัน)</summary><div class="sx-tb"><div class="sx-r sx-h"><span>วันที่</span><span>คน</span><span>ครั้ง</span><span>เฉลี่ย</span><span>เกม</span></div>'
+    + stD.day.buckets.slice().reverse().map(x => `<div class="sx-r"><span>${dLab(x.d)}</span><span>${x.users}</span><span>${x.visits}</span><span>${+x.visits ? fmtDur(x.secs / x.visits) : '–'}</span><span>${x.games}</span></div>`).join('') + '</div></details>';
+}
 function stDraw(){
-  const D = stData, days = D.days || [], td = days[days.length - 1] || {}, sum = k => days.reduce((a, x) => a + (+x[k] || 0), 0), tv = sum('visits');
-  stTips = [];
-  const tile = (n, l) => `<div class="sx-t"><b>${n}</b><span>${l}</span></div>`;
-  let h = '<div class="sx-sec">วันนี้</div><div class="sx-g">' + tile(td.visits || 0, 'เข้าชม (ครั้ง)') + tile(td.users || 0, 'ผู้ใช้ (คน)') + tile(D.online || 0, 'ออนไลน์ตอนนี้') + tile(td.games || 0, 'เกมที่เล่น') + '</div>';
-  h += '<div class="sx-sec">' + stDays + ' วันล่าสุด</div><div class="sx-g">' + tile(tv, 'เข้าชม (ครั้ง)') + tile(D.users || 0, 'ผู้ใช้ไม่ซ้ำ') + tile(fmtDur(tv ? sum('secs') / tv : 0), 'เวลาเฉลี่ยต่อครั้ง') + tile(sum('games'), 'เกมที่เล่น') + '</div>';
-  const dl = days.map(x => dLab(x.d));
-  h += stChart('การเข้าชมต่อวัน', days.map(x => +x.visits || 0), dl, (v, i) => dl[i] + ' · ' + v + ' ครั้ง · ' + (days[i].users || 0) + ' คน');
-  h += stChart('เวลาใช้งานรวมต่อวัน', days.map(x => Math.round((+x.secs || 0) / 60)), dl, (v, i) => dl[i] + ' · ' + fmtDur(days[i].secs) + (days[i].visits ? ' · เฉลี่ย ' + fmtDur(days[i].secs / days[i].visits) : ''));
-  h += stChart('เกมที่เล่นต่อวัน', days.map(x => +x.games || 0), dl, (v, i) => dl[i] + ' · ' + v + ' เกม · ' + (days[i].plays || 0) + ' ผู้เล่น · ' + (days[i].rooms || 0) + ' ห้องใหม่');
-  h += stChart('ช่วงเวลาที่เข้า', (D.hours || []).map(Number), Array.from({ length: 24 }, (_, i) => i + ':00'), (v, i) => i + ':00–' + (i + 1) + ':00 · ' + v + ' ครั้ง');
-  const bg = D.bygame || {}, gt = Object.values(bg).reduce((a, b) => a + (+b || 0), 0);
-  h += '<div class="sx-sec">แยกตามเกม</div>' + (gt ? GAMES.map(g => { const n = +bg[g.k] || 0; return `<div class="sx-gr"><span>${esc(g.n)}</span><i><u style="width:${(n / gt * 100).toFixed(0)}%"></u></i><b>${n}</b></div>`; }).join('') : '<div class="sx-no" style="margin:0">ยังไม่มีเกม</div>');
-  h += '<div class="sx-sec">รายวัน</div><div class="sx-tb"><div class="sx-r sx-h"><span>วันที่</span><span>ครั้ง</span><span>คน</span><span>เฉลี่ย</span><span>เกม</span></div>' + days.slice().reverse().map(x => `<div class="sx-r"><span>${dLab(x.d)}</span><span>${x.visits || 0}</span><span>${x.users || 0}</span><span>${x.visits ? fmtDur(x.secs / x.visits) : '–'}</span><span>${x.games || 0}</span></div>`).join('') + '</div>';
-  h += `<div class="sx-no">ทั้งหมดตั้งแต่เริ่มเก็บ · ${D.all_visits || 0} ครั้ง · ${D.all_users || 0} คน · ${D.all_games || 0} เกม</div>`;
-  $('stBody').innerHTML = h;
+  const open = [...$('stBody').querySelectorAll('details')].map(d => d.open), top = $('stDlg').scrollTop;
+  $('stBody').innerHTML = stLimits() + stPeriod() + '<button type="button" class="st-btn" data-st="img">รูปสรุปส่งสปอนเซอร์</button><button type="button" class="st-btn alt" data-st="csv">ไฟล์ Excel (CSV)</button>' + stTable() + '<div class="sx-no">นับ 1 คน = 1 เครื่อง</div>';
+  [...$('stBody').querySelectorAll('details')].forEach((d, i) => { if (open[i]) d.open = true; });
+  $('stDlg').scrollTop = top;
 }
+$('stBody').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.i != null){ stSel = +t.dataset.i; stDraw(); return; }
+  if (t.dataset.u){
+    if (t.dataset.u === stU) return;
+    const u = t.dataset.u;
+    try { if (!stD[u]) stD[u] = await stGet(u); } catch (err) { toast(err.message); return; }
+    stU = u; stSel = -1; stDraw(); return;
+  }
+  if (t.dataset.st === 'csv') stCsv();
+  if (t.dataset.st === 'img') stImage();
+  if (t.dataset.st === 'cal'){
+    const gb = $('stGb').value.trim(), { error } = await db.rpc('stats_cal', { p_pw: wmGet(), p_gb: gb === '' ? null : Number(gb), p_cycle_day: parseInt($('stCd').value, 10) || 1, p_plan: $('stPl').value });
+    if (error){ toast('บันทึกไม่สำเร็จ'); return; }
+    toast('บันทึกแล้ว'); stLoad();
+  }
+});
+async function stSave(blob, name){
+  const f = new File([blob], name, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [f] })){ try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function stCsv(){
+  const rows = [['วันที่', 'คนเข้า', 'คนเก่ากลับมา', 'เข้า (ครั้ง)', 'อยู่เฉลี่ย (นาที)', 'เวลารวม (นาที)', 'ออนไลน์พร้อมกันสูงสุด', 'เกมที่เล่น']]
+    .concat(stD.day.buckets.map(x => [x.d, x.users, x.ret, x.visits, +x.visits ? (x.secs / x.visits / 60).toFixed(1) : 0, Math.round(x.secs / 60), x.peak, x.games]));
+  stSave(new Blob(['﻿' + rows.map(r => r.join(',')).join('\r\n')], { type: 'text/csv' }), 'lomwonglen-stats.csv');
+}
+function stCanvas(){
+  const x = stD.r30.buckets[0], days = stD.day.buckets, first = days.findIndex(d => +d.users > 0), act = first < 0 ? [] : days.slice(first);
+  const avg = act.length ? Math.round(act.reduce((a, d) => a + (+d.users || 0), 0) / act.length) : 0, users = +x.users || 0, visits = +x.visits || 0;
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  const c = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily;
+  const text = (s, px, py, size, weight, color) => { c.font = `${weight} ${size}px ${F}`; c.fillStyle = color; c.fillText(s, px, py); };
+  const box = (px, py, w, h, color) => { c.fillStyle = color; c.beginPath(); if (c.roundRect) c.roundRect(px, py, w, h, 28); else c.rect(px, py, w, h); c.fill(); };
+  box(-40, -40, 1160, 1430, '#f6f5f9');
+  text('ล้อมวงเล่น', 70, 118, 60, 700, '#1b2333');
+  text('สถิติผู้เล่น 30 วันล่าสุด · ' + dLab(days[0].d) + ' – ' + dLab(days[days.length - 1].d), 70, 172, 32, 500, '#7a8296');
+  [[stN(users), 'คนเล่น (ไม่ซ้ำ)'], [stN(avg), 'คนเข้าเฉลี่ยต่อวัน'], [visits ? fmtDur(x.secs / visits) : '–', 'อยู่เฉลี่ยครั้งละ'], [users ? (visits / users).toFixed(1) : '–', 'เข้าเฉลี่ยคนละ (ครั้ง)']].forEach(([v, l], i) => {
+    const px = 70 + (i % 2) * 480, py = 220 + Math.floor(i / 2) * 200;
+    box(px, py, 460, 180, '#fff'); text(v, px + 36, py + 94, 68, 700, '#1b2333'); text(l, px + 36, py + 148, 30, 500, '#7a8296');
+  });
+  box(70, 640, 940, 320, '#fff'); text('คนเข้าต่อวัน', 106, 698, 32, 600, '#1b2333');
+  const mx = Math.max(1, ...days.map(d => +d.users || 0)); text('สูงสุด ' + stN(mx === 1 && !users ? 0 : mx) + ' คน', 800, 698, 28, 500, '#7a8296');
+  days.forEach((d, i) => { const h = (+d.users || 0) / mx * 200; if (h) { c.fillStyle = '#3a87da'; c.fillRect(106 + i * 29, 924 - h, 20, h); } });
+  box(70, 990, 940, 270, '#fff'); text('เล่นไปแล้ว ' + stN(x.games) + ' เกม', 106, 1048, 32, 600, '#1b2333');
+  const bg = x.bygame || {}, list = GAMES.map(g => [g.n, +bg[g.k] || 0]).sort((a, b) => b[1] - a[1]), gt = Math.max(1, list[0] ? list[0][1] : 0);
+  list.slice(0, 4).forEach(([g, n], i) => { const py = 1098 + i * 44; text(g, 106, py, 28, 500, '#1b2333'); if (n){ c.fillStyle = '#3a87da'; c.fillRect(360, py - 20, n / gt * 500, 18); } text(stN(n), 884, py, 28, 600, '#1b2333'); });
+  text((x.hour == null ? '' : 'คนเข้าเยอะสุด ' + x.hour + ':00–' + (x.hour + 1) % 24 + ':00 น. · ') + 'lomwonglen.github.io', 70, 1312, 28, 500, '#7a8296');
+  return cv;
+}
+function stImage(){ stCanvas().toBlob(b => { if (b) stSave(b, 'lomwonglen-report.png'); }, 'image/png'); }
 
 /* ---------- v69 ---------- */
 /*! qrcode-generator (c) Kazuhiko Arase, MIT */
@@ -5609,7 +5704,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v159' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v160' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
