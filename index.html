@@ -1029,7 +1029,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .pseat>.rcr svg{width:12px;height:12px}
 .pseat{padding-top:8px}
 .pseat>.pts{top:6px;right:6px}
-.pseat.turn:before,.pseat.ansing:after{left:16px!important}
+.pseat.turn:before,.pseat.ansing:after{left:50%!important;top:-9px!important;transform:translateX(-50%)!important;z-index:2}
 /* ===== v47 ===== */
 .wrap>.top .brand{font-size:24px;letter-spacing:-.2px}
 .hh{font-size:16px;font-weight:600;color:#3a4254}
@@ -2351,11 +2351,25 @@ body.away:has(#s-home:not([hidden])) .awb{bottom:calc(84px + env(safe-area-inset
 body.away #s-start{padding-bottom:96px}
 
 /* ===== v142 ===== */
-.wrsh.lvtop{color:#fff!important;background:#ef7c84!important;border-color:transparent!important;box-shadow:0 6px 14px -8px rgba(217,76,99,.6)!important;font-weight:700!important;padding:0 16px!important}
+.wrsh.lvtop{padding:0 16px!important}
 .olc{width:112px!important;flex:0 0 112px!important;justify-content:center;padding:0 8px!important;overflow:hidden}.olcn b{min-width:2ch;text-align:left}
 
 /* ===== v143 ===== */
 .cd{z-index:70!important}
+
+/* ===== v145 ===== */
+.fbf{display:flex;gap:6px;margin:2px 0 6px;flex-wrap:wrap}.fbf button{border:0;border-radius:99px;background:#eef1f5;color:#3a4256;font:inherit;font-size:13px;font-weight:700;padding:6px 12px}.fbf button.on{background:#1b2333;color:#fff}
+.fbd{font-size:12.5px;font-weight:800;color:#6b7487;margin:12px 0 4px}
+.fbi{display:flex;gap:10px;align-items:flex-start;padding:10px 10px!important;border:0!important;border-radius:14px;background:#f5f7fa;margin-bottom:6px}
+.fbi.nw{background:#fff;box-shadow:inset 3px 0 0 #2f86d6,0 0 0 1.5px #d6e6f8}
+.fbi.ok{background:#eefaf3}.fbi.ok .fbc{opacity:.6}
+.fbi .fbc{flex:1;min-width:0;display:block!important}.fbi .fbc p{margin:4px 0 0}.fbi .fbc>div{display:flex;justify-content:space-between;gap:8px}
+.fbck{flex:0 0 auto;width:26px;height:26px;margin-top:1px;border-radius:8px;border:2px solid #c9d1dd;background:#fff;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0}
+.fbi.ok .fbck{background:#2fae7d;border-color:#2fae7d}
+.fbnw{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#2f86d6;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+/* ปุ่มออก (ห้อง/เกม/โหมด) ใช้สีเดียวทั้งแอป = สีปุ่มยืนยันออกในกล่องถาม */
+#leave,#leave2,#wmOut{background:var(--bad)!important;color:#fff!important;border:0!important;box-shadow:none!important;background-image:none!important;filter:none!important;font-weight:700!important}
+.olc .olav .av{border-width:2px!important;border-style:solid!important;border-color:transparent!important}
 </style>
 </head>
 <body>
@@ -2365,7 +2379,7 @@ body.away #s-start{padding-bottom:96px}
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v143</span></div>
+    <div class="brand" style="visibility:hidden">ล้อมวง<i>เล่น</i> <span class="ver">v145</span></div>
     <div class="conn"><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2427,7 +2441,7 @@ body.away #s-start{padding-bottom:96px}
           <div class="lhead">
             <button class="rno" id="rno" aria-label="คัดลอกเลขห้อง"></button>
             <button class="cnt" id="cnt"><span id="cntTx"></span></button><div class="limpop" id="limPop" hidden></div>
-            <button class="bell shb" id="shareBtn" aria-label="แชร์ห้อง"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13.6 5.2l6.8 5.8-6.8 5.8v-3.3c-4.5 0-7.4 1.4-9.6 4.6.5-5.8 3.8-9.4 9.6-9.8z"/></svg></button>
+            <button class="bell shb" id="shareBtn" aria-label="แชร์ห้อง"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 11.6l-7.5 7.1v-4.1c-5.2 0-8.6 1.6-10.6 5 .5-6 3.9-10 10.6-10.6z"/></svg></button>
             <button class="bell" id="bell" aria-label="การแจ้งเตือน"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="bellN" hidden></span></button>
           </div>
           <div class="seatrow" id="barGuests"></div>
@@ -2552,7 +2566,7 @@ body.away #s-start{padding-bottom:96px}
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v143</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v145</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -2598,7 +2612,7 @@ body.away #s-start{padding-bottom:96px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 143; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 145; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
 const FRESH_MS = 45000;          // เกินนี้ถือว่าหลุด
@@ -3357,7 +3371,7 @@ $('kickOk').onclick = () => $('kickDlg').close();
 async function enterRoom(r){
   if ($('mkDlg').open) $('mkDlg').close();
   if (hReq) { clearInterval(hReqT); hReqT = null; hReq = null; }
-  roomId = r; reqShown = new Set(); banDrop(o => o.k.startsWith('inv') || o.k.startsWith('req')); prevOwner = null; prevVice = null; picking = false; nfs = nfLoad(r); nfUnread = 0; prevIn = null; kicked.clear(); seenEv = null; prevFresh = null; lastArea = ''; wasMyTurn = false;
+  roomId = r; leftRooms.delete(String(r)); reqShown = new Set(); banDrop(o => o.k.startsWith('inv') || o.k.startsWith('req')); prevOwner = null; prevVice = null; picking = false; nfs = nfLoad(r); nfUnread = 0; prevIn = null; kicked.clear(); seenEv = null; prevFresh = null; lastArea = ''; wasMyTurn = false;
   avCache = {}; avN = 0; avCss = ''; deadSeen = new Set(); deadInit = false;
   chatReset();
   localStorage.setItem('pg_room', r);
@@ -3415,12 +3429,13 @@ async function idleSweep(room, ps){
 async function fetchRoom(){
   if (!roomId || leaving) return;
   if (busy){ queued = true; return; }
-  busy = true;
+  busy = true; const rid0 = roomId;
   try {
     const [r, p] = await Promise.race([Promise.all([
       db.from('rooms').select('*').eq('id', roomId).maybeSingle(),
       db.from('players').select('*').eq('room_id', roomId).order('joined_at')
     ]), new Promise(ok => setTimeout(() => ok([{ error: 1 }, { error: 1 }]), 10000))]);
+    if (roomId !== rid0 || leaving || leftRooms.has(String(rid0))) return;
     if (r.error === 1){ setConn('err'); return; }
     if (r.error || p.error) return showErr('อ่านห้องไม่ได้', r.error || p.error);
     if (!r.data){ toast('ห้องนี้ถูกปิดแล้ว'); return goHome(); }
@@ -4870,13 +4885,15 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- ออกจากห้อง ---------- */
+const leftRooms = new Set();
 async function leaveRoom(){
-  const r = roomId; if (!r) return;
+  const r = roomId; if (!r) return; leftRooms.add(String(r)); setTimeout(() => leftRooms.delete(String(r)), 15000);
   leaving = true; goHome();
   try { await leaveClean(r); } catch (e) {}
   fetchHome();
 }
 async function leaveClean(r){
+  leftRooms.add(String(r)); setTimeout(() => leftRooms.delete(String(r)), 15000);
   const [rm, pl] = await Promise.all([
     db.from('rooms').select('*').eq('id', r).maybeSingle(),
     db.from('players').select('*').eq('room_id', r).order('joined_at')
@@ -5387,7 +5404,7 @@ $('fbX').onclick = $('fbNo').onclick = () => $('fbDlg').close();
 $('fbGo').onclick = async () => {
   const t = $('fbTx').value.trim(); if (t.length < 3) return toast('พิมพ์รายละเอียดก่อน');
   $('fbGo').disabled = true;
-  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v143' });
+  const { error } = await db.rpc('fb_send', { p_uid: devId, p_name: (me && me.name) || '', p_body: t.slice(0, 500), p_ver: 'v145' });
   $('fbGo').disabled = false;
   if (error) return toast('ส่งไม่ได้ ลองใหม่อีกครั้ง');
   $('fbDlg').close(); toast('ส่งแล้ว ขอบคุณครับ');
@@ -5419,12 +5436,35 @@ $('docB').addEventListener('click', async e => {
     WPRE = JSON.parse(JSON.stringify(wpeD)); toast('บันทึกแล้ว');
   }
 });
+const fbStGet = () => { try { return JSON.parse(localStorage.getItem('pg_fbst')) || {}; } catch (e) { return {}; } };
+const fbStPut = o => { try { localStorage.setItem('pg_fbst', JSON.stringify(o)); } catch (e) {} };
+const fbKey = x => String(x.id || (x.created_at + '|' + (x.name || '') + '|' + String(x.body || '').slice(0, 20)));
+let fbData = [], fbF = 'all', fbNewK = new Set();
 async function fbList(){
   openDoc('ข้อความจากผู้ใช้', '<div class="skc"></div><div class="skc"></div>', true);
   const { data, error } = await db.rpc('fb_list', { p_pw: wmGet() });
   if (error || !Array.isArray(data)){ $('docB').innerHTML = '<div class="sx-no">โหลดไม่ได้ (รัน SQL v69 แล้วหรือยัง?)</div>'; return; }
-  $('docB').innerHTML = data.length ? data.map(x => `<div class="fbi"><div><b>${esc(x.name || 'ไม่ระบุชื่อ')}</b><small>${new Date(x.created_at).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · ${esc(x.ver || '')}</small></div><p>${esc(x.body)}</p></div>`).join('') : '<div class="sx-no">ยังไม่มีข้อความ</div>';
+  fbData = data; const st = fbStGet(); fbNewK = new Set(data.map(fbKey).filter(k => !(st[k] && st[k].r)));
+  data.forEach(x => { const k = fbKey(x); st[k] = { ...(st[k] || {}), r: 1 }; }); fbStPut(st);
+  fbDraw();
 }
+function fbDraw(){
+  const st = fbStGet(), dn = x => !!(st[fbKey(x)] || {}).d;
+  const nOpen = fbData.filter(x => !dn(x)).length, nDone = fbData.length - nOpen;
+  const list = fbData.filter(x => fbF === 'all' || (fbF === 'open' ? !dn(x) : dn(x)));
+  const day = t => new Date(t).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit' });
+  let h = `<div class="fbf"><button type="button" data-fbf="all" class="${fbF === 'all' ? 'on' : ''}">ทั้งหมด ${fbData.length}</button><button type="button" data-fbf="open" class="${fbF === 'open' ? 'on' : ''}">ยังไม่แก้ ${nOpen}</button><button type="button" data-fbf="done" class="${fbF === 'done' ? 'on' : ''}">แก้แล้ว ${nDone}</button></div>`;
+  let last = '';
+  list.forEach(x => { const d = day(x.created_at), k = fbKey(x), nw = fbNewK.has(k), ok = dn(x);
+    if (d !== last){ last = d; h += `<div class="fbd">${esc(d)}</div>`; }
+    h += `<div class="fbi${nw ? ' nw' : ''}${ok ? ' ok' : ''}"><button type="button" class="fbck" data-fbk="${esc(k)}" aria-pressed="${ok}" aria-label="${ok ? 'แก้แล้ว' : 'ยังไม่แก้'}">${ok ? '✓' : ''}</button><div class="fbc"><div><b>${esc(x.name || 'ไม่ระบุชื่อ')}${nw ? '<em class="fbnw">ใหม่</em>' : ''}</b><small>${new Date(x.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} · ${esc(x.ver || '')}</small></div><p>${esc(x.body)}</p></div></div>`; });
+  $('docB').innerHTML = fbData.length ? h + (list.length ? '' : '<div class="sx-no">ไม่มีข้อความในหมวดนี้</div>') : '<div class="sx-no">ยังไม่มีข้อความ</div>';
+}
+$('docB').addEventListener('click', e => {
+  const f = e.target.closest('[data-fbf]'); if (f){ fbF = f.dataset.fbf; return fbDraw(); }
+  const b = e.target.closest('[data-fbk]'); if (!b) return;
+  const st = fbStGet(), k = b.dataset.fbk; st[k] = { ...(st[k] || {}), r: 1, d: st[k] && st[k].d ? 0 : 1 }; fbStPut(st); vib(8); fbDraw();
+});
 
 /* สรุปหลังจบเกม */
 const sumSeen = new Set(); let sumData = null;
