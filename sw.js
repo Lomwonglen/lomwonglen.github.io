@@ -1,10 +1,11 @@
 // ล้อมวงเล่น service worker: โหลดจากเน็ตก่อนเสมอ ใช้แคชเฉพาะตอนออฟไลน์
-const C = 'lwl-v192';
+const C = 'lwl-v193', I = 'lwl-img'; // I = แคชรูป p-*.webp ไม่ลบตอนอัปเดต (ชื่อไฟล์มีรหัสเนื้อหา รูปใหม่ = ชื่อใหม่)
 const NEED = 133; // เวอร์ชันต่ำสุดที่ต้องใช้ ใส่เลขนี้ = บังคับเครื่องเก่าอัปเดตก่อนเริ่มเกมใหม่
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192-v2.png', 'plex-thai-400.woff2', 'plex-thai-500.woff2', 'plex-thai-600.woff2', 'plex-thai-700.woff2', 'plex-latin-400.woff2', 'plex-latin-500.woff2', 'plex-latin-600.woff2', 'plex-latin-700.woff2', 'SOV_wong.ttf', 'howl1.mp3', 'howl2.mp3', 'night.mp3', 'rooster.mp3', 'fire.mp3', 'guard.mp3', 'vote.mp3', 'end1.mp3', 'end2.mp3', 'end3.mp3', 'bell.mp3', 'vwin.mp3', 'clap.mp3', 'knife.mp3']).catch(() => {}))); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== I).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (/\/p-[\w-]+\.webp$/.test(new URL(r.url).pathname)){ e.respondWith(caches.open(I).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; })))); return; }
   e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)).catch(() => {}); return res; }).catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
 });
