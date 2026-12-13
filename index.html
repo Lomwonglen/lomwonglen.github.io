@@ -134,7 +134,7 @@ dialog h3{margin-bottom:6px}
 .table:before{content:'';position:absolute;inset:15%;border-radius:50%;background:radial-gradient(#fff,#f1e9fb);border:2px solid var(--line)}
 .tc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:34%;font-size:14px;color:var(--mu)}.tc b{font-family:Mitr;font-size:20px;color:var(--tx);font-weight:500}
 .seat{position:absolute;width:112px;transform:translate(-50%,-50%);text-align:center}
-.av{width:52px;height:52px;border-radius:50%;border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--ring,conic-gradient(from 20deg,#ff5c87,#ffca4f,#76e06d,#53aaff,#9b63ff,#ff5c87)) border-box;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 2px;position:relative}
+.av{width:52px;height:52px;border-radius:50%;border:2.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--ring,conic-gradient(from 20deg,#ff5c87,#ffca4f,#76e06d,#53aaff,#9b63ff,#ff5c87)) border-box;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 2px;position:relative}
 .seat.turn .av{animation:pulse 1.1s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #5aaef299}50%{box-shadow:0 0 0 12px #5aaef200}}
 @keyframes blink{50%{opacity:.4}}
@@ -230,7 +230,7 @@ dialog h3{margin-bottom:6px}
 .sc-r.top{background:linear-gradient(90deg,#fff6dc,#fffdf5);border-color:#f3dc92}.sc-r.me{border-color:#cde6fb}
 .sc-k{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#ece6f6;color:var(--mu);display:flex;align-items:center;justify-content:center;font:600 13px Mitr,sans-serif}
 .sc-k.k1{background:#ffd45e;color:#7a5200}.sc-k.k2{background:#dfe3ea;color:#555e6b}.sc-k.k3{background:#f0c9a3;color:#7a4a1c}
-.av.md{width:42px;height:42px;font-size:24px;margin:0;border-width:3px;flex:0 0 auto}
+.av.md{width:42px;height:42px;font-size:24px;margin:0;border-width:2.5px;flex:0 0 auto}
 .sc-m{flex:1;min-width:0}.sc-n{font-weight:600;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sc-c{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}.sc-c i{font-style:normal;display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:12px;color:var(--tx);font-weight:600;line-height:19px}.sc-c i u{text-decoration:none;color:var(--mu);font-weight:400;font-size:10px}.sc-c i.cur{border-color:var(--ac);color:var(--ac)}
 .sc-t{flex:0 0 auto;font-family:Mitr,sans-serif;font-size:28px;line-height:1;color:var(--ac);min-width:36px;text-align:right}
@@ -268,7 +268,7 @@ dialog h3{margin-bottom:6px}
 .sc-g{display:grid;align-items:center;gap:4px}
 .sc-hd{padding:0 8px;margin-bottom:2px}.sc-hd em{font-style:normal;font-size:12px;color:var(--mu);text-align:center;line-height:20px}.sc-hd em.cur{color:var(--ac);font-weight:700}.sc-hd span{font-size:11px;color:var(--mu);text-align:right}
 .sc-r{padding:8px 8px}
-.sc-av{position:relative;width:38px;height:38px}.sc-av .av{width:38px;height:38px;font-size:20px;margin:0;border-width:3px}
+.sc-av{position:relative;width:38px;height:38px}.sc-av .av{width:38px;height:38px;font-size:20px;margin:0;border-width:2.5px}
 .rkb{position:absolute;left:-6px;top:-6px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:#ece6f6;color:var(--mu);font:600 11px/16px Mitr,sans-serif;text-align:center;border:2px solid #faf8fd}
 .rkb.k1{background:#ffd45e;color:#7a5200}.rkb.k2{background:#dfe3ea;color:#555e6b}.rkb.k3{background:#f0c9a3;color:#7a4a1c}
 .sc-r .sc-n{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -560,7 +560,7 @@ dialog.sheet[open]{animation:sheetup .3s cubic-bezier(.2,.9,.3,1)}
 /* profile menu */
 .pcx{position:fixed;top:calc(58px + env(safe-area-inset-top));right:max(12px,calc((100vw - 480px)/2 + 12px));display:block;width:min(280px,calc(100vw - 24px));padding:6px;border:0;border-radius:18px;box-shadow:var(--sh3);z-index:40}
 .pch{display:flex;align-items:center;gap:10px;padding:8px 8px 10px}
-.pch .av{width:44px;height:44px;font-size:24px;border-width:3px;margin:0;flex:0 0 auto}
+.pch .av{width:44px;height:44px;font-size:24px;border-width:2.5px;margin:0;flex:0 0 auto}
 .pch b{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pch button{padding:6px 12px;font-size:13px;border-radius:999px}
 .pcl{border-top:1px solid var(--line2);padding:4px 0}
@@ -790,6 +790,15 @@ dialog.sheet[open]{animation:sheetup .3s cubic-bezier(.2,.9,.3,1)}
 .rank{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:0 auto 10px;padding:4px 14px 4px 6px;border-radius:999px;font-size:14px;position:relative;overflow:hidden;animation:rankin .45s cubic-bezier(.2,.9,.3,1.3)}
 .rank i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}.rank i svg{width:14px;height:14px}
 .rank b{font-weight:700;letter-spacing:.2px}
+.rank{cursor:pointer}.rank u{text-decoration:none;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1.5px solid currentColor;opacity:.75}
+#rkDlg .rkw{font-size:13.5px;color:var(--mut,#6b6580);margin:-4px 0 12px}
+#rkDlg h4{font-size:13px;font-weight:800;margin:12px 0 6px;color:var(--tx)}
+#rkDlg ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#rkDlg li{position:relative;padding:8px 10px 8px 30px;border-radius:12px;background:#f6f4fb;font-size:14.5px;line-height:1.45}
+#rkDlg li:before{content:'';position:absolute;left:11px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+#rkDlg li.nx{background:#fdf1f2;color:var(--tx)}#rkDlg li.nx:before{background:#f06b73}
+#rkDlg .rkn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff7dc;font-size:14px;line-height:1.5;color:#6b4b00}
+#rkDlg.rv .rkn{background:#eef1f6;color:#4b525e}
 .rank.rh{background:linear-gradient(135deg,#fff4cc,#ffe08a);color:#7a5200;box-shadow:0 4px 14px -6px rgba(214,150,0,.6)}.rank.rh i{background:#ffc93c;color:#7a5200}
 .rank.rv{background:linear-gradient(135deg,#f4f5f8,#dfe3ea);color:#4b525e;box-shadow:0 4px 14px -6px rgba(80,90,110,.45)}.rank.rv i{background:#c9ced8;color:#4b525e}
 .rank:after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:shine 1.6s .3s ease-out}
@@ -1505,8 +1514,8 @@ body.wwov-on{overflow:hidden}
 .wfa{position:relative;border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;animation:wwFl 6s ease-in-out infinite alternate;animation-delay:var(--dl)}
 @keyframes wwFl{0%{transform:translate(0,0)}50%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(calc(var(--dy) * -1),var(--dx))}}
 .wfa .av{width:66px;height:66px;font-size:36px;transition:transform .15s}.wfa b{font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wfa.on .av{transform:scale(1.08);box-shadow:0 0 0 3px #59a8ee}
-.wwov.nt .wfa.on .av{box-shadow:0 0 0 3px #ffd34d}
+.wfa.on .av{transform:scale(1.08);--ring:linear-gradient(#59a8ee,#59a8ee)!important}
+.wwov.nt .wfa.on .av{--ring:linear-gradient(#ffd34d,#ffd34d)!important}
 .wfa i{position:absolute;top:0;right:12%;min-width:24px;height:24px;border-radius:12px;background:#59a8ee;color:#fff;font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .wwov.nt .wfa i{background:#ffd34d;color:#1b2333}
 .wwo-bt{display:flex;flex-direction:column;gap:8px;margin-top:6px}.wwo-bt:empty{display:none}
@@ -1620,8 +1629,8 @@ body.wwov-on{overflow:hidden}
 .wwcl b{font-size:13.5px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wwcl.me b{text-decoration:underline;text-underline-offset:3px}
 .wwcl.dead .av{filter:grayscale(1);opacity:.4}.wwcl.dead b{opacity:.5;text-decoration:line-through}
-.wwcl.off{opacity:.35}.wwcl.on .av{transform:scale(1.07);box-shadow:0 0 0 3px #59a8ee}.wwov.nt .wwcl.on .av{box-shadow:0 0 0 3px #ffd34d}
-.wwcl.hot .av{box-shadow:0 0 0 3px #f06b73;animation:wwHot 1.2s ease-in-out 2}
+.wwcl.off{opacity:.35}.wwcl.on .av{transform:scale(1.07);--ring:linear-gradient(#59a8ee,#59a8ee)!important}.wwov.nt .wwcl.on .av{--ring:linear-gradient(#ffd34d,#ffd34d)!important}
+.wwcl.hot .av{--ring:linear-gradient(#f06b73,#f06b73)!important;animation:wwHot 1.2s ease-in-out 2}
 .wwcl .invs .av{width:100%!important;height:100%!important;margin:0!important;font-size:12.5px!important;box-shadow:0 0 0 1.5px #fff!important;animation:none!important;transform:none!important;filter:none!important;opacity:1!important}
 .wwcl .invs{flex-wrap:wrap;align-content:flex-end;gap:3px 2px;width:100%;max-width:calc(var(--per,4)*25px - 2px);min-height:0;margin:0 auto 8px;padding:0}
 .wwcl .invs>span{display:block;margin:0;width:min(23px,calc((100% - (var(--per,4) - 1)*2px)/var(--per,4) - .1px));aspect-ratio:1}
@@ -2147,7 +2156,7 @@ body.gfs #playArea .chl{height:25svh!important}
 .ucoi{position:relative;display:flex;flex-direction:column;align-items:center;width:44px;opacity:.55}.ucoi .av{width:32px;height:32px;font-size:18px}
 .ucoi i{position:absolute;top:-4px;left:2px;font-style:normal;font-size:10px;font-weight:800;background:#e6e9f0;color:#5b6478;border-radius:999px;min-width:15px;height:15px;line-height:15px;text-align:center}
 .ucoi small{font-size:10px;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.ucoi.now{opacity:1}.ucoi.now .av{box-shadow:0 0 0 3px #7048d8}.ucoi.now i{background:#7048d8;color:#fff}.ucoi.dn{opacity:.9}.ucoi.dn i{background:#2fae7d;color:#fff}
+.ucoi.now{opacity:1}.ucoi.now .av{--ring:linear-gradient(#7048d8,#7048d8)!important}.ucoi.now i{background:#7048d8;color:#fff}.ucoi.dn{opacity:.9}.ucoi.dn i{background:#2fae7d;color:#fff}
 .uclg{display:flex;flex-direction:column;gap:6px;width:100%;max-width:340px}
 .ucc{font-size:12px;font-weight:700;color:var(--mut);margin-top:6px}
 .ucgd{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -2169,7 +2178,7 @@ body.gfs #playArea .chl{height:25svh!important}
 .ucrt{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
 .ucrt.c{background:#e4f0ff;color:#2f6fb8}.ucrt.u{background:#fde4e8;color:#c23a52}.ucrt.w{background:#1c2233;color:#fff}
 .uccnt{font-style:normal;font-size:11.5px;font-weight:700;color:#5a3bc0}
-.wwcl.now .av{box-shadow:0 0 0 3px #7048d8}
+.wwcl.now .av{--ring:linear-gradient(#7048d8,#7048d8)!important}
 .ucwarn{align-self:center;width:100%;max-width:340px;background:#fff6e0;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 0 0 1.5px #f2d48a;text-align:center}
 .ucwarn b{font-size:14px;color:#8a5a00}.ucwarn span{font-size:12.5px;color:#8a6a2a}
 .ucrv.c{box-shadow:0 0 0 1.5px #b9d6f6,0 10px 24px -16px rgba(27,35,51,.35)}.ucrv.w{box-shadow:0 0 0 1.5px #1c2233,0 10px 24px -16px rgba(27,35,51,.35)}
@@ -2259,7 +2268,7 @@ body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px #d9e0ea,0 0 60px rgba(27
 .indrg span.drag{opacity:.35}
 .indg-g{position:fixed;left:0;top:0;width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;z-index:200;pointer-events:none;box-shadow:0 14px 30px -10px rgba(27,35,51,.6)}
 .indg-g.y{background:#2fae7d}.indg-g.n{background:#e0566d}.indg-g.u{background:#f0b429}.indg-g b{font-size:30px;font-weight:800}
-.ingd .wwcl.indg-on .wwav{transform:scale(1.12);box-shadow:0 0 0 4px #5aaef2;border-radius:50%;transition:transform .12s}
+.ingd .wwcl.indg-on .wwav{transform:scale(1.12);transition:transform .12s}.ingd .wwcl.indg-on .av{--ring:linear-gradient(#5aaef2,#5aaef2)!important}
 .indh{display:block;text-align:center;font-size:12px;color:var(--mut);margin-bottom:8px}
 .inbd.scsec2{padding:10px 8px}
 .inbd .sc-h{padding:0 8px 6px}
@@ -2309,7 +2318,7 @@ body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px #d9e0ea,0 0 60px rgba(27
 .wwov .wwgd.vtp{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 10px}.wwgd.vtp .wwcl{width:100px}
 .wwov .wwgd.rest{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.wwov .wwgd.rest .wwcl .av:not(.invs .av){width:50px;height:50px;font-size:27px}.wwov.s-vres #wwoRc,.wwov.s-sus #wwoRc{display:none}.wwcl{align-content:start}
 .wrt.wvn{background:#eef1f6;color:#4a5570}
-.wwgd:not(.ingd) .wwcl .invs{max-width:calc(var(--per,3)*30px - 2px);gap:3px 3px}.wwgd:not(.ingd) .wwcl .invs>span{width:min(28px,calc((100% - (var(--per,3) - 1)*3px)/var(--per,3) - .1px))}.wwgd:not(.ingd) .wwcl .invs .av{border-width:1.5px!important;box-shadow:0 0 0 1.5px #fff!important}
+.wwcl .invs{max-width:calc(var(--per,3)*33px - 3px);gap:3px 3px}.wwcl .invs>span{width:min(30px,calc((100% - (var(--per,3) - 1)*3px)/var(--per,3) - .1px))}.wwcl .invs .av{border-width:1.5px!important;box-shadow:0 0 0 1.5px #fff!important}
 .wvbd{position:absolute;top:-4px;right:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#d0424d;color:#fff;font-weight:800;font-size:13px;line-height:18px;font-style:normal;text-align:center;border:2px solid #fff;z-index:3}
 .wwcl .wrt{flex:0 0 auto}
 .wwd1{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}#wwoBt .wwd1 button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;height:auto!important;min-height:64px!important;padding:9px 4px 8px!important;margin:0!important;width:auto!important;border-radius:18px!important;line-height:1.55!important;font-weight:700}.wwd1 small{font-size:11px;font-weight:500;opacity:.85;line-height:1.5}
@@ -2726,7 +2735,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden"><svg class="lgw" viewBox="0 -1000 3520 1500" role="img" aria-label="ล้อมวงเล่น"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="2215" y1="-680" x2="3705" y2="180"><stop offset="0" stop-color="#36c6ff"/><stop offset=".52" stop-color="#6d86ff"/><stop offset="1" stop-color="#a44dff"/></linearGradient></defs><path d="M240 -210H320V-190H240Q178 -190 134 -146Q90 -102 90 -40Q90 22 134 66Q178 110 240 110Q302 110 346 66L360 80Q310 130 240 130Q170 130 120 80Q70 30 70 -40Q70 -110 120 -160Q170 -210 240 -210ZM120 -320Q170 -370 240 -370Q310 -370 360 -320Q410 -270 410 -200V-40H390V-200Q390 -262 346 -306Q302 -350 240 -350Q178 -350 134 -306ZM160 -540H250V-461Q276 -464 293 -484Q310 -504 310 -530H330Q330 -493 303.5 -466.5Q277 -440 240 -440H230V-520H160ZM826 -306Q782 -350 720 -350Q658 -350 614 -306Q570 -262 570 -200Q570 -138 614 -94Q658 -50 720 -50Q782 -50 826 -94Q870 -138 870 -200Q870 -262 826 -306ZM600 -320Q650 -370 720 -370Q790 -370 840 -320Q890 -270 890 -200Q890 -130 840 -80Q790 -30 720 -30Q650 -30 600 -80Q550 -130 550 -200Q550 -270 600 -320ZM1030 -360H1050V-200Q1050 -138 1094 -94Q1138 -50 1200 -50Q1262 -50 1306 -94Q1350 -138 1350 -200V-360H1370V-200Q1370 -130 1320 -80Q1270 -30 1200 -30Q1152 -30 1112 -54.5Q1072 -79 1050 -120V-40H1030ZM1560 -80 1574 -94Q1618 -50 1680 -50Q1742 -50 1786 -94Q1830 -138 1830 -200Q1830 -262 1786 -306Q1742 -350 1680 -350Q1618 -350 1574 -306Q1530 -262 1530 -200H1510Q1510 -270 1560 -320Q1610 -370 1680 -370Q1750 -370 1800 -320Q1850 -270 1850 -200Q1850 -130 1800 -80Q1750 -30 1680 -30Q1610 -30 1560 -80ZM2040 -320Q2090 -370 2160 -370Q2230 -370 2280 -320Q2330 -270 2330 -200Q2330 -130 2280 -80Q2230 -30 2160 -30Q2090 -30 2040 -80Q1990 -130 1990 -200H2010Q2010 -138 2054 -94Q2098 -50 2160 -50Q2222 -50 2266 -94Q2310 -138 2310 -200Q2310 -262 2266 -306Q2222 -350 2160 -350Q2098 -350 2054 -306Z" fill="currentColor" stroke="currentColor"/><path d="M2470 -360H2490V-40H2470ZM2800 -210H2880V-190H2800Q2738 -190 2694 -146Q2650 -102 2650 -40Q2650 22 2694 66Q2738 110 2800 110Q2862 110 2906 66L2920 80Q2870 130 2800 130Q2730 130 2680 80Q2630 30 2630 -40Q2630 -110 2680 -160Q2730 -210 2800 -210ZM2680 -320Q2730 -370 2800 -370Q2870 -370 2920 -320Q2970 -270 2970 -200V-40H2950V-200Q2950 -262 2906 -306Q2862 -350 2800 -350Q2738 -350 2694 -306ZM2790 -540H2810V-440H2790ZM3110 -360H3130V-200Q3130 -138 3174 -94Q3218 -50 3280 -50Q3342 -50 3386 -94Q3430 -138 3430 -200V-360H3450V-40H3430V-120Q3408 -79 3368 -54.5Q3328 -30 3280 -30Q3210 -30 3160 -80Q3110 -130 3110 -200Z" fill="url(#lgG)" stroke="#6f8ff2"/></svg> <span class="ver">v211</span></div>
+    <div class="brand" style="visibility:hidden"><svg class="lgw" viewBox="0 -1000 3520 1500" role="img" aria-label="ล้อมวงเล่น"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="2215" y1="-680" x2="3705" y2="180"><stop offset="0" stop-color="#36c6ff"/><stop offset=".52" stop-color="#6d86ff"/><stop offset="1" stop-color="#a44dff"/></linearGradient></defs><path d="M240 -210H320V-190H240Q178 -190 134 -146Q90 -102 90 -40Q90 22 134 66Q178 110 240 110Q302 110 346 66L360 80Q310 130 240 130Q170 130 120 80Q70 30 70 -40Q70 -110 120 -160Q170 -210 240 -210ZM120 -320Q170 -370 240 -370Q310 -370 360 -320Q410 -270 410 -200V-40H390V-200Q390 -262 346 -306Q302 -350 240 -350Q178 -350 134 -306ZM160 -540H250V-461Q276 -464 293 -484Q310 -504 310 -530H330Q330 -493 303.5 -466.5Q277 -440 240 -440H230V-520H160ZM826 -306Q782 -350 720 -350Q658 -350 614 -306Q570 -262 570 -200Q570 -138 614 -94Q658 -50 720 -50Q782 -50 826 -94Q870 -138 870 -200Q870 -262 826 -306ZM600 -320Q650 -370 720 -370Q790 -370 840 -320Q890 -270 890 -200Q890 -130 840 -80Q790 -30 720 -30Q650 -30 600 -80Q550 -130 550 -200Q550 -270 600 -320ZM1030 -360H1050V-200Q1050 -138 1094 -94Q1138 -50 1200 -50Q1262 -50 1306 -94Q1350 -138 1350 -200V-360H1370V-200Q1370 -130 1320 -80Q1270 -30 1200 -30Q1152 -30 1112 -54.5Q1072 -79 1050 -120V-40H1030ZM1560 -80 1574 -94Q1618 -50 1680 -50Q1742 -50 1786 -94Q1830 -138 1830 -200Q1830 -262 1786 -306Q1742 -350 1680 -350Q1618 -350 1574 -306Q1530 -262 1530 -200H1510Q1510 -270 1560 -320Q1610 -370 1680 -370Q1750 -370 1800 -320Q1850 -270 1850 -200Q1850 -130 1800 -80Q1750 -30 1680 -30Q1610 -30 1560 -80ZM2040 -320Q2090 -370 2160 -370Q2230 -370 2280 -320Q2330 -270 2330 -200Q2330 -130 2280 -80Q2230 -30 2160 -30Q2090 -30 2040 -80Q1990 -130 1990 -200H2010Q2010 -138 2054 -94Q2098 -50 2160 -50Q2222 -50 2266 -94Q2310 -138 2310 -200Q2310 -262 2266 -306Q2222 -350 2160 -350Q2098 -350 2054 -306Z" fill="currentColor" stroke="currentColor"/><path d="M2470 -360H2490V-40H2470ZM2800 -210H2880V-190H2800Q2738 -190 2694 -146Q2650 -102 2650 -40Q2650 22 2694 66Q2738 110 2800 110Q2862 110 2906 66L2920 80Q2870 130 2800 130Q2730 130 2680 80Q2630 30 2630 -40Q2630 -110 2680 -160Q2730 -210 2800 -210ZM2680 -320Q2730 -370 2800 -370Q2870 -370 2920 -320Q2970 -270 2970 -200V-40H2950V-200Q2950 -262 2906 -306Q2862 -350 2800 -350Q2738 -350 2694 -306ZM2790 -540H2810V-440H2790ZM3110 -360H3130V-200Q3130 -138 3174 -94Q3218 -50 3280 -50Q3342 -50 3386 -94Q3430 -138 3430 -200V-360H3450V-40H3430V-120Q3408 -79 3368 -54.5Q3328 -30 3280 -30Q3210 -30 3160 -80Q3110 -130 3110 -200Z" fill="url(#lgG)" stroke="#6f8ff2"/></svg> <span class="ver">v213</span></div>
     <div class="conn"><span class="mbadge" id="mBadge" aria-label="โหมดมาสเตอร์"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 17.500L3.200 7.800l5 4.200L12 5l3.800 7 5-4.200-1.300 9.700z" fill="#fff6d0" stroke="#5c3a00" stroke-width="1.700" stroke-linejoin="round"/><path d="M5 20.200h14" stroke="#5c3a00" stroke-width="1.900" stroke-linecap="round"/><circle cx="12" cy="5" r="1.400" fill="#5c3a00"/></svg></span><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -2917,7 +2926,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v211</em></button></div><div class="setcr">ภาพประกอบรวบรวมจากอินเทอร์เน็ต</div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v213</em></button></div><div class="setcr">ภาพประกอบรวบรวมจากอินเทอร์เน็ต</div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -2936,6 +2945,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="chatslot inchat"></div>
 </div>
 <div id="onb" class="onb" hidden><div class="onb-in"><div class="onb-top"><div class="onb-bars" id="onbBars"></div></div><div class="onb-vp" id="onbVp"><div class="onb-tr" id="onbTr"></div></div><button type="button" class="onb-skip" id="onbSkip">ข้าม</button></div></div>
+<dialog id="rkDlg" class="cdlg"><div class="dlgh"><h3 id="rkT"></h3><button class="x" id="rkX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rkB"></div></dialog>
 <dialog id="rsDlg" class="cdlg"><h3 style="text-align:center;margin-bottom:12px">เริ่มใหม่</h3>
   <button class="eo" id="rsRound" data-rs="round"></button>
   <button class="eo" data-rs="all">เริ่มใหม่ทั้งหมด</button>
@@ -2967,7 +2977,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 211; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 213; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3949,7 +3959,7 @@ function render(room, ps, mine){
   const inn = ps.filter(x => x.status === 'in');
   $('pCount').textContent = inn.length + ' คน';
   { const mx = room.maxp || 8;
-    $('rno').innerHTML = modeIco(room) + '<b>' + esc(roomLabel(room)) + '</b>';
+    $('rno').innerHTML = modeIco(room) + (/^\d+$/.test(room.id) ? '<span>ห้อง</span>' : '') + '<b>' + esc(roomLabel(room)) + '</b>';
     $('cntTx').textContent = inn.length + '/' + mx + ' คน' + (isOwner ? ' ▾' : '');
     const key = mx + '/' + inn.length;
     if (isOwner && key !== limKey){ limKey = key; $('limPop').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(n => `<button data-n="${n}" class="${n === mx ? 'on' : ''}"${n < inn.length ? ' disabled' : ''}>${n} คน</button>`).join(''); }
@@ -5021,7 +5031,7 @@ function seatMenu(id){
   const vc = viceOf(room, lastPS), kill = (own || (vc && vc.id === pid(roomId))) && inPlay && tb && ph === 'play' && alive;
   const anchor = seatEl(id); if (!anchor) return;
   const rl = roleOf(room, lastPS, id);
-  let h = rl ? `<div class="rank r${rl}"><i>${CROWN}</i><b>${rl === 'h' ? 'กัปตัน' : 'มือขวา'}</b></div>` : '';
+  let h = rl ? `<div class="rank r${rl}" data-rk="${rl}"><i>${CROWN}</i><b>${rl === 'h' ? 'กัปตัน' : 'มือขวา'}</b><u>?</u></div>` : '';
   h += `<div class="tbg">${(self ? EMO : GIFTS).map(g => `<button type="button" data-gift="${g}">${g}</button>`).join('')}</div>`;
   const acts = (kill ? '<button type="button" class="c1 no" data-act="kill">หลุดพูด</button>' : '')
     + (own && !self && !inPlay && rl !== 'v' && !isBot(id) ? '<button type="button" class="c1" data-act="vice">ตั้งมือขวา</button>' : '')
@@ -5038,7 +5048,24 @@ function seatMenu(id){
 $('trayBd').addEventListener('click', closeTray);
 addEventListener('scroll', () => { if (trayId) closeTray(); }, { passive: true });
 addEventListener('resize', () => { if (trayId) closeTray(); });
+const RK = {
+  h: { t: 'กัปตัน', w: 'เจ้าของห้อง คนคุมเกม มีได้คนเดียว',
+    can: ['เลือกเกม ตั้งค่า แล้วกดเริ่มเกม', 'กดรับคนที่ขอเข้าห้อง', 'เชิญคนออกจากห้อง', 'ตั้งมือขวา หรือโอนกัปตันให้คนอื่น', 'ระหว่างเกม กดถัดไป เริ่มใหม่ หรือจบเกมได้', 'ตัดสินคำตอบถูก/ผิด ในเกมทายคำ และกด "หลุดพูด" ในเกมคำต้องห้าม'],
+    no: [], note: 'ต้องอยู่ในห้องจนจบเกม ถ้าหายไปเกิน 90 วิ ระหว่างเล่น (3 นาทีตอนรอเริ่ม) ตำแหน่งจะโอนให้มือขวาเองอัตโนมัติ' },
+  v: { t: 'มือขวา', w: 'ตัวสำรองของกัปตัน มีได้คนเดียว',
+    can: ['ตัดสินคำตอบแทนกัปตัน ตอนกัปตันเป็นคนเล่น', 'กด "หลุดพูด" ในเกมคำต้องห้ามได้เหมือนกัปตัน', 'รับช่วงเป็นกัปตันทันที ถ้ากัปตันออกจากห้องหรือหลุดไป'],
+    no: ['เริ่มเกม เชิญคนออก และตั้งค่า ทำไม่ได้ จนกว่าจะได้เป็นกัปตัน'], note: 'กัปตันเลือกมือขวาเองได้ ถ้าไม่เลือก ระบบตั้งให้คนที่อยู่ในห้องก่อน' }
+};
+function rkOpen(r){
+  const k = RK[r]; if (!k) return;
+  const d = $('rkDlg'); d.className = 'cdlg r' + r; $('rkT').textContent = k.t;
+  $('rkB').innerHTML = '<p class="rkw">' + k.w + '</p><h4>ทำอะไรได้</h4><ul>' + k.can.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+    + (k.no.length ? '<h4>ยังทำไม่ได้</h4><ul>' + k.no.map(x => '<li class="nx">' + esc(x) + '</li>').join('') + '</ul>' : '') + '<div class="rkn">' + esc(k.note) + '</div>';
+  d.showModal();
+}
+$('rkX').onclick = () => $('rkDlg').close();
 $('trayBox').addEventListener('click', e => {
+  const rk = e.target.closest('.rank'); if (rk){ e.stopPropagation(); return rkOpen(rk.dataset.rk); }
   const b = e.target.closest('button'); if (!b) return;
   e.stopPropagation();
   const id = trayId; closeTray(); if (!id) return;
@@ -7221,7 +7248,7 @@ const IN_EYE = h => `<i class="wweye${h ? ' off' : ''}" data-ww="hide" role="but
 function inVby(I){ const v = {}; if (I.st === 'res' && I.res && I.res.v) Object.entries(I.res.v).forEach(([a, t]) => { (v[t] = v[t] || []).push(a); }); return v; }
 const inPer = (n, c0) => c0 === 4 || (!c0 && n >= 10) ? 3 : 4;
 const inRowH = (ids, i, vby, c0) => { const n = ids.length, c = c0 || (n >= 10 ? 4 : n <= 2 || n === 4 ? 2 : 3), a = i - i % c, m = Math.max(0, ...ids.slice(a, a + c).map(x => (vby[x] || []).length)); return m ? Math.ceil(m / inPer(n, c0)) * 26 - 3 : 0; };
-const wvRowH = (ids, i, vby, c0) => { const n = ids.length, c = c0 || (n >= 10 ? 4 : n <= 2 || n === 4 ? 2 : 3), a = i - i % c, m = Math.max(0, ...ids.slice(a, a + c).map(x => (vby[x] || []).length)); return m ? Math.ceil(m / 3) * 31 - 3 : 0; };
+const wvRowH = (ids, i, vby, c0) => { const n = ids.length, c = c0 || (n >= 10 ? 4 : n <= 2 || n === 4 ? 2 : 3), a = i - i % c, m = Math.max(0, ...ids.slice(a, a + c).map(x => (vby[x] || []).length)); return m ? Math.ceil(m / 3) * 33 - 3 : 0; };
 const inVs = (l, h, per) => `<span class="invs" style="height:${h || 0}px;--per:${per || 4}">${(l || []).map((a, i) => `<span style="--i:${i}">${wwAv(a)}</span>`).join('')}</span>`;
 function inGrid(I, my, mode){
   const mk = inMk(I), reveal = ['res', 'fail', 'over'].includes(I.st), ids = I.order.filter(id => id !== I.mod && (reveal || wwP(id)));
@@ -7233,7 +7260,7 @@ function inGrid(I, my, mode){
     const cnt = !showCnt ? '' : `<span class="inct"><i class="y">${o.y || 0}</i><i class="n">${o.n || 0}</i><i class="u">${o.u || 0}</i></span>`;
     const pts = reveal && I.res && I.res.pts && I.res.pts[id] ? '<i class="inpt">+' + I.res.pts[id] + '</i>' : '';
     if (gp) return `<button type="button" data-cid="${esc(id)}" data-igt="${esc(id)}" class="wwcl${gon ? ' on' : ''}${inGot.id ? '' : ' wig'}${id === my ? ' me' : ''}"><span class="wwav">${wwAv(id)}${gon ? '<i class="wrk">✓</i>' : ''}</span><b>${inNm(id)}</b>${cnt}</button>`;
-    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${pick && !(inSel.pk === I.pk && inSel.id) ? ' wig' : ''}${mode === 'pick' && id === my ? ' off' : ''}${id === my ? ' me' : ''}${reveal && id === I.ins ? ' hot' : ''}"${pick ? ` data-ipk="${esc(id)}"` : ''}>${mode === 'res' ? inVs(vby[id], inRowH(ids, idx, vby), inPer(ids.length)) : ''}<span class="wwav">${wwAv(id)}${eye}${gotB}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${inNm(id)}</b>${cnt}</${pick ? 'button' : 'div'}>`;
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${pick && !(inSel.pk === I.pk && inSel.id) ? ' wig' : ''}${mode === 'pick' && id === my ? ' off' : ''}${id === my ? ' me' : ''}${reveal && id === I.ins ? ' hot' : ''}"${pick ? ` data-ipk="${esc(id)}"` : ''}>${mode === 'res' ? inVs(vby[id], wvRowH(ids, idx, vby, 0), 3) : ''}<span class="wwav">${wwAv(id)}${eye}${gotB}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${inNm(id)}</b>${cnt}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
 const IN_IC = { ins: '<i class="inic ins" title="จอมบงการ"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></i>', mod: '<i class="inic mod" title="คนดำเนินเกม"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg></i>' };
