@@ -2921,6 +2921,8 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .chr-eyes{opacity:0;animation:chPeek .4s 2.6s forwards}
 .chr-beam{opacity:0;animation:chBeam 1.6s .5s forwards}.chr-sun{animation:chSun 2s cubic-bezier(.25,.7,.3,1) both}
 @keyframes chOff{to{opacity:0}}@keyframes chDim{to{opacity:.42}}@keyframes chPeek{to{opacity:1}}@keyframes chBeam{to{opacity:.55}}@keyframes chSun{0%{transform:translateY(40px)}100%{transform:translateY(-40px)}}
+.bzbar{margin:8px 0;padding:10px 14px;border-radius:14px;background:#fff3cd;border:1px solid #f0d58a;color:#6a4b00;font-size:14px;font-weight:600;line-height:1.5;text-align:center}
+.bzoff{opacity:.45;filter:grayscale(1)}
 </style>
 </head>
 <body>
@@ -2945,7 +2947,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 <div class="wrap">
   <div class="top">
     <button type="button" class="hamb" id="hamb" aria-label="เมนู" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="brand" style="visibility:hidden"><svg class="lgw" viewBox="0 -1000 3520 1500" role="img" aria-label="ล้อมวงเล่น"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="2215" y1="-680" x2="3705" y2="180"><stop offset="0" stop-color="#36c6ff"/><stop offset=".52" stop-color="#6d86ff"/><stop offset="1" stop-color="#a44dff"/></linearGradient></defs><path d="M240 -210H320V-190H240Q178 -190 134 -146Q90 -102 90 -40Q90 22 134 66Q178 110 240 110Q302 110 346 66L360 80Q310 130 240 130Q170 130 120 80Q70 30 70 -40Q70 -110 120 -160Q170 -210 240 -210ZM120 -320Q170 -370 240 -370Q310 -370 360 -320Q410 -270 410 -200V-40H390V-200Q390 -262 346 -306Q302 -350 240 -350Q178 -350 134 -306ZM160 -540H250V-461Q276 -464 293 -484Q310 -504 310 -530H330Q330 -493 303.5 -466.5Q277 -440 240 -440H230V-520H160ZM826 -306Q782 -350 720 -350Q658 -350 614 -306Q570 -262 570 -200Q570 -138 614 -94Q658 -50 720 -50Q782 -50 826 -94Q870 -138 870 -200Q870 -262 826 -306ZM600 -320Q650 -370 720 -370Q790 -370 840 -320Q890 -270 890 -200Q890 -130 840 -80Q790 -30 720 -30Q650 -30 600 -80Q550 -130 550 -200Q550 -270 600 -320ZM1030 -360H1050V-200Q1050 -138 1094 -94Q1138 -50 1200 -50Q1262 -50 1306 -94Q1350 -138 1350 -200V-360H1370V-200Q1370 -130 1320 -80Q1270 -30 1200 -30Q1152 -30 1112 -54.5Q1072 -79 1050 -120V-40H1030ZM1560 -80 1574 -94Q1618 -50 1680 -50Q1742 -50 1786 -94Q1830 -138 1830 -200Q1830 -262 1786 -306Q1742 -350 1680 -350Q1618 -350 1574 -306Q1530 -262 1530 -200H1510Q1510 -270 1560 -320Q1610 -370 1680 -370Q1750 -370 1800 -320Q1850 -270 1850 -200Q1850 -130 1800 -80Q1750 -30 1680 -30Q1610 -30 1560 -80ZM2040 -320Q2090 -370 2160 -370Q2230 -370 2280 -320Q2330 -270 2330 -200Q2330 -130 2280 -80Q2230 -30 2160 -30Q2090 -30 2040 -80Q1990 -130 1990 -200H2010Q2010 -138 2054 -94Q2098 -50 2160 -50Q2222 -50 2266 -94Q2310 -138 2310 -200Q2310 -262 2266 -306Q2222 -350 2160 -350Q2098 -350 2054 -306Z" fill="currentColor" stroke="currentColor"/><path d="M2470 -360H2490V-40H2470ZM2800 -210H2880V-190H2800Q2738 -190 2694 -146Q2650 -102 2650 -40Q2650 22 2694 66Q2738 110 2800 110Q2862 110 2906 66L2920 80Q2870 130 2800 130Q2730 130 2680 80Q2630 30 2630 -40Q2630 -110 2680 -160Q2730 -210 2800 -210ZM2680 -320Q2730 -370 2800 -370Q2870 -370 2920 -320Q2970 -270 2970 -200V-40H2950V-200Q2950 -262 2906 -306Q2862 -350 2800 -350Q2738 -350 2694 -306ZM2790 -540H2810V-440H2790ZM3110 -360H3130V-200Q3130 -138 3174 -94Q3218 -50 3280 -50Q3342 -50 3386 -94Q3430 -138 3430 -200V-360H3450V-40H3430V-120Q3408 -79 3368 -54.5Q3328 -30 3280 -30Q3210 -30 3160 -80Q3110 -130 3110 -200Z" fill="url(#lgG)" stroke="#6f8ff2"/></svg> <span class="ver">v252</span></div>
+    <div class="brand" style="visibility:hidden"><svg class="lgw" viewBox="0 -1000 3520 1500" role="img" aria-label="ล้อมวงเล่น"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="2215" y1="-680" x2="3705" y2="180"><stop offset="0" stop-color="#36c6ff"/><stop offset=".52" stop-color="#6d86ff"/><stop offset="1" stop-color="#a44dff"/></linearGradient></defs><path d="M240 -210H320V-190H240Q178 -190 134 -146Q90 -102 90 -40Q90 22 134 66Q178 110 240 110Q302 110 346 66L360 80Q310 130 240 130Q170 130 120 80Q70 30 70 -40Q70 -110 120 -160Q170 -210 240 -210ZM120 -320Q170 -370 240 -370Q310 -370 360 -320Q410 -270 410 -200V-40H390V-200Q390 -262 346 -306Q302 -350 240 -350Q178 -350 134 -306ZM160 -540H250V-461Q276 -464 293 -484Q310 -504 310 -530H330Q330 -493 303.5 -466.5Q277 -440 240 -440H230V-520H160ZM826 -306Q782 -350 720 -350Q658 -350 614 -306Q570 -262 570 -200Q570 -138 614 -94Q658 -50 720 -50Q782 -50 826 -94Q870 -138 870 -200Q870 -262 826 -306ZM600 -320Q650 -370 720 -370Q790 -370 840 -320Q890 -270 890 -200Q890 -130 840 -80Q790 -30 720 -30Q650 -30 600 -80Q550 -130 550 -200Q550 -270 600 -320ZM1030 -360H1050V-200Q1050 -138 1094 -94Q1138 -50 1200 -50Q1262 -50 1306 -94Q1350 -138 1350 -200V-360H1370V-200Q1370 -130 1320 -80Q1270 -30 1200 -30Q1152 -30 1112 -54.5Q1072 -79 1050 -120V-40H1030ZM1560 -80 1574 -94Q1618 -50 1680 -50Q1742 -50 1786 -94Q1830 -138 1830 -200Q1830 -262 1786 -306Q1742 -350 1680 -350Q1618 -350 1574 -306Q1530 -262 1530 -200H1510Q1510 -270 1560 -320Q1610 -370 1680 -370Q1750 -370 1800 -320Q1850 -270 1850 -200Q1850 -130 1800 -80Q1750 -30 1680 -30Q1610 -30 1560 -80ZM2040 -320Q2090 -370 2160 -370Q2230 -370 2280 -320Q2330 -270 2330 -200Q2330 -130 2280 -80Q2230 -30 2160 -30Q2090 -30 2040 -80Q1990 -130 1990 -200H2010Q2010 -138 2054 -94Q2098 -50 2160 -50Q2222 -50 2266 -94Q2310 -138 2310 -200Q2310 -262 2266 -306Q2222 -350 2160 -350Q2098 -350 2054 -306Z" fill="currentColor" stroke="currentColor"/><path d="M2470 -360H2490V-40H2470ZM2800 -210H2880V-190H2800Q2738 -190 2694 -146Q2650 -102 2650 -40Q2650 22 2694 66Q2738 110 2800 110Q2862 110 2906 66L2920 80Q2870 130 2800 130Q2730 130 2680 80Q2630 30 2630 -40Q2630 -110 2680 -160Q2730 -210 2800 -210ZM2680 -320Q2730 -370 2800 -370Q2870 -370 2920 -320Q2970 -270 2970 -200V-40H2950V-200Q2950 -262 2906 -306Q2862 -350 2800 -350Q2738 -350 2694 -306ZM2790 -540H2810V-440H2790ZM3110 -360H3130V-200Q3130 -138 3174 -94Q3218 -50 3280 -50Q3342 -50 3386 -94Q3430 -138 3430 -200V-360H3450V-40H3430V-120Q3408 -79 3368 -54.5Q3328 -30 3280 -30Q3210 -30 3160 -80Q3110 -130 3110 -200Z" fill="url(#lgG)" stroke="#6f8ff2"/></svg> <span class="ver">v253</span></div>
     <div class="conn"><span class="mbadge" id="mBadge" aria-label="โหมดมาสเตอร์"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 17.500L3.200 7.800l5 4.200L12 5l3.800 7 5-4.200-1.300 9.700z" fill="#fff6d0" stroke="#5c3a00" stroke-width="1.700" stroke-linejoin="round"/><path d="M5 20.200h14" stroke="#5c3a00" stroke-width="1.900" stroke-linecap="round"/><circle cx="12" cy="5" r="1.400" fill="#5c3a00"/></svg></span><button type="button" class="hbell" id="hBell" aria-label="การแจ้งเตือน" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="hBellN" hidden></span></button><span class="dot" id="dot"></span><span id="connTx" hidden></span><button class="who" id="whoChip" hidden><b id="whoNm"></b><span class="av sm" id="whoAv"></span></button></div>
   </div>
   <div class="pcx" id="profCard" hidden><div class="pch"><div class="av" id="pcAv"></div><b id="pcNm"></b><button id="pcEdit">แก้ไข</button></div><div class="pcl"><button class="mi" id="sndBtn"></button><button class="mi" id="vibBtn"></button><button class="mi" id="invBtn"></button><button class="mi" id="wmBtn"><span>จัดการคำ</span><i class="chev"></i></button><button class="mi" id="stBtn" hidden><span>สถิติ</span><i class="chev"></i></button></div><div class="pcl"><button class="mi bad" id="pcOut"><span>ออกจากระบบ</span></button></div></div>
@@ -3137,7 +3139,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button><button type="button" class="mi" data-s="push" id="setPush" aria-pressed="false"><span>แจ้งเตือนข้อความใหม่</span><i class="sw"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v252</em></button></div><div class="setcr">ภาพประกอบรวบรวมจากอินเทอร์เน็ต</div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button><button type="button" class="mi" data-s="push" id="setPush" aria-pressed="false"><span>แจ้งเตือนข้อความใหม่</span><i class="sw"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v253</em></button></div><div class="setcr">ภาพประกอบรวบรวมจากอินเทอร์เน็ต</div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="sc" id="wwScB" hidden aria-label="ตารางคะแนน"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg></button><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -3188,7 +3190,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 252; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 253; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3510,7 +3512,51 @@ const isBot = id => /_bot\d+$/.test(id || '');
 const gMinP = k => { const g = GAMES.find(x => x.k === k); return g ? parseInt(g.pl, 10) || 2 : 2; };
 const EYEOFF = '<svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.2M6.3 7.6C4.2 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>';
 const modeIco = r => roomMode(r) === 'private' ? EYEOFF : roomMode(r) === 'pw' ? LOCK : '';
-function openMk(){ if (roomAway && roomId) return awayAsk(openMk); $('rPass').value = ''; mkSet('open'); if (ddOpen === 'mkGame') ddOpen = null; drawGames(); $('mkDlg').showModal(); try { document.activeElement && document.activeElement.blur(); } catch (e) {} }
+/* ---------- โหมดคนเยอะ (อัตโนมัติ) ----------
+   คนในห้องถึง BZ_ON = ปิดสร้างห้อง + ตัดเรียลไทม์นอกห้อง/ลานออนไลน์ · ต่ำกว่า BZ_OFF = กลับปกติ · ถึง BZ_FULL = เข้าห้องใหม่ไม่ได้ (โควตาฟรี 200 เครื่อง 100 ข้อความ/วิ) */
+const BZ_ON = 120, BZ_OFF = 100, BZ_FULL = 150;
+let bzOn = false, bzN = 0, bzAt = 0;
+async function bzCheck(force){
+  if (!db || (!force && Date.now() - bzAt < 25000)) return bzN;
+  bzAt = Date.now();
+  try {
+    const { count, error } = await db.from('players').select('id', { count: 'exact', head: true }).eq('status', 'in')
+      .gte('last_seen', new Date(Date.now() - FRESH_MS).toISOString()).not('id', 'like', '%\\_bot%');
+    if (error || typeof count !== 'number') return bzN;
+    bzN = count;
+  } catch (e) { return bzN; }
+  const on = bzN >= (bzOn ? BZ_OFF : BZ_ON);
+  if (on !== bzOn){ bzOn = on; bzApply(); } else bzDraw();
+  return bzN;
+}
+function bzApply(){
+  const out = me && (!roomId || roomAway) && $('s-name').hidden;
+  if (bzOn){ if (chHome){ try { db.removeChannel(chHome); } catch (e) {} chHome = null; } pzKill(); }
+  else if (out){ subHome(); }
+  if (!bzOn) pzOn();
+  if (out) fetchHome();
+  bzDraw(); pzDraw(); if ($('invDlg').open) invDraw();
+}
+function bzDraw(){
+  const full = bzN >= BZ_FULL, txt = full ? 'ตอนนี้คนเต็ม รอสักครู่นะ' : 'ตอนนี้คนเยอะ สร้างห้องใหม่ยังไม่ได้<br>เข้าห้องที่เปิดอยู่ได้';
+  [['bzH', $('hRt') && $('hRt').closest('.hst')], ['bzF', $('rooms')]].forEach(([id, at]) => {
+    if (!at) return; let e = $(id);
+    if (!e){ e = document.createElement('p'); e.id = id; e.className = 'bzbar'; at.parentNode.insertBefore(e, at); }
+    e.hidden = !bzOn; e.innerHTML = txt;
+  });
+  ['homeMk', 'findMk', 'openMk'].forEach(id => { if ($(id)) $(id).classList.toggle('bzoff', bzOn && !wmGet()); });
+}
+/* เต็มจริง: คนใหม่เข้าห้องไม่ได้ · คนที่อยู่ห้องนั้นอยู่แล้วกลับเข้าได้ · มาสเตอร์เข้าได้ตลอด */
+async function bzFull(r){
+  if (wmGet() || (await bzCheck(true)) < BZ_FULL) return false;
+  const { data } = await db.from('players').select('status').eq('id', pid(r)).maybeSingle();
+  if (data && data.status === 'in') return false;
+  toast('ตอนนี้คนเต็ม รอสักครู่แล้วลองใหม่นะ'); return true;
+}
+setInterval(() => { if (me && Date.now() - bzAt > (document.hidden || (roomId && !roomAway) ? 55000 : 25000)) bzCheck(true); }, 5000);
+async function openMk(){
+  if (!wmGet()){ await bzCheck(); if (bzOn){ const { data } = await db.from('rooms').select('id').eq('owner_id', me.id).limit(1); if (!data || !data.length) return toast('ตอนนี้คนเยอะ สร้างห้องใหม่ยังไม่ได้ เข้าห้องที่เปิดอยู่แทนนะ'); } }
+  if (roomAway && roomId) return awayAsk(openMk); $('rPass').value = ''; mkSet('open'); if (ddOpen === 'mkGame') ddOpen = null; drawGames(); $('mkDlg').showModal(); try { document.activeElement && document.activeElement.blur(); } catch (e) {} }
 $('openMk').onclick = openMk; $('mkNo').onclick = () => $('mkDlg').close();
 $('rPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('mk').click(); });
 const lastPg = () => { try { return sessionStorage.getItem('pg_page') || ''; } catch (e) { return ''; } };
@@ -3584,6 +3630,7 @@ async function directJoin(room, n){
   if (mine && mine.status === 'in') return enterRoom(room.id);
   if (n >= (room.maxp || 8)) return toast('ห้องเต็มแล้ว');
   if (isBusy(room)) return toast('ห้องนี้กำลังเล่นอยู่ เข้าได้ตอนจบเกม');
+  if (await bzFull(room.id)) return;
   const { error } = await db.from('players').upsert({ id: pid(room.id), room_id: room.id, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() });
   if (error) return showErr('เข้าห้องไม่ได้', error);
   wasPending = false; enterRoom(room.id);
@@ -3591,9 +3638,11 @@ async function directJoin(room, n){
 /* กันแลค: หลายอย่างเปลี่ยนติดๆ กัน รวบโหลดทีเดียว (ห่างกันอย่างน้อย 3 วิ) */
 let homeAt = 0, homeT = null;
 function homeSoon(){ if (homeT) return; homeT = setTimeout(() => { homeT = null; homeAt = Date.now(); fetchHome(); }, Math.max(300, 3000 - (Date.now() - homeAt))); }
-setInterval(() => { if (chHome && (!roomId || roomAway) && !document.hidden) homeSoon(); }, 30000);
+setInterval(() => { if ((chHome || (bzOn && me && $('s-name').hidden)) && (!roomId || roomAway) && !document.hidden) homeSoon(); }, 30000);
 function subHome(){
   if (chHome) db.removeChannel(chHome);
+  chHome = null; if (bzOn) return bzDraw();
+  bzCheck();
   chHome = db.channel('home-' + rid(4))
     .on('postgres_changes', { event:'INSERT', schema:'public', table:'rooms' }, homeSoon)
     .on('postgres_changes', { event:'DELETE', schema:'public', table:'rooms' }, homeSoon)
@@ -3613,8 +3662,9 @@ async function fetchHome(){
   if (roomId && !roomAway) return;
   const [r, p] = await Promise.all([
     db.from('rooms').select('*').order('created_at', { ascending:false }),
-    db.from('players').select('*')
+    db.from('players').select(bzOn ? 'id,room_id,name,ring,status,last_seen' : '*')   // คนเยอะ: ไม่ดึงรูป ประหยัดโควตาโหลด
   ]);
+  if (bzOn && !r.error){ setConn('on'); (p.data || []).forEach(x => { if (!x.avatar) x.avatar = '🙂'; }); }
   if (r.error){ setConn('err'); return showErr('อ่านห้องไม่ได้', r.error); }
   if (p.error){ return showErr('อ่านผู้เล่นไม่ได้', p.error); }
   const live = [];
@@ -3637,7 +3687,7 @@ const pzMeta = () => { const a = me.av || '🙂', r = roomId && lastRoom && last
   return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: me.rg || 'rb', h: pzHide() ? 1 : 0, ni: pzNoInv() ? 1 : 0, rm: roomId ? (r ? roomLabel(r) : String(roomId)) : null, pl: ph ? 1 : 0, g: r ? gameOf(cfgOf(r)) || null : null }; };
 let pzSig = '';
 function pzConn(){
-  if (pzCh || !me || !db || document.hidden) return;
+  if (pzCh || !me || !db || document.hidden || bzOn) return;
   const c = db.channel('plaza', { config: { presence: { key: me.id, enabled: true }, broadcast: { self: false } } }); pzCh = c;
   c.on('presence', { event: 'sync' }, () => { if (c === pzCh) pzSync(); })
     .on('broadcast', { event: 'inv' }, pl => { if (c === pzCh) pzOnInv(pl.payload); })
@@ -3672,7 +3722,8 @@ function pzDraw(){
   $('pzN').textContent = vis.length > 99 ? '99+' : vis.length;
   if (!homeRooms.some(x => x.room.mode !== 'private')) drawHomeRooms();
   $('olAv').innerHTML = vis.slice(0, 3).map(m => `<span class="av"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span>`).join('');
-  if ($('olDlg').open){
+  if (bzOn){ $('pzN').textContent = '-'; $('olAv').innerHTML = ''; if ($('olDlg').open){ $('olT').textContent = 'ออนไลน์'; $('olSum').innerHTML = ''; $('olList').innerHTML = '<div class="empty" style="padding:18px 0">ตอนคนเยอะ ปิดรายชื่อชั่วคราว</div>'; } }
+  else if ($('olDlg').open){
     const cap = roomId && lastRoom && lastRoom.owner_id === me.id, mst = !!wmGet();
     const ord = m => m.me ? 0 : m.rm ? 2 : 1, list = vis.slice().sort((x, y) => ord(x) - ord(y));
     $('olT').textContent = 'ออนไลน์ ' + vis.length + ' คน';
@@ -3798,6 +3849,7 @@ function myHistOpen(){
 $('myX').onclick = () => $('myDlg').close();
 const agoTx = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 60 ? (m < 1 ? 'เมื่อกี้' : m + ' นาทีที่แล้ว') : m < 1440 ? Math.floor(m / 60) + ' ชม.ที่แล้ว' : Math.floor(m / 1440) + ' วันที่แล้ว'; };
 function invDraw(){
+  if (bzOn){ $('invList').innerHTML = '<div class="empty" style="padding:18px 0">ตอนคนเยอะ ชวนในแอปไม่ได้<br><small>กดแชร์ห้องส่งลิงก์ให้เพื่อนแทน</small></div>'; return; }
   if (!pzCh){ $('invList').innerHTML = '<div class="empty" style="padding:18px 0">กำลังเชื่อมต่อ…</div>'; return; }
   const st = pzCh.presenceState(), on = {}; Object.keys(st).forEach(k => { const m = st[k][st[k].length - 1]; if (m && typeof m.n === 'string' && m.id && m.id !== me.id && (!m.h || wmGet())) on[m.id] = m; });
   const inRoom = new Set((lastPS || []).filter(x => x.status === 'in').map(x => x.id.slice(String(roomId).length + 1)));
@@ -3929,6 +3981,7 @@ async function invJoin(r){
   if (isBusy(room)) return toast('ห้องนี้กำลังเล่นอยู่ เข้าได้ตอนจบเกม');
   const ps = b.data || [], mine = ps.find(x => x.id === pid(r));
   if (!(mine && mine.status === 'in') && ps.filter(x => x.status === 'in' && fresh(x)).length >= (room.maxp || 8)) return toast('ห้องเต็มแล้ว');
+  if (await bzFull(r)) return;
   const { error } = await db.from('players').upsert({ id: pid(r), room_id: r, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() });
   if (error) return showErr('เข้าห้องไม่ได้', error);
   wasPending = false; enterRoom(r);
@@ -3951,6 +4004,7 @@ async function createRoom(md, pw, gk){
       await db.from('players').upsert({ id: pid(id0), room_id: id0, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: 'in', last_seen: new Date().toISOString() });
       toast('คุณมีห้องอยู่แล้ว'); return enterRoom(id0);
     }
+    if (!wmGet()){ await bzCheck(true); if (bzOn) return toast('ตอนนี้คนเยอะ สร้างห้องใหม่ยังไม่ได้ เข้าห้องที่เปิดอยู่แทนนะ'); }
     let id = ex0 && !ex0.data ? c0 : null;
     for (let i = 0; i < 25 && !id; i++){ const c = String(1000 + Math.floor(Math.random() * 9000)); const { data: ex } = await db.from('rooms').select('id').eq('id', c).maybeSingle(); if (!ex) id = c; }
     if (!id) return toast('สร้างห้องไม่ได้ ลองใหม่อีกที');
@@ -3984,6 +4038,7 @@ async function joinRoom(room, n){
   if (!rPw(room) && !hReq && n < (room.maxp || 8) && !isBusy(room) && !rqLeft(room.id)){ hReq = { id: room.id, at: Date.now(), pre: 1 }; drawHomeRooms(); drawRooms(); }
   const { data: mine } = await db.from('players').select('status').eq('id', pid(room.id)).maybeSingle();
   if (mine && mine.status === 'in'){ hReq = null; return enterRoom(room.id); }
+  if (await bzFull(room.id)){ if (hReq && hReq.id === room.id){ if (hReq.pre) hReq = null; else await hReqCancel(); } drawHomeRooms(); drawRooms(); return; }
   if (!rPw(room)){
     if (hReq && hReq.id === room.id && !hReq.pre) return hReqCancel();
     if (hReq && hReq.id === room.id) hReq = null;
@@ -4014,6 +4069,7 @@ $('passOk').onclick = async () => {
     const ck = await db.rpc('room_pw_ok', { p_room: r.id, p_pw: pw }); $('passOk').disabled = false;
     if (ck.error) return showErr('เช็ครหัสไม่ได้ (รัน SQL v132 แล้วหรือยัง?)', ck.error);
     if (ck.data !== true){ $('passErr').textContent = 'รหัสไม่ถูก ลองอีกที'; return; } }
+  if (await bzFull(r.id)) return $('passDlg').close();
   const { error } = await db.from('players').upsert({ id: pid(r.id), room_id: r.id, name: me.name, avatar: me.av || '🙂', ring: me.rg || 'rb', status: hasPw ? 'in' : 'pending', last_seen: new Date().toISOString() });
   $('passDlg').close();
   if (error) return showErr('ขอเข้าห้องไม่ได้', error);
