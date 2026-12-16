@@ -2956,10 +2956,10 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .inchat .chi{position:relative}
 .inchat .chi input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto}
 /* ชีสหนู: ป้ายเวลาของเราไม่ทับข้อความ · เวลาตื่นตัวใหญ่ · หลอดคั่น 8 วิ */
-.chov .chseat.me .chcl{top:10px;left:calc(100% + 4px);transform:none}
+.wwov.s-talk .chring + .chcue,.wwov.s-vote .chring + .chcue{margin-top:34px}
 .chmyt{position:fixed;top:calc(env(safe-area-inset-top) + 66px);right:14px;z-index:6;text-align:right;color:#fff;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.45)}
-.chmyt small{display:block;font-size:12px;font-weight:600;opacity:.85}
-.chmyt b{display:block;font-size:44px;line-height:1.05;color:#ffd34d}
+.chmyt small{display:block;font-size:13px;line-height:1.5;font-weight:600;opacity:.9;margin-bottom:4px}
+.chmyt b{display:block;font-size:42px;line-height:1.5;color:#ffd34d}
 .chld{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin:12px auto 0;max-width:240px;overflow:hidden}
 .chld u{display:block;height:100%;width:0;background:#ffd34d;text-decoration:none;animation:chLd 8s linear forwards}
 @keyframes chLd{to{width:100%}}
@@ -3274,7 +3274,7 @@ button.chinfo.off span{color:var(--tx)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 266; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 267; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -8916,7 +8916,7 @@ function ucBots(bots, now){
 }
 /* ===== ชีสหนูอยู่ไหน (game 6) ===== */
 const CH_DEF = { rounds: 3, tTalk: 180, poor: false };
-const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 1.7;
+const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 2.6;
 const CH_HOLD = 1.9 + (2.9 - 1.9) * CH_SLOW;   // เวลาที่หนูตัวจี๊ดวิ่งถึงชีสแล้วหยุดรอกดรับทราบ
 const CH_KEY = { see: 's', night: 'n', pick: 'a', vote: 'a' };
 const CH_RL = { t: 'หนูตัวจี๊ด', s: 'หนูดี', f: 'ลูกสมุน', p: 'หนูยาจก' };
@@ -8958,13 +8958,13 @@ const chSeen = C => chLook.pk === C.pk ? chLook.id : '';
 /* 5 คนขึ้นไป: หนูตัวจี๊ดต้องแตะชีสเอง แล้วทุกคนกดรับทราบ ครบจึงไปต่อ */
 let chStole = { pk: '', at: 0 }, chRet = { pk: '', at: 0 }, chRoosterAt = 0;
 function chRevOk(C, my){
-  if (ch4(C)) return !C.to || wwLeft(C) <= 0;          // 4 คน: ดูฉากจบก่อน แล้วค่อยกดรับทราบ
-  if (C.ro[my] === 't') return chStole.pk === C.pk && (performance.now() - chStole.at) / 1000 >= CH_HOLD - 1.7;   // หนูตัวจี๊ด: แตะชีส วิ่งไปถึงชีสก่อน
+  if (C.ro[my] === 't' && !ch4(C)) return chStole.pk === C.pk && (performance.now() - chStole.at) / 1000 >= CH_HOLD - 1.7;   // หนูตัวจี๊ด: แตะชีส วิ่งไปถึงชีสก่อน
   return !!chSeen(C);                                   // ตื่นคนเดียว/ตื่นเจอเพื่อน: แตะดูเวลาของ 1 คนก่อน
 }
 /* 5 คนขึ้นไป คนที่แตะได้: ตื่นเจอเพื่อน = เฉพาะคนที่เจอ · ตื่นคนเดียว = ใครก็ได้ */
-const chTapIds = (C, my) => { if (ch4(C) || !C.order.includes(my) || C.ro[my] === 't') return [];
-  const m = chAwake(C, (C.die[my] || [])[0]).filter(id => id !== my); return m.length ? m : C.order.filter(id => id !== my); };
+const chTapIds = (C, my) => { if (!C.order.includes(my) || (!ch4(C) && C.ro[my] === 't')) return [];
+  const hs = chWake(C, my), h = hs.includes(C.took) ? C.took : hs[0];
+  const m = chAwake(C, h).filter(id => id !== my); return m.length ? m : C.order.filter(id => id !== my); };   // 4 คน แตะเพื่อทักทายเฉยๆ ไม่เห็นเต๋า
 function chDeal(order){
   const ids = shuffle(order.slice()), ro = {}; ids.forEach((id, i) => { ro[id] = i ? 's' : 't'; });
   return { ro, die: {}, al: Object.fromEntries(order.map(id => [id, 1])), hh: {}, peek: {}, took: null, gs: {}, fl: [], vr: null, res: null };
@@ -9142,7 +9142,7 @@ function chMouse(o){
 /* โครงฉาก: ที่นั่งตำแหน่งเดียวกับโต๊ะตอนเช้า */
 function chScene(C, key){
   const my = pid(roomId), { ids, n, pos } = chSeatPos(C, my);
-  return `<div class="chscene" data-k="${esc(C.gid || '')}${esc(C.pk)}${key}" data-mode="${key === 'rev' ? 'rev' : 'replay'}"><div class="chring${n >= 7 ? ' many' : ''}"><div class="chtbl"></div>${key === 'rev' ? chCups(C, my, { show: chSeen(C) }) : ''}${ids.map(id => `<div class="chseat chm${id === my ? ' me' : ''}" data-m="${esc(id)}" style="left:${pos[id][0].toFixed(2)}%;top:${pos[id][1].toFixed(2)}%"><i class="chspot"></i><span class="chmb"><span class="chmm"></span><i class="chz">z</i><i class="chbang">!</i></span><b>${inNm(id)}</b></div>`).join('')}<span class="chloot">${CH_CHEESE}</span></div><div class="chmsg"></div></div>`;
+  return `<div class="chscene" data-k="${esc(C.gid || '')}${esc(C.pk)}${key}" data-mode="${key === 'rev' ? 'rev' : 'replay'}"><div class="chring${n >= 7 ? ' many' : ''}"><div class="chtbl"></div>${key === 'rev' ? chCups(C, my, { show: ch4(C) ? '' : chSeen(C) }) : ''}${ids.map(id => `<div class="chseat chm${id === my ? ' me' : ''}" data-m="${esc(id)}" style="left:${pos[id][0].toFixed(2)}%;top:${pos[id][1].toFixed(2)}%"><i class="chspot"></i><span class="chmb"><span class="chmm"></span><i class="chz">z</i><i class="chbang">!</i></span><b>${inNm(id)}</b></div>`).join('')}<span class="chloot">${CH_CHEESE}</span></div><div class="chmsg"></div></div>`;
 }
 let chSceneAt = {}, chRaf = 0;
 const chCl = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), chEz = x => x * x * (3 - 2 * x);
@@ -9161,6 +9161,7 @@ function chFrame(C, my, t){
   const gone = C.took < h;
   if (gone) F.loot = thiefMe ? { at: 'front' } : null;
   const extra = hrs.filter(x => x !== h).map(x => { const w = chAwake(C, x).filter(id => id !== my); return '<br>อีกเวลา ' + chHr(x) + ' · ' + (w.length ? 'เจอ ' + esc(chNames(w)) : 'ไม่เจอใคร'); }).join('');
+  const pl = ids => ids.map(x => 'ผู้เล่น ' + inNm(x)).join(' และ ');
   wake(my, .6);
   if (here){
     const th = t0, wit = awake.filter(id => id !== th && S[id]), SL = CH_SLOW, ts = t <= 1.9 ? t : 1.9 + (t - 1.9) / SL;   // ช่วงหยิบชีสเล่นช้าลง ให้คนที่ตื่นมาด้วยดูทัน
@@ -9173,30 +9174,35 @@ function chFrame(C, my, t){
     F.loot = ts < 2.65 ? { at: 'tbl', k: 0 } : ts < 2.9 ? { at: 'tbl', k: chEz(chCl(ts, 2.65, 2.9)) } : ts < 3.8 ? { at: 'carry' } : { at: 'set', k: chEz(chCl(ts, 3.8, 4.1)) };
     wit.forEach(id => { if (ts > 2.1){ S[id].wide = 1; S[id].mouth = 1; S[id].lx = side(id, th); } if (ts > 2.6){ S[id].bang = 1; S[id].y += chHop(ts, 2.6, .45, 15) + chHop(ts, 3.15, .4, 9); } });
     if (ts > 3.8){ S[th].smile = 1; S[th].y += chHop(ts, 4.2, .4, 8) + chHop(ts, 4.65, .4, 8); }
-    F.at = 1.9 + (3.4 - 1.9) * SL; F.big = true;
+    F.at = 1.9 + (3.0 - 1.9) * SL; F.big = true;
     const also = wit.filter(id => id !== my);
-    F.msg = thiefMe ? ['คุณตื่นมาหยิบชีส ' + chHr(h), (also.length ? 'เจอ ผู้เล่น ' + chNames(also) : 'ไม่มีใครเห็นคุณ') + extra]
-      : [inNm(th) + ' คือหนูตัวจี๊ด!', 'คุณเห็น' + inNm(th) + 'ขโมยชีสตอน' + chHr(h) + (also.length > 1 ? '<br>ตื่นพร้อมคุณ: ' + esc(chNames(also.filter(x => x !== th))) : '')];
+    F.msg = thiefMe ? ['คุณตื่นมาหยิบชีส', (also.length ? pl(also) + ' ตื่นพร้อมคุณ' : 'ไม่มีใครเห็นคุณ') + extra]
+      : [pl(others) + ' ตื่นพร้อมคุณ', inNm(th) + ' คือหนูตัวจี๊ด<br>จำไว้ให้ดี'];
   } else if (others.length){
     others.forEach(id => wake(id, .9));
     if (t > 1.4){ const k = chEz(chCl(t, 1.4, 1.8)); [my, ...others].forEach(id => { const o = id === my ? others[0] : my; S[id].lx = side(id, o) * k; S[id].rot = S[id].lx * 13; S[id].smile = 1; }); }
     [2, 2.5, 4.6, 5.1].forEach(a => { S[my].y += chHop(t, a, .4, 10); others.forEach(id => { S[id].y += chHop(t, a + .15, .4, 10); }); });
-    F.at = 2.2; F.msg = ['ตื่นพร้อมคุณ: ' + esc(chNames(others)), 'คุณตื่นตอน' + chHr(h) + ' · ' + (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่') + extra];
+    F.at = 2.2; F.msg = [pl(others) + ' ตื่นพร้อมคุณ', (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่') + extra];
   } else {
     const turn = chEz(chCl(t, 1.1, 1.35)) - 2 * chEz(chCl(t, 1.8, 2.1)) + chEz(chCl(t, 2.6, 2.85));
     S[my].lx = turn; S[my].rot = turn * 14;
     S[my].y += chHop(t, 2.9, .4, 9) + chHop(t, 3.35, .4, 9); if (t > 2.8) S[my].smile = 1;
-    F.at = 2.2; F.msg = ['คุณตื่นมาคนเดียว', 'ตอน' + chHr(h) + ' · ' + (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่') + extra];
+    F.at = 2.2; F.msg = ['คุณตื่นมาคนเดียว', (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่') + extra];
     if (chLone(C, my)){
       const pk = chSeen(C);
       if (pk){ F.open = pk; F.big = true; F.msg = [inNm(pk) + ' ตื่น ' + chHr(C.die[pk][0]), 'จำไว้ให้ดี']; }
-      else if (!chSub(C, my)){ F.ask = t >= 2.2; F.msg = ['คุณตื่นคนเดียว', 'ต้องการดูเต๋าใคร? แตะที่โปรไฟล์คนนั้น<br>ตอน' + chHr(h) + ' · ' + (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่')]; }
+      else if (!chSub(C, my)){ F.ask = t >= 2.2; F.msg = ['คุณตื่นคนเดียว', 'ต้องการดูเต๋าใคร? แตะที่โปรไฟล์คนนั้น<br>' + (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่')]; }
     }
   }
-  if (!thiefMe && others.length){   // ตื่นเจอเพื่อน (รวมเห็นหนูตัวจี๊ดขโมย): ต้องแตะคนที่เจอ 1 คน ฟีลเดียวกับตื่นคนเดียว
-    const pk = chSeen(C);
-    if (pk && S[pk]){ F.open = pk; F.big = true; F.msg = [inNm(pk) + ' ตื่น ' + chHr(C.die[pk][0]), 'ตื่นพร้อมคุณ · จำไว้ให้ดี']; }
-    else if (!chSub(C, my) && t >= F.at){ F.ask = true; F.askIds = others; F.msg = [F.msg[0], F.msg[1] + '<br><b>แตะที่ผู้เล่นที่เจอ 1 คน</b> แล้วกดรับทราบ']; }
+  if (me && (!thiefMe || ch4(C)) && !chLone(C, my)){   // ตื่นเจอเพื่อน (5+/4 คน) และตื่นคนเดียวแบบ 4 คน: ต้องแตะ 1 คน (4 คน = ทักทายเฉยๆ) แล้วกดรับทราบ
+    const pk = chSeen(C), meet = others.length > 0;
+    if (pk && S[pk]){
+      if (ch4(C)){ S[pk].smile = 1; if (!meet) F.msg = [F.msg[0], 'ทักทาย ' + inNm(pk) + ' แล้ว · กดรับทราบได้เลย']; }
+      else { F.open = pk; F.big = true; }
+    } else if (!chSub(C, my) && t >= F.at){
+      F.ask = true; F.askIds = chTapIds(C, my);
+      F.msg = [F.msg[0], F.msg[1] + '<br><b>' + (meet ? 'แตะที่ผู้เล่นที่เจอ 1 คน' : 'แตะทักทายผู้เล่นสักคน') + '</b> แล้วกดรับทราบ'];
+    }
   }
   return F;
 }
@@ -9222,7 +9228,7 @@ function chPaint(){
     else if (!chSub(C, my) && t >= 1.7){ t = 1.7; wait = true; }
   }
   const G = box._g && box._g.c[0] ? box._g : (box._g = chGeo(box)), F = chFrame(C, my, t);
-  if (wait){ F.at = 0; F.big = true; F.msg = ['แตะชีสเพื่อขโมย', 'คุณตื่นตอน' + chHr(F.h)]; }
+  if (wait){ F.at = 0; F.big = true; F.msg = ['แตะชีสเพื่อขโมย', 'แตะที่ชีสกลางโต๊ะ']; }
   if (t < 0){ F.at = -99; F.big = true; F.msg = ['คุณตื่นพร้อมใคร?', 'ไปดูกัน · จำไว้ จะได้จับผิดให้ถูกคน<i class="chld"><u></u></i>']; }
   if (thiefTap && chStole.pk === C.pk){ F.at = Math.min(F.at, CH_HOLD); if (chRet.pk !== C.pk && t >= CH_HOLD && F.msg[0]) F.msg = [F.msg[0], F.msg[1] + '<br><b>กดรับทราบ แล้วหนูจะวิ่งกลับที่เดิม</b>']; }
   G.loot.classList.toggle('ask', wait);
@@ -9243,8 +9249,8 @@ function chPaint(){
   if (L){
     const th = F.run ? F.run.id : my, front = () => { const u = toward(th), d = u[1] > 0 ? 50 : 32; return [G.seat[th][0] + u[0] * d - u[1] * 36, G.seat[th][1] + u[1] * d + u[0] * 36]; };   // ที่นั่งบน: ต้องพ้นชื่อ
     let at = G.c, sc = 1;
-    if (L.at === 'tbl' && L.k){ at = lerp(G.c, [thiefAt[0], thiefAt[1] + 12], L.k); sc = 1 - .45 * L.k; }
-    else if (L.at === 'carry'){ at = [thiefAt[0], thiefAt[1] + 12]; sc = .55; }
+    if (L.at === 'tbl' && L.k){ at = lerp(G.c, [thiefAt[0] + 24, thiefAt[1] + 14], L.k); sc = 1 - .45 * L.k; }
+    else if (L.at === 'carry'){ at = [thiefAt[0] + 24, thiefAt[1] + 14]; sc = .55; }
     else if (L.at === 'set'){ at = lerp([G.seat[th][0], G.seat[th][1] + 12], front(), L.k); sc = .55; }
     else if (L.at === 'front'){ at = front(); sc = .55; }
     G.loot.style.transform = `translate3d(${at[0].toFixed(2)}px,${at[1].toFixed(2)}px,0) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
@@ -9252,7 +9258,7 @@ function chPaint(){
   const msg = G.msg, show = F.msg[0] && F.t >= F.at, mk = show ? F.msg.join('|') : (F.h ? 'h' + F.h + (F.t < .6 ? 'z' : 'o') : '');
   if (msg.dataset.s !== mk){ msg.dataset.s = mk;
     msg.className = 'chmsg' + (show ? ' on' + (F.big ? ' big' : '') : '');
-    msg.innerHTML = show ? `<b>${F.msg[0]}</b><span>${F.msg[1]}</span>` : F.h ? `<b>${chHr(F.h)}</b><span>${F.t < .6 ? 'ทุกคนหลับอยู่...' : 'คุณลืมตาแล้ว'}</span>` : ''; }
+    msg.innerHTML = show ? `<b>${F.msg[0]}</b><span>${F.msg[1]}</span>` : F.h ? `<b>${F.t < .6 ? 'ทุกคนหลับอยู่...' : 'คุณลืมตาแล้ว'}</b>` : ''; }
   return e < chSecs(C) + ni || (thiefTap && chStole.pk === C.pk && (chRet.pk === C.pk ? t < CH_HOLD + 6 : t < CH_HOLD));
 }
 function chLoop(){ chRaf = 0; if (chPaint()) chRaf = requestAnimationFrame(chLoop); }
@@ -9294,10 +9300,10 @@ const CH_EYE = off => `<svg viewBox="0 0 24 24" width="20" height="20" fill="non
 /* แถบบทในเกม (ซ่อนได้ เหมือนหมาป่า) */
 function chRoleBar(C){
   if (!C.order.includes(pid(roomId)) || ['res', 'over', 'vres'].includes(C.st)) return '';
-  const n = C.order.length, post = !['see', 'dusk', 'night', 'rev', 'pick'].includes(C.st), cnt = { s: 0, f: 0, p: 0 };
-  if (post) C.order.forEach(id => { const r = C.ro[id]; if (r !== 't') cnt[r] = (cnt[r] || 0) + 1; }); else cnt.s = n - 1;
-  const chip = (k, a) => a ? `<span class="${k === 't' ? 'tw' : ''}">${CH_RL[k]} <b>${a}</b></span>` : '';
-  return (wwRcH ? '' : chip('s', cnt.s) + chip('f', cnt.f) + chip('p', cnt.p) + chip('t', 1)) + `<button type="button" class="rctg" data-rtg="1">${wwRcH ? 'บทในเกม ▾' : 'ซ่อน ▴'}</button>`;
+  const n = C.order.length, nf = chNf(n), po = C.cfg && C.cfg.poor && n >= 6 ? 1 : 0, g0 = n - 1, post = !['see', 'dusk', 'night', 'rev', 'pick'].includes(C.st);
+  const chip = (k, a, b) => `<span class="${k === 't' ? 'tw' : ''}">${CH_RL[k]} <b>${b == null ? a : a + '/' + b}</b></span>`;   // นับตามกติกา ไม่บอกว่ารอบนี้เลือกสมุนได้จริงกี่คน
+  const chips = chip('s', post ? g0 - nf - po : g0, g0) + (nf ? chip('f', post ? nf : 0, nf) : '') + (po ? chip('p', post ? 1 : 0, 1) : '') + chip('t', 1);
+  return (wwRcH ? '' : chips) + `<button type="button" class="rctg" data-rtg="1">${wwRcH ? 'บทในเกม ▾' : 'ซ่อน ▴'}</button>`;
 }
 /* บทของฉัน (ปุ่มมุมขวาบน) */
 function chRoleCard(C, my){
