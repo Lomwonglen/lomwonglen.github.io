@@ -2956,13 +2956,34 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .inchat .chi{position:relative}
 .inchat .chi input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto}
 /* ชีสหนู: ป้ายเวลาของเราไม่ทับข้อความ · เวลาตื่นตัวใหญ่ · หลอดคั่น 8 วิ */
-.wwov.s-talk .chring + .chcue,.wwov.s-vote .chring + .chcue{margin-top:34px}
-.chmyt{position:fixed;top:calc(env(safe-area-inset-top) + 66px);right:14px;z-index:6;text-align:right;color:#fff;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.chmyt{position:absolute;top:calc(env(safe-area-inset-top) + 66px);right:14px;z-index:6;text-align:right;color:#fff;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.45)}
 .chmyt small{display:block;font-size:13px;line-height:1.5;font-weight:600;opacity:.9;margin-bottom:4px}
 .chmyt b{display:block;font-size:42px;line-height:1.5;color:#ffd34d}
 .chld{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin:12px auto 0;max-width:240px;overflow:hidden}
 .chld u{display:block;height:100%;width:0;background:#ffd34d;text-decoration:none;animation:chLd 8s linear forwards}
 @keyframes chLd{to{width:100%}}
+/* วงกะพริบใหม่: วงทึบ + คลื่นขยายออก (ใช้ shadow ลื่นกว่า outline) */
+.chov,#chRole{--goa:rgba(240,140,0,.5)}.chov.nt,#chRole{--goa:rgba(255,211,77,.6)}
+.chov .chgo,.chov .chgos .wwav .av,#chRole .chgo,.chscene .chloot.ask,.chm.ask .chmb{outline:3px solid var(--go);outline-offset:3px;animation:chPing 1.2s cubic-bezier(.2,.65,.3,1) infinite;will-change:box-shadow}
+@keyframes chPing{0%{box-shadow:0 0 0 0 var(--goa)}70%,100%{box-shadow:0 0 0 15px transparent}}
+.chm.sel .chmb{border-radius:50%;outline:4px solid #3f97e8;outline-offset:3px;position:relative}
+.chm.sel.ask .chmb{animation:none;box-shadow:none}
+.chm.sel .chmb::after{content:'✓';position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:#3f97e8;color:#fff;font:700 13px/20px sans-serif;text-align:center}
+@media (prefers-reduced-motion:reduce){.chov .chgo,.chov .chgos .wwav .av,#chRole .chgo,.chscene .chloot.ask,.chm.ask .chmb{animation:none}}
+/* ป้ายเวลาที่บอกเพื่อน: มุมขวาบนของโปรไฟล์ */
+.chov .chseat .chcl,.chov .chseat.top .chcl{top:-7px;left:50%;margin:0 0 0 7px;transform:none}
+/* ป้ายลูกสมุน/หนูตัวจี๊ดที่โต๊ะ + แถบเตือน */
+.chrm{font-style:normal;font-size:10.5px;font-weight:700;line-height:1.45;padding:0 7px;border-radius:99px;background:#fde9d5;color:#a24a00;border:1px solid #f3c79a;white-space:nowrap}
+.chrm.t{background:#fde1e4;color:#b3243a;border-color:#f3b1ba}
+.chmn{margin:4px auto 2px;max-width:340px;padding:7px 12px;border-radius:14px;background:#fff3e0;border:1.5px solid #f3c79a;color:#7a3f00;text-align:center;font-size:13px;line-height:1.5}
+.chmn>b{display:block;font-size:15px;color:#a24a00}.chmn span{display:block}.chmn span b{color:#a24a00}
+/* โต๊ะใหญ่ขึ้น ตอนทอยลูกเต๋า/เลือกสมุน/เช้า/โหวต: แก้ว ลูกเต๋า ชีส */
+.wwov.s-see .chring,.wwov.s-pick .chring,.wwov.s-talk .chring,.wwov.s-vote .chring{max-width:408px;height:352px!important;--cr:68px}
+.wwov.s-see .chtbl,.wwov.s-pick .chtbl,.wwov.s-talk .chtbl,.wwov.s-vote .chtbl{width:196px;height:196px;margin:-98px 0 0 -98px}
+.wwov.s-see .chtbl .chbite,.wwov.s-pick .chtbl .chbite,.wwov.s-talk .chtbl .chbite,.wwov.s-vote .chtbl .chbite{width:82px}
+.wwov.s-see .chtbl{flex-direction:column;gap:2px}
+.wwov.s-see .chring .chtc,.wwov.s-pick .chring .chtc,.wwov.s-talk .chring .chtc,.wwov.s-vote .chring .chtc{width:40px;height:34px;margin:-17px 0 0 -20px}
+.rcr.rk,.pseat .rcr.rk,.pseat>.rcr.rk,.gs .rcr.rk{left:auto;right:-8px;top:-9px;bottom:auto;transform:none;background:#fff;color:#c47a00;border-color:#ffc93c}.rcr.rk svg{width:11px;height:11px}
 /* ปุ่มล็อกห้อง */
 #lockBtn[hidden]{display:none!important}
 .lhead #lockBtn.on{background:#ffc53d;border-color:#ffc53d;color:#4a3200}
@@ -3274,7 +3295,7 @@ button.chinfo.off span{color:var(--tx)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 267; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 268; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -4656,7 +4677,8 @@ const oidOf = r => r ? r.id + '_' + r.owner_id : '';
 function viceOf(room, ps){ const o = oidOf(room), c = (ps || []).filter(x => x.status === 'in' && x.id !== o && !isBot(x.id)), ap = room && room.state && room.state.vice, a = ap && c.find(x => x.id === ap && fresh(x)); return a || c.find(fresh) || c[0] || null; }
 const roleOf = (room, ps, id) => !room ? '' : id === oidOf(room) ? 'h' : (viceOf(room, ps) || {}).id === id ? 'v' : '';
 const CROWN = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M3 7.5l4.6 4.1L12 5l4.4 6.6L21 7.5l-1.8 10.5H4.8z"/></svg>';
-const roleB = r => r ? `<b class="rcr r${r}" title="${r === 'h' ? 'กัปตัน' : 'มือขวา'}">${CROWN}</b>` : '';
+const LOCKIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const roleB = r => r ? `<b class="rcr r${r}" title="${r === 'h' ? 'กัปตัน' : 'มือขวา'}">${CROWN}</b>` + (r === 'h' && isLocked(lastRoom) ? `<b class="rcr rk" title="ห้องล็อก">${LOCKIC}</b>` : '') : '';
 /* ---------- ปุ่มตอบ ---------- */
 const isAlive = p => !!(p && p.status === 'in' && p.word && !p.done_at && !p.missed);
 const judgeOf = (room, ps, aid) => aid === oidOf(room) ? (viceOf(room, ps) || {}).id || ((ps || []).some(x => isBot(x.id)) ? aid : undefined) : oidOf(room);
@@ -8916,7 +8938,7 @@ function ucBots(bots, now){
 }
 /* ===== ชีสหนูอยู่ไหน (game 6) ===== */
 const CH_DEF = { rounds: 3, tTalk: 180, poor: false };
-const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 2.6;
+const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 2.2;
 const CH_HOLD = 1.9 + (2.9 - 1.9) * CH_SLOW;   // เวลาที่หนูตัวจี๊ดวิ่งถึงชีสแล้วหยุดรอกดรับทราบ
 const CH_KEY = { see: 's', night: 'n', pick: 'a', vote: 'a' };
 const CH_RL = { t: 'หนูตัวจี๊ด', s: 'หนูดี', f: 'ลูกสมุน', p: 'หนูยาจก' };
@@ -8958,11 +8980,11 @@ const chSeen = C => chLook.pk === C.pk ? chLook.id : '';
 /* 5 คนขึ้นไป: หนูตัวจี๊ดต้องแตะชีสเอง แล้วทุกคนกดรับทราบ ครบจึงไปต่อ */
 let chStole = { pk: '', at: 0 }, chRet = { pk: '', at: 0 }, chRoosterAt = 0;
 function chRevOk(C, my){
-  if (C.ro[my] === 't' && !ch4(C)) return chStole.pk === C.pk && (performance.now() - chStole.at) / 1000 >= CH_HOLD - 1.7;   // หนูตัวจี๊ด: แตะชีส วิ่งไปถึงชีสก่อน
+  if (C.ro[my] === 't') return chStole.pk === C.pk && (performance.now() - chStole.at) / 1000 >= CH_HOLD - 1.7;   // หนูตัวจี๊ด: แตะชีส วิ่งไปถึงชีสก่อน
   return !!chSeen(C);                                   // ตื่นคนเดียว/ตื่นเจอเพื่อน: แตะดูเวลาของ 1 คนก่อน
 }
 /* 5 คนขึ้นไป คนที่แตะได้: ตื่นเจอเพื่อน = เฉพาะคนที่เจอ · ตื่นคนเดียว = ใครก็ได้ */
-const chTapIds = (C, my) => { if (!C.order.includes(my) || (!ch4(C) && C.ro[my] === 't')) return [];
+const chTapIds = (C, my) => { if (!C.order.includes(my) || C.ro[my] === 't') return [];
   const hs = chWake(C, my), h = hs.includes(C.took) ? C.took : hs[0];
   const m = chAwake(C, h).filter(id => id !== my); return m.length ? m : C.order.filter(id => id !== my); };   // 4 คน แตะเพื่อทักทายเฉยๆ ไม่เห็นเต๋า
 function chDeal(order){
@@ -9103,12 +9125,12 @@ function chGrid(C, my, mode, o){
 /* โต๊ะกลม เรานั่งด้านล่าง */
 function chRing(C, my, o){
   o = o || {};
-  const ids = C.order.filter(id => wwP(id)), n = ids.length, at = Math.max(0, ids.indexOf(my));
+  const ids = C.order.filter(id => wwP(id)), n = ids.length, at = Math.max(0, ids.indexOf(my)), mk = o.mark ? chMarks(C, my) : {};
   return `<div class="chring${n >= 7 ? ' many' : ''}"><div class="chtbl">${o.center || ''}</div>${o.cups ? chCups(C, my, o.cups) : ''}${ids.map((id, i) => {
     const a = (90 + (i - at) * 360 / n) * Math.PI / 180, x = (50 + 39 * Math.cos(a)).toFixed(2), y = (49 + 38 * Math.sin(a)).toFixed(2);
     const pick = !!o.pick && (id !== my || !!o.self) && (o.can || []).includes(id), on = pick && (o.sel || []).includes(id), c = o.claim ? chClaim(C, id) : null, w = o.tag ? o.tag(id) : '', tg = pick ? 'button' : 'div';
     const go = pick && o.blink && !on;
-    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="left:${x}%;top:${y}%"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}</span><b>${inNm(id)}</b>${w ? `<em class="chcl wk">${w}</em>` : c ? `<em class="chcl">${chHr(c)}</em>` : ''}</${tg}>`;
+    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="left:${x}%;top:${y}%"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}</span><b>${inNm(id)}</b>${mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : c ? `<em class="chcl">${chHr(c)}</em>` : ''}</${tg}>`;
   }).join('')}</div>`;
 }
 const chClaimRow = (C, my, go) => C.order.includes(my) ? `<div class="chclm"><strong>บอกเพื่อนว่าคุณตื่นกี่โมง</strong><small>ไม่บังคับ · บอกหลอกได้ · แตะซ้ำเพื่อยกเลิก</small><div class="${go ? 'chgo' : ''}">${[1, 2, 3, 4, 5, 6].map(h => `<button type="button" data-chc="${h}" class="${chClaim(C, my) === h ? 'on' : ''}">${chHr(h)}</button>`).join('')}</div></div>` : '';
@@ -9121,7 +9143,7 @@ function chCups(C, my, o){
   return ids.map((id, i) => {
     const me = id === my;
     if (me ? !(C.order.includes(my) && chMyDie(C, my) && chShut(C)) : !chHasDie(C, id)) return '';
-    const a = (90 + (i - at) * 360 / n) * Math.PI / 180, xy = `left:calc(50% + ${(54 * Math.cos(a)).toFixed(1)}px);top:calc(50% + ${(54 * Math.sin(a)).toFixed(1)}px)`;
+    const a = (90 + (i - at) * 360 / n) * Math.PI / 180, xy = `left:calc(50% + ${Math.cos(a).toFixed(3)} * var(--cr, 54px));top:calc(50% + ${Math.sin(a).toFixed(3)} * var(--cr, 54px))`;
     const lid = `<span class="chtl">${CH_CUP}</span>`, dice = d => `<span class="chtd">${(d || []).map(chDie).join('')}</span>`;
     if (me){
       const since = chRoll && chRoll.pk === C.pk && chRoll.shut ? Date.now() - chRoll.shut : 1e9;
@@ -9190,19 +9212,15 @@ function chFrame(C, my, t){
     F.at = 2.2; F.msg = ['คุณตื่นมาคนเดียว', (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่') + extra];
     if (chLone(C, my)){
       const pk = chSeen(C);
-      if (pk){ F.open = pk; F.big = true; F.msg = [inNm(pk) + ' ตื่น ' + chHr(C.die[pk][0]), 'จำไว้ให้ดี']; }
+      if (pk){ F.open = pk; F.sel = pk; F.big = true; F.msg = [inNm(pk) + ' ตื่น ' + chHr(C.die[pk][0]), 'จำไว้ให้ดี']; }
       else if (!chSub(C, my)){ F.ask = t >= 2.2; F.msg = ['คุณตื่นคนเดียว', 'ต้องการดูเต๋าใคร? แตะที่โปรไฟล์คนนั้น<br>' + (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่')]; }
     }
   }
-  if (me && (!thiefMe || ch4(C)) && !chLone(C, my)){   // ตื่นเจอเพื่อน (5+/4 คน) และตื่นคนเดียวแบบ 4 คน: ต้องแตะ 1 คน (4 คน = ทักทายเฉยๆ) แล้วกดรับทราบ
+  if (me && !thiefMe && !chLone(C, my)){   // ตื่นเจอเพื่อน และตื่นคนเดียวแบบ 4 คน: แตะทักทาย 1 คน มีวงที่คนที่เลือก เปลี่ยนได้ก่อนกดรับทราบ (ไม่เปิดแก้วดูเต๋า)
     const pk = chSeen(C), meet = others.length > 0;
-    if (pk && S[pk]){
-      if (ch4(C)){ S[pk].smile = 1; if (!meet) F.msg = [F.msg[0], 'ทักทาย ' + inNm(pk) + ' แล้ว · กดรับทราบได้เลย']; }
-      else { F.open = pk; F.big = true; }
-    } else if (!chSub(C, my) && t >= F.at){
-      F.ask = true; F.askIds = chTapIds(C, my);
-      F.msg = [F.msg[0], F.msg[1] + '<br><b>' + (meet ? 'แตะที่ผู้เล่นที่เจอ 1 คน' : 'แตะทักทายผู้เล่นสักคน') + '</b> แล้วกดรับทราบ'];
-    }
+    if (!chSub(C, my) && t >= F.at){ F.ask = true; F.askIds = chTapIds(C, my); }
+    if (pk && S[pk]){ F.sel = pk; S[pk].smile = 1; if (F.ask) F.msg = [F.msg[0], F.msg[1] + '<br><b>ทักทาย ' + inNm(pk) + '</b> · แตะคนอื่นเพื่อเปลี่ยน หรือกดรับทราบ']; }
+    else if (F.ask) F.msg = [F.msg[0], F.msg[1] + '<br><b>' + (meet ? 'แตะที่ผู้เล่นที่เจอ 1 คน' : 'แตะทักทายผู้เล่นสักคน') + '</b> แล้วกดรับทราบ'];
   }
   return F;
 }
@@ -9221,7 +9239,7 @@ function chPaint(){
   const k = box.dataset.k, my = pid(roomId);
   if (!chSceneAt[k]) chSceneAt[k] = performance.now();
   const e = (performance.now() - chSceneAt[k]) / 1000;
-  const thiefTap = !ch4(C) && C.order.includes(my) && C.ro[my] === 't';
+  const thiefTap = C.order.includes(my) && C.ro[my] === 't';
   const ni = chIntro(C); let t = Math.min(CH_SEG, e - ni), wait = false;   // ฉากของหนูตัวจี๊ดหยุดรอจนกว่าจะแตะชีส
   if (thiefTap){
     if (chStole.pk === C.pk) t = chRet.pk === C.pk ? Math.min(CH_SEG, CH_HOLD + (performance.now() - chRet.at) / 1000) : Math.min(CH_HOLD, 1.7 + (performance.now() - chStole.at) / 1000);
@@ -9243,7 +9261,7 @@ function chPaint(){
     let dx = 0, dy = 0;
     if (F.run && F.run.id === id){ const u = toward(id), stop = [G.c[0] - u[0] * 14, G.c[1] - u[1] * 14], at = lerp(G.seat[id], stop, F.run.k); dx = at[0] - G.seat[id][0]; dy = at[1] - G.seat[id][1]; thiefAt = at; g.e.classList.toggle('run', F.run.k > 0); }
     g.mb.style.transform = `translate3d(${dx.toFixed(2)}px,${(dy + o.y).toFixed(2)}px,0) rotate(${o.rot.toFixed(2)}deg)`;
-    const ask = !!F.ask && id !== my && (!F.askIds || F.askIds.includes(id)); g.e.classList.toggle('ask', ask); g.e.classList.toggle('zz', !o.awake); g.e.classList.toggle('on', !!o.awake); g.e.classList.toggle('bang', !!o.bang);
+    const ask = !!F.ask && id !== my && (!F.askIds || F.askIds.includes(id)); g.e.classList.toggle('ask', ask); g.e.classList.toggle('sel', F.sel === id); g.e.classList.toggle('zz', !o.awake); g.e.classList.toggle('on', !!o.awake); g.e.classList.toggle('bang', !!o.bang);
   }
   const L = F.loot; G.loot.style.visibility = L ? '' : 'hidden';
   if (L){
@@ -9298,6 +9316,18 @@ function chRoleOpen(C, my){
 let chHide = false;
 const CH_EYE = off => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${off ? '<path d="M4 4l16 16"/>' : ''}</svg>`;
 /* แถบบทในเกม (ซ่อนได้ เหมือนหมาป่า) */
+/* ป้ายบอกพวกเดียวกัน (ลูกสมุน/หนูตัวจี๊ด) ที่โต๊ะตอนเช้า */
+function chMarks(C, my){
+  const r = C.ro[my], out = {}, n = C.order.length;
+  if (r === 'f') C.order.forEach(id => { if (C.ro[id] === 'f') out[id] = ['สมุน', 'f']; else if (C.ro[id] === 't' && n <= 6) out[id] = ['หนูตัวจี๊ด', 't']; });
+  else if (r === 't') C.order.forEach(id => { if (C.ro[id] === 'f') out[id] = ['สมุน', 'f']; });
+  return out;
+}
+function chMinBar(C, my){
+  if (C.ro[my] !== 'f') return '';
+  const mate = C.order.find(id => id !== my && C.ro[id] === 'f'), t = C.order.length <= 6 ? chThief(C) : null;
+  return `<div class="chmn"><b>คุณคือลูกสมุน</b>${mate ? `<span>สมุนอีกคน: ผู้เล่น <b>${inNm(mate)}</b></span>` : ''}${t ? `<span>หนูตัวจี๊ดคือ ผู้เล่น <b>${inNm(t)}</b></span>` : ''}</div>`;
+}
 function chRoleBar(C){
   if (!C.order.includes(pid(roomId)) || ['res', 'over', 'vres'].includes(C.st)) return '';
   const n = C.order.length, nf = chNf(n), po = C.cfg && C.cfg.poor && n >= 6 ? 1 : 0, g0 = n - 1, post = !['see', 'dusk', 'night', 'rev', 'pick'].includes(C.st);
@@ -9350,8 +9380,8 @@ function chFx(C){
   if (C.st === 'talk' || C.st === 'dusk'){ const kk = ((lastRoom.state || {}).gid || '') + ':' + C.rd + ':' + C.st; if (chFxSeen.has(kk)) return; chFxSeen.add(kk); }   // กันฉากเช้า/ไก่ขันเล่นซ้ำในรอบเดียวกัน
   if (C.st === 'dusk'){ vib([80, 60, 80]); wwSnd('night'); wwFxShow(chHouse(0, 'ปิดไฟนอน', 'ทุกคนหลับตา...'), CH_DUSK, 'sun'); }
   if (C.st === 'talk'){ vib([90, 60, 90]); if (Date.now() - chRoosterAt > 6000){ chRoosterAt = Date.now(); wwSnd('rooster'); }
-    const f = C.ro[pid(roomId)] === 'f';   // ฉากยาวเท่ากันทุกคน สมุนต่างแค่ข้อความใต้
-    wwFxShow(chHouse(1, 'เช้าแล้ว ชีสหาย!', f ? 'คุณถูกเลือกเป็นลูกสมุน' : 'ใครขโมยไปตอนดึก?'), 4800, 'sun'); }
+    const my0 = pid(roomId), f = C.ro[my0] === 'f', mate = f ? C.order.find(id => id !== my0 && C.ro[id] === 'f') : null;   // ฉากยาวเท่ากันทุกคน สมุนต่างแค่ข้อความใต้
+    wwFxShow(chHouse(1, 'เช้าแล้ว ชีสหาย!', f ? 'คุณคือลูกสมุน' + (mate ? ' · สมุนอีกคน ผู้เล่น ' + inNm(mate) : '') : 'ใครขโมยไปตอนดึก?'), 4800, 'sun'); }
   if (C.st === 'vote'){ vib([90, 60, 90]); wwFxShow('<div class="infx"><b>ถึงเวลาโหวต!</b><span>เลือกคนที่คิดว่าเป็นหนูตัวจี๊ด</span></div>', 2800, 'inx'); }
   if (C.st === 'res'){ try { sfx('y'); } catch (e) {} wwFxShow(`<div class="infx"><small>จบรอบ</small><b class="iok">${chWin(C.res.win)}!</b></div>`, 4000, 'inx'); }
 }
@@ -9376,8 +9406,8 @@ function chDraw(){
     const did = done(my), d = inG ? chMyDie(C, my) : null;
     const shut = !!d && chShut(C);
     nar = ['ทอยลูกเต๋าของคุณ', !inG ? 'รอผู้เล่นทอย' : did ? 'รอคนอื่น' : !d ? 'กดปุ่มทอยลูกเต๋าข้างล่าง' : !shut ? 'จำเลขไว้ แล้วกดพร้อมแล้ว · แก้วจะปิดเอง' : 'เลขที่ได้คือเวลาตื่น · พร้อมแล้วกดปุ่ม'];
-    let center = '';
-    if (d && !shut){ const el = Math.min(9999, Date.now() - chRoll.at); center = `<span class="chland" style="--d:-${el}ms">${d.map(chDie).join('')}</span>`; }
+    let center = `<span class="chbite">${CH_CHEESE}</span>`;
+    if (d && !shut){ const el = Math.min(9999, Date.now() - chRoll.at); center += `<span class="chland" style="--d:-${el}ms">${d.map(chDie).join('')}</span>`; }
     field = chRing(C, my, { done: true, center, cups: {} }) + (inG ? (shut ? chCue('แตะค้างแก้วของคุณเพื่อดู') : d ? '<div class="chcue"><b class="now">อย่าให้ใครเห็นจอ!</b></div>' : '') : '');
     if (inG && !did) bt = !d ? '<button type="button" class="pri chgo" data-ch="roll">ทอยลูกเต๋า</button>' : '<button type="button" class="pri chgo" data-ch="ack">พร้อมแล้ว</button>';
     pr = 'พร้อมแล้ว ' + cnt();
@@ -9423,12 +9453,12 @@ function chDraw(){
   } else if (C.st === 'talk'){
     const claimed = !!chClaim(C, my), peek = inG && !looked;
     nar = ['ชีสหาย!', !inG ? 'ผู้เล่นกำลังคุยกัน' : peek ? 'แตะค้างแก้วของคุณ ดูเต๋าก่อน' : !claimed ? 'บอกเวลาตื่น (ไม่บังคับ) แล้วคุยกัน' : own ? 'คุยกันเสร็จ กด ไปโหวต' : 'คุยกันหาหนูตัวจี๊ด'];
-    field = chClaimRow(C, my, looked && !claimed) + chRing(C, my, { claim: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', cups: { go: peek } }) + chCue('แตะค้างเพื่อเปิดแก้ว');
+    field = chMinBar(C, my) + chClaimRow(C, my, looked && !claimed) + chRing(C, my, { claim: true, mark: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', cups: { go: peek } }) + chCue('แตะค้างเพื่อเปิดแก้ว');
   } else if (C.st === 'vote'){
     const sent = !!chSub(C, my), can = inG && !sent;
     if (chSel.pk !== C.pk) chSel = { pk: C.pk, a: [] };
     nar = ['ใครคือหนูตัวจี๊ด?', !inG ? 'รอผู้เล่นโหวต' : sent ? 'โหวตแล้ว รอคนอื่น' : chSel.a.length ? 'กดปุ่มยืนยัน' : 'แตะคนที่สงสัย 1 คน'];
-    field = chClaimRow(C, my) + chRing(C, my, { claim: true, done: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', pick: can, can: L, sel: chSel.a, blink: !chSel.a.length, cups: {} }) + chCue('');
+    field = chMinBar(C, my) + chClaimRow(C, my) + chRing(C, my, { claim: true, mark: true, done: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', pick: can, can: L, sel: chSel.a, blink: !chSel.a.length, cups: {} }) + chCue('');
     if (can) bt = `<button type="button" class="pri${chSel.a.length ? ' chgo' : ''}" data-ch="vote"${chSel.a.length ? '' : ' disabled'}>ยืนยัน</button>`;
     pr = 'โหวตแล้ว ' + cnt();
   } else if (C.st === 'vres'){
@@ -9500,7 +9530,7 @@ function chAct(a, b){
   if (a === 'shut' && C.st === 'see' && chRoll && chRoll.pk === C.pk && !chRoll.shut){ chRoll.shut = Date.now(); vib(15); setTimeout(chDraw, 650); return chDraw(); }
   if (a === 'ack' && inG && C.st === 'see' && !chSub(C, my)){ if (!chMyDie(C, my)) return; if (chRoll && chRoll.pk === C.pk && !chRoll.shut) chRoll.shut = Date.now(); chAckSent = C.pk; vib(15); return chSend({ s: 1, d: chMyDie(C, my) }); }
   if (a === 'seen' && inG && C.st === 'rev' && !chSub(C, my)){ if (!chRevOk(C, my)) return; chAckSent = C.pk; vib(15);
-    if (C.ro[my] === 't' && !ch4(C)){ const pk = C.pk; chRet = { pk, at: performance.now() }; chPaintGo(); setTimeout(() => { const W = chW(); if (W && W.pk === pk) chSend({ r: 1 }); }, 1500); return chDraw(); }
+    if (C.ro[my] === 't'){ const pk = C.pk; chRet = { pk, at: performance.now() }; chPaintGo(); setTimeout(() => { const W = chW(); if (W && W.pk === pk) chSend({ r: 1 }); }, 1500); return chDraw(); }
     return chSend({ r: 1 }); }
   if (a === 'eye'){ chHide = !chHide; vib(8); return chDraw(); }
   if (a === 'night' && inG && C.st === 'night' && !chSub(C, my) && chSel.pk === C.pk && chSel.a[0]){
@@ -9536,7 +9566,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-ch],[data-chpick],[data-chdie],[data-chcheese],[data-chc],[data-ww],.chscene .chseat.ask,.chscene .chloot.ask'); if (!b || b.disabled) return;
   const C = chW();
   if (b.classList.contains('chloot')){ if (chStole.pk === C.pk) return; chStole = { pk: C.pk, at: performance.now() }; vib(8); setTimeout(chDraw, (CH_HOLD - 1.7) * 1000 + 120); return chDraw(); }
-  if (b.classList.contains('ask')){ if (chSeen(C) || !chTapIds(C, pid(roomId)).includes(b.dataset.m)) return; chLook = { pk: C.pk, id: b.dataset.m }; vib(8); return chDraw(); }
+  if (b.classList.contains('ask')){ const me0 = pid(roomId); if (!chTapIds(C, me0).includes(b.dataset.m) || (chSeen(C) && chLone(C, me0))) return; chLook = { pk: C.pk, id: b.dataset.m }; vib(8); return chDraw(); }
   if (b.dataset.chc){ vib(8); return chSetClaim(+b.dataset.chc); }
   if (b.dataset.chdie){ chSel = { pk: C.pk, a: ['d' + b.dataset.chdie] }; vib(8); return chDraw(); }
   if (b.dataset.chcheese){ chSel = { pk: C.pk, a: ['cheese'] }; vib(8); return chDraw(); }
