@@ -3100,16 +3100,18 @@ body.spv #spBar{display:block;position:fixed;left:8px;right:8px;bottom:calc(8px 
 body.spv #wwoBt,body.spv #wwoMod,body.spv #wwOv .chatslot,body.spv #wwOv [data-ww="peek"],body.spv #wwScB,body.spv #wwDcB,body.spv .wweye{display:none!important}
 body.spv #wwOv{padding-bottom:128px!important}
 
-/* v278 ทวนเลขเต๋า */
-.chgot{width:max-content;max-width:100%;margin:6px auto 0;background:#fff;border:1.5px solid #e3e8f0;border-radius:99px;padding:6px 16px;color:#1b2333;animation:chGotIn .3s ease-out both}
+/* v279 ทวนเลขเต๋า แบบเดียวกับฉากกลางคืน */
+.chgot{display:flex;align-items:center;justify-content:center;gap:10px;margin:-7px 0 0;position:relative;animation:chGotIn .3s ease-out both}
 @keyframes chGotIn{from{opacity:0;transform:translateY(6px)}}
-.chgot small{font-size:13px;font-weight:600;color:#5b6475}
-.chgot>div{display:flex;align-items:center;justify-content:center;gap:9px}
-.chgot span{display:flex;align-items:center;gap:6px}
-.chgot span .chdie{width:30px!important;height:30px!important;box-shadow:0 0 0 1.5px #dfe4ec}
-.chgot span b{font-size:24px;font-weight:800;line-height:1.1}
-.chgot span em{display:none}
-.chgot i{font-style:normal;font-size:13px;color:#5b6475}
+.chgot span{min-width:66px;border-radius:16px;background:rgba(141,152,189,.16);padding:4px 12px 1px;display:flex;flex-direction:column;align-items:center;gap:0;color:#1b2333}
+.chgot span .chdie{width:33px!important;height:33px!important}
+.chgot small{font-size:12px;font-weight:700;line-height:1.35}
+.chgot i{font-style:normal;font-size:13px;font-weight:600;color:#5b6475}
+
+/* v280 */
+.chrl-hole.fit{height:236px}.chrl-hole.fit .chrl-ms{width:146px}
+.chtm{width:100%;box-sizing:border-box}.chtm .chta{position:relative;font-style:normal;display:block}
+.chtm .chta .inpt{position:absolute;right:-12px;bottom:-4px}
 </style>
 </head>
 <body>
@@ -3379,7 +3381,7 @@ body.spv #wwOv{padding-bottom:128px!important}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 278; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 281; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9227,8 +9229,8 @@ function chRevOk(C, my){
 const chTapIds = (C, my) => { if (!C.order.includes(my) || C.ro[my] === 't') return [];
   const hs = chWake(C, my), h = hs.includes(C.took) ? C.took : hs[0];
   const m = chAwake(C, h).filter(id => id !== my); return m.length ? m : C.order.filter(id => id !== my); };   // 4 คน แตะเพื่อทักทายเฉยๆ ไม่เห็นเต๋า
-function chDeal(order){
-  const ids = shuffle(order.slice()), ro = {}; ids.forEach((id, i) => { ro[id] = i ? 's' : 't'; });
+function chDeal(order, c){
+  const ids = shuffle(order.slice()), ro = {}; ids.forEach((id, i) => { ro[id] = !i ? 't' : i === 1 && c && c.poor && order.length >= 6 ? 'p' : 's'; });
   return { ro, die: {}, al: Object.fromEntries(order.map(id => [id, 1])), hh: {}, peek: {}, took: null, gs: {}, fl: [], vr: null, res: null };
 }
 let chBusy = false, chQ = Promise.resolve(), chSel = { pk: '', a: [] }, chAckSent = '', chRoll = null, chExp = '', chVQ = Promise.resolve(), chHold = '', chPrev = '', chFxSeen = new Set(), chPeek = false, chRl = false;
@@ -9245,7 +9247,7 @@ async function chStart(restart){
   const c = { ...CH_DEF, ...((cfgOf(lastRoom) || {}).ch || {}) }, order = ps.map(p => p.id);
   let r = await db.from('players').update({ votes: {}, word: null, proposal: null, score: 0 }).eq('room_id', roomId);
   if (r.error) return showErr('เตรียมเกมไม่ได้', r.error);
-  const C = { cfg: c, order, rd: 1, rds: c.rounds, st: 'see', ...chDeal(order), sc: Object.fromEntries(order.map(id => [id, 0])), hist: [], pk: rid(6), t0: wwIso(0), to: null, pz: null, nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
+  const C = { cfg: c, order, rd: 1, rds: c.rounds, st: 'see', ...chDeal(order, c), sc: Object.fromEntries(order.map(id => [id, 0])), hist: [], pk: rid(6), t0: wwIso(0), to: null, pz: null, nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
   const gid = rid(8);
   r = await db.from('rooms').update({ state: { ...keepCfg(), game: 'ch', phase: 'cheese', gid, rs: rid(5), cdTo: new Date(Date.now() + CD_LEN).toISOString(), cdKind: 'intro', cheese: C } }).eq('id', roomId);
   if (r.error) return showErr('เริ่มไม่ได้', r.error);
@@ -9271,11 +9273,10 @@ function chNightDone(C){
   return chNext(X, { st: 'rev', peek, to: wwIso(chRevMs(X)) });
 }
 function chPickDone(C){
-  const t = chThief(C), legal = chLegal(C), need = chNeed(C), ts = chSub(C, t);
+  const t = chThief(C), legal = chLegal(C).filter(id => C.ro[id] !== 'p'), need = Math.min(chNeed(C), legal.length), ts = chSub(C, t);
   const fl = ((ts && ts.a) || []).filter(id => legal.includes(id)).slice(0, need);
   shuffle(legal.filter(id => !fl.includes(id))).forEach(id => { if (fl.length < need) fl.push(id); });
   const ro = { ...C.ro }; fl.forEach(id => { ro[id] = 'f'; });
-  if (C.cfg.poor && C.order.length >= 6){ const pool = C.order.filter(id => ro[id] === 's'); if (pool.length) ro[pool[Math.floor(Math.random() * pool.length)]] = 'p'; }
   const gs = {}; C.order.forEach(id => { const s = chSub(C, id); if (id !== t && s && s.a) gs[id] = s.a.slice(0, chNf(C.order.length)); });
   return chMorn(C, { ro, fl, gs });
 }
@@ -9373,6 +9374,11 @@ function chGrid(C, my, mode, o){
     return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${mode === 'pick' && !pick ? ' off' : ''}${id === my ? ' me' : ''}"${pick ? ` data-chpick="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${inNm(id)}</b>${tag}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
+function chTeams(C, my){
+  const team = (ks, cl, k, ttl) => { const ids = C.order.filter(id => ks.includes(C.ro[id])); if (!ids.length) return '';
+    return `<div class="wtm chtm t${cl}"><div class="wtm-h"><b>${ttl}</b>${C.res.win === k ? '<em>ชนะ</em>' : ''}</div><div class="wtm-l">${ids.map(id => `<span data-cid="${esc(id)}" class="${id === my ? 'me' : ''}"><i class="chta">${wwAv(id)}${C.res.pts[id] ? '<i class="inpt">+' + C.res.pts[id] + '</i>' : ''}</i><b>${inNm(id)}</b><em>${CH_RL[C.ro[id]]}</em><em>${chWake(C, id).map(chHr).join(' · ')}</em></span>`).join('')}</div></div>`; };
+  return team(['s'], 'v', 's', 'ทีมหนูขี้เซา') + team(['t', 'f'], 'w', 't', 'ทีมจอมโจรตัวจี๊ด') + team(['p'], 't', 'p', 'ทีมหนูรับเคราะห์');
+}
 /* โต๊ะกลม เรานั่งด้านล่าง */
 function chRing(C, my, o){
   o = o || {};
@@ -9386,7 +9392,7 @@ function chRing(C, my, o){
   }).join('')}</div>`;
 }
 const chSpTag = (C, id) => { const k = (C.fl || []).includes(id) ? 'f' : C.ro[id]; return k === 't' ? '<i class="chrm t">หนูตัวจี๊ด</i>' : k === 'f' ? '<i class="chrm f">สมุน</i>' : k === 'p' ? '<i class="chrm f">ยาจก</i>' : ''; };
-const chGot = d => `<div class="chgot" style="animation-delay:${Math.min(1450, chRoll.at + 1450 - Date.now())}ms"><div><small>คุณได้เลข</small>${d.map(v => `<span>${chDie(v)}<b>${v}</b><em>${chHr(v)}</em></span>`).join('<i>และ</i>')}</div></div>`;
+const chGot = d => `<div class="chgot" style="animation-delay:${chRoll && !chRoll.shut ? Math.min(1450, chRoll.at + 1450 - Date.now()) : -999}ms">${d.map(v => `<span>${chDie(v)}<small>${chHr(v)}</small></span>`).join('<i>และ</i>')}</div>`;
 const chClaimRow = (C, my, go) => C.order.includes(my) ? `<div class="chclm"><strong>คุณตื่นกี่โมง? (โกหกได้)</strong><div>${[1, 2, 3, 4, 5, 6].map(h => `<button type="button" data-chc="${h}" class="${chClaim(C, my) === h ? 'on' : ''}">${chHr(h)}</button>`).join('')}</div></div>` : '';
 /* แก้วครอบเต๋าหน้าทุกคน บนโต๊ะ · ของเราแตะค้างเปิดดู */
 let chLooked = '';
@@ -9401,7 +9407,7 @@ function chCups(C, my, o){
     const lid = `<span class="chtl">${chCupSvg(C, id)}</span>`, dice = d => `<span class="chtd">${(d || []).map(chDie).join('')}</span>`;
     if (me){
       const since = chRoll && chRoll.pk === C.pk && chRoll.shut ? Date.now() - chRoll.shut : 1e9;
-      return `<button type="button" class="chtc mine${since < 600 ? ' slide' : ''}" style="${xy}${since < 600 ? ';--d:-' + since + 'ms' : ''}" data-chh="cup" data-cup="${esc(id)}" aria-label="แตะค้างเปิดแก้วของคุณ">${dice(chMyDie(C, my))}${lid}</button>`;
+      return `<span class="chtc mine${since < 600 ? ' slide' : ''}" style="${xy};pointer-events:none${since < 600 ? ';--d:-' + since + 'ms' : ''}" data-cup="${esc(id)}">${lid}</span>`;
     }
     const pick = !!o.pick, on = pick && (o.sel || []).includes(id), inner = (o.show === id ? dice(C.die[id]) : '') + lid;
     return pick ? `<button type="button" class="chtc${on ? ' on' : ''}" style="${xy}" data-chpick="${esc(id)}" data-cup="${esc(id)}">${inner}</button>` : `<span class="chtc" style="${xy}" data-cup="${esc(id)}">${inner}</span>`;
@@ -9449,10 +9455,15 @@ function chDiceGo(){
 }
 const chSeatPos = (C, my) => { const ids = C.order.filter(id => wwP(id)), n = ids.length, at = Math.max(0, ids.indexOf(my));
   return { ids, n, pos: Object.fromEntries(ids.map((id, i) => { const a = (90 + (i - at) * 360 / n) * Math.PI / 180; return [id, [50 + 40.5 * Math.cos(a), 49 + 38 * Math.sin(a)]]; })) }; };
+const CH_FIT = {
+  rob: '<path d="M38 232C38 176 62 150 100 150S162 176 162 232Z" fill="#f4f1e8"/><path d="M50 172H150L156 188H44ZM40 204H160L162 222H38Z" fill="#1c2233"/><path d="M38 232C38 176 62 150 100 150S162 176 162 232" fill="none" stroke="#1c2233" stroke-width="4"/>',
+  rag: '<path d="M38 232V212L54 222L66 206L82 224L96 209L112 226L128 208L144 222L162 207V222C162 172 138 150 100 150S38 176 38 232Z" fill="#a9825a" stroke="#5b4024" stroke-width="4" stroke-linejoin="round"/><path d="M82 153L100 174L118 153Z" fill="#f2eef0"/><path d="M120 176L144 172L148 196L124 200Z" fill="#7d9a6a" stroke="#5b4024" stroke-width="3" stroke-dasharray="5 3"/><path d="M58 182L70 190L60 198L74 206" fill="none" stroke="#5b4024" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+};
 function chMouse(o){
-  const eye = x => o.awake ? `<circle cx="${x}" cy="97" r="${o.wide ? 15 : 12.5}" fill="#fff"/><circle cx="${x + (o.lx || 0) * 6}" cy="98" r="${o.wide ? 5.5 : 6.5}" fill="#1c2233"/>`
-    : `<path d="M${x - 10} 98q10 9 20 0" fill="none" stroke="#1c2233" stroke-width="5" stroke-linecap="round"/>`;
-  return `<svg viewBox="28 24 144 138" aria-hidden="true"><circle cx="58" cy="54" r="28" fill="#9098b3"/><circle cx="58" cy="54" r="15" fill="#ffb3bd"/><circle cx="142" cy="54" r="28" fill="#9098b3"/><circle cx="142" cy="54" r="15" fill="#ffb3bd"/><path d="M100 48C138 48 160 74 160 104C160 130 128 156 100 160C72 156 40 130 40 104C40 74 62 48 100 48Z" fill="#a9b1c8"/>${o.mask ? '<path d="M45 90Q70 74 100 88Q130 74 155 90Q152 119 125 117Q108 115 100 105Q92 115 75 117Q48 119 45 90Z" fill="#1c2233"/>' : ''}${eye(77)}${eye(123)}<ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93"/>${o.mouth ? '<ellipse cx="100" cy="145" rx="8" ry="9" fill="#5b3140"/>' : o.smile ? '<path d="M87 140q13 12 26 0" fill="none" stroke="#1c2233" stroke-width="4.5" stroke-linecap="round"/>' : ''}</svg>`;
+  const c = o.alb ? ['#e6dfe4', '#ffb3bd', '#fffdfb', '#d6455a'] : ['#9098b3', '#ffb3bd', '#a9b1c8', '#1c2233'];
+  const eye = x => o.awake ? `<circle cx="${x}" cy="97" r="${o.wide ? 15 : 12.5}" fill="${o.alb ? '#ffe3e7' : '#fff'}"/><circle cx="${x + (o.lx || 0) * 6}" cy="98" r="${o.wide ? 5.5 : 6.5}" fill="${c[3]}"/>`
+    : `<path d="M${x - 10} 98q10 9 20 0" fill="none" stroke="${c[3]}" stroke-width="5" stroke-linecap="round"/>`;
+  return `<svg viewBox="28 24 144 ${o.fit ? 206 : 138}" aria-hidden="true"${o.alb ? ' class="alb"' : ''}>${o.fit ? CH_FIT[o.fit] : ''}<circle cx="58" cy="54" r="28" fill="${c[0]}"/><circle cx="58" cy="54" r="15" fill="${c[1]}"/><circle cx="142" cy="54" r="28" fill="${c[0]}"/><circle cx="142" cy="54" r="15" fill="${c[1]}"/><path d="M100 48C138 48 160 74 160 104C160 130 128 156 100 160C72 156 40 130 40 104C40 74 62 48 100 48Z" fill="${c[2]}"/>${o.mask ? '<path d="M45 90Q70 74 100 88Q130 74 155 90Q152 119 125 117Q108 115 100 105Q92 115 75 117Q48 119 45 90Z" fill="#1c2233"/>' : ''}${eye(77)}${eye(123)}<ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93"/>${o.mouth ? '<ellipse cx="100" cy="145" rx="8" ry="9" fill="#5b3140"/>' : o.smile ? '<path d="M87 140q13 12 26 0" fill="none" stroke="#1c2233" stroke-width="4.5" stroke-linecap="round"/>' : ''}</svg>`;
 }
 /* โครงฉาก: ที่นั่งตำแหน่งเดียวกับโต๊ะตอนเช้า */
 function chScene(C, key){
@@ -9550,7 +9561,7 @@ function chPaint(){
   let thiefAt = null;
   for (const id in G.el){
     const o = F.S[id], g = G.el[id]; if (!o) continue;
-    const q = { ...o, lx: Math.round(o.lx * 8) / 8 }, key = [q.awake, q.lx, q.wide, q.mask, q.mouth, q.smile].join();
+    const q = { ...o, lx: Math.round(o.lx * 8) / 8, alb: id === my && !spOn && C.ro[my] === 'p' }, key = [q.awake, q.lx, q.wide, q.mask, q.mouth, q.smile, q.alb].join();
     if (g.key !== key){ g.key = key; g.mm.innerHTML = chMouse(q); }
     let dx = 0, dy = 0;
     if (F.run && F.run.id === id){ const u = toward(id), stop = [G.c[0] - u[0] * 14, G.c[1] - u[1] * 14], at = lerp(G.seat[id], stop, F.run.k); at[1] -= Math.abs(Math.sin(F.run.p * Math.PI * 3)) * 26 * g.s; dx = at[0] - G.seat[id][0]; dy = at[1] - G.seat[id][1]; thiefAt = at; g.e.classList.toggle('run', F.run.k > 0); }
@@ -9586,10 +9597,10 @@ function chRoleOpen(C, my){
   const r = C.ro[my], pk = C.pk, el = document.createElement('div'); el.id = 'chRole';
   const pt = (a, rr) => `${(100 + rr * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(100 + rr * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
   const wedge = i => { const a = -90 + i * 72, m = a + 36; return `<g class="chrl-w" data-w="${i}"><path d="M100 100L${pt(a + 2, 92)}A92 92 0 0 1 ${pt(a + 70, 92)}Z" fill="#ffc53d" stroke="#ffc53d" stroke-width="6" stroke-linejoin="round"/><circle cx="${pt(m - 9, 68).split(' ')[0]}" cy="${pt(m - 9, 68).split(' ')[1]}" r="9" fill="#e8a317"/><circle cx="${pt(m + 15, 50).split(' ')[0]}" cy="${pt(m + 15, 50).split(' ')[1]}" r="6" fill="#e8a317"/></g>`; };
-  const face = m => chMouse({ awake: 1, mask: m, smile: r !== 'p', mouth: r === 'p', wide: r === 'p' });
+  const face = m => chMouse({ awake: 1, mask: m, smile: r !== 'p', mouth: r === 'p', wide: r === 'p', alb: r === 'p', fit: r === 'p' ? 'rag' : m ? 'rob' : '' });
   el.innerHTML = `<p class="chrl-h">อย่าให้ใครเห็นจอ</p>
 <div class="chrl-mid"><div class="chrl-cnt"><small>บทของคุณกำลังมา</small><div><svg viewBox="0 0 200 200" aria-hidden="true">${[0, 1, 2, 3, 4].map(wedge).join('')}</svg><b>5</b></div></div>
-<div class="chrl-rv" hidden><small>คุณคือ</small><b class="r-${r}">${CH_RL[r]}</b><div class="chrl-hole"><span class="chrl-ms">${face(0)}</span></div><div class="chrl-floor"></div><p>${chGoal(r)}</p></div></div>
+<div class="chrl-rv" hidden><small>คุณคือ</small><b class="r-${r}">${CH_RL[r]}</b><div class="chrl-hole${'tfp'.includes(r) ? ' fit' : ''}"><span class="chrl-ms">${face(r === 'f' ? 1 : 0)}</span></div><div class="chrl-floor"></div><p>${chGoal(r)}</p></div></div>
 <button type="button" class="chrl-ok">เข้าใจแล้ว</button>`;
   document.body.appendChild(el);
   el.querySelector('.chrl-ok').onclick = () => { vib(8); chRoleClose(); chDraw(); };
@@ -9624,9 +9635,9 @@ function chMinBar(C, my){
 }
 function chRoleBar(C){
   if (!C.order.includes(pid(roomId)) || ['res', 'over', 'vres'].includes(C.st)) return '';
-  const n = C.order.length, nf = chNf(n), po = C.cfg && C.cfg.poor && n >= 6 ? 1 : 0, g0 = n - 1, post = !['see', 'dusk', 'night', 'rev', 'pick'].includes(C.st);
+  const n = C.order.length, nf = chNf(n), po = Object.values(C.ro).includes('p') ? 1 : 0, g0 = n - 1 - po, post = !['see', 'dusk', 'night', 'rev', 'pick'].includes(C.st);
   const chip = (k, a, b) => `<span class="${k === 't' ? 'tw' : ''}">${CH_RL[k]} <b>${b == null ? a : a + '/' + b}</b></span>`;   // นับตามกติกา ไม่บอกว่ารอบนี้เลือกสมุนได้จริงกี่คน
-  const chips = chip('s', post ? g0 - nf - po : g0, g0) + (nf ? chip('f', post ? nf : 0, nf) : '') + (po ? chip('p', post ? 1 : 0, 1) : '') + chip('t', 1);
+  const chips = chip('s', post ? g0 - nf : g0, g0) + (nf ? chip('f', post ? nf : 0, nf) : '') + (po ? chip('p', 1, 1) : '') + chip('t', 1);
   return (wwRcH ? '' : chips) + `<button type="button" class="rctg" data-rtg="1">${wwRcH ? 'บทในเกม ▾' : 'ซ่อน ▴'}</button>`;
 }
 /* บทของฉัน (ปุ่มมุมขวาบน) */
@@ -9703,7 +9714,7 @@ function chDraw(){
     { const w = chSeeLeft(C); if (w >= 0) nar[1] = w ? 'พร้อมครบแล้ว · เข้ากลางคืนใน ' + Math.ceil(w / 1000) : 'กำลังเข้ากลางคืน...'; }
     let center = `<span class="chbite">${CH_CHEESE}</span>`;
     if (d && !shut){ const el = Math.min(9999, Date.now() - chRoll.at); center += `<span class="chland" style="--d:-${el}ms"><span class="chlt">${d.map(chDie3).join('')}</span></span>`; requestAnimationFrame(chDiceGo); }
-    field = chRing(C, my, { done: true, center, cups: {} }) + (inG ? (shut ? chCue('แตะค้างแก้วของคุณเพื่อดู') : d ? chGot(d) : '') : '');
+    field = chRing(C, my, { done: true, center, cups: {} }) + (inG && d && (!shut || !did) ? chGot(d) : '');
     if (inG && !did) bt = !d ? '<button type="button" class="pri" data-ch="roll">ทอยลูกเต๋า</button>' : '<button type="button" class="pri" data-ch="ack">พร้อมแล้ว</button>';
     pr = 'พร้อมแล้ว ' + cnt();
   } else if (C.st === 'dusk'){
@@ -9729,7 +9740,7 @@ function chDraw(){
     nar = ['กลางคืน', q];
     const center = can && r === 't' ? `<button type="button" class="chbite${sel === 'cheese' ? ' on' : ' wig chgo'}" data-chcheese="1" aria-label="ชีส">${CH_CHEESE}</button>` : `<span class="chbite">${CH_CHEESE}</span>`;
     field = chRing(C, my, { done: true, center, pick: look, can: C.order, sel: chSel.a, cups: { pick: look, sel: chSel.a, blink: !sel } });
-    if (inG && !ch4(C)) field += chCue(r === 't' ? 'แตะค้างแก้วของคุณเพื่อดูเต๋าตัวเอง' : 'จะได้เห็น ถ้าคุณตื่นคนเดียว', false);
+    if (inG && !ch4(C) && r !== 't') field += chCue('จะได้เห็น ถ้าคุณตื่นคนเดียว', false);
     if (inG && ch4(C)) field += `<div class="chdpk">${die.map((v, i) => `<button type="button" data-chdie="${i}" class="${sel === 'd' + i ? 'on' : ''}${!did && !sel ? ' wig' : ''}"${did ? ' disabled' : ''}>${chDie(v)}<small>${chHr(v)}</small></button>`).join('')}</div>`;
     if (inG && !did) bt = `<button type="button" class="pri" data-ch="night"${sel ? '' : ' disabled'}>ยืนยัน</button>`;
     pr = 'กดแล้ว ' + cnt() + (late ? ' · หมดเวลา รอให้ครบ' : '');
@@ -9742,13 +9753,13 @@ function chDraw(){
       : need ? ['เลือกลูกสมุน ' + n + ' คน', sub] : ['ไม่มีใครเห็นคุณ', did ? sub : 'รอบนี้ไม่มีสมุน · ' + sub + 'ให้เนียน'];
     const can = mine && need ? chLegal(C) : C.order, wit = mine ? chWit(C) : [];
     field = chRing(C, my, { done: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', pick: inG && !did, self: true, can, sel: chSel.a, blink: left > 0, cups: {},
-        tag: id => wit.includes(id) ? 'ตื่น ' + chHr(C.took) : '' }) + chCue('แตะค้างแก้วของคุณเพื่อดู') + chHint(C, my);
+        tag: id => wit.includes(id) ? 'ตื่น ' + chHr(C.took) : '' }) + chHint(C, my);
     if (inG && !did) bt = `<button type="button" class="pri" data-ch="pick" data-n="${n}"${left ? ' disabled' : ''}>ยืนยัน</button>`;
     pr = 'เลือกแล้ว ' + cnt() + (late ? ' · หมดเวลา รอให้ครบ' : '');
   } else if (C.st === 'talk'){
-    const claimed = !!chClaim(C, my), peek = inG && !looked;
-    nar = ['ชีสหาย!', !inG ? 'ผู้เล่นกำลังคุยกัน' : peek ? 'แตะค้างแก้วของคุณ ดูเต๋าก่อน' : !claimed ? 'คุยกันหาหนูตัวจี๊ด' : own ? 'คุยกันเสร็จ กด ไปโหวต' : 'คุยกันหาหนูตัวจี๊ด'];
-    field = chMinBar(C, my) + chClaimRow(C, my, looked && !claimed) + chRing(C, my, { claim: true, mark: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', cups: { go: peek } }) + chCue('แตะค้างเพื่อเปิดแก้ว');
+    const claimed = !!chClaim(C, my);
+    nar = ['ชีสหาย!', !inG ? 'ผู้เล่นกำลังคุยกัน' : !claimed ? 'คุยกันหาหนูตัวจี๊ด' : own ? 'คุยกันเสร็จ กด ไปโหวต' : 'คุยกันหาหนูตัวจี๊ด'];
+    field = chMinBar(C, my) + chClaimRow(C, my, !claimed) + chRing(C, my, { claim: true, mark: true, center: '<span class="chbite gone">' + CH_CHEESE + '</span>', cups: {} });
   } else if (C.st === 'vote'){
     const sent = !!chSub(C, my), can = inG && !sent;
     if (chSel.pk !== C.pk) chSel = { pk: C.pk, a: [] };
@@ -9763,10 +9774,10 @@ function chDraw(){
     if (own) bt = '<button type="button" class="pri" data-ch="go">เปิดเผยบท</button>'; else nar[1] += ' · รอกัปตันเปิดบท';
   } else if (C.st === 'res'){
     const R = C.res, t = chThief(C);
-    nar = [chWin(R.win) + '!', R.win === 's' ? 'จับหนูตัวจี๊ดได้ · หนูดีคนละ 1 คะแนน' : R.win === 't' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ จับหนูตัวจี๊ดไม่ได้ · หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน' : 'หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน') : R.win === 'p' ? 'หนูยาจกโดนโหวตมากสุด · ได้ 1 คะแนนคนเดียว' : 'หนูตัวจี๊ดออกจากห้อง'];
+    nar = [chWin(R.win) + '!', R.win === 's' ? 'จับหนูตัวจี๊ดได้ · หนูดีคนละ 1 คะแนน' : R.win === 't' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ จับหนูตัวจี๊ดไม่ได้ · ' : '') + (C.fl.length ? 'หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน' : 'หนูตัวจี๊ดได้ 1 คะแนน') : R.win === 'p' ? 'หนูยาจกโดนโหวตมากสุด · ได้ 1 คะแนนคนเดียว' : 'หนูตัวจี๊ดออกจากห้อง'];
     const gs = Object.entries(C.gs || {}).filter(([, a]) => a.length);
     field = `<div class="chrev${R.win === 's' ? ' cg' : ''}">${wwAv(t)}<b>${inNm(t)}<em>คือหนูตัวจี๊ด</em></b><span>หยิบชีสตอน<b>${C.took ? chHr(C.took) : '-'}</b></span></div>`
-      + chGrid(C, my, 'see')
+      + chTeams(C, my)
       + (gs.length ? `<div class="chgs"><b>เดาสมุนเล่นๆ</b>${gs.map(([id, a]) => { const hit = a.filter(x => x !== id && C.fl.includes(x)).length; return `<div><span>${inNm(id)}</span><span>${chNames(a)}</span><em class="${hit ? 'ok' : ''}">${hit ? 'ถูก ' + hit : 'ไม่ถูก'}</em></div>`; }).join('')}</div>` : '')
       + ucBoard(C, my);
     if (own) bt = `<button type="button" class="pri" data-ch="next">${C.rd >= C.rds ? 'ดูผลรวม' : 'รอบต่อไป'}</button>`;
@@ -9848,7 +9859,7 @@ function chAct(a, b){
   if (a === 'next' && own && C.st === 'res'){
     if (C.rd >= C.rds) return chPut(J => chNext(J, { st: 'over', to: null }), same);
     return (async () => { await db.from('players').update({ votes: {} }).eq('room_id', roomId);
-      chPut(J => chNext(J, { st: 'see', rd: J.rd + 1, ...chDeal(J.order), to: null }), J => J.st === 'res' && same(J)); })();
+      chPut(J => chNext(J, { st: 'see', rd: J.rd + 1, ...chDeal(J.order, J.cfg), to: null }), J => J.st === 'res' && same(J)); })();
   }
   if (a === 'endq' && own) return ask('จบเกมนี้เลย?', 'จบเกม', 'ยกเลิก', () => chPut(J => chNext(J, { st: 'over', to: null }), J => J.st !== 'over'));
   if (a === 'redoq' && own) return ask('เริ่มเกมใหม่?\nทอยลูกเต๋าใหม่ ใช้ตั้งค่าเดิม', 'เริ่มใหม่', 'ยกเลิก', () => chStart(true));
