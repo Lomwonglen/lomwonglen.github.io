@@ -2974,6 +2974,20 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .chov .chseat .chcl,.chov .chseat.top .chcl{top:-7px;left:50%;margin:0 0 0 7px;transform:none}
 .chov .chring .chseat .wwav .chcn{position:absolute;z-index:5;top:-6px;right:-7px;left:auto;bottom:auto;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#ffc53d;color:#4a3200;border:2px solid #fff;font:700 13px/18px sans-serif;font-style:normal;text-align:center;pointer-events:none}
 .chov .chring .chseat .wwav:has(.chcn) .wck{top:auto;bottom:-4px;right:-6px;left:auto}
+.chov .chgos .wwav .av,.chscene .chm.ask .chmb{outline:0!important;animation:none!important;box-shadow:none!important}
+.chscene .chm.ask:not(.sel) .chmm{animation:hop .42s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.chscene .chm.ask:not(.sel) .chmm{animation:none}}
+.wwov.chov.s-see .wwo-f{justify-content:flex-start}
+.chnb{display:flex!important;align-items:baseline;justify-content:space-between;gap:10px}
+.chnb i{font-style:normal;font-size:30px;line-height:1.3;color:#ffd34d;white-space:nowrap}
+.chrev{align-self:center;width:100%;max-width:400px;box-sizing:border-box;background:#fff;border-radius:24px;padding:18px 14px 16px;text-align:center;color:#1b2333;box-shadow:0 0 0 2px #f3b1ba}
+.chrev.cg{box-shadow:0 0 0 2px #a9e0c4}
+.chrev .av{width:104px!important;height:104px!important;font-size:58px!important;margin:0 auto!important}
+.chrev>b{display:block;margin-top:10px;font-size:28px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.chrev>b em{display:block;font-style:normal;font-size:34px;color:#c9293f}
+.chrev>span{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed #e6e9f0;font-size:17px;font-weight:600;color:#3a4256}
+.chrev>span b{display:block;font-size:34px;line-height:1.4;font-weight:800;color:#a24a00}
+.chov .wwgd .chrt{font-size:14px}.chov .wwgd .chrt.r-t{color:#c9293f}.chov .wwgd .chrt.r-f{color:#a24a00}
 /* ป้ายลูกสมุน/หนูตัวจี๊ดที่โต๊ะ + แถบเตือน */
 .chrm{font-style:normal;font-size:10.5px;font-weight:700;line-height:1.45;padding:0 7px;border-radius:99px;background:#fde9d5;color:#a24a00;border:1px solid #f3c79a;white-space:nowrap}
 .chrm.t{background:#fde1e4;color:#b3243a;border-color:#f3b1ba}
@@ -3297,7 +3311,7 @@ button.chinfo.off span{color:var(--tx)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const APP_V = 269; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 270; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -8940,8 +8954,8 @@ function ucBots(bots, now){
 }
 /* ===== ชีสหนูอยู่ไหน (game 6) ===== */
 const CH_DEF = { rounds: 3, tTalk: 180, poor: false };
-const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 2.2;
-const CH_HOLD = 1.9 + (2.9 - 1.9) * CH_SLOW;   // เวลาที่หนูตัวจี๊ดวิ่งถึงชีสแล้วหยุดรอกดรับทราบ
+const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 2, CH_SLOW_T = 1;
+const CH_HOLD = 1.9 + (2.9 - 1.9) * CH_SLOW_T;   // เวลาที่หนูตัวจี๊ดวิ่งถึงชีสแล้วหยุดรอกดรับทราบ
 const CH_KEY = { see: 's', night: 'n', pick: 'a', vote: 'a' };
 const CH_RL = { t: 'หนูตัวจี๊ด', s: 'หนูดี', f: 'ลูกสมุน', p: 'หนูยาจก' };
 function chSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_chcfg') || 'null'); if (v) return { ...CH_DEF, ...v }; } catch (e) {} return { ...CH_DEF }; }
@@ -9188,7 +9202,7 @@ function chFrame(C, my, t){
   const pl = ids => ids.map(x => inNm(x)).join(' และ ');
   wake(my, .6);
   if (here){
-    const th = t0, wit = awake.filter(id => id !== th && S[id]), SL = CH_SLOW, ts = t <= 1.9 ? t : 1.9 + (t - 1.9) / SL;   // ช่วงหยิบชีสเล่นช้าลง ให้คนที่ตื่นมาด้วยดูทัน
+    const th = t0, wit = awake.filter(id => id !== th && S[id]), SL = thiefMe ? CH_SLOW_T : CH_SLOW, ts = t <= 1.9 ? t : 1.9 + (t - 1.9) / SL;   // ช่วงหยิบชีสเล่นช้าลง ให้คนที่ตื่นมาด้วยดูทัน
     wit.forEach(id => wake(id, id === my ? .6 : .9)); wake(th, th === my ? .6 : .9);
     if (t >= 1.2){ S[th].mask = 1; S[th].y += chHop(t, 1.2, .35, 8); }
     if (t > 1.4 && t < 1.9 && wit.length){ S[th].lx = side(th, wit[0]); S[th].rot = S[th].lx * 10; wit.forEach(id => { S[id].lx = side(id, th); S[id].rot = S[id].lx * 10; }); }
@@ -9222,7 +9236,7 @@ function chFrame(C, my, t){
     const pk = chSeen(C);
     if (!chSub(C, my) && t >= F.at){ F.ask = true; F.askIds = chTapIds(C, my); }
     if (pk && S[pk]){ F.sel = pk; S[pk].smile = 1; }
-    else if (F.ask) F.msg = [F.msg[0], F.msg[1] + '<br><b>แตะใครสักคน แล้วกดรับทราบ</b>'];
+    else if (F.ask) F.msg = [F.msg[0], F.msg[1] + '<br><b>แตะ' + (F.askIds.length === 1 ? ' ' + inNm(F.askIds[0]) + ' ' : 'ใครสักคน ') + 'แล้วกดรับทราบ</b>'];
   }
   return F;
 }
@@ -9418,7 +9432,7 @@ function chDraw(){
     field = '';
   } else if (C.st === 'rev'){
     nar = ['กลางคืน', ''];
-    field = chScene(C, 'rev') + (inG ? (() => { const hs = chWake(C, my), h = hs.includes(C.took) ? C.took : hs[0]; return h ? `<div class="chmyt"><b>${chHr(h)}</b></div>` : ''; })() : '');
+    field = chScene(C, 'rev');
     {
       const did = done(my), ok = inG && chRevOk(C, my);
       if (inG && !did) bt = `<button type="button" class="pri" data-ch="seen"${ok ? '' : ' disabled'}>รับทราบ</button>`;
@@ -9472,7 +9486,7 @@ function chDraw(){
     const R = C.res, t = chThief(C);
     nar = [chWin(R.win) + '!', R.win === 's' ? 'จับหนูตัวจี๊ดได้ · หนูดีคนละ 1 คะแนน' : R.win === 't' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ จับหนูตัวจี๊ดไม่ได้ · หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน' : 'หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน') : R.win === 'p' ? 'หนูยาจกโดนโหวตมากสุด · ได้ 1 คะแนนคนเดียว' : 'หนูตัวจี๊ดออกจากห้อง'];
     const gs = Object.entries(C.gs || {}).filter(([, a]) => a.length);
-    field = `<div class="inrv2 ${R.win === 's' ? 'cg' : 'es'}"><small>หนูตัวจี๊ด</small><b class="w">${inNm(t)}</b><div class="inrv2-i">${wwAv(t)}<span>หยิบชีสตอน <b>${C.took ? chHr(C.took) : '-'}</b></span></div></div>`
+    field = `<div class="chrev${R.win === 's' ? ' cg' : ''}">${wwAv(t)}<b>${inNm(t)}<em>คือหนูตัวจี๊ด</em></b><span>หยิบชีสตอน<b>${C.took ? chHr(C.took) : '-'}</b></span></div>`
       + chGrid(C, my, 'see')
       + (gs.length ? `<div class="chgs"><b>เดาสมุนเล่นๆ</b>${gs.map(([id, a]) => { const hit = a.filter(x => x !== id && C.fl.includes(x)).length; return `<div><span>${inNm(id)}</span><span>${chNames(a)}</span><em class="${hit ? 'ok' : ''}">${hit ? 'ถูก ' + hit : 'ไม่ถูก'}</em></div>`; }).join('')}</div>` : '')
       + ucBoard(C, my);
@@ -9483,7 +9497,8 @@ function chDraw(){
     setTimeout(() => wwConfetti(C.pk), 60);
     bt = own ? '<div class="row"><button type="button" class="pri" data-ch="again">เล่นอีกครั้ง</button><button type="button" data-ch="lobby">กลับห้องรอ</button></div>' : '<button type="button" data-ch="lobby">กลับห้องรอ</button>';
   }
-  wwSet('wwoN', nar[0] ? `<b>${esc(nar[0])}</b>${nar[1] ? `<span>${esc(nar[1])}</span>` : ''}` : '');
+  let myH = 0; if (C.st === 'rev' && inG){ const hs = chWake(C, my); myH = hs.includes(C.took) ? C.took : hs[0]; }
+  wwSet('wwoN', nar[0] ? `<b${myH ? ' class="chnb"' : ''}>${esc(nar[0])}${myH ? `<i>${chHr(myH)}</i>` : ''}</b>${nar[1] ? `<span>${esc(nar[1])}</span>` : ''}` : '');
   wwSet('wwoT', ''); wwSet('wwoT2', '');
   wwSet('wwoF', field);
   chPaintGo();
