@@ -1117,7 +1117,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .room.rr .rfr{font-size:12px;color:var(--mu);margin-top:4px;font-weight:500}
 .room.rr .go{flex:0 0 auto;background:var(--acs);color:var(--pb-t);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600}
 #olDlg .invr.gh{opacity:.5}#olDlg .invr small{color:var(--mu);font-weight:500}
-#olBtn.olno{cursor:default}#olBtn.olno .olav{display:none!important}
+#olBtn.olno{cursor:default}
 #olDlg .mi{width:100%;margin-top:4px}
 /* แท็บเล็ต: ใช้จอกว้างขึ้น */
 @media (min-width:700px){.wrap{max-width:min(920px,calc(100vw - 48px))}#rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px}#rooms .room.rr{margin:0}#rooms .empty,#rooms .sk{grid-column:1/-1}}
@@ -3368,7 +3368,7 @@ body.spv #wwOv{padding-bottom:128px!important}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 275; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 276; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3908,7 +3908,7 @@ function pzDraw(){
   if (!homeRooms.some(x => x.room.mode !== 'private' && roomShown(x))) drawHomeRooms();
   if (!wmGet() && $('olDlg').open) $('olDlg').close();
   $('olBtn').classList.toggle('olno', !wmGet());
-  $('olAv').innerHTML = (wmGet() ? vis : []).slice(0, 3).map(m => `<span class="av"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span>`).join('');
+  $('olAv').innerHTML = vis.slice(0, 3).map(m => `<span class="av"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span>`).join('');
   if (bzOn){ $('pzN').textContent = '-'; $('olAv').innerHTML = ''; if ($('olDlg').open){ $('olT').textContent = 'ออนไลน์'; $('olSum').innerHTML = ''; $('olList').innerHTML = '<div class="empty" style="padding:18px 0">ตอนคนเยอะ ปิดรายชื่อชั่วคราว</div>'; } }
   else if ($('olDlg').open){
     const cap = roomId && lastRoom && lastRoom.owner_id === me.id, mst = !!wmGet();
@@ -9288,13 +9288,23 @@ function chFinish(C, voided){
   const sc = { ...(C.sc || {}) }; Object.entries(pts).forEach(([id, n]) => { sc[id] = (sc[id] || 0) + n; });
   return chNext(C, { st: 'res', to: null, res: { win, pts }, sc, hist: [...(C.hist || []), { rd: C.rd, win, pts, th: chThief(C), h: C.took }] });
 }
+/* พร้อมครบแล้ว รอให้แก้วคนสุดท้ายปิดก่อนเข้ากลางคืน */
+const CH_SEE_WAIT = 5000;
+let chAll = { pk: '', at: 0, n: -1 };
+function chSeeLeft(C){
+  if (C.st !== 'see') return -1;
+  const L = chLive(C);
+  if (!L.length || !L.every(id => chSub(C, id))){ if (chAll.pk === C.pk) chAll = { pk: '', at: 0, n: -1 }; return -1; }
+  if (chAll.pk !== C.pk) chAll = { pk: C.pk, at: Date.now(), n: -1 };
+  return Math.max(0, CH_SEE_WAIT - (Date.now() - chAll.at));
+}
 async function chTick(){
   if (spOn) return;
   const C = chW(); if (!C || !lastRoom || lastRoom.owner_id !== me.id || chBusy || C.pz != null) return;
   const left = wwLeft(C), L = chLive(C), t = chThief(C), all = L.length && L.every(id => chSub(C, id)); let nx = null;
   if (!['res', 'over', 'vres'].includes(C.st) && !chIn(t) && lastPS.length) nx = chFinish(C, true);
   else if (C.st !== 'over' && lastPS.length && L.length < 3) nx = chNext(C, { st: 'over', to: null });
-  else if (C.st === 'see'){ if (all) nx = chSeeDone(C); }
+  else if (C.st === 'see'){ if (all && chSeeLeft(C) === 0) nx = chSeeDone(C); }
   else if (C.st === 'dusk'){ if (left <= 0) nx = ch4(C) ? chNext(C, { st: 'night', to: wwIso(CH_NIGHT) }) : chNightDone(C); }
   else if (C.st === 'night'){ if (all) nx = chNightDone(C); }
   else if (C.st === 'rev'){ if (left <= 0 && all) nx = ch4(C) ? chMorn(C) : chNext(C, { st: 'pick', to: wwIso(45000) }); }
@@ -9678,6 +9688,7 @@ function chDraw(){
     const did = done(my), d = inG ? chMyDie(C, my) : null;
     const shut = !!d && chShut(C);
     nar = ['ทอยลูกเต๋าของคุณ', !inG ? 'รอผู้เล่นทอย' : did ? 'รอคนอื่น' : !d ? 'กดปุ่มทอยลูกเต๋าข้างล่าง' : !shut ? 'จำเลขไว้ แล้วกดพร้อมแล้ว · แก้วจะปิดเอง' : 'เลขที่ได้คือเวลาตื่น · พร้อมแล้วกดปุ่ม'];
+    { const w = chSeeLeft(C); if (w >= 0) nar[1] = w ? 'พร้อมครบแล้ว · เข้ากลางคืนใน ' + Math.ceil(w / 1000) : 'กำลังเข้ากลางคืน...'; }
     let center = `<span class="chbite">${CH_CHEESE}</span>`;
     if (d && !shut){ const el = Math.min(9999, Date.now() - chRoll.at); center += `<span class="chland" style="--d:-${el}ms"><span class="chlt">${d.map(chDie3).join('')}</span></span>`; requestAnimationFrame(chDiceGo); }
     field = chRing(C, my, { done: true, center, cups: {} }) + (inG ? (shut ? chCue('แตะค้างแก้วของคุณเพื่อดู') : d ? '<div class="chcue"><b class="now">อย่าให้ใครเห็นจอ!</b></div>' : '') : '');
@@ -9784,6 +9795,7 @@ function chClock(){
   const C = chW(); if (!C) return;
   const left = wwLeft(C), tot = C.to && C.t0 ? new Date(C.to) - new Date(C.t0) : 0, on = ['night', 'pick', 'talk', 'vres'].includes(C.st);
   if (['night', 'pick', 'rev'].includes(C.st) && C.pz == null && C.to && left <= 0 && chExp !== C.pk){ chExp = C.pk; chDraw(); }
+  if (C.st === 'see'){ const w = chSeeLeft(C), n = w < 0 ? -1 : Math.ceil(w / 1000); if (n >= 0 && n !== chAll.n){ chAll.n = n; chDraw(); } }
   $('wwoTm').textContent = !on ? '' : C.pz != null ? 'หยุด ' + fmt(C.pz) : C.to ? fmt(Math.max(0, left)) : '';
   $('wwoBar').style.width = !on ? '0%' : C.pz != null ? '100%' : tot > 0 ? Math.max(0, Math.min(100, left / tot * 100)) + '%' : '0%';
 }
