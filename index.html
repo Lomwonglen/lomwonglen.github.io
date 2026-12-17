@@ -3122,6 +3122,12 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 .chrl-hole.fit{height:236px}.chrl-hole.fit .chrl-ms{width:146px}
 .chtm{width:100%;box-sizing:border-box}.chtm .chta{position:relative;font-style:normal;display:block}
 .chtm .chta .inpt{position:absolute;right:-12px;bottom:-4px}
+.wtm-l.chvl>span{display:grid;grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0;justify-items:center}
+.chvb{align-self:end;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:3px 2px;width:98px;max-width:100%}
+.chvb:not(:empty){padding-bottom:4px}
+.chvb>div{width:23px;height:23px;animation:wdpPop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.3s + var(--i)*.12s)}
+.chvb .av{width:23px!important;height:23px!important;font-size:14px!important;margin:0!important;box-sizing:border-box;box-shadow:0 0 0 1.5px #fff!important}
+.chvp{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:100%}
 </style>
 </head>
 <body>
@@ -3391,7 +3397,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 293; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 294; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9463,8 +9469,10 @@ function chGrid(C, my, mode, o){
   }).join('')}</div>`;
 }
 function chTeams(C, my){
+  const vby = {}; Object.entries((C.vr || {}).v || {}).forEach(([a, t]) => { (vby[t] = vby[t] || []).push(a); });
+  const hv = Object.keys(vby).length;   // ใครโหวตใคร: วงกลมเล็กบนหัวคนที่โดน
   const team = (ks, cl, k, ttl) => { const ids = C.order.filter(id => ks.includes(C.ro[id])); if (!ids.length) return '';
-    return `<div class="wtm chtm t${cl}"><div class="wtm-h"><b>${ttl}</b>${C.res.win === k ? '<em>ชนะ</em>' : ''}</div><div class="wtm-l">${ids.map(id => `<span data-cid="${esc(id)}" class="${id === my ? 'me' : ''}"><i class="chta">${wwAv(id)}${C.res.pts[id] ? '<i class="inpt">+' + C.res.pts[id] + '</i>' : ''}</i><b>${inNm(id)}</b>${C.ro[id] === 's' ? '' : `<em>${CH_RL[C.ro[id]]}</em>`}<em>${chWake(C, id).map(chHr).join(' · ')}</em></span>`).join('')}</div></div>`; };
+    return `<div class="wtm chtm t${cl}"><div class="wtm-h"><b>${ttl}</b>${C.res.win === k ? '<em>ชนะ</em>' : ''}</div><div class="wtm-l${hv ? ' chvl' : ''}">${ids.map(id => `<span data-cid="${esc(id)}" class="${id === my ? 'me' : ''}">${hv ? `<div class="chvb">${(vby[id] || []).map((a, i) => `<div style="--i:${i}">${wwAv(a)}</div>`).join('')}</div><div class="chvp">` : ''}<i class="chta">${wwAv(id)}${C.res.pts[id] ? '<i class="inpt">+' + C.res.pts[id] + '</i>' : ''}</i><b>${inNm(id)}</b>${C.ro[id] === 's' ? '' : `<em>${CH_RL[C.ro[id]]}</em>`}<em>${chWake(C, id).map(chHr).join(' · ')}</em>${hv ? '</div>' : ''}</span>`).join('')}</div></div>`; };
   return team(['s'], 'v', 's', 'ทีมหนูขี้เซา') + team(['t', 'f'], 'w', 't', 'ทีมจอมโจรตัวจี๊ด') + team(['p'], 't', 'p', 'ทีมหนูรับเคราะห์');
 }
 /* โต๊ะกลม เรานั่งด้านล่าง */
