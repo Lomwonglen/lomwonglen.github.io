@@ -3083,6 +3083,22 @@ button.chinfo.off span{color:var(--tx)}
 .chd3 .f u{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#1c2233}
 .chd3 .core{position:absolute;inset:3px;background:#e7e1d3}
 .chdsh{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:#000;opacity:.17}
+
+/* v275 แอดมินเข้าดูเกม */
+#spBar{display:none}
+body.spv #spBar{display:block;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;background:#fff;border:1px solid #e3e7ef;border-radius:18px;padding:8px 8px 8px}
+.spbh{display:flex;align-items:center;gap:8px;padding:0 2px 7px}
+.spbh b{font-size:14px;color:#1b2333}.spbh span{flex:1;min-width:0;font-size:11.5px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spbh button{border:0;border-radius:99px;background:#e5484d;color:#fff;font:600 14px/1 inherit;padding:9px 18px}
+.spbl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.spbl::-webkit-scrollbar{display:none}
+.spbl button{flex:none;max-width:132px;text-align:left;border:2px solid transparent;border-radius:12px;background:#eef1f6;padding:6px 10px;color:#1b2333;font:inherit}
+.spbl button.on{border-color:#3f97e8;background:#e6f1fd}
+.spbl b{display:block;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spbl small{display:block;font-size:11px;line-height:1.35;color:#5b6475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spbl small.hot{color:#c9293f;font-weight:700}
+body.spv #wwoBt,body.spv #wwoMod,body.spv #wwOv .chatslot,body.spv #wwOv [data-ww="peek"],body.spv #wwScB,body.spv #wwDcB,body.spv .wweye{display:none!important}
+body.spv #wwOv{padding-bottom:128px!important}
 </style>
 </head>
 <body>
@@ -3352,7 +3368,7 @@ button.chinfo.off span{color:var(--tx)}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 274; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 275; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3548,7 +3564,8 @@ $('avvDlg').onclick = () => $('avvDlg').close(); $('avOk').onclick = () => $('av
 function paintMe(){ $('whoAv').innerHTML = avc(me.av); $('whoNm').textContent = me.name; $('whoChip').hidden = false; $('hamb').hidden = false; setRing($('whoAv'), myRg()); }
 function loadMe(){ try { return JSON.parse(localStorage.getItem('pg_me')); } catch(e){ return null; } }
 function saveMe(){ try { localStorage.setItem('pg_me', JSON.stringify(me)); } catch(e){} }
-const pid = r => r + '_' + me.id;
+let spOn = null;   // แอดมินกำลังดูเกมห้องอื่น { id, as: มุมมองของใคร }
+const pid = r => spOn && r === spOn.id ? spOn.as : r + '_' + me.id;
 const myRg = () => me.rg || 'rb';
 
 /* ---------- เริ่มต้น ---------- */
@@ -3929,7 +3946,16 @@ function ringHtml(x){
 /* ---- แอดมินเข้าดูเกม (เห็นหมด อ่านอย่างเดียว) ---- */
 const spCan = r => !!wmGet() && isBusy(r) && r.id !== roomId;
 let spId = '', spT = 0, spSig = '', spBusy = false;
-function spOpen(id){
+function spOpen(id, list){
+  if (!list){
+    if (roomId) return toast('ออกจากห้องที่อยู่ก่อน ถึงจะเข้าดูได้');
+    return void Promise.all([db.from('rooms').select('*').eq('id', id).maybeSingle(), db.from('players').select('*').eq('room_id', id).order('joined_at')]).then(([a, b]) => {
+      if (a.error || b.error) return toast('โหลดไม่ได้ ลองใหม่');
+      if (!a.data) return toast('ห้องนี้ปิดแล้ว');
+      if (roomId || spOn) return;
+      if (['ww', 'cheese'].includes((a.data.state || {}).phase)) spEnter(a.data, b.data || []); else spOpen(id, true);
+    }, () => toast('โหลดไม่ได้ ลองใหม่'));
+  }
   let d = $('spDlg');
   if (!d){ document.body.insertAdjacentHTML('beforeend', '<dialog id="spDlg" class="cdlg spdlg"><div class="sph"><div><h3 id="spH"></h3><small id="spS"></small></div><button type="button" class="x" id="spX" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="spB"></div></dialog>');
     d = $('spDlg'); $('spX').onclick = () => d.close(); d.addEventListener('close', () => { clearInterval(spT); spId = ''; }); }
@@ -3983,6 +4009,84 @@ function spView(room, ps){
     return `<div class="spr"><span class="av sm"${rs(by[id].ring)}>${avc(by[id].avatar)}</span><span class="spn"><b>${nm(id)}</b>${x.length ? `<small>${x.join(' · ')}</small>` : ''}</span>${r ? `<em class="${hot ? 'hot' : ''}">${r}</em>` : ''}</div>`; }).join('');
   return { g, st, html };
 }
+/* เข้าไปดูข้างใน: ใช้จอเกมจริง มองจากที่นั่งของผู้เล่นที่เลือก เห็นบทเฉลย เขียนอะไรลงห้องไม่ได้ */
+let spIv = 0, spCh = null, spEnd = 0;
+function spGuard(){
+  if (db._spg) return; db._spg = 1;
+  const f0 = db.from.bind(db);
+  db.from = t => { const q = f0(t);
+    if (!spOn || !['rooms', 'players', 'chat'].includes(t)) return q;
+    const no = () => { const h = { get: (o, k) => k === 'then' ? (r => r({ data: null, error: null })) : new Proxy(function(){}, h), apply: () => new Proxy(function(){}, h) }; return new Proxy(function(){}, h); };
+    return new Proxy(q, { get: (o, k) => ['insert', 'update', 'upsert', 'delete'].includes(k) ? no : typeof o[k] === 'function' ? o[k].bind(o) : o[k] }); };
+}
+function spDefault(S){
+  if (S.phase === 'cheese') return S.cheese.order.find(id => S.cheese.ro[id] === 't') || S.cheese.order[0];
+  const W = S.ww; return W.order.find(id => W.alive[id] && wwIsW(W.roles[id])) || W.order.find(id => W.alive[id]) || W.order[0];
+}
+function spEnter(room, ps){
+  spGuard();
+  spOn = { id: room.id, as: spDefault(room.state) }; roomId = room.id; spEnd = 0;
+  document.body.classList.add('spv');
+  if (!$('spBar')){ $('wwOv').insertAdjacentHTML('beforeend', '<div id="spBar"><div class="spbh"><b>กำลังดู</b><span>แตะชื่อเพื่อดูจอของคนนั้น</span><button type="button" data-spx>ออก</button></div><div class="spbl" id="spBl"></div></div>'); }
+  spApply(room, ps);
+  clearInterval(spIv); spIv = setInterval(spPull, 2500);
+  try { spCh = db.channel('sp-' + room.id + '-' + rid(3))
+    .on('postgres_changes', { event:'*', schema:'public', table:'players', filter:'room_id=eq.' + room.id }, spPull)
+    .on('postgres_changes', { event:'*', schema:'public', table:'rooms', filter:'id=eq.' + room.id }, spPull); spCh.subscribe(); } catch (e) {}
+}
+let spPulling = false, spAgain = false;
+async function spPull(){
+  if (!spOn || document.hidden) return;
+  if (spPulling){ spAgain = true; return; }
+  spPulling = true; const id = spOn.id;
+  try {
+    const [a, b] = await Promise.all([db.from('rooms').select('*').eq('id', id).maybeSingle(), db.from('players').select('*').eq('room_id', id).order('joined_at')]);
+    if (!spOn || spOn.id !== id || a.error || b.error) return;
+    if (!a.data){ spExit(); return toast('ห้องนี้ปิดแล้ว'); }
+    spApply(a.data, b.data || []);
+  } catch (e) {} finally { spPulling = false; if (spAgain){ spAgain = false; spPull(); } }
+}
+function spApply(room, ps){
+  if (!spOn) return;
+  const S = room.state || {}, ph = S.phase;
+  if (!['ww', 'cheese'].includes(ph) || !S[ph]){
+    if (!spEnd) spEnd = Date.now();
+    if (Date.now() - spEnd > 6000){ spExit(); toast('เกมนี้จบแล้ว'); }
+    return;
+  }
+  spEnd = 0;
+  const G = S[ph]; if (!G.order.includes(spOn.as)) spOn.as = spDefault(S);
+  lastRoom = { ...room, state: { ...S, out: [] } }; lastPS = ps; ps.forEach(p => { psMem[p.id] = p; });
+  try { syncAv(ps); } catch (e) {}
+  chRoleClose();
+  if (ph === 'ww'){ wwHideMine = false; wwRender(); } else chRender();
+  $('wwOv').hidden = false; document.body.classList.add('wwov-on');
+  spBarDraw();
+}
+function spBarDraw(){
+  const S = lastRoom.state, ph = S.phase, G = S[ph];
+  const h = G.order.filter(id => wwP(id)).map(id => {
+    let r, hot, x = '';
+    if (ph === 'ww'){ r = wwRN(G.roles[id]); hot = wwIsW(G.roles[id]) || G.roles[id] === 'minion'; if (!G.alive[id]) x = ' · ตาย'; }
+    else { const k = (G.fl || []).includes(id) ? 'f' : G.ro[id], d = chMyDie(G, id); r = CH_RL[k] || ''; hot = k === 't' || k === 'f'; if (d && d.length) x = ' · ' + d.map(chHr).join('/'); }
+    return `<button type="button" data-spas="${esc(id)}" class="${id === spOn.as ? 'on' : ''}"><b>${esc(wwNm(id))}</b><small class="${hot ? 'hot' : ''}">${esc(r + x)}</small></button>`; }).join('');
+  const l = $('spBl'); if (l && l._h !== h){ l._h = h; const x = l.scrollLeft; l.innerHTML = h; l.scrollLeft = x; }
+}
+function spExit(){
+  if (!spOn) return;
+  clearInterval(spIv); if (spCh){ try { db.removeChannel(spCh); } catch (e) {} spCh = null; }
+  roomId = null; spOn = null; lastRoom = null; lastPS = [];
+  document.body.classList.remove('spv'); const b = $('spBar'); if (b) b.remove();
+  chRoleClose(); try { $('wwFx').innerHTML = ''; } catch (e) {} wwOvHide(); wwCache = {}; chSceneAt = {};
+  drawRooms();
+}
+document.addEventListener('click', e => {
+  if (!spOn || !e.target.closest || !e.target.closest('#wwOv')) return;
+  e.stopPropagation(); e.preventDefault();
+  if (e.target.closest('[data-spx],.wwx')) return spExit();
+  const b = e.target.closest('[data-spas]');
+  if (b){ spOn.as = b.dataset.spas; wwCache = {}; chSceneAt = {}; spApply(lastRoom, lastPS); }
+}, true);
 function drawRooms(){
   const live = homeRooms, q = roomQv.toLowerCase();
   if ($('fCnt')) drawGames();
@@ -4309,6 +4413,7 @@ $('passIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('passOk'
 $('kickOk').onclick = () => $('kickDlg').close();
 
 async function enterRoom(r){
+  if (spOn) spExit();
   if ($('mkDlg').open) $('mkDlg').close();
   if (hReq) { clearInterval(hReqT); hReqT = null; hReq = null; }
   roomId = r; leftRooms.delete(String(r)); reqShown = new Set(); banDrop(o => o.k.startsWith('inv') || o.k.startsWith('req')); prevOwner = null; prevVice = null; picking = false; nfs = nfLoad(r); nfUnread = 0; prevIn = null; kicked.clear(); seenEv = null; prevFresh = null; lastArea = ''; wasMyTurn = false;
@@ -4340,6 +4445,7 @@ function onPlayerEv(pl){
     .finally(() => { busy = false; if (queued){ queued = false; fetchRoom(); } });
 }
 function subRoom(){
+  if (spOn) return;
   subGift();
   if (chRoom) db.removeChannel(chRoom);
   const c = db.channel('room-' + roomId + '-' + rid(3)); chRoom = c;
@@ -4362,7 +4468,7 @@ function stopRoom(){
   closeTray();
 }
 async function beat(){
-  if (!roomId || document.hidden) return;
+  if (!roomId || spOn || document.hidden) return;
   const { error } = await db.from('players').update({ last_seen: new Date().toISOString() }).eq('id', pid(roomId));
   if (!error) beatAt = Date.now();
 }
@@ -4380,6 +4486,7 @@ async function idleSweep(room, ps){
 }
 
 async function fetchRoom(){
+  if (spOn) return spPull();
   if (!roomId || leaving) return;
   if (busy){ queued = true; return; }
   busy = true; const rid0 = roomId;
@@ -5057,7 +5164,7 @@ async function botWord(bots, now){
   } finally { botBusy = false; }
 }
 function botTick(){
-  if (!roomId || !lastRoom || lastRoom.owner_id !== me.id || !wmGet()) return;
+  if (!roomId || spOn || !lastRoom || lastRoom.owner_id !== me.id || !wmGet()) return;
   const bots = lastPS.filter(p => isBot(p.id) && p.status === 'in'); if (!bots.length) return;
   const now = Date.now();
   if (now - botSeen > 15000){ botSeen = now; const t = new Date().toISOString(); bots.forEach(b => db.from('players').update({ last_seen: t }).eq('id', b.id)); }
@@ -6148,11 +6255,13 @@ document.addEventListener('visibilitychange', () => {
   if (!db) return;
   if (document.hidden){ pzKill(); return; }
   visAt = Date.now(); document.querySelectorAll('.fly,.emote,.bigg').forEach(e => e.remove()); statPing();
+  if (spOn){ spPull(); return; }
   if (roomId && idleMe()){ idleOut(); return; }
   if (roomId){ beat(); fetchRoom(); subRoom(); wlOn(); pzConn(); } else if (me){ fetchHome(); subHome(); if ($('s-name').hidden) pzOn(); }
 });
 window.addEventListener('online', () => {
   if (!db) return;
+  if (spOn) return void spPull();
   if (roomId){ beat(); fetchRoom(); subRoom(); } else if (me){ fetchHome(); subHome(); if ($('s-name').hidden){ pzKill(); pzOn(); } }
 });
 
@@ -7193,6 +7302,7 @@ function wwReading(W){
   return Date.now() - wwReadAt[W.pk] < 10000;
 }
 async function wwTick(){
+  if (spOn) return;
   const s = lastRoom && lastRoom.state;
   if (!s || s.phase !== 'ww' || !roomId || wwBusy) return;
   const W = s.ww; if (!W || W.st === 'over' || W.pz != null) return;
@@ -7327,7 +7437,7 @@ const wwAv = (id, cls) => { const p = wwPx(id) || {}; return `<span class="av${c
 const wwRN = k => (WR[k] || WR.vill).n, wwRT = k => (WR[k] || WR.vill).t;
 function wwSeeRole(W, id, my){
   const r = W.roles[id], mr = W.roles[my];
-  return W.st === 'over' || id === my || id === W.prId || (wwIsW(mr) && wwIsW(r)) || (mr === 'minion' && wwIsW(r)) || (W.lovers && W.lovers.includes(my) && W.lovers.includes(id) && W.cfg.loverSee) || (mr === 'mason' && r === 'mason') || (!W.alive[id] && W.cfg.reveal);
+  return !!spOn || W.st === 'over' || id === my || id === W.prId || (wwIsW(mr) && wwIsW(r)) || (mr === 'minion' && wwIsW(r)) || (W.lovers && W.lovers.includes(my) && W.lovers.includes(id) && W.cfg.loverSee) || (mr === 'mason' && r === 'mason') || (!W.alive[id] && W.cfg.reveal);
 }
 function wwMoved(W){
   if (W.win !== 'w' && W.win !== 'v') return null; const L = W.lovers; if (!L || L.length !== 2) return null;
@@ -8595,6 +8705,7 @@ function navBack(){
   if (!$('setPg').hidden){ closeSet(); return; }
   if (!$('s-name').hidden){ if (editFrom) $('nameNo').click(); return; }
   if (document.body.classList.contains('gfch') || document.body.classList.contains('gfsc')){ document.body.classList.remove('gfch', 'gfsc'); return; }
+  if (spOn){ spExit(); return; }
   if (roomId){ $('leave').onclick(); return; }
   if (!$('s-home').hidden){ $('findBack').click(); return; }
 }
@@ -9178,6 +9289,7 @@ function chFinish(C, voided){
   return chNext(C, { st: 'res', to: null, res: { win, pts }, sc, hist: [...(C.hist || []), { rd: C.rd, win, pts, th: chThief(C), h: C.took }] });
 }
 async function chTick(){
+  if (spOn) return;
   const C = chW(); if (!C || !lastRoom || lastRoom.owner_id !== me.id || chBusy || C.pz != null) return;
   const left = wwLeft(C), L = chLive(C), t = chThief(C), all = L.length && L.every(id => chSub(C, id)); let nx = null;
   if (!['res', 'over', 'vres'].includes(C.st) && !chIn(t) && lastPS.length) nx = chFinish(C, true);
@@ -9249,9 +9361,10 @@ function chRing(C, my, o){
     const a = (90 + (i - at) * 360 / n) * Math.PI / 180, x = (50 + 40.5 * Math.cos(a)).toFixed(2), y = (49 + 38 * Math.sin(a)).toFixed(2);
     const pick = !!o.pick && (id !== my || !!o.self) && (o.can || []).includes(id), on = pick && (o.sel || []).includes(id), c = o.claim ? chClaim(C, id) : null, w = o.tag ? o.tag(id) : '', tg = pick ? 'button' : 'div';
     const go = pick && o.blink && !on;
-    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
+    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${spOn ? chSpTag(C, id) : mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
   }).join('')}</div>`;
 }
+const chSpTag = (C, id) => { const k = (C.fl || []).includes(id) ? 'f' : C.ro[id]; return k === 't' ? '<i class="chrm t">หนูตัวจี๊ด</i>' : k === 'f' ? '<i class="chrm f">สมุน</i>' : k === 'p' ? '<i class="chrm f">ยาจก</i>' : ''; };
 const chClaimRow = (C, my, go) => C.order.includes(my) ? `<div class="chclm"><strong>คุณตื่นกี่โมง? (โกหกได้)</strong><div>${[1, 2, 3, 4, 5, 6].map(h => `<button type="button" data-chc="${h}" class="${chClaim(C, my) === h ? 'on' : ''}">${chHr(h)}</button>`).join('')}</div></div>` : '';
 /* แก้วครอบเต๋าหน้าทุกคน บนโต๊ะ · ของเราแตะค้างเปิดดู */
 let chLooked = '';
@@ -9322,7 +9435,7 @@ function chMouse(o){
 /* โครงฉาก: ที่นั่งตำแหน่งเดียวกับโต๊ะตอนเช้า */
 function chScene(C, key){
   const my = pid(roomId), { ids, n, pos } = chSeatPos(C, my), Y = chLay({ ...C, st: 'rev' });
-  return `<div class="chscene" data-k="${esc(C.gid || '')}${esc(C.pk)}${key}" data-mode="${key === 'rev' ? 'rev' : 'replay'}"><div class="chring c3${n >= 7 ? ' many' : ''}" style="height:${Y.h.toFixed(0)}px!important">${Y.svg}<div class="chtbl" ${Y.box}></div>${key === 'rev' ? chCups(C, my, { show: ch4(C) ? '' : chSeen(C) }) : ''}${ids.map(id => `<div class="chseat chm${id === my ? ' me' : ''}" data-m="${esc(id)}" style="${Y.seat((90 + (ids.indexOf(id) - Math.max(0, ids.indexOf(my))) * 360 / n) * Math.PI / 180)};--cc:${chCol(C, id)[0]}"><i class="chspot"></i><span class="chmb"><span class="chmm"></span><i class="chz">z</i><i class="chbang">!</i></span><b>${inNm(id)}</b></div>`).join('')}<span class="chloot">${CH_CHEESE}</span></div><div class="chmsg"></div></div>`;
+  return `<div class="chscene" data-k="${esc(C.gid || '')}${esc(C.pk)}${key}" data-mode="${key === 'rev' ? 'rev' : 'replay'}"><div class="chring c3${n >= 7 ? ' many' : ''}" style="height:${Y.h.toFixed(0)}px!important">${Y.svg}<div class="chtbl" ${Y.box}></div>${key === 'rev' ? chCups(C, my, { show: ch4(C) ? '' : chSeen(C) }) : ''}${ids.map(id => `<div class="chseat chm${id === my ? ' me' : ''}" data-m="${esc(id)}" style="${Y.seat((90 + (ids.indexOf(id) - Math.max(0, ids.indexOf(my))) * 360 / n) * Math.PI / 180)};--cc:${chCol(C, id)[0]}"><i class="chspot"></i><span class="chmb"><span class="chmm"></span><i class="chz">z</i><i class="chbang">!</i></span><b>${inNm(id)}</b>${spOn ? chSpTag(C, id) : ''}</div>`).join('')}<span class="chloot">${CH_CHEESE}</span></div><div class="chmsg"></div></div>`;
 }
 let chSceneAt = {}, chRaf = 0;
 const chCl = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), chEz = x => x * x * (3 - 2 * x);
@@ -9398,7 +9511,7 @@ function chPaint(){
   const k = box.dataset.k, my = pid(roomId);
   if (!chSceneAt[k]) chSceneAt[k] = performance.now();
   const e = (performance.now() - chSceneAt[k]) / 1000;
-  const thiefTap = C.order.includes(my) && C.ro[my] === 't';
+  const thiefTap = !spOn && C.order.includes(my) && C.ro[my] === 't';
   const ni = chIntro(C); let t = Math.min(CH_SEG, e - ni), wait = false;   // ฉากของหนูตัวจี๊ดหยุดรอจนกว่าจะแตะชีส
   if (thiefTap){
     if (chStole.pk === C.pk) t = chRet.pk === C.pk ? Math.min(CH_SEG, CH_HOLD + (performance.now() - chRet.at) / 1000) : Math.min(CH_HOLD, 1.7 + (performance.now() - chStole.at) / 1000);
@@ -9548,7 +9661,7 @@ function chDraw(){
   const C = chW(); if (!C) return;
   if (ovEnd(lastRoom.state) > Date.now()) return;
   const my = pid(roomId), own = lastRoom.owner_id === me.id, inG = C.order.includes(my), L = chLive(C);
-  if (C.st === 'see' && !secSeen.has(C.pk) && inG && chAckSent !== C.pk && !chSub(C, my)){ secSeen.add(C.pk); chRoleOpen(C, my); }
+  if (C.st === 'see' && !spOn && !secSeen.has(C.pk) && inG && chAckSent !== C.pk && !chSub(C, my)){ secSeen.add(C.pk); chRoleOpen(C, my); }
   const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
   const dark = ['dusk', 'night', 'rev'].includes(C.st);
