@@ -3063,6 +3063,8 @@ button.chinfo.off span{color:var(--tx)}
 .chov .chring.c3 .chseat,.chov .chring.c3.many .chseat{width:72px;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%}
 .chov .chring.c3 .chseat:not(.chm) .wwav .av{width:52px!important;height:52px!important;font-size:28px!important}
 .chov .chring.c3 .chseat::before{content:'';position:absolute;left:50%;bottom:-8px;width:54px;height:22px;margin-left:-27px;border-radius:50%;background:rgba(0,0,0,.15);z-index:-1}
+.chov:not(.nt) .chring.c3 .chseat::before{bottom:-5px;width:42px;height:12px;margin-left:-21px;background:rgba(72,96,140,.08)}
+.wwov.chov:not(.nt):not(.ov):not(.s-vres):not(.s-res) .wwo-f{margin-left:-12px;margin-right:-12px;padding-left:14px!important;padding-right:14px!important}
 .chov .chring .chseat:not(.chm) .wwav .av{--ring:linear-gradient(var(--cc),var(--cc))!important;border-width:3px}
 .chov .chring .chseat.chm>b{box-shadow:inset 0 -3px 0 var(--cc)}
 .chov .chring.c3 .chm .chmb{width:66px;height:62px}.chov .chring.c3.many .chm .chmb{width:54px;height:51px}
@@ -3381,7 +3383,7 @@ body.spv #wwOv{padding-bottom:128px!important}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 281; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 282; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9422,9 +9424,10 @@ function chLay(C){
   const nt = C.st === 'rev', k = CH_K[C.st] || .82, H = nt ? 400 : 440, oy = .3 * H - 215;
   const P = (x, y, z) => { z = z || 0; const y2 = y * .5736 - z * .8192, p = 900 / (900 - (y * .8192 + z * .5736)); return [x * p, oy + (y2 - oy) * p, p]; };
   const dark = nt || C.st === 'night', top = nt ? -152 : dark ? -168 : -180, bot = nt ? 174 : 196, ps = 900 / (900 - (222 + 8) * .8192) * k; at = (X, Y) => `left:calc(50% + ${(X * k).toFixed(1)}px);top:${((Y - top) * k).toFixed(1)}px`;
-  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 124) * sn) : P(150 * Math.cos(a), (sn < 0 ? 150 : 222) * sn + 8); return `${at(q[0], q[1])};--s:${(dark ? q[2] * k : ps).toFixed(3)}`; };
+  const R = nt ? 104 : dark ? 144 : Math.min(134, (173 - 53 * ps) / k);
+  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 124) * sn) : P(150 * Math.cos(a), (sn < 0 ? 150 : 222) * sn + 8); if (!dark){ const w = Math.pow(Math.cos(a), 8); q[0] += Math.sign(Math.cos(a)) * (R * k + 2 + 26.5 * ps - 150 * k) * w / k; q[1] += 34 * w / k; } return `${at(q[0], q[1])};--s:${(dark ? q[2] * k : ps).toFixed(3)}`; };
   const cup = a => { const r = nt ? 70 : 88, q = P(r * Math.cos(a), r * Math.sin(a) + (nt ? 8 : 17)); return `${at(q[0], q[1])};--s:${(nt ? q[2] * k * .68 : dark ? q[2] * k : 900 / (900 - 105 * .8192) * k).toFixed(3)}`; };
-  const R = nt ? 104 : 144, ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
+  const ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
   const path = a => 'M' + a.join('L') + 'Z', W = 380 * k, h = (bot - top) * k;
   let side = ''; for (let z = -18; z < 0; z += 3) side += `<path d="${path(ring(R, z))}"/>`;
   const svg = `<svg class="chtsv" style="width:${W}px;height:${h}px;margin-left:${-W / 2}px" viewBox="0 0 ${W} ${h}" aria-hidden="true"><g class="e">${side}</g><path class="r" d="${path(ring(R, 0))}"/><path class="t" d="${path(ring(R - 9, 0))}"/></svg>`;
@@ -9456,14 +9459,15 @@ function chDiceGo(){
 const chSeatPos = (C, my) => { const ids = C.order.filter(id => wwP(id)), n = ids.length, at = Math.max(0, ids.indexOf(my));
   return { ids, n, pos: Object.fromEntries(ids.map((id, i) => { const a = (90 + (i - at) * 360 / n) * Math.PI / 180; return [id, [50 + 40.5 * Math.cos(a), 49 + 38 * Math.sin(a)]]; })) }; };
 const CH_FIT = {
-  rob: '<path d="M38 232C38 176 62 150 100 150S162 176 162 232Z" fill="#f4f1e8"/><path d="M50 172H150L156 188H44ZM40 204H160L162 222H38Z" fill="#1c2233"/><path d="M38 232C38 176 62 150 100 150S162 176 162 232" fill="none" stroke="#1c2233" stroke-width="4"/>',
+  rob: '<path d="M38 232C38 176 62 150 100 150S162 176 162 232Z" fill="#353c56" stroke="#1c2233" stroke-width="4"/><path d="M70 150H130V172Q100 186 70 172Z" fill="#1c2233"/><path d="M60 176L134 232" stroke="#8b5a2b" stroke-width="11"/><path d="M137 180C117 190 115 224 135 228H158C174 222 172 190 151 180L158 166Q144 172 130 166Z" fill="#d9b77e" stroke="#5b4024" stroke-width="4" stroke-linejoin="round"/><path d="M130 181H158" stroke="#5b4024" stroke-width="5" stroke-linecap="round"/><path d="M132 212L157 198V216H132Z" fill="#ffc53d" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/>',
+  pj: '<path d="M38 232C38 176 62 150 100 150S162 176 162 232Z" fill="#8fc4ee" stroke="#3d6f9e" stroke-width="4"/><path d="M78 153L100 180L122 153Z" fill="#fff" stroke="#3d6f9e" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="196" r="5.5" fill="#fff"/><circle cx="100" cy="217" r="5.5" fill="#fff"/>',
   rag: '<path d="M38 232V212L54 222L66 206L82 224L96 209L112 226L128 208L144 222L162 207V222C162 172 138 150 100 150S38 176 38 232Z" fill="#a9825a" stroke="#5b4024" stroke-width="4" stroke-linejoin="round"/><path d="M82 153L100 174L118 153Z" fill="#f2eef0"/><path d="M120 176L144 172L148 196L124 200Z" fill="#7d9a6a" stroke="#5b4024" stroke-width="3" stroke-dasharray="5 3"/><path d="M58 182L70 190L60 198L74 206" fill="none" stroke="#5b4024" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function chMouse(o){
   const c = o.alb ? ['#e6dfe4', '#ffb3bd', '#fffdfb', '#d6455a'] : ['#9098b3', '#ffb3bd', '#a9b1c8', '#1c2233'];
   const eye = x => o.awake ? `<circle cx="${x}" cy="97" r="${o.wide ? 15 : 12.5}" fill="${o.alb ? '#ffe3e7' : '#fff'}"/><circle cx="${x + (o.lx || 0) * 6}" cy="98" r="${o.wide ? 5.5 : 6.5}" fill="${c[3]}"/>`
     : `<path d="M${x - 10} 98q10 9 20 0" fill="none" stroke="${c[3]}" stroke-width="5" stroke-linecap="round"/>`;
-  return `<svg viewBox="28 24 144 ${o.fit ? 206 : 138}" aria-hidden="true"${o.alb ? ' class="alb"' : ''}>${o.fit ? CH_FIT[o.fit] : ''}<circle cx="58" cy="54" r="28" fill="${c[0]}"/><circle cx="58" cy="54" r="15" fill="${c[1]}"/><circle cx="142" cy="54" r="28" fill="${c[0]}"/><circle cx="142" cy="54" r="15" fill="${c[1]}"/><path d="M100 48C138 48 160 74 160 104C160 130 128 156 100 160C72 156 40 130 40 104C40 74 62 48 100 48Z" fill="${c[2]}"/>${o.mask ? '<path d="M45 90Q70 74 100 88Q130 74 155 90Q152 119 125 117Q108 115 100 105Q92 115 75 117Q48 119 45 90Z" fill="#1c2233"/>' : ''}${eye(77)}${eye(123)}<ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93"/>${o.mouth ? '<ellipse cx="100" cy="145" rx="8" ry="9" fill="#5b3140"/>' : o.smile ? '<path d="M87 140q13 12 26 0" fill="none" stroke="#1c2233" stroke-width="4.5" stroke-linecap="round"/>' : ''}</svg>`;
+  return `<svg viewBox="28 24 144 ${o.fit ? 206 : 138}" aria-hidden="true"${o.alb ? ' class="alb"' : ''}>${o.fit ? CH_FIT[o.fit] : ''}<circle cx="58" cy="54" r="28" fill="${c[0]}"/><circle cx="58" cy="54" r="15" fill="${c[1]}"/><circle cx="142" cy="54" r="28" fill="${c[0]}"/><circle cx="142" cy="54" r="15" fill="${c[1]}"/><path d="M100 48C138 48 160 74 160 104C160 130 128 156 100 160C72 156 40 130 40 104C40 74 62 48 100 48Z" fill="${c[2]}"/>${o.fit === 'rob' ? '<path d="M54 72C54 18 146 18 146 72Z" fill="#2a3045"/><rect x="48" y="58" width="104" height="19" rx="9.5" fill="#1c2233"/>' : ''}${o.mask ? '<path d="M45 90Q70 74 100 88Q130 74 155 90Q152 119 125 117Q108 115 100 105Q92 115 75 117Q48 119 45 90Z" fill="#1c2233"/>' : ''}${eye(77)}${eye(123)}<ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93"/>${o.mouth ? '<ellipse cx="100" cy="145" rx="8" ry="9" fill="#5b3140"/>' : o.smile ? '<path d="M87 140q13 12 26 0" fill="none" stroke="#1c2233" stroke-width="4.5" stroke-linecap="round"/>' : ''}</svg>`;
 }
 /* โครงฉาก: ที่นั่งตำแหน่งเดียวกับโต๊ะตอนเช้า */
 function chScene(C, key){
@@ -9597,10 +9601,10 @@ function chRoleOpen(C, my){
   const r = C.ro[my], pk = C.pk, el = document.createElement('div'); el.id = 'chRole';
   const pt = (a, rr) => `${(100 + rr * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(100 + rr * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
   const wedge = i => { const a = -90 + i * 72, m = a + 36; return `<g class="chrl-w" data-w="${i}"><path d="M100 100L${pt(a + 2, 92)}A92 92 0 0 1 ${pt(a + 70, 92)}Z" fill="#ffc53d" stroke="#ffc53d" stroke-width="6" stroke-linejoin="round"/><circle cx="${pt(m - 9, 68).split(' ')[0]}" cy="${pt(m - 9, 68).split(' ')[1]}" r="9" fill="#e8a317"/><circle cx="${pt(m + 15, 50).split(' ')[0]}" cy="${pt(m + 15, 50).split(' ')[1]}" r="6" fill="#e8a317"/></g>`; };
-  const face = m => chMouse({ awake: 1, mask: m, smile: r !== 'p', mouth: r === 'p', wide: r === 'p', alb: r === 'p', fit: r === 'p' ? 'rag' : m ? 'rob' : '' });
+  const face = m => chMouse({ awake: 1, mask: m, smile: r !== 'p', mouth: r === 'p', wide: r === 'p', alb: r === 'p', fit: r === 'p' ? 'rag' : m ? 'rob' : 'pj' });
   el.innerHTML = `<p class="chrl-h">อย่าให้ใครเห็นจอ</p>
 <div class="chrl-mid"><div class="chrl-cnt"><small>บทของคุณกำลังมา</small><div><svg viewBox="0 0 200 200" aria-hidden="true">${[0, 1, 2, 3, 4].map(wedge).join('')}</svg><b>5</b></div></div>
-<div class="chrl-rv" hidden><small>คุณคือ</small><b class="r-${r}">${CH_RL[r]}</b><div class="chrl-hole${'tfp'.includes(r) ? ' fit' : ''}"><span class="chrl-ms">${face(r === 'f' ? 1 : 0)}</span></div><div class="chrl-floor"></div><p>${chGoal(r)}</p></div></div>
+<div class="chrl-rv" hidden><small>คุณคือ</small><b class="r-${r}">${CH_RL[r]}</b><div class="chrl-hole fit"><span class="chrl-ms">${face(r === 'f' ? 1 : 0)}</span></div><div class="chrl-floor"></div><p>${chGoal(r)}</p></div></div>
 <button type="button" class="chrl-ok">เข้าใจแล้ว</button>`;
   document.body.appendChild(el);
   el.querySelector('.chrl-ok').onclick = () => { vib(8); chRoleClose(); chDraw(); };
