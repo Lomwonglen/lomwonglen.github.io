@@ -2947,7 +2947,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .chtc.up .chtd,.chtc.open .chtd{visibility:visible}
 .chtc.up .chtl,.chtc.open .chtl{transform:translateY(-30px) rotate(-16deg) scale(.72)}
 .chtc.open{z-index:5!important}
-.chov .chring.c3 .chtc[data-chmine]{pointer-events:auto!important;cursor:pointer;touch-action:manipulation!important}
+.chov .chring.c3 .chtc[data-chmine]{pointer-events:auto!important;cursor:pointer;touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.chov .chring.c3 .chtc[data-chmine]::before{content:'';position:absolute;inset:-10px}
 .chov .chring .chtc.on{outline:3px solid #3f97e8;outline-offset:2px}
 .chtc.slide{animation:chSlide .55s ease-in-out var(--d) both}
 @keyframes chSlide{0%{translate:0 -54px;scale:1.35}100%{translate:0 0;scale:1}}
@@ -3390,7 +3390,7 @@ body.spv #wwOv{padding-bottom:128px!important}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 287; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 288; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3975,7 +3975,7 @@ function spOpen(id, list){
       if (a.error || b.error) return toast('โหลดไม่ได้ ลองใหม่');
       if (!a.data) return toast('ห้องนี้ปิดแล้ว');
       if (roomId || spOn) return;
-      if (['ww', 'cheese'].includes((a.data.state || {}).phase)) spEnter(a.data, b.data || []); else spOpen(id, true);
+      if (['ww', 'cheese', 'ins', 'uc'].includes((a.data.state || {}).phase)) spEnter(a.data, b.data || []); else spOpen(id, true);
     }, () => toast('โหลดไม่ได้ ลองใหม่'));
   }
   let d = $('spDlg');
@@ -4043,6 +4043,8 @@ function spGuard(){
 }
 function spDefault(S){
   if (S.phase === 'cheese') return S.cheese.order.find(id => S.cheese.ro[id] === 't') || S.cheese.order[0];
+  if (S.phase === 'ins') return S.ins.ins || S.ins.mod || S.ins.order[0];
+  if (S.phase === 'uc') return S.uc.order.find(id => S.uc.ro[id] && S.uc.ro[id] !== 'c') || S.uc.order[0];
   const W = S.ww; return W.order.find(id => W.alive[id] && wwIsW(W.roles[id])) || W.order.find(id => W.alive[id]) || W.order[0];
 }
 function spEnter(room, ps){
@@ -4071,7 +4073,7 @@ async function spPull(){
 function spApply(room, ps){
   if (!spOn) return;
   const S = room.state || {}, ph = S.phase;
-  if (!['ww', 'cheese'].includes(ph) || !S[ph]){
+  if (!['ww', 'cheese', 'ins', 'uc'].includes(ph) || !S[ph]){
     if (!spEnd) spEnd = Date.now();
     if (Date.now() - spEnd > 6000){ spExit(); toast('เกมนี้จบแล้ว'); }
     return;
@@ -4081,7 +4083,7 @@ function spApply(room, ps){
   lastRoom = { ...room, state: { ...S, out: [] } }; lastPS = ps; ps.forEach(p => { psMem[p.id] = p; });
   try { syncAv(ps); } catch (e) {}
   chRoleClose();
-  if (ph === 'ww'){ wwHideMine = false; wwRender(); } else chRender();
+  if (ph === 'ww'){ wwHideMine = false; wwRender(); } else if (ph === 'ins') insRender(); else if (ph === 'uc') ucRender(); else chRender();
   $('wwOv').hidden = false; document.body.classList.add('wwov-on');
   spBarDraw();
 }
@@ -4090,6 +4092,8 @@ function spBarDraw(){
   const h = G.order.filter(id => wwP(id)).map(id => {
     let r, hot, x = '';
     if (ph === 'ww'){ r = wwRN(G.roles[id]); hot = wwIsW(G.roles[id]) || G.roles[id] === 'minion'; if (!G.alive[id]) x = ' · ตาย'; }
+    else if (ph === 'ins'){ r = id === G.mod ? 'คนดำเนินเกม' : id === G.ins ? 'จอมบงการ' : 'คนทั่วไป'; hot = id === G.ins; const w = G.word && (G.word.w || G.word); if (w && (id === G.mod || id === G.ins)) x = ' · ' + w; }
+    else if (ph === 'uc'){ r = UC_RL[G.ro[id]] || ''; hot = G.ro[id] !== 'c'; const w = G.wd && ucWord(G, id); if (w) x = ' · ' + w; if ((G.out || []).includes && (G.out || []).includes(id) || (G.al && !G.al[id])) x += ' · ออกแล้ว'; }
     else { const k = (G.fl || []).includes(id) ? 'f' : G.ro[id], d = chMyDie(G, id); r = CH_RL[k] || ''; hot = k === 't' || k === 'f'; if (d && d.length) x = ' · ' + [...new Set(d)].map(chHr).join('/'); }
     return `<button type="button" data-spas="${esc(id)}" class="${id === spOn.as ? 'on' : ''}"><b>${esc(wwNm(id))}</b><small class="${hot ? 'hot' : ''}">${esc(r + x)}</small></button>`; }).join('');
   const l = $('spBl'); if (l && l._h !== h){ l._h = h; const x = l.scrollLeft; l.innerHTML = h; l.scrollLeft = x; }
@@ -8579,7 +8583,7 @@ function inFx(I, my){
 function insDraw(){
   const I = inW(); if (!I) return;
   if (ovEnd(lastRoom.state) > Date.now()) return;
-  if (I.st === 'see' && I.rv && !secSeen.has(I.pk + 'r') && I.order.includes(pid(roomId)) && pid(roomId) !== I.mod){ secSeen.add(I.pk + 'r'); secRun('บท', insDraw); }
+  if (I.st === 'see' && I.rv && !spOn && !secSeen.has(I.pk + 'r') && I.order.includes(pid(roomId)) && pid(roomId) !== I.mod){ secSeen.add(I.pk + 'r'); secRun('บท', insDraw); }
   const my = pid(roomId), own = lastRoom.owner_id === me.id, isMod = my === I.mod, isIns = my === I.ins, inG = I.order.includes(my);
   const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
@@ -9058,7 +9062,7 @@ function ucFx(U, my){
 function ucDraw(){
   const U = ucW(); if (!U) return;
   if (ovEnd(lastRoom.state) > Date.now()) return;
-  if (U.st === 'see' && !secSeen.has(U.pk) && U.order.includes(pid(roomId)) && ucAckSent !== U.pk && !ucSub(U, pid(roomId))){ secSeen.add(U.pk); secRun('คำ', ucDraw); }
+  if (U.st === 'see' && !spOn && !secSeen.has(U.pk) && U.order.includes(pid(roomId)) && ucAckSent !== U.pk && !ucSub(U, pid(roomId))){ secSeen.add(U.pk); secRun('คำ', ucDraw); }
   const my = pid(roomId), own = lastRoom.owner_id === me.id, inG = U.order.includes(my), alive = inG && !!U.al[my], L = ucLive(U);
   const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
@@ -9519,8 +9523,8 @@ const CH_FIT = {
   rag: '<path d="M38 232V212L54 222L66 206L82 224L96 209L112 226L128 208L144 222L162 207V222C162 172 138 150 100 150S38 176 38 232Z" fill="#a9825a" stroke="#5b4024" stroke-width="4" stroke-linejoin="round"/><path d="M82 153L100 174L118 153Z" fill="#f2eef0"/><path d="M120 176L144 172L148 196L124 200Z" fill="#7d9a6a" stroke="#5b4024" stroke-width="3" stroke-dasharray="5 3"/><path d="M58 182L70 190L60 198L74 206" fill="none" stroke="#5b4024" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function chMouse(o){
-  const c = o.alb ? ['#e6dfe4', '#ffb3bd', '#fffdfb', '#d6455a'] : ['#9098b3', '#ffb3bd', '#a9b1c8', '#1c2233'];
-  const eye = x => o.awake ? `<circle cx="${x}" cy="97" r="${o.wide ? 15 : 12.5}" fill="${o.alb ? '#ffe3e7' : '#fff'}"/><circle cx="${x + (o.lx || 0) * 6}" cy="98" r="${o.wide ? 5.5 : 6.5}" fill="${c[3]}"/>`
+  const c = o.alb ? ['#e4e0ea', '#ffb3bd', '#fbfafd', '#1c2233'] : ['#9098b3', '#ffb3bd', '#a9b1c8', '#1c2233'];
+  const eye = x => o.awake ? `<circle cx="${x}" cy="97" r="${o.wide ? 15 : 12.5}" fill="#fff"${o.alb ? ' stroke="#c4bfcf" stroke-width="2.5"' : ''}/><circle cx="${x + (o.lx || 0) * 6}" cy="98" r="${o.wide ? 5.5 : 6.5}" fill="${c[3]}"/>`
     : `<path d="M${x - 10} 98q10 9 20 0" fill="none" stroke="${c[3]}" stroke-width="5" stroke-linecap="round"/>`;
   return `<svg viewBox="28 24 144 ${o.fit ? 206 : 138}" aria-hidden="true"${o.alb ? ' class="alb"' : ''}>${o.fit ? CH_FIT[o.fit] : ''}<circle cx="58" cy="54" r="28" fill="${c[0]}"/><circle cx="58" cy="54" r="15" fill="${c[1]}"/><circle cx="142" cy="54" r="28" fill="${c[0]}"/><circle cx="142" cy="54" r="15" fill="${c[1]}"/><path d="M100 48C138 48 160 74 160 104C160 130 128 156 100 160C72 156 40 130 40 104C40 74 62 48 100 48Z" fill="${c[2]}"/>${o.fit === 'rob' ? '<path d="M54 72C54 18 146 18 146 72Z" fill="#2a3045"/><rect x="48" y="58" width="104" height="19" rx="9.5" fill="#1c2233"/>' : ''}${o.mask ? '<path d="M45 90Q70 74 100 88Q130 74 155 90Q152 119 125 117Q108 115 100 105Q92 115 75 117Q48 119 45 90Z" fill="#1c2233"/>' : ''}${eye(77)}${eye(123)}<ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93"/>${o.mouth ? '<ellipse cx="100" cy="145" rx="8" ry="9" fill="#5b3140"/>' : o.smile ? '<path d="M87 140q13 12 26 0" fill="none" stroke="#1c2233" stroke-width="4.5" stroke-linecap="round"/>' : ''}</svg>`;
 }
@@ -9611,7 +9615,7 @@ function chPaint(){
   }
   const G = box._g && box._g.c[0] ? box._g : (box._g = chGeo(box)), F = chFrame(C, my, t);
   if (wait){ F.at = 0; F.big = true; F.msg = ['แตะชีสเพื่อขโมย', 'แตะที่ชีสกลางโต๊ะ']; }
-  if (t < 0){ F.at = -99; F.big = true; F.msg = ['คุณตื่นพร้อมใคร?', 'ไปดูกัน · จำไว้ จะได้จับผิดให้ถูกคน<i class="chld"><u></u></i>']; }
+  if (t < 0){ F.at = -99; F.big = true; F.msg = thiefTap ? ['ถึงเวลาลงมือ!', 'ไปดูกัน · ระวังมีใครตื่นมาเห็นคุณ<i class="chld"><u></u></i>'] : ['คุณตื่นพร้อมใคร?', 'ไปดูกัน · จำไว้ จะได้จับผิดให้ถูกคน<i class="chld"><u></u></i>']; }
   if (thiefTap && chStole.pk === C.pk){ F.at = Math.min(F.at, CH_HOLD); if (chRet.pk !== C.pk && t >= CH_HOLD && F.msg[0]) F.msg = [F.msg[0], F.msg[1] + '<br><b>กดรับทราบ แล้วหนูจะวิ่งกลับที่เดิม</b>']; }
   G.loot.classList.toggle('ask', wait);
   box.querySelectorAll('.chtc').forEach(c => c.classList.toggle('open', !!F.open && c.dataset.cup === F.open));
@@ -9656,7 +9660,7 @@ function chRoleOpen(C, my){
   const r = C.ro[my], pk = C.pk, el = document.createElement('div'); el.id = 'chRole';
   const pt = (a, rr) => `${(100 + rr * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(100 + rr * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
   const wedge = i => { const a = -90 + i * 72, m = a + 36; return `<g class="chrl-w" data-w="${i}"><path d="M100 100L${pt(a + 2, 92)}A92 92 0 0 1 ${pt(a + 70, 92)}Z" fill="#ffc53d" stroke="#ffc53d" stroke-width="6" stroke-linejoin="round"/><circle cx="${pt(m - 9, 68).split(' ')[0]}" cy="${pt(m - 9, 68).split(' ')[1]}" r="9" fill="#e8a317"/><circle cx="${pt(m + 15, 50).split(' ')[0]}" cy="${pt(m + 15, 50).split(' ')[1]}" r="6" fill="#e8a317"/></g>`; };
-  const face = m => chMouse({ awake: 1, mask: m, smile: r !== 'p', mouth: r === 'p', wide: r === 'p', alb: r === 'p', fit: r === 'p' ? 'rag' : m ? 'rob' : 'pj' });
+  const face = m => chMouse({ awake: 1, mask: m, smile: 1, alb: r === 'p', fit: r === 'p' ? 'rag' : m || r === 't' || r === 'f' ? 'rob' : 'pj' });
   el.innerHTML = `<p class="chrl-h">อย่าให้ใครเห็นจอ</p>
 <div class="chrl-mid"><div class="chrl-cnt"><small>บทของคุณกำลังมา</small><div><svg viewBox="0 0 200 200" aria-hidden="true">${[0, 1, 2, 3, 4].map(wedge).join('')}</svg><b>5</b></div></div>
 <div class="chrl-rv" hidden><small>คุณคือ</small><b class="r-${r}">${CH_RL[r]}</b><div class="chrl-hole fit"><span class="chrl-ms">${face(r === 'f' ? 1 : 0)}</span></div><div class="chrl-floor"></div><p>${chGoal(r)}</p></div></div>
@@ -9873,7 +9877,8 @@ function chHoldPaint(){ document.querySelectorAll('#wwoF [data-chh]').forEach(e 
 document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-chh]'); if (!b || !chW()) return; chHold = b.dataset.chh; chHoldPaint(); vib(8); });
 ['pointerup', 'pointercancel', 'blur'].forEach(ev => window.addEventListener(ev, () => { if (!chHold) return; const cup = chHold === 'cup', C = chW(); chHold = ''; chHoldPaint();
   if (cup && C && ['talk', 'vote'].includes(C.st) && chLooked !== chCr(C)){ chLooked = chCr(C); setTimeout(chDraw, 220); } }, true));
-document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-chh]')) e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-chh],[data-chmine]')) e.preventDefault(); });
+document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-chmine]'); if (!b || !chW() || spOn) return; e.preventDefault(); const k = chCr(chW()); chMine = chMine === k ? '' : k; vib(8); chDraw(); });
 function chClock(){
   const C = chW(); if (!C) return;
   const left = wwLeft(C), tot = C.to && C.t0 ? new Date(C.to) - new Date(C.t0) : 0, on = ['night', 'pick', 'talk', 'vres'].includes(C.st);
@@ -9932,8 +9937,7 @@ function chAct(a, b){
 }
 document.addEventListener('click', e => {
   if (!chW()) return;
-  const cm = e.target.closest('[data-chmine]');
-  if (cm){ const k = chCr(chW()); chMine = chMine === k ? '' : k; vib(8); return chDraw(); }
+  if (e.target.closest('[data-chmine]')) return;
   const b = e.target.closest('[data-ch],[data-chpick],[data-chdie],[data-chcheese],[data-chc],[data-ww],.chscene .chseat.ask,.chscene .chloot.ask'); if (!b || b.disabled) return;
   const C = chW();
   if (b.classList.contains('chloot')){ if (chStole.pk === C.pk) return; chStole = { pk: C.pk, at: performance.now() }; vib(8); setTimeout(chDraw, (CH_HOLD - 1.7) * 1000 + 120); return chDraw(); }
