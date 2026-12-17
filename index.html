@@ -1118,6 +1118,7 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .room.rr .rfr{font-size:12px;color:var(--mu);margin-top:4px;font-weight:500}
 .room.rr .go{flex:0 0 auto;background:var(--acs);color:var(--pb-t);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600}
 #olDlg .invr.gh{opacity:.5}#olDlg .invr small{color:var(--mu);font-weight:500}
+#olBtn.olno{cursor:default}#olBtn.olno .olav{display:none!important}
 #olDlg .mi{width:100%;margin-top:4px}
 /* แท็บเล็ต: ใช้จอกว้างขึ้น */
 @media (min-width:700px){.wrap{max-width:min(920px,calc(100vw - 48px))}#rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px}#rooms .room.rr{margin:0}#rooms .empty,#rooms .sk{grid-column:1/-1}}
@@ -3350,7 +3351,7 @@ button.chinfo.off span{color:var(--tx)}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 271; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 272; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3888,7 +3889,9 @@ function pzDraw(){
   const vis = [mm].concat(pzOnl.filter(m => !m.h || wmGet()));
   $('pzN').textContent = vis.length > 99 ? '99+' : vis.length;
   if (!homeRooms.some(x => x.room.mode !== 'private' && roomShown(x))) drawHomeRooms();
-  $('olAv').innerHTML = vis.slice(0, 3).map(m => `<span class="av"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span>`).join('');
+  if (!wmGet() && $('olDlg').open) $('olDlg').close();
+  $('olBtn').classList.toggle('olno', !wmGet());
+  $('olAv').innerHTML = (wmGet() ? vis : []).slice(0, 3).map(m => `<span class="av"${rs(String(m.r || 'rb'))}>${avc(String(m.a || '🙂'))}</span>`).join('');
   if (bzOn){ $('pzN').textContent = '-'; $('olAv').innerHTML = ''; if ($('olDlg').open){ $('olT').textContent = 'ออนไลน์'; $('olSum').innerHTML = ''; $('olList').innerHTML = '<div class="empty" style="padding:18px 0">ตอนคนเยอะ ปิดรายชื่อชั่วคราว</div>'; } }
   else if ($('olDlg').open){
     const cap = roomId && lastRoom && lastRoom.owner_id === me.id, mst = !!wmGet();
@@ -3907,7 +3910,7 @@ function pzDraw(){
 }
 $('invQ').addEventListener('input', () => invDraw());
 $('olQ').addEventListener('input', () => pzDraw());
-$('olBtn').onclick = () => { $('olQ').value = ''; $('olDlg').showModal(); pzDraw(); };
+$('olBtn').onclick = () => { if (!wmGet()) return; $('olQ').value = ''; $('olDlg').showModal(); pzDraw(); };
 $('olX').onclick = () => $('olDlg').close();
 $('olList').addEventListener('click', e => { const b = e.target.closest('[data-inv]'); if (!b || b.disabled) return; invSendTo(b.dataset.inv, (b.closest('.invr').querySelector('b') || {}).textContent || ''); pzDraw(); });
 $('olHide').onclick = () => {
@@ -4077,14 +4080,14 @@ function invDraw(){
   if (!pzCh){ $('invList').innerHTML = '<div class="empty" style="padding:18px 0">กำลังเชื่อมต่อ…</div>'; return; }
   const st = pzCh.presenceState(), on = {}; Object.keys(st).forEach(k => { const m = st[k][st[k].length - 1]; if (m && typeof m.n === 'string' && m.id && m.id !== me.id && (!m.h || wmGet())) on[m.id] = m; });
   const inRoom = new Set((lastPS || []).filter(x => x.status === 'in').map(x => x.id.slice(String(roomId).length + 1)));
-  const rec = recGet(), rIds = Object.keys(rec).filter(u => u !== me.id && !inRoom.has(u) && nmHit((on[u] || rec[u]).n, 'invQ')).sort((x, y) => (on[y] ? 1 : 0) - (on[x] ? 1 : 0) || rec[y].at - rec[x].at);
+  const rec = recGet(), rIds = Object.keys(rec).filter(u => u !== me.id && !inRoom.has(u) && (on[u] || wmGet()) && nmHit((on[u] || rec[u]).n, 'invQ')).sort((x, y) => (on[y] ? 1 : 0) - (on[x] ? 1 : 0) || rec[y].at - rec[x].at);
   const row = (id, m, sub, off) => { const rj = invRej.get(id), cd = rj && rj.until > Date.now(), sent = invSent.has(id) || cd, can = m && !m.rm && !m.ni;
     return `<div class="invr olr${off ? ' gh' : ''}"><span class="olw"><span class="av sm"${rs(String((m || rec[id]).r || 'rb'))}>${avc(String((m || rec[id]).a || '🙂'))}</span>${m ? `<i class="sdot ${m.rm ? 'o' : 'g'}"></i>` : ''}</span><span class="olt"><b>${esc(String((m || rec[id]).n).slice(0, 24))}</b><small class="${m ? m.rm ? 'o' : 'g' : ''}">${esc(sub)}</small></span>${can ? `<button type="button" class="c1${sent ? ' off' : ''}" data-inv="${esc(id)}"${sent ? ' disabled' : ''}>${cd ? 'อีก ' + invLeftTxt(rj.until) : sent ? 'รอตอบ' : 'เชิญ'}</button>` : ''}</div>`; };
-  const others = Object.values(on).filter(m => !rec[m.id] && !inRoom.has(m.id) && nmHit(m.n, 'invQ')).sort((x, y) => (x.rm ? 1 : 0) - (y.rm ? 1 : 0));
+  const others = !wmGet() ? [] : Object.values(on).filter(m => !rec[m.id] && !inRoom.has(m.id) && nmHit(m.n, 'invQ')).sort((x, y) => (x.rm ? 1 : 0) - (y.rm ? 1 : 0));
   let h = '';
   if (rIds.length) h += '<div class="ivh">เล่นด้วยกันล่าสุด</div>' + rIds.map(u => { const m = on[u]; return row(u, m, m ? (m.ni && !m.rm ? 'ปิดรับคำชวน' : pzSt(m)) : 'ออฟไลน์ · เล่นด้วยกัน ' + agoTx(rec[u].at), !m); }).join('');
   if (others.length) h += '<div class="ivh">ออนไลน์ตอนนี้</div>' + others.map(m => row(m.id, m, m.ni && !m.rm ? 'ปิดรับคำชวน' : pzSt(m))).join('');
-  $('invList').innerHTML = h || ($('invQ').value.trim() ? NM_NONE : '<div class="empty" style="padding:18px 0">ตอนนี้ยังไม่มีใครออนไลน์<br><small>กดแชร์ห้องเพื่อส่งลิงก์ให้เพื่อนได้</small></div>');
+  $('invList').innerHTML = h || ($('invQ').value.trim() ? NM_NONE : '<div class="empty" style="padding:18px 0">' + (wmGet() ? 'ตอนนี้ยังไม่มีใครออนไลน์' : 'ยังไม่มีคนที่เคยเล่นด้วยออนอยู่') + '<br><small>กดแชร์ห้องเพื่อส่งลิงก์ให้เพื่อนได้</small></div>');
 }
 function invSendTo(to, nm){
   if (!pzCh || !roomId) return;
