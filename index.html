@@ -3060,7 +3060,6 @@ button.chinfo.off span{color:var(--tx)}
 .chov.nt .chtsv .e path{fill:#1a2040}.chov.nt .chtsv .r{fill:#3a456f}.chov.nt .chtsv .t{fill:#303b64}
 .chov .chring.c3 .chtbl,.wwov.chov .chring.c3 .chtbl,.chov.nt .chring.c3 .chtbl{left:50%!important;width:0!important;height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;display:block!important}
 .chov .chring.c3 .chtbl .chbite{position:absolute;left:0;top:0;width:calc(80px * var(--k))!important;transform:translate(-50%,-50%)}
-.chov .chtbl:has(.chland) .chbite{opacity:0}
 .chov .chring.c3 .chseat,.chov .chring.c3.many .chseat{width:72px;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%}
 .chov .chring.c3 .chseat:not(.chm) .wwav .av{width:52px!important;height:52px!important;font-size:28px!important}
 .chov .chring.c3 .chseat::before{content:'';position:absolute;left:50%;bottom:-8px;width:54px;height:22px;margin-left:-27px;border-radius:50%;background:rgba(0,0,0,.15);z-index:-1}
@@ -3353,7 +3352,7 @@ button.chinfo.off span{color:var(--tx)}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 273; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 274; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9281,10 +9280,10 @@ const CH_K = { see: .88, pick: .88, talk: .77, vote: .82, rev: .93 };
 function chLay(C){
   const nt = C.st === 'rev', k = CH_K[C.st] || .82, H = nt ? 400 : 440, oy = .3 * H - 215;
   const P = (x, y, z) => { z = z || 0; const y2 = y * .5736 - z * .8192, p = 900 / (900 - (y * .8192 + z * .5736)); return [x * p, oy + (y2 - oy) * p, p]; };
-  const top = nt ? -156 : -197, bot = nt ? 128 : 196, at = (X, Y) => `left:calc(50% + ${(X * k).toFixed(1)}px);top:${((Y - top) * k).toFixed(1)}px`;
-  const seat = a => { const q = nt ? P(141 * Math.cos(a), 141 * Math.sin(a)) : P(150 * Math.cos(a), 222 * Math.sin(a) + 8); return `${at(q[0], q[1])};--s:${(q[2] * k).toFixed(3)}`; };
-  const cup = a => { const r = nt ? 74 : 88, q = P(r * Math.cos(a), r * Math.sin(a) + (nt ? 8 : 17)); return `${at(q[0], q[1])};--s:${(q[2] * k * (nt ? .68 : 1)).toFixed(3)}`; };
-  const R = nt ? 139 : 144, ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
+  const top = nt ? -164 : -172, bot = nt ? 174 : 196, at = (X, Y) => `left:calc(50% + ${(X * k).toFixed(1)}px);top:${((Y - top) * k).toFixed(1)}px`;
+  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 160) * sn) : P(150 * Math.cos(a), (sn < 0 ? 172 : 222) * sn + 8); return `${at(q[0], q[1])};--s:${(q[2] * k).toFixed(3)}`; };
+  const cup = a => { const r = nt ? 70 : 88, q = P(r * Math.cos(a), r * Math.sin(a) + (nt ? 8 : 17)); return `${at(q[0], q[1])};--s:${(q[2] * k * (nt ? .68 : 1)).toFixed(3)}`; };
+  const R = nt ? 104 : 144, ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
   const path = a => 'M' + a.join('L') + 'Z', W = 380 * k, h = (bot - top) * k;
   let side = ''; for (let z = -18; z < 0; z += 3) side += `<path d="${path(ring(R, z))}"/>`;
   const svg = `<svg class="chtsv" style="width:${W}px;height:${h}px;margin-left:${-W / 2}px" viewBox="0 0 ${W} ${h}" aria-hidden="true"><g class="e">${side}</g><path class="r" d="${path(ring(R, 0))}"/><path class="t" d="${path(ring(R - 9, 0))}"/></svg>`;
@@ -9305,7 +9304,7 @@ function chDiceGo(){
     L.querySelectorAll('.chd3').forEach((c, j) => {
       const i = +c.dataset.i, two = +c.dataset.of > 1, [ux, uy] = CH_UP[c.dataset.n], yaw = [-16, 19][i], off = two ? (i ? 38 : -38) : 0;
       const h = k < .42 ? (1 - k / .42) * 90 + Math.sin(k / .42 * Math.PI) * 120 : Math.abs(Math.sin((k - .42) / .58 * Math.PI * 2.5)) * 70 * Math.pow(1 - (k - .42) / .58, 2);
-      const z = 23 + h, x = off + 30 * (1 - e), y = 230 - e * 210;
+      const z = 23 + h, x = off + 30 * (1 - e), y = 250 - e * 164;
       c.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${yaw * e}deg) rotateX(${ux + (1 - e) * 900}deg) rotateY(${uy + (1 - e) * 720}deg)`;
       if (sh[j]) sh[j].style.transform = `translate3d(${x}px,${y}px,1px) scale(${Math.max(.5, 1 - z / 300)})`;
     });
@@ -9348,10 +9347,10 @@ function chFrame(C, my, t){
     const th = t0, wit = awake.filter(id => id !== th && S[id]), SL = thiefMe ? CH_SLOW_T : CH_SLOW, ts = t <= 1.9 ? t : 1.9 + (t - 1.9) / SL;   // ช่วงหยิบชีสเล่นช้าลง ให้คนที่ตื่นมาด้วยดูทัน
     wit.forEach(id => wake(id, id === my ? .6 : .9)); wake(th, th === my ? .6 : .9);
     if (t >= 1.2){ S[th].mask = 1; S[th].y += chHop(t, 1.2, .45, 32); }
-    if (t > 1.4 && t < 1.9 && wit.length){ S[th].lx = side(th, wit[0]); S[th].rot = S[th].lx * 10; wit.forEach(id => { S[id].lx = side(id, th); S[id].rot = S[id].lx * 10; }); }
+    if (t > 1.4 && t < 2.15 && wit.length){ const q = chEz(chCl(t, 1.4, 1.58)) * (1 - chEz(chCl(t, 1.9, 2.15))); S[th].lx = side(th, wit[0]) * q; S[th].rot = S[th].lx * 10; wit.forEach(id => { S[id].lx = side(id, th) * (t < 1.9 ? q : 1); S[id].rot = side(id, th) * q * 10; }); }
     // วิ่งไปกลางโต๊ะ (1.9-2.7) หยิบ แล้วคาบกลับที่นั่ง (2.9-3.8) วางไว้หน้าตัวเอง ยังไม่หายจนเช้า
     const k = ts < 2.9 ? chEz(chCl(ts, 1.9, 2.7)) : 1 - chEz(chCl(ts, 2.9, 3.8));
-    F.run = { id: th, k };
+    F.run = { id: th, k, p: ts < 2.9 ? chCl(ts, 1.9, 2.7) : chCl(ts, 2.9, 3.8) };
     F.loot = ts < 2.65 ? { at: 'tbl', k: 0 } : ts < 2.9 ? { at: 'tbl', k: chEz(chCl(ts, 2.65, 2.9)) } : ts < 3.8 ? { at: 'carry' } : { at: 'set', k: chEz(chCl(ts, 3.8, 4.1)) };
     wit.forEach(id => { if (ts > 2.1){ S[id].wide = 1; S[id].mouth = 1; S[id].lx = side(id, th); } if (ts > 2.6){ S[id].bang = 1; S[id].y += chHop(ts, 2.6, .45, 15) + chHop(ts, 3.15, .4, 9); } });
     if (ts > 3.8){ S[th].smile = 1; S[th].y += chHop(ts, 4.2, .42, 28) + chHop(ts, 4.65, .42, 28); }
@@ -9419,17 +9418,17 @@ function chPaint(){
     const q = { ...o, lx: Math.round(o.lx * 8) / 8 }, key = [q.awake, q.lx, q.wide, q.mask, q.mouth, q.smile].join();
     if (g.key !== key){ g.key = key; g.mm.innerHTML = chMouse(q); }
     let dx = 0, dy = 0;
-    if (F.run && F.run.id === id){ const u = toward(id), stop = [G.c[0] - u[0] * 14, G.c[1] - u[1] * 14], at = lerp(G.seat[id], stop, F.run.k); at[1] -= Math.abs(Math.sin(F.run.k * Math.PI * 4)) * 26 * g.s; dx = at[0] - G.seat[id][0]; dy = at[1] - G.seat[id][1]; thiefAt = at; g.e.classList.toggle('run', F.run.k > 0); }
+    if (F.run && F.run.id === id){ const u = toward(id), stop = [G.c[0] - u[0] * 14, G.c[1] - u[1] * 14], at = lerp(G.seat[id], stop, F.run.k); at[1] -= Math.abs(Math.sin(F.run.p * Math.PI * 3)) * 26 * g.s; dx = at[0] - G.seat[id][0]; dy = at[1] - G.seat[id][1]; thiefAt = at; g.e.classList.toggle('run', F.run.k > 0); }
     g.mb.style.transform = `translate3d(${(dx / g.s).toFixed(2)}px,${(dy / g.s + o.y).toFixed(2)}px,0) rotate(${o.rot.toFixed(2)}deg)`;
     const ask = !!F.ask && id !== my && (!F.askIds || F.askIds.includes(id)); g.e.classList.toggle('ask', ask); g.e.classList.toggle('sel', F.sel === id); g.e.classList.toggle('zz', !o.awake); g.e.classList.toggle('on', !!o.awake); g.e.classList.toggle('bang', !!o.bang);
   }
   const L = F.loot; G.loot.style.visibility = L ? '' : 'hidden';
   if (L){
-    const th = F.run ? F.run.id : my, front = () => { const u = toward(th), d = u[1] > 0 ? 50 : 32; return [G.seat[th][0] + u[0] * d - u[1] * 36, G.seat[th][1] + u[1] * d + u[0] * 36]; };   // ที่นั่งบน: ต้องพ้นชื่อ
+    const th = F.run ? F.run.id : my, front = () => { const u = toward(th), z = 56 * G.el[th].s; return [G.seat[th][0] - u[1] * z, G.seat[th][1] + u[0] * z + 10]; };   // ที่นั่งบน: ต้องพ้นชื่อ
     let at = G.c, sc = 1;
     if (L.at === 'tbl' && L.k){ at = lerp(G.c, [thiefAt[0] + 24, thiefAt[1] + 14], L.k); at[1] -= Math.sin(L.k * Math.PI) * 44; sc = 1 - .45 * L.k; }
     else if (L.at === 'carry'){ at = [thiefAt[0] + 24, thiefAt[1] + 14]; sc = .55; }
-    else if (L.at === 'set'){ at = lerp([G.seat[th][0], G.seat[th][1] + 12], front(), L.k); at[1] -= Math.sin(L.k * Math.PI) * 28; sc = .55; }
+    else if (L.at === 'set'){ at = lerp([G.seat[th][0] + 24, G.seat[th][1] + 14], front(), L.k); at[1] -= Math.sin(L.k * Math.PI) * 28; sc = .55; }
     else if (L.at === 'front'){ at = front(); sc = .55; }
     G.loot.style.transform = `translate3d(${at[0].toFixed(2)}px,${at[1].toFixed(2)}px,0) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
   }
