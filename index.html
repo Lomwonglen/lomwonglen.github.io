@@ -142,7 +142,6 @@ dialog h3{margin-bottom:6px}
 .spr em{font-style:normal;font-size:12.5px;font-weight:700;background:#eef2f7;color:#3b4658;border-radius:999px;padding:4px 10px;flex:0 0 auto;max-width:130px}
 .spr em.hot{background:#fde2e2;color:#b4232a}
 .spw{background:#f1f6fe;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px}
-.av[data-adm]::before{content:'';position:absolute;z-index:3;left:50%;top:0;width:46%;max-width:26px;min-width:14px;aspect-ratio:24/18;transform:translate(-50%,-72%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2.5 16.5L1.5 4.5l6 4.2L12 1l4.5 7.7 6-4.2-1 12z' fill='%23ffc53d' stroke='%23a66a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .av{width:52px;height:52px;border-radius:50%;border:2.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--ring,conic-gradient(from 20deg,#ff5c87,#ffca4f,#76e06d,#53aaff,#9b63ff,#ff5c87)) border-box;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 2px;position:relative}
 .seat.turn .av{animation:pulse 1.1s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #5aaef299}50%{box-shadow:0 0 0 12px #5aaef200}}
@@ -2990,13 +2989,13 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .wwov.chov.s-see .wwo-f{justify-content:flex-start}
 .chnb{display:flex!important;align-items:baseline;justify-content:space-between;gap:10px}
 .chnb i{font-style:normal;font-size:30px;line-height:1.3;color:#ffd34d;white-space:nowrap}
-.chrev{align-self:center;width:100%;max-width:400px;box-sizing:border-box;background:#fff;border-radius:24px;padding:18px 14px 16px;text-align:center;color:#1b2333;box-shadow:0 0 0 2px #f3b1ba}
+.chrev{align-self:center;width:100%;max-width:272px;box-sizing:border-box;background:#fff;border-radius:20px;padding:13px 12px 11px;text-align:center;color:#1b2333;box-shadow:0 0 0 2px #f3b1ba}
 .chrev.cg{box-shadow:0 0 0 2px #a9e0c4}
-.chrev .av{width:104px!important;height:104px!important;font-size:58px!important;margin:0 auto!important}
-.chrev>b{display:block;margin-top:10px;font-size:28px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
-.chrev>b em{display:block;font-style:normal;font-size:34px;color:#c9293f}
-.chrev>span{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed #e6e9f0;font-size:17px;font-weight:600;color:#3a4256}
-.chrev>span b{display:block;font-size:34px;line-height:1.4;font-weight:800;color:#a24a00}
+.chrev .av{width:66px!important;height:66px!important;font-size:36px!important;margin:0 auto!important}
+.chrev>b{display:block;margin-top:6px;font-size:18px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.chrev>b em{display:block;font-style:normal;font-size:22px;color:#c9293f}
+.chrev>span{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed #e6e9f0;font-size:13px;font-weight:600;color:#3a4256}
+.chrev>span b{display:inline;margin-left:6px;font-size:19px;line-height:1.4;font-weight:800;color:#a24a00}
 .chov .wwgd .chrt{font-size:14px}.chov .wwgd .chrt.r-t{color:#c9293f}.chov .wwgd .chrt.r-f{color:#a24a00}
 /* ป้ายลูกสมุน/หนูตัวจี๊ดที่โต๊ะ + แถบเตือน */
 .chrm{font-style:normal;font-size:10.5px;font-weight:700;line-height:1.45;padding:0 7px;border-radius:99px;background:#fde9d5;color:#a24a00;border:1px solid #f3c79a;white-space:nowrap}
@@ -3054,34 +3053,37 @@ button.chinfo.off span{color:var(--tx)}
 @keyframes chrlUp{from{transform:translateY(110%)}to{transform:translateY(6px)}}
 @keyframes chrlHop{0%{transform:translateY(6px)}45%{transform:translateY(-10px)}100%{transform:translateY(6px)}}
 
-/* v271 โต๊ะเอียง 2.5D */
-.chov .chscene .chring .chseat.chm{z-index:2}.chov .chscene .chring .chseat.chm.run{z-index:6}.chov .chring .chscene .chloot,.chov .chscene .chring .chloot{z-index:7!important}
-.wwov.s-talk .chring{height:318px!important}
-.wwov .chov .chtbl,.wwov.chov .chtbl,.chov .chtbl,.wwov.s-see .chtbl,.wwov.s-pick .chtbl,.wwov.s-talk .chtbl,.wwov.s-vote .chtbl,.chov.nt .chtbl{width:232px!important;height:150px!important;margin:-75px 0 0 -116px!important;border-radius:50%!important;border:6px solid #d2a86c!important;background:radial-gradient(ellipse at 50% 32%,#f2d6a6,#e2bd86)!important;box-shadow:0 13px 0 #a87f49,0 24px 0 -8px rgba(60,40,10,.13)!important}
-.chov.nt .chtbl{border-color:#735b4c!important;background:radial-gradient(ellipse at 50% 32%,#9c8069,#846b57)!important;box-shadow:0 13px 0 #4f3d32,0 24px 0 -8px rgba(0,0,0,.18)!important}
-.chov .chscene .chtbl{width:212px!important;height:132px!important;margin:-66px 0 0 -106px!important}
-.chov .chring{--crx:86px;--cry:51px;--cup:6px}
-.chov .chscene .chring{--crx:78px;--cry:45px}
-.chov .chring .chseat{transform:translate(-50%,-50%) scale(var(--s,1))}
-.chov .chring .chseat:not(.chm) .wwav .av:not([data-adm]){--ring:linear-gradient(var(--cc),var(--cc))!important;border-width:3px}
+/* v273 โต๊ะ 3D ตามตัวอย่าง */
+.chov .chring.c3,.wwov.chov .chring.c3{max-width:328px!important;margin:0 auto!important;overflow:visible}
+.chov .chring.c3 .chtsv{position:absolute;left:50%;top:0;display:block;pointer-events:none;overflow:visible}
+.chtsv .e path{fill:#a67c45}.chtsv .r{fill:#d2a86c}.chtsv .t{fill:#ebcb98}
+.chov.nt .chtsv .e path{fill:#1a2040}.chov.nt .chtsv .r{fill:#3a456f}.chov.nt .chtsv .t{fill:#303b64}
+.chov .chring.c3 .chtbl,.wwov.chov .chring.c3 .chtbl,.chov.nt .chring.c3 .chtbl{left:50%!important;width:0!important;height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;display:block!important}
+.chov .chring.c3 .chtbl .chbite{position:absolute;left:0;top:0;width:calc(80px * var(--k))!important;transform:translate(-50%,-50%)}
+.chov .chtbl:has(.chland) .chbite{opacity:0}
+.chov .chring.c3 .chseat,.chov .chring.c3.many .chseat{width:72px;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%}
+.chov .chring.c3 .chseat:not(.chm) .wwav .av{width:52px!important;height:52px!important;font-size:28px!important}
+.chov .chring.c3 .chseat::before{content:'';position:absolute;left:50%;bottom:-8px;width:54px;height:22px;margin-left:-27px;border-radius:50%;background:rgba(0,0,0,.15);z-index:-1}
+.chov .chring .chseat:not(.chm) .wwav .av{--ring:linear-gradient(var(--cc),var(--cc))!important;border-width:3px}
 .chov .chring .chseat.chm>b{box-shadow:inset 0 -3px 0 var(--cc)}
-.chov .chring .chtc{transform:scale(var(--s,1))}
-.chov .chring .chtc::after{content:'';position:absolute;left:8%;right:8%;bottom:-3px;height:10px;border-radius:50%;background:rgba(70,45,10,.2);z-index:-1}
-@keyframes chHopP{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes chJmpP{0%,100%{translate:0 0}45%{translate:0 -22px}}
-.chov .chseat.wig .wwav{animation:chHopP .75s ease-in-out infinite!important}
-.chov .chseat.jmp .wwav{animation:chJmpP .55s ease-in-out both}
-.chov .chtbl .chland{position:absolute;left:50%;top:50%;z-index:6;display:flex;gap:10px;transform:translate(-50%,-32%);animation:none;perspective:600px;pointer-events:none}
-.chd3{display:block;width:44px;height:44px;perspective:500px;animation:chThrow 1.25s linear var(--d) both}
-.chd3y{display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-18deg)}
-.chd3c{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));animation:chTumble 1.25s cubic-bezier(.2,.6,.3,1) var(--d) both}
-.chd3c i{position:absolute;inset:0;border-radius:10px;background:#e7e1d3}
-.chd3c .chdie{width:44px!important;height:44px!important}
-.chd3c .f1{transform:translateZ(22px)}.chd3c .f6{transform:rotateY(180deg) translateZ(22px)}.chd3c .f3{transform:rotateY(90deg) translateZ(22px)}.chd3c .f4{transform:rotateY(-90deg) translateZ(22px)}.chd3c .f5{transform:rotateX(90deg) translateZ(22px)}.chd3c .f2{transform:rotateX(-90deg) translateZ(22px)}
-@keyframes chThrow{0%{translate:calc(var(--i) * 26px) 250px;scale:1.7;opacity:0}6%{opacity:1}42%{translate:0 -52px;scale:1.25}64%{translate:0 0;scale:1;animation-timing-function:ease-out}80%{translate:0 -17px;scale:1.04;animation-timing-function:ease-in}100%{translate:0 0;scale:1}}
-@keyframes chTumble{from{transform:rotateX(calc(var(--rx) + 900deg)) rotateY(calc(var(--ry) + 630deg)) rotateZ(200deg)}to{transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(0deg)}}
-.chov .chtbl:has(.chland) .chbite{opacity:.35}
-@media (prefers-reduced-motion:reduce){.chd3,.chd3c,.chov .chseat.wig .wwav,.chov .chseat.jmp .wwav{animation:none!important}}
+.chov .chring.c3 .chm .chmb{width:66px;height:62px}.chov .chring.c3.many .chm .chmb{width:54px;height:51px}
+.chov .chscene .chring.c3 .chtc,.chov .chscene .chring.c3 .chtc.mine{z-index:1!important}.chov .chscene .chring.c3 .chtc.open{z-index:8!important}
+.chov .chring.c3 .chseat.chm::before{bottom:8px;width:56px;margin-left:-28px}
+.chov .chring.c3 .chtc,.wwov.chov .chring.c3 .chtc{width:42px!important;height:35px!important;margin:0!important;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%}
+.wwov.chov .chring.c3 .chtc.mine{width:46px!important;height:39px!important}
+.chov .chring.c3 .chtc::after{content:'';position:absolute;left:4%;right:4%;bottom:-3px;height:11px;border-radius:50%;background:rgba(70,45,10,.2);z-index:-1}
+@keyframes chHopP{0%,100%{translate:0 0}50%{translate:0 -15px}}
+@keyframes chJmpP{0%,100%{translate:0 0}45%{translate:0 -32px}}
+.chov .chseat.wig .wwav{animation:chHopP .62s ease-in-out infinite!important}
+.chov .chseat.jmp .wwav{animation:chJmpP .56s ease-out both!important}
+.chov .chscene .chring .chseat.chm{z-index:2}.chov .chscene .chring .chseat.chm.run{z-index:6}.chov .chring .chscene .chloot,.chov .chscene .chring .chloot{z-index:7!important}
+.chov .chtbl .chland{position:absolute;left:0;top:0;width:0;height:0;z-index:6;display:block;animation:none;transform:none;perspective:900px;pointer-events:none}
+.chlt{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:scale(var(--k)) rotateX(55deg)}
+.chd3{position:absolute;left:-23px;top:-23px;width:46px;height:46px;transform-style:preserve-3d}
+.chd3 .f{position:absolute;inset:0;border-radius:10px;background:#fffdf6;border:1px solid #ddd5c2;box-sizing:border-box;backface-visibility:hidden}
+.chd3 .f u{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#1c2233}
+.chd3 .core{position:absolute;inset:3px;background:#e7e1d3}
+.chdsh{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:#000;opacity:.17}
 </style>
 </head>
 <body>
@@ -3351,7 +3353,7 @@ button.chinfo.off span{color:var(--tx)}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 272; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 273; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3428,9 +3430,8 @@ function dk(k){
 }
 const RINGS = ['rb','#ffb3c7','#ffc9a8','#ffe3a3','#e8f2a8','#b9ecb5','#a8ecd6','#a5e8f0','#a9d4ff','#bcc6ff','#d4bcff','#ecb9f5','#ffb9e4','#f8c8c8','#fbd5b5','#f3e6b0','#cfe8b0','#b4e6c8','#b0e2e2','#b8d8f8','#cdbdf4','#e4c4ee','#f6c2d8','#d9d2c5','#c3d3dc'];
 const RB = 'conic-gradient(from 20deg,' + ['#ffb3c7', '#ffe3a3', '#b9ecb5', '#a8d4ff', '#d4bcff', '#ffb3c7'].map(dk).join(',') + ')';
-const ADM_RG = 'conic-gradient(from 210deg,#b7791f,#f6d365,#fff3b0,#e0a100,#b7791f,#f6d365,#fff3b0,#e0a100,#b7791f)';
-const rs = k => k === 'adm' ? ` data-adm style="--ring:${ADM_RG}"` : (!k || k === 'rb') ? '' : ` style="--ring:linear-gradient(${dk(k)},${dk(k)})"`;
-const setRing = (el, k) => { el.toggleAttribute('data-adm', k === 'adm'); if (k === 'adm'){ el.style.setProperty('--ring', ADM_RG); return; } if (!k || k === 'rb') el.style.removeProperty('--ring'); else el.style.setProperty('--ring', `linear-gradient(${dk(k)},${dk(k)})`); };
+const rs = k => (!k || k === 'rb' || k === 'adm') ? '' : ` style="--ring:linear-gradient(${dk(k)},${dk(k)})"`;
+const setRing = (el, k) => { if (!k || k === 'rb' || k === 'adm') el.style.removeProperty('--ring'); else el.style.setProperty('--ring', `linear-gradient(${dk(k)},${dk(k)})`); };
 function drawAvs(){
   $('bigAv').innerHTML = avc(selAv); setRing($('bigAv'), selRg); $('avPrev').innerHTML = avc(selAv); setRing($('avPrev'), selRg);
   $('avs').innerHTML = AVS.map((a, i) => `<button class="${a === selAv ? 'sel' : ''}${okImg(a) ? ' im' : ''}" data-a="${i}">${avc(a)}</button>`).join('');
@@ -3549,7 +3550,7 @@ function paintMe(){ $('whoAv').innerHTML = avc(me.av); $('whoNm').textContent = 
 function loadMe(){ try { return JSON.parse(localStorage.getItem('pg_me')); } catch(e){ return null; } }
 function saveMe(){ try { localStorage.setItem('pg_me', JSON.stringify(me)); } catch(e){} }
 const pid = r => r + '_' + me.id;
-const myRg = () => wmGet() ? 'adm' : me.rg || 'rb';
+const myRg = () => me.rg || 'rb';
 
 /* ---------- เริ่มต้น ---------- */
 /* ล็อกอินแบบไม่ระบุตัวตน: ผู้ใช้ไม่ต้องทำอะไร ฐานข้อมูลใช้ยืนยันว่าแถวไหนเป็นของใคร */
@@ -3921,7 +3922,7 @@ function ringHtml(x){
   const r = x.room, mx = Math.max(2, r.maxp || 8), S = 76, half = S / 2, rad = half - 13; let h = '';
   for (let j = 0; j < mx; j++){
     const a = -Math.PI / 2 + j * 2 * Math.PI / mx, px = (half + rad * Math.cos(a)).toFixed(1), py = (half + rad * Math.sin(a)).toFixed(1), p = x.ps[j];
-    const rg = p && p.ring === 'adm' ? `--ring:${ADM_RG};` : p && p.ring && p.ring !== 'rb' ? `--ring:linear-gradient(${dk(p.ring)},${dk(p.ring)});` : '';
+    const rg = p && p.ring && p.ring !== 'rb' && p.ring !== 'adm' ? `--ring:linear-gradient(${dk(p.ring)},${dk(p.ring)});` : '';
     h += p ? `<span class="av s" style="${rg}left:${px}px;top:${py}px">${avc(p.avatar)}</span>` : `<i class="e" style="left:${px}px;top:${py}px"></i>`;
   }
   return `<div class="circ"><div class="c0">${x.n}<small>/${mx}</small></div>${h}</div>`;
@@ -9056,7 +9057,7 @@ function ucBots(bots, now){
 }
 /* ===== ชีสหนูอยู่ไหน (game 6) ===== */
 const CH_DEF = { rounds: 3, tTalk: 180, poor: false };
-const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 1.25, CH_SLOW_T = 1;
+const CH_MIN = 4, CH_MAX = 8, CH_NIGHT = 30000, CH_DUSK = 4000, CH_SEG = 12.5, CH_SEG5 = 19, CH_SHUT = 6000, CH_INTRO = 8, CH_SLOW = 1.5, CH_SLOW_T = 1.2;
 const CH_HOLD = 1.9 + (2.9 - 1.9) * CH_SLOW_T;   // เวลาที่หนูตัวจี๊ดวิ่งถึงชีสแล้วหยุดรอกดรับทราบ
 const CH_KEY = { see: 's', night: 'n', pick: 'a', vote: 'a' };
 const CH_RL = { t: 'หนูตัวจี๊ด', s: 'หนูดี', f: 'ลูกสมุน', p: 'หนูยาจก' };
@@ -9244,11 +9245,12 @@ function chGrid(C, my, mode, o){
 function chRing(C, my, o){
   o = o || {};
   const ids = C.order.filter(id => wwP(id)), n = ids.length, at = Math.max(0, ids.indexOf(my)), mk = o.mark ? chMarks(C, my) : {};
-  return `<div class="chring${n >= 7 ? ' many' : ''}"><div class="chtbl">${o.center || ''}</div>${o.cups ? chCups(C, my, o.cups) : ''}${ids.map((id, i) => {
+  const Y = chLay(C);
+  return `<div class="chring c3${n >= 7 ? ' many' : ''}" style="height:${Y.h.toFixed(0)}px!important">${Y.svg}<div class="chtbl" ${Y.box}>${o.center || ''}</div>${o.cups ? chCups(C, my, o.cups) : ''}${ids.map((id, i) => {
     const a = (90 + (i - at) * 360 / n) * Math.PI / 180, x = (50 + 40.5 * Math.cos(a)).toFixed(2), y = (49 + 38 * Math.sin(a)).toFixed(2);
     const pick = !!o.pick && (id !== my || !!o.self) && (o.can || []).includes(id), on = pick && (o.sel || []).includes(id), c = o.claim ? chClaim(C, id) : null, w = o.tag ? o.tag(id) : '', tg = pick ? 'button' : 'div';
     const go = pick && o.blink && !on;
-    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="left:${x}%;top:${y}%;--s:${chDep(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
+    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
   }).join('')}</div>`;
 }
 const chClaimRow = (C, my, go) => C.order.includes(my) ? `<div class="chclm"><strong>คุณตื่นกี่โมง? (โกหกได้)</strong><div>${[1, 2, 3, 4, 5, 6].map(h => `<button type="button" data-chc="${h}" class="${chClaim(C, my) === h ? 'on' : ''}">${chHr(h)}</button>`).join('')}</div></div>` : '';
@@ -9261,7 +9263,7 @@ function chCups(C, my, o){
   return ids.map((id, i) => {
     const me = id === my;
     if (me ? !(C.order.includes(my) && chMyDie(C, my) && chShut(C)) : !chHasDie(C, id)) return '';
-    const a = (90 + (i - at) * 360 / n) * Math.PI / 180, xy = `left:calc(50% + ${Math.cos(a).toFixed(3)} * var(--crx, 68px));top:calc(50% + ${Math.sin(a).toFixed(3)} * var(--cry, 40px) - var(--cup, 6px));--s:${chDep(a)}`;
+    const a = (90 + (i - at) * 360 / n) * Math.PI / 180, xy = chLay(C).cup(a);
     const lid = `<span class="chtl">${chCupSvg(C, id)}</span>`, dice = d => `<span class="chtd">${(d || []).map(chDie).join('')}</span>`;
     if (me){
       const since = chRoll && chRoll.pk === C.pk && chRoll.shut ? Date.now() - chRoll.shut : 1e9;
@@ -9275,10 +9277,42 @@ const chCue = (a, b) => `<div class="chcue"><span>${a}</span>${b === false ? '' 
 const CH_COL = [['#3f97e8','#2b78c2','#1f5f9e'],['#e5565b','#c53e44','#9e2d32'],['#f0a400','#cf8c00','#a66f00'],['#2fae72','#228d5b','#186b44'],['#8a5cc4','#7046a8','#553285'],['#ec6fb0','#cf5394','#a63d75'],['#19a7b5','#118894','#0b6972'],['#f98a2e','#e66a17','#c9540f']];
 const chCol = (C, id) => CH_COL[Math.max(0, C.order.indexOf(id)) % 8];
 const chCupSvg = (C, id) => { const c = chCol(C, id), m = { '#f98a2e': c[0], '#e66a17': c[1], '#c9540f': c[2], '#ffc53d': c[0] }; return CH_CUP.replace(/#(f98a2e|e66a17|c9540f|ffc53d)/g, x => m[x]); };
-const chDep = a => (.85 + .09 * (Math.sin(a) + 1)).toFixed(3);
+const CH_K = { see: .88, pick: .88, talk: .77, vote: .82, rev: .93 };
+function chLay(C){
+  const nt = C.st === 'rev', k = CH_K[C.st] || .82, H = nt ? 400 : 440, oy = .3 * H - 215;
+  const P = (x, y, z) => { z = z || 0; const y2 = y * .5736 - z * .8192, p = 900 / (900 - (y * .8192 + z * .5736)); return [x * p, oy + (y2 - oy) * p, p]; };
+  const top = nt ? -156 : -197, bot = nt ? 128 : 196, at = (X, Y) => `left:calc(50% + ${(X * k).toFixed(1)}px);top:${((Y - top) * k).toFixed(1)}px`;
+  const seat = a => { const q = nt ? P(141 * Math.cos(a), 141 * Math.sin(a)) : P(150 * Math.cos(a), 222 * Math.sin(a) + 8); return `${at(q[0], q[1])};--s:${(q[2] * k).toFixed(3)}`; };
+  const cup = a => { const r = nt ? 74 : 88, q = P(r * Math.cos(a), r * Math.sin(a) + (nt ? 8 : 17)); return `${at(q[0], q[1])};--s:${(q[2] * k * (nt ? .68 : 1)).toFixed(3)}`; };
+  const R = nt ? 139 : 144, ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
+  const path = a => 'M' + a.join('L') + 'Z', W = 380 * k, h = (bot - top) * k;
+  let side = ''; for (let z = -18; z < 0; z += 3) side += `<path d="${path(ring(R, z))}"/>`;
+  const svg = `<svg class="chtsv" style="width:${W}px;height:${h}px;margin-left:${-W / 2}px" viewBox="0 0 ${W} ${h}" aria-hidden="true"><g class="e">${side}</g><path class="r" d="${path(ring(R, 0))}"/><path class="t" d="${path(ring(R - 9, 0))}"/></svg>`;
+  return { k, h, c: -top * k, seat, cup, svg, box: `style="--k:${k};top:${(-top * k).toFixed(1)}px"` };
+}
 let chJump = '';
-const CH_ROT = { 1: [0, 0], 6: [0, 180], 3: [0, -90], 4: [0, 90], 5: [-90, 0], 2: [90, 0] };
-const chDie3 = (n, i) => { const r = CH_ROT[n]; return `<span class="chd3" style="--i:${i}"><span class="chd3y"><span class="chd3c" style="--rx:${r[0]}deg;--ry:${r[1]}deg">${[1, 2, 3, 4, 5, 6].map(k => `<i class="f${k}">${chDie(k)}</i>`).join('')}</span></span></span>`; };
+const CH_UP = { 1: [0, 0], 6: [0, 180], 2: [-90, 0], 5: [90, 0], 3: [0, -90], 4: [0, 90] };
+const CH_FACE = { 1: '', 6: 'rotateY(180deg) ', 2: 'rotateX(90deg) ', 5: 'rotateX(-90deg) ', 3: 'rotateY(90deg) ', 4: 'rotateY(-90deg) ' };
+const CH_P3 = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]], 6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]] };
+const chDie3 = (n, i, d) => `<i class="chdsh"></i><span class="chd3" data-n="${n}" data-i="${i}" data-of="${d.length}"><i class="core"></i>${[1, 2, 3, 4, 5, 6].map(f => `<i class="f" style="transform:${CH_FACE[f]}translateZ(23px)">${CH_P3[f].map(([x, y]) => `<u style="left:${x}%;top:${y}%${f == 1 ? ';background:#d2483f' : ''}"></u>`).join('')}</i>`).join('')}</span>`;
+let chDiceRaf = 0;
+function chDiceGo(){
+  if (chDiceRaf) return;
+  const step = () => {
+    chDiceRaf = 0;
+    const L = document.querySelector('#wwoF .chland'); if (!L || !chRoll) return;
+    const k = Math.min(1, (Date.now() - chRoll.at) / 1500), e = 1 - Math.pow(1 - k, 3), sh = L.querySelectorAll('.chdsh');
+    L.querySelectorAll('.chd3').forEach((c, j) => {
+      const i = +c.dataset.i, two = +c.dataset.of > 1, [ux, uy] = CH_UP[c.dataset.n], yaw = [-16, 19][i], off = two ? (i ? 38 : -38) : 0;
+      const h = k < .42 ? (1 - k / .42) * 90 + Math.sin(k / .42 * Math.PI) * 120 : Math.abs(Math.sin((k - .42) / .58 * Math.PI * 2.5)) * 70 * Math.pow(1 - (k - .42) / .58, 2);
+      const z = 23 + h, x = off + 30 * (1 - e), y = 230 - e * 210;
+      c.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${yaw * e}deg) rotateX(${ux + (1 - e) * 900}deg) rotateY(${uy + (1 - e) * 720}deg)`;
+      if (sh[j]) sh[j].style.transform = `translate3d(${x}px,${y}px,1px) scale(${Math.max(.5, 1 - z / 300)})`;
+    });
+    if (k < 1) chDiceRaf = requestAnimationFrame(step);
+  };
+  step();
+}
 const chSeatPos = (C, my) => { const ids = C.order.filter(id => wwP(id)), n = ids.length, at = Math.max(0, ids.indexOf(my));
   return { ids, n, pos: Object.fromEntries(ids.map((id, i) => { const a = (90 + (i - at) * 360 / n) * Math.PI / 180; return [id, [50 + 40.5 * Math.cos(a), 49 + 38 * Math.sin(a)]]; })) }; };
 function chMouse(o){
@@ -9288,8 +9322,8 @@ function chMouse(o){
 }
 /* โครงฉาก: ที่นั่งตำแหน่งเดียวกับโต๊ะตอนเช้า */
 function chScene(C, key){
-  const my = pid(roomId), { ids, n, pos } = chSeatPos(C, my);
-  return `<div class="chscene" data-k="${esc(C.gid || '')}${esc(C.pk)}${key}" data-mode="${key === 'rev' ? 'rev' : 'replay'}"><div class="chring${n >= 7 ? ' many' : ''}"><div class="chtbl"></div>${key === 'rev' ? chCups(C, my, { show: ch4(C) ? '' : chSeen(C) }) : ''}${ids.map(id => `<div class="chseat chm${id === my ? ' me' : ''}" data-m="${esc(id)}" style="left:${pos[id][0].toFixed(2)}%;top:${pos[id][1].toFixed(2)}%;--s:${chDep((90 + (ids.indexOf(id) - Math.max(0, ids.indexOf(my))) * 360 / n) * Math.PI / 180)};--cc:${chCol(C, id)[0]}"><i class="chspot"></i><span class="chmb"><span class="chmm"></span><i class="chz">z</i><i class="chbang">!</i></span><b>${inNm(id)}</b></div>`).join('')}<span class="chloot">${CH_CHEESE}</span></div><div class="chmsg"></div></div>`;
+  const my = pid(roomId), { ids, n, pos } = chSeatPos(C, my), Y = chLay({ ...C, st: 'rev' });
+  return `<div class="chscene" data-k="${esc(C.gid || '')}${esc(C.pk)}${key}" data-mode="${key === 'rev' ? 'rev' : 'replay'}"><div class="chring c3${n >= 7 ? ' many' : ''}" style="height:${Y.h.toFixed(0)}px!important">${Y.svg}<div class="chtbl" ${Y.box}></div>${key === 'rev' ? chCups(C, my, { show: ch4(C) ? '' : chSeen(C) }) : ''}${ids.map(id => `<div class="chseat chm${id === my ? ' me' : ''}" data-m="${esc(id)}" style="${Y.seat((90 + (ids.indexOf(id) - Math.max(0, ids.indexOf(my))) * 360 / n) * Math.PI / 180)};--cc:${chCol(C, id)[0]}"><i class="chspot"></i><span class="chmb"><span class="chmm"></span><i class="chz">z</i><i class="chbang">!</i></span><b>${inNm(id)}</b></div>`).join('')}<span class="chloot">${CH_CHEESE}</span></div><div class="chmsg"></div></div>`;
 }
 let chSceneAt = {}, chRaf = 0;
 const chCl = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), chEz = x => x * x * (3 - 2 * x);
@@ -9313,14 +9347,14 @@ function chFrame(C, my, t){
   if (here){
     const th = t0, wit = awake.filter(id => id !== th && S[id]), SL = thiefMe ? CH_SLOW_T : CH_SLOW, ts = t <= 1.9 ? t : 1.9 + (t - 1.9) / SL;   // ช่วงหยิบชีสเล่นช้าลง ให้คนที่ตื่นมาด้วยดูทัน
     wit.forEach(id => wake(id, id === my ? .6 : .9)); wake(th, th === my ? .6 : .9);
-    if (t >= 1.2){ S[th].mask = 1; S[th].y += chHop(t, 1.2, .35, 8); }
+    if (t >= 1.2){ S[th].mask = 1; S[th].y += chHop(t, 1.2, .45, 32); }
     if (t > 1.4 && t < 1.9 && wit.length){ S[th].lx = side(th, wit[0]); S[th].rot = S[th].lx * 10; wit.forEach(id => { S[id].lx = side(id, th); S[id].rot = S[id].lx * 10; }); }
     // วิ่งไปกลางโต๊ะ (1.9-2.7) หยิบ แล้วคาบกลับที่นั่ง (2.9-3.8) วางไว้หน้าตัวเอง ยังไม่หายจนเช้า
     const k = ts < 2.9 ? chEz(chCl(ts, 1.9, 2.7)) : 1 - chEz(chCl(ts, 2.9, 3.8));
     F.run = { id: th, k };
     F.loot = ts < 2.65 ? { at: 'tbl', k: 0 } : ts < 2.9 ? { at: 'tbl', k: chEz(chCl(ts, 2.65, 2.9)) } : ts < 3.8 ? { at: 'carry' } : { at: 'set', k: chEz(chCl(ts, 3.8, 4.1)) };
     wit.forEach(id => { if (ts > 2.1){ S[id].wide = 1; S[id].mouth = 1; S[id].lx = side(id, th); } if (ts > 2.6){ S[id].bang = 1; S[id].y += chHop(ts, 2.6, .45, 15) + chHop(ts, 3.15, .4, 9); } });
-    if (ts > 3.8){ S[th].smile = 1; S[th].y += chHop(ts, 4.2, .4, 8) + chHop(ts, 4.65, .4, 8); }
+    if (ts > 3.8){ S[th].smile = 1; S[th].y += chHop(ts, 4.2, .42, 28) + chHop(ts, 4.65, .42, 28); }
     F.at = 1.9 + (3.0 - 1.9) * SL; F.big = true;
     const also = wit.filter(id => id !== my);
     F.msg = thiefMe ? ['คุณตื่นมาหยิบชีส', (also.length ? pl(also) + ' ตื่นพร้อมคุณ' : 'ไม่มีใครเห็นคุณ') + extra]
@@ -9351,10 +9385,11 @@ function chFrame(C, my, t){
 }
 /* วัดตำแหน่งครั้งเดียวตอนสร้างฉาก แล้วขยับด้วย transform อย่างเดียว (ไม่จัดหน้าใหม่ทุกเฟรม) */
 function chGeo(box){
-  const ring = box.querySelector('.chring'), loot = box.querySelector('.chloot');
-  const G = { c: [ring.offsetWidth / 2, ring.offsetHeight / 2], seat: {}, el: {}, msg: box.querySelector('.chmsg'), loot };
-  box.querySelectorAll('[data-m]').forEach(e => { const mb = e.querySelector('.chmb'), id = e.dataset.m;
-    G.seat[id] = [e.offsetLeft - e.offsetWidth / 2 + mb.offsetLeft + mb.offsetWidth / 2, e.offsetTop - e.offsetHeight / 2 + mb.offsetTop + mb.offsetHeight / 2];
+  const ring = box.querySelector('.chring'), loot = box.querySelector('.chloot'), R = ring.getBoundingClientRect(), tb = ring.querySelector('.chtbl');
+  const G = { c: [ring.offsetWidth / 2, tb.offsetTop], seat: {}, el: {}, msg: box.querySelector('.chmsg'), loot };
+  box.querySelectorAll('[data-m]').forEach(e => { const mb = e.querySelector('.chmb'), id = e.dataset.m, keep = mb.style.transform;
+    mb.style.transform = ''; const b = mb.getBoundingClientRect(); mb.style.transform = keep;
+    G.seat[id] = [b.left - R.left + b.width / 2, b.top - R.top + b.height / 2];
     G.el[id] = { e, mb, mm: e.querySelector('.chmm'), key: '', s: parseFloat(e.style.getPropertyValue('--s')) || 1 }; });
   return G;
 }
@@ -9384,7 +9419,7 @@ function chPaint(){
     const q = { ...o, lx: Math.round(o.lx * 8) / 8 }, key = [q.awake, q.lx, q.wide, q.mask, q.mouth, q.smile].join();
     if (g.key !== key){ g.key = key; g.mm.innerHTML = chMouse(q); }
     let dx = 0, dy = 0;
-    if (F.run && F.run.id === id){ const u = toward(id), stop = [G.c[0] - u[0] * 14, G.c[1] - u[1] * 14], at = lerp(G.seat[id], stop, F.run.k); dx = at[0] - G.seat[id][0]; dy = at[1] - G.seat[id][1]; thiefAt = at; g.e.classList.toggle('run', F.run.k > 0); }
+    if (F.run && F.run.id === id){ const u = toward(id), stop = [G.c[0] - u[0] * 14, G.c[1] - u[1] * 14], at = lerp(G.seat[id], stop, F.run.k); at[1] -= Math.abs(Math.sin(F.run.k * Math.PI * 4)) * 26 * g.s; dx = at[0] - G.seat[id][0]; dy = at[1] - G.seat[id][1]; thiefAt = at; g.e.classList.toggle('run', F.run.k > 0); }
     g.mb.style.transform = `translate3d(${(dx / g.s).toFixed(2)}px,${(dy / g.s + o.y).toFixed(2)}px,0) rotate(${o.rot.toFixed(2)}deg)`;
     const ask = !!F.ask && id !== my && (!F.askIds || F.askIds.includes(id)); g.e.classList.toggle('ask', ask); g.e.classList.toggle('sel', F.sel === id); g.e.classList.toggle('zz', !o.awake); g.e.classList.toggle('on', !!o.awake); g.e.classList.toggle('bang', !!o.bang);
   }
@@ -9392,9 +9427,9 @@ function chPaint(){
   if (L){
     const th = F.run ? F.run.id : my, front = () => { const u = toward(th), d = u[1] > 0 ? 50 : 32; return [G.seat[th][0] + u[0] * d - u[1] * 36, G.seat[th][1] + u[1] * d + u[0] * 36]; };   // ที่นั่งบน: ต้องพ้นชื่อ
     let at = G.c, sc = 1;
-    if (L.at === 'tbl' && L.k){ at = lerp(G.c, [thiefAt[0] + 24, thiefAt[1] + 14], L.k); sc = 1 - .45 * L.k; }
+    if (L.at === 'tbl' && L.k){ at = lerp(G.c, [thiefAt[0] + 24, thiefAt[1] + 14], L.k); at[1] -= Math.sin(L.k * Math.PI) * 44; sc = 1 - .45 * L.k; }
     else if (L.at === 'carry'){ at = [thiefAt[0] + 24, thiefAt[1] + 14]; sc = .55; }
-    else if (L.at === 'set'){ at = lerp([G.seat[th][0], G.seat[th][1] + 12], front(), L.k); sc = .55; }
+    else if (L.at === 'set'){ at = lerp([G.seat[th][0], G.seat[th][1] + 12], front(), L.k); at[1] -= Math.sin(L.k * Math.PI) * 28; sc = .55; }
     else if (L.at === 'front'){ at = front(); sc = .55; }
     G.loot.style.transform = `translate3d(${at[0].toFixed(2)}px,${at[1].toFixed(2)}px,0) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
   }
@@ -9532,7 +9567,7 @@ function chDraw(){
     const shut = !!d && chShut(C);
     nar = ['ทอยลูกเต๋าของคุณ', !inG ? 'รอผู้เล่นทอย' : did ? 'รอคนอื่น' : !d ? 'กดปุ่มทอยลูกเต๋าข้างล่าง' : !shut ? 'จำเลขไว้ แล้วกดพร้อมแล้ว · แก้วจะปิดเอง' : 'เลขที่ได้คือเวลาตื่น · พร้อมแล้วกดปุ่ม'];
     let center = `<span class="chbite">${CH_CHEESE}</span>`;
-    if (d && !shut){ const el = Math.min(9999, Date.now() - chRoll.at); center += `<span class="chland" style="--d:-${el}ms">${d.map(chDie3).join('')}</span>`; }
+    if (d && !shut){ const el = Math.min(9999, Date.now() - chRoll.at); center += `<span class="chland" style="--d:-${el}ms"><span class="chlt">${d.map(chDie3).join('')}</span></span>`; requestAnimationFrame(chDiceGo); }
     field = chRing(C, my, { done: true, center, cups: {} }) + (inG ? (shut ? chCue('แตะค้างแก้วของคุณเพื่อดู') : d ? '<div class="chcue"><b class="now">อย่าให้ใครเห็นจอ!</b></div>' : '') : '');
     if (inG && !did) bt = !d ? '<button type="button" class="pri" data-ch="roll">ทอยลูกเต๋า</button>' : '<button type="button" class="pri" data-ch="ack">พร้อมแล้ว</button>';
     pr = 'พร้อมแล้ว ' + cnt();
