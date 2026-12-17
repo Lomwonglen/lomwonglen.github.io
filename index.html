@@ -2085,7 +2085,7 @@ body.gfs #playArea>.scsec{z-index:auto!important}
 #gCards{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #gCards .gcard{-webkit-user-drag:none}
 .room .go.rq{background:#fff!important;color:#c2410c!important;box-shadow:inset 0 0 0 1.5px #f3c3a6!important}
-.room .go.cd{opacity:.55}
+.room .go.gowt{opacity:.55}
 body.gfs #playArea>.chatslot .chat{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.gfs #playArea .chl{height:25svh!important}
 .wwo-pk{position:absolute!important;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:20;margin:0!important;box-shadow:0 12px 30px -12px rgba(27,35,51,.4)!important}
@@ -3368,7 +3368,7 @@ body.spv #wwOv{padding-bottom:128px!important}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 276; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 277; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -4098,7 +4098,7 @@ function drawRooms(){
     const { room, n, host } = x, mx = room.maxp || 8, bz = isBusy(room), full = n >= mx, gk = gameOf(cfgOf(room));
     if (host) x.ps = [host].concat(x.ps.filter(p => p.id !== host.id && p.status === 'in'));
     const sub = [gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม', host ? 'กัปตัน ' + esc(host.name) : ''].filter(Boolean).join(' · '), stc = bz ? '<em class="rst play">กำลังเล่น</em>' : full ? '<em class="rst full">ห้องเต็ม</em>' : '<em class="rst wait">รอเริ่มเกม</em>';
-    return `<button type="button" class="room rr${bz && !spCan(room) ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}">${ringHtml(x)}<div class="rinf"><b>${modeIco(room)}ห้อง ${esc(roomLabel(room))}</b><span class="rsub">${stc}${sub}</span><div class="rbar"><i style="width:${Math.min(100, n / mx * 100).toFixed(0)}%"></i></div></div>${roomAway && room.id === roomId ? '<span class="go">กลับห้อง</span>' : spCan(room) ? '<span class="go">ดูเกม</span>' : bz || full ? '' : isLocked(room) ? '<span class="go cd">🔒 ล็อก</span>' : (() => { const rq = hReq && hReq.id === room.id, cd = rqLeft(room.id); return `<span class="go${rq ? ' rq' : cd ? ' cd' : ''}">${rq ? 'ยกเลิก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(room) ? 'เข้าร่วม' : 'ขอเข้าร่วม'}</span>`; })()}</button>`;
+    return `<button type="button" class="room rr${bz && !spCan(room) ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}">${ringHtml(x)}<div class="rinf"><b>${modeIco(room)}ห้อง ${esc(roomLabel(room))}</b><span class="rsub">${stc}${sub}</span><div class="rbar"><i style="width:${Math.min(100, n / mx * 100).toFixed(0)}%"></i></div></div>${roomAway && room.id === roomId ? '<span class="go">กลับห้อง</span>' : spCan(room) ? '<span class="go">ดูเกม</span>' : bz || full ? '' : isLocked(room) ? '<span class="go gowt">🔒 ล็อก</span>' : (() => { const rq = hReq && hReq.id === room.id, cd = rqLeft(room.id); return `<span class="go${rq ? ' rq' : cd ? ' gowt' : ''}">${rq ? 'ยกเลิก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(room) ? 'เข้าร่วม' : 'ขอเข้าร่วม'}</span>`; })()}</button>`;
   }).join('');
   box.querySelectorAll('.room').forEach(b => b.onclick = () => { const it = live.find(x => x.room.id === b.dataset.id); if (spCan(it.room)) return spOpen(it.room.id); joinRoom(it.room, it.n); });
 }
