@@ -2839,16 +2839,16 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .sfcd{position:relative;align-self:center;width:100%;max-width:320px;min-height:132px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line2);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer;overflow:hidden}
 .sfcd .sfcf,.sfcd .sfcb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 16px;text-align:center}
 .sfcd .sfcf{visibility:hidden}.sfcd.op .sfcf{visibility:visible}.sfcd.op .sfcb{visibility:hidden}
-.sfcd .sfcb{background:#5d6c84;color:#fff}.sfcd .sfcb b{font-size:16px;font-weight:800;line-height:1.5}.sfcd .sfcb span{font-size:12px;opacity:.8}
+.sfcd .sfcb{background:#5b86d6;color:#fff}.sfcd .sfcb b{font-size:16px;font-weight:800;line-height:1.5}.sfcd .sfcb span{font-size:12px;opacity:.8}
 .sfcd .sfcf small{font-size:12px;color:var(--mut);font-weight:700;line-height:1.6}.sfcd .sfcf b{font-size:26px;font-weight:800;line-height:1.5;color:#1b2333;word-break:keep-all;overflow-wrap:anywhere}.sfcd .sfcf b.sfsp{font-size:34px;letter-spacing:4px;color:#c23a52}
 .sfcd .sfcf span{font-size:13px;color:#3a4256;line-height:1.5}.sfcd .sfcf u{text-decoration:none;font-weight:800}
 .sfld .sflc{padding:4px 2px 8px}
-#wwoBt .sfspy{display:block;margin:0 auto;background:#46536a!important;color:#fff!important;box-shadow:none!important;border:0!important}
-.sfspy{align-self:center;width:100%;max-width:340px;border:0;border-radius:16px;padding:14px;font:inherit;font-size:18px;font-weight:800;background:#46536a;color:#fff;cursor:pointer}
+#wwoBt .sfspy{display:block;margin:0 auto;background:#2f63c9!important;color:#fff!important;box-shadow:none!important;border:0!important}
+.sfspy{align-self:center;width:100%;max-width:340px;border:0;border-radius:16px;padding:14px;font:inherit;font-size:18px;font-weight:800;background:#2f63c9;color:#fff;cursor:pointer}
 .sflb{align-self:center;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#46536a;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;cursor:pointer}
 .sflc{align-self:center;width:100%;max-width:400px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .sflc>*{font:inherit;font-size:13px;line-height:1.5;padding:5px 11px;border-radius:999px;background:#fff;color:#1b2333;box-shadow:0 0 0 1px var(--line2);border:0}
-.sflc.pk>button{cursor:pointer;font-size:14px;padding:7px 13px}.sflc>.on{background:#46536a;color:#fff;box-shadow:none}.sflc>.ok{background:#2fae7d;color:#fff;box-shadow:none;font-weight:800}.sflc>.no{background:#fdeaea;color:#c23a52;box-shadow:0 0 0 1px #f3c3cd;text-decoration:line-through}
+.sflc.pk>button{cursor:pointer;font-size:14px;padding:7px 13px}.sflc>.on{background:#2f63c9;color:#fff;box-shadow:none}.sflc>.ok{background:#2fae7d;color:#fff;box-shadow:none;font-weight:800}.sflc>.no{background:#fdeaea;color:#c23a52;box-shadow:0 0 0 1px #f3c3cd;text-decoration:line-through}
 .sfov .wwcl .ucrt{white-space:normal;max-width:100%;text-align:center;line-height:1.4;overflow-wrap:anywhere}
 body.spv .sfspy{display:none!important}
 .wwav .sfqt{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800;white-space:nowrap;background:#ffd34d;color:#1b2333;border-radius:99px;padding:1px 7px;line-height:1.5}
@@ -3422,7 +3422,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 299; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 300; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9414,7 +9414,7 @@ async function sfStart(restart){
 const sfPlay = S => sfNext(S, { st: 'play', to: wwIso(((S.cfg || {}).tMin || 5) * 60000) });
 function sfFinish(S, res){
   const sc = { ...(S.sc || {}) }; Object.entries(res.pts).forEach(([id, n]) => { sc[id] = (sc[id] || 0) + n; });
-  return sfNext(S, { st: 'res', to: null, res, sc, hist: [...(S.hist || []), { rd: S.rd, loc: S.loc, spy: S.spy, pts: res.pts, how: res.how, ok: res.ok, caught: res.caught }] });
+  return sfNext(S, { st: 'res', to: null, res, sc, hist: [...(S.hist || []), { rd: S.rd, loc: S.loc, spy: S.spy, pts: res.pts, how: res.how, ok: res.ok, caught: res.caught, g: res.g || null }] });
 }
 /* สปายเปิดตัวกลางเกม: ทายถูก สปาย +2 · ทายผิด คนอื่นคนละ 1 */
 function sfMid(S, g){
@@ -9537,9 +9537,10 @@ function sfResTxt(R){
   if (R.how === 'mid' && !R.ok && !R.g) return ['สปายทายไม่ทัน!', 'หมดเวลาทายสถานที่ · คนอื่นได้คนละ 1'];
   if (R.how === 'mid') return R.ok ? ['สปายทายถูก!', 'เปิดเผยตัวแล้วทายสถานที่ถูก · สปาย +2'] : ['สปายทายผิด!', 'เปิดเผยตัวแต่ทายสถานที่ผิด · คนอื่นได้คนละ 1'];
   if (R.caught) return ['จับสปายได้!', 'คนอื่นได้คนละ 1' + (R.ok ? ' · สปายทายสถานที่ถูก +1' : '')];
+  if (R.g && !R.ok) return ['สปายตอบผิด!', 'จับสปายไม่ได้ สปาย +1 · ทายสถานที่ผิด'];
   return ['สปายรอด!', 'จับสปายไม่ได้ · สปาย +1' + (R.ok ? ' · ทายสถานที่ถูกอีก +1' : '')];
 }
-const sfHistTxt = h => h.how === 'mid' ? (h.ok ? 'สปายเปิดตัว ทายถูก' : 'สปายเปิดตัว ทายผิด') : (h.caught ? 'จับสปายได้' : 'สปายรอด') + (h.ok ? ' · ทายถูก' : '');
+const sfHistTxt = h => h.how === 'mid' ? (h.ok ? 'สปายเปิดตัว ทายถูก' : 'สปายเปิดตัว ทายผิด') : (h.caught ? 'จับสปายได้' : 'สปายรอด') + (h.ok ? ' · ทายถูก' : h.g ? ' · ทายผิด' : '');
 function sfVrHtml(S, my){ return ucVrHtml({ order: S.order, al: Object.fromEntries(S.order.map(id => [id, 1])), vr: S.vr }, my); }
 function sfFx(S, my){
   const k = S.pk + S.st; if (sfFxSeen.has(k) || Date.now() - new Date(S.t0) > 8000) return; sfFxSeen.add(k);
@@ -9570,7 +9571,7 @@ function sfDraw(){
     if (inG && !did) bt = '<button type="button" class="pri" data-sf="ack">พร้อม</button>';
     const dn = L.filter(id => sfSub(S, id) || (id === my && sfAckSent === S.pk)).length; pr = 'พร้อมแล้ว ' + dn + '/' + L.length;
   } else if (S.st === 'play'){
-    nar = [S.q === my ? 'คุณถามคนแรก!' : wwNm(S.q) + ' ถามคนแรก', 'ถามใครก็ได้ในวง · คนที่ถูกถามห้ามถามกลับคนที่เพิ่งถาม'];
+    nar = [(S.q === my ? 'คุณ (' + wwNm(S.q) + ')' : wwNm(S.q)) + ' ถามคนแรก!', 'เลือกถามใครก็ได้ คนที่ถูกถามตอบแล้วถามคนอื่นต่อ (ห้ามถามกลับ) · วนไปจนหมดเวลา'];
     field = card + listBtn + sfGrid(S, my, 'see');
     if (inG) bt = '<button type="button" class="sfspy" data-sf="spy">ฉันคือสปาย</button>';
   } else if (S.st === 'reveal' || S.st === 'last'){
