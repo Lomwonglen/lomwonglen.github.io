@@ -3201,7 +3201,7 @@ html .top .conn{position:relative;z-index:2;margin-left:auto}
 /* แถวเกม: กรอบโปสเตอร์ */
 html .gmq .gcard{width:82px!important;min-width:82px!important;height:100px!important;padding:0!important;margin:0 5px!important;gap:0!important;position:relative!important;border-radius:16px!important;overflow:hidden!important;display:block!important}
 html .gmq .gcard .gimg{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;background:var(--gbg,#e6ebf2)!important;transform:none!important}
-html .gmq .gcard .gimg svg{transform:scale(1.35);transform-origin:50% 40%}
+html .gmq .gcard .gimg svg{transform:scale(1.22);transform-origin:50% 50%}
 html .gmq .gcard b{position:absolute!important;left:0;right:0;bottom:0;padding:16px 7px 6px!important;font-size:11.5px!important;font-weight:800!important;color:#fff!important;text-align:left!important;background:linear-gradient(180deg,rgba(24,20,58,0),rgba(24,20,58,.92))!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
 html .gmq .gcard .gpl{position:absolute;top:5px;left:5px;z-index:2;font-size:9px;font-weight:800;border-radius:6px;padding:1px 6px;background:rgba(24,20,58,.75);color:#fff;line-height:1.5}
 html .gmq .gcard .gsoon{z-index:3}
@@ -4545,7 +4545,7 @@ html.th-d .rcr{color:#7a5200!important}html.th-d .rcr.rv{color:#5b6270!important
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 312; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 313; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5294,13 +5294,13 @@ function spClassic(room, ps){
   wwOvHide(); show('room');
   $('waiting').hidden = true; $('inRoom').hidden = false; $('rmHead').hidden = false;
   ['lobbyArea', 'pickArea', 'customArea', 'wolfArea'].forEach(k => { $(k).hidden = true; });
-  $('playArea').hidden = false; $('turnBox').hidden = false; document.body.classList.add('gfs');
+  $('playArea').hidden = false; $('turnBox').hidden = false; document.body.classList.add('gfs'); gfMoveTimer(true);
   renderPlay(lastRoom, ps, { id: '__sp', status: 'out' }, false);
   $('myPanel').innerHTML = ''; ['ownerPanel', 'ownBar'].forEach(k => { if ($(k)) $(k).innerHTML = ''; });
   if (!spTm) spTm = setInterval(() => { if (spOn && spKind(lastRoom && lastRoom.state) === 'cl') tickTimer(); }, 250);
   spBarDraw();
 }
-function spRoomOff(){ clearInterval(spTm); spTm = 0; $('playArea').hidden = true; $('turnBox').hidden = true; document.body.classList.remove('gfs'); show('home'); }
+function spRoomOff(){ clearInterval(spTm); spTm = 0; $('playArea').hidden = true; $('turnBox').hidden = true; document.body.classList.remove('gfs'); gfMoveTimer(false); show('home'); }
 function spBarDraw(){
   const S = lastRoom.state, ph = S.phase;
   if (spKind(S) === 'cl'){
