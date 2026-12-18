@@ -4251,6 +4251,21 @@ html .room.rr .rwho .rwa .ph{width:100%;height:100%;background-size:cover;backgr
 html.th-d .lgw path[fill="#5aaef2"]{fill:#ffd23f;stroke:#ffd23f}html.th-l .lgw path[fill="#5aaef2"]{fill:#e0483a;stroke:#e0483a}
 html.th-d .rcr{color:#7a5200!important}html.th-d .rcr.rv{color:#5b6270!important;background:#dfe2e8!important}
 
+/* ===== v317: ธีมมืด กล่องสร้างห้อง/หาห้อง (แบบ A) + ชิปเกมกรอบขาวบาง ===== */
+html.th-d .mkr button{background:var(--card);border:1.5px solid var(--line);border-bottom:3px solid var(--line);color:var(--tx)}
+html.th-d .mkr .mkt,html.th-d .mkr .mkb .mkt{background:var(--line2)}
+html.th-d .mkr .mkc,html.th-d .mkr .mkb .mkc{color:var(--hl)}
+html.th-d .mkr b{color:var(--tx)}
+html.th-d .mkr small{color:var(--mu)}
+html.th-d .mkr .mka{background:#f5636f;border:0;box-shadow:0 4px 0 #ad3441;color:#fff;margin-bottom:3px}
+html.th-d .mkr .mka .mkt{background:#fff}
+html.th-d .mkr .mka small{color:rgba(255,255,255,.88)}
+html.th-d .mkr .mka .mkc{color:#fff}
+html .mkr button:active{transform:none;border-bottom-width:3px}
+html .mkr .mka:active{border-bottom-width:0}
+html.th-d .gmq .gcard .gimg,html.th-d .gmq .gcard:active .gimg{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+html .gmq .gcard:active .gimg{transform:none}
+
 </style>
 </head>
 <body>
@@ -4525,7 +4540,7 @@ html.th-d .rcr{color:#7a5200!important}html.th-d .rcr.rv{color:#5b6270!important
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 316; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 317; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11644,6 +11659,126 @@ const splashDone = new Promise(done => {
 boot().finally(() => splashDone.then(splashOff)).then(() => { if (/[?&]fb=1/.test(location.search)){ history.replaceState(null, '', location.pathname); if (wmGet() && !roomId) fbSeen(); } });
 setTimeout(splashOff, 6000);
 if (!lsGet('pg_onb')) onbOpen();
+</script>
+<script>
+/* ===== v317 ปุ่มมีชีวิต 3 ระดับ =====
+   ระดับ 1 (ทางเข้า): ยุบลึก เด้งเกิน + หน่วง 160ms ก่อนทำงาน + ประกาย (เม็ดประกาย + ประกายมุมปุ่ม)
+   ระดับ 2 (ปุ่มหลัก/ในเกม): ยุบลึก เด้งเกิน ทำงานทันที ไม่มีประกาย
+   ระดับ 3 (ปุ่มเล็ก/ไอคอน/เมนู): ยุบเบา ทำงานทันที */
+(function(){
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const HOLD = 130, DELAY = 160;
+  const L1 = '#homeMk,#homeFind,.hbgo,.gmq .gcard,#gAll .gcard,.room.rr,#gmGo,#mk,#passOk,.lact.st';
+  const L1X = '.soon,.dis,.full,.busy';
+  const L3 = '.bell,.bell2,.hbell,.bk,.x,.hamb,.drw-x,.scanx,.wwx,.wes-x,.pe-x,.avx,.ansx,.gfbk,.bnav button,.drw-l button,.drw-out,.kpill,.rno,.mi,.hall,.cam,.chmenu button,.trg button,.tbg button,.gifts button,.inmk button';
+  const L2 = '.pri,.ghost,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n';
+  const NEVER = '.clr,.ri,.chnew,[disabled]';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lvl = b => {
+    if (b.matches(NEVER)) return 0;
+    if (b.matches(L1)) return (b.matches(L1X) || b.querySelector('.gsoon')) ? 3 : 1;
+    if (b.matches(L3)) return 3;
+    if (b.matches(L2)) return 2;
+    return 3;
+  };
+  const STAR = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="currentColor"/></svg>';
+  const pal = () => document.documentElement.classList.contains('th-l') ? ['#ffd23f', '#f5636f', '#e0483a', '#ffc21f'] : ['#ffd23f', '#f5636f', '#ffffff', '#ffd23f'];
+  const mk = css => { const d = document.createElement('i'); d.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;font-style:normal;' + css; document.body.appendChild(d); return d; };
+  const fxTarget = el => el.matches('.gcard') ? (el.querySelector('.gimg') || el) : el.matches('.room.rr') ? (el.querySelector('.go') || el) : el;
+  const SOLID = / 0px (?:[2-9]|\d{2,})(?:\.\d+)?px 0px/;
+  let cur = null, pass = false;
+  const busy = new WeakSet();
+
+  function geo(el){ const t = fxTarget(el), r = t.getBoundingClientRect(); return { r, round: t !== el && el.matches('.gcard') }; }
+  function pressVals(el, lv){
+    const r = el.getBoundingClientRect(), mn = Math.max(1, Math.min(r.width, r.height));
+    if (lv === 3) return { s: clamp(1 - 3.5 / mn, .94, .985), ty: 0, over: 1 };
+    const s = clamp(1 - 7 / mn, .88, .97);
+    return { s, ty: SOLID.test(getComputedStyle(el).boxShadow) ? 3 : 2, over: 1 + (1 - s) * .6 };
+  }
+  function downA(c){
+    const el = c.el, v = c.v = pressVals(el, c.lv);
+    c.dt = `translateY(${v.ty}px) scale(${v.s})`;
+    c.da = el.animate([{ transform: 'none' }, { transform: c.dt }], { duration: c.lv === 3 ? 90 : 110, easing: 'ease-out', fill: 'forwards', composite: 'add' });
+    const sh = getComputedStyle(el).boxShadow;
+    if (SOLID.test(sh)){
+      c.sh = sh; c.dsh = sh.replace(/( 0px )(?:[2-9]|\d{2,})(?:\.\d+)?(px 0px)/g, (m, a, b) => a + '1' + b);
+      c.sa = el.animate([{ boxShadow: sh }, { boxShadow: c.dsh }], { duration: 110, easing: 'ease-out', fill: 'forwards' });
+    }
+  }
+  function release(c, quick){
+    if (c.rel) return; c.rel = 1;
+    const el = c.el;
+    if (c.da) c.da.cancel(); if (c.sa) c.sa.cancel();
+    if (quick) return;
+    const v = c.v;
+    if (c.lv === 3) el.animate([{ transform: c.dt }, { transform: 'none' }], { duration: 190, easing: 'ease-out', composite: 'add' });
+    else el.animate([{ transform: c.dt }, { transform: `scale(${v.over})`, offset: .55 }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,1.3,.5,1)', composite: 'add' });
+    if (c.sh) el.animate([{ boxShadow: c.dsh }, { boxShadow: c.sh }], { duration: 300, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+  }
+  function star(x, y, z, col, delay, rot){
+    const d = mk(`left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;color:${col}`); d.innerHTML = STAR;
+    d.animate([{ transform: 'scale(0) rotate(0)', opacity: 0 }, { transform: `scale(1.15) rotate(${rot / 2}deg)`, opacity: 1, offset: .45 }, { transform: `scale(0) rotate(${rot}deg)`, opacity: 0 }], { duration: 600, delay, easing: 'ease-out', fill: 'backwards' }).onfinish = () => d.remove();
+  }
+  function sparkle(c){
+    const el = c.el, P = pal(), g = geo(el), r = g.r;
+    // เม็ดประกาย จากจุดที่แตะ
+    for (let k = 0; k < 9; k++){
+      const a = k / 9 * 6.283 + Math.random() * .4, d = 34 + Math.random() * 22, z = 5 + Math.random() * 3;
+      const p = mk(`left:${c.cx - z / 2}px;top:${c.cy - z / 2}px;width:${z}px;height:${z}px;background:${P[k % 4]};border-radius:${k % 2 ? '50%' : '2px'}`);
+      p.animate([{ transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(${k % 2 ? 0 : 140}deg) scale(.2)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => p.remove();
+    }
+    // ประกายมุมปุ่ม
+    [[r.left, r.top], [r.right, r.bottom], [r.right, r.top], [r.left, r.bottom]].forEach((p, k) => star(p[0] + (k % 2 ? 2 : -2), p[1] + (k < 2 ? -2 : 2), g.round ? 14 : 18, P[k], k * 90, 120));
+  }
+  function again(t, b){
+    if (!t.isConnected){
+      let n = null;
+      if (b.id) n = document.getElementById(b.id);
+      else { const a = [...b.attributes].find(x => /^data-/.test(x.name)); if (a) n = document.querySelector(`${b.tagName}[${a.name}="${(window.CSS && CSS.escape) ? CSS.escape(a.value) : a.value}"]`); }
+      if (!n) return;
+      t = n;
+    }
+    pass = true;
+    try { t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: cur ? cur.cx : 0, clientY: cur ? cur.cy : 0 })); } finally { pass = false; }
+  }
+
+  document.addEventListener('pointerdown', e => {
+    if (RM.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const b = e.target.closest && e.target.closest('button'); if (!b || busy.has(b)) return;
+    const lv = lvl(b); if (!lv) return;
+    if (cur && !cur.rel) release(cur, true);
+    cur = { el: b, lv, t0: performance.now(), x0: e.clientX, y0: e.clientY, cx: e.clientX, cy: e.clientY, moved: 0 };
+    downA(cur);
+  }, true);
+  document.addEventListener('pointermove', e => {
+    if (!cur || cur.rel) return;
+    cur.moved = Math.max(cur.moved, Math.abs(e.clientX - cur.x0), Math.abs(e.clientY - cur.y0));
+    if (cur.moved > 6 && !cur.cancel){ cur.cancel = 1; release(cur, true); }
+  }, true);
+  document.addEventListener('pointercancel', () => { if (cur && !cur.rel) release(cur, true); }, true);
+  document.addEventListener('pointerup', () => {
+    const c = cur; if (!c || c.rel) return;
+    clearTimeout(c.up); c.up = setTimeout(() => { if (!c.handled) release(c, false); }, 140);
+  }, true);
+
+  document.addEventListener('click', e => {
+    if (pass || !e.isTrusted) return;
+    const b = e.target.closest && e.target.closest('button');
+    if (b && busy.has(b)){ e.stopImmediatePropagation(); e.preventDefault(); return; }
+    const c = cur;
+    if (!c || !b || c.el !== b || c.rel || c.cancel || RM.matches) return;
+    c.handled = 1; clearTimeout(c.up);
+    if (c.lv !== 1){ release(c, false); return; }
+    // ระดับ 1: ค้างยุบแวบนึง → เด้งกลับ + ประกาย → หน่วง → ค่อยทำงานจริง
+    e.stopImmediatePropagation(); e.preventDefault();
+    const t = e.target; busy.add(b);
+    setTimeout(() => {
+      release(c, false); sparkle(c);
+      setTimeout(() => { busy.delete(b); again(t, b); }, DELAY);
+    }, Math.max(0, HOLD - (performance.now() - c.t0)));
+  }, true);
+})();
 </script>
 </body>
 </html>
