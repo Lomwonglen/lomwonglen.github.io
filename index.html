@@ -4333,7 +4333,7 @@ html .mkr{margin:var(--g3b,0px) 0 0}
 html .mkr+.hst{margin-top:var(--g4,0px);margin-bottom:var(--g5,0px)}
 html #gCards~.hst{margin-top:var(--g6,0px);margin-bottom:var(--g7,0px)}
 html .hst+#hRooms{margin-top:0}
-html{--g1:-1px;--g2:5.5px;--g3a:4px;--g3b:12px;--g4:9.125px;--g5:5.125px;--g6:5.125px;--g7:9.125px}
+html{--g1:-2px;--g2:4.5px;--g3a:4px;--g3b:11px;--g4:8.125px;--g5:4.125px;--g6:4.125px;--g7:8.125px}
 </style>
 </head>
 <body>
@@ -4609,7 +4609,7 @@ html{--g1:-1px;--g2:5.5px;--g3a:4px;--g3b:12px;--g4:9.125px;--g5:5.125px;--g6:5.
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 327; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 328; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -6777,7 +6777,7 @@ function drawGames(){
   const gs = HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
   const sig = gs.map(g => g.k).join() + (wmGet() ? '|m' : '');
   if (hbSig !== sig){ hbSig = sig;
-    $('hBan').innerHTML = gs.map(g => { const b = HBAN[g.k] || { t: 'เกม', d: g.d, c: 'hbg' }; const hb = ((GIMG[g.k] || '').match(/<rect[^>]*fill="(#[0-9a-fA-F]{3,6})"/) || [])[1] || g.bg; return `<div class="hbs ${b.c}" style="--hbg:${hb}" data-k="${g.k}"><span class="hbi" data-g="${g.k}">${GIMG_BAN[g.k] ? gimgU(GIMG_BAN[g.k]) : GIMG[g.k] || ''}</span><small>${esc(b.t)}</small><b>${esc(g.n)}</b><p>${esc(b.d)}${b.n ? `<br><span class="hbn2">${esc(b.n)}</span>` : ''}</p><button type="button" class="hbgo${gLock(g.k) ? ' soon' : ''}" data-k="${g.k}">${gLock(g.k) ? 'เร็วๆ นี้' : 'เล่นเลย'}</button></div>`; }).join(''); hbBtUp();
+    $('hBan').innerHTML = gs.map(g => { const b = HBAN[g.k] || { t: 'เกม', d: g.d, c: 'hbg' }; const hb = ((GIMG[g.k] || '').match(/<rect[^>]*fill="(#[0-9a-fA-F]{3,6})"/) || [])[1] || g.bg; return `<div class="hbs ${b.c}" style="--hbg:${hb}" data-k="${g.k}"><span class="hbi" data-g="${g.k}">${GIMG_BAN[g.k] ? gimgU(GIMG_BAN[g.k]) : GIMG[g.k] || ''}</span><small>${esc(b.t)}</small><b>${esc(g.n)}</b><p>${esc(b.d)}${b.n ? `<br><span class="hbn2">${esc(b.n)}</span>` : ''}</p><button type="button" class="hbgo${gLock(g.k) ? ' soon' : ''}" data-k="${g.k}">${gLock(g.k) ? 'เร็วๆ นี้' : 'เล่นเลย'}</button></div>`; }).join(''); try { hbBtUp(); } catch (e) {}
     $('hDots').innerHTML = gs.map((g, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
   }
   if (gmqSig !== sig){ gmqSig = sig;
