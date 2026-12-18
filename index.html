@@ -3172,7 +3172,13 @@ html.th-d body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#ffd23f!
 html.th-l body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#e0483a!important}
 html .bnav{background:var(--bg)!important;border-top:1.5px solid var(--line)!important}
 /* หน้าหลัก: แบนเนอร์ (รูปเต็ม ไม่เฟด) + ปุ่มอยู่กับที่ */
-html .hbbt{display:none!important}
+html .hbbt{display:flex;gap:8px;margin:12px 0 0}
+html .hbbt button{margin:0!important;height:44px!important;border-radius:14px!important;display:flex!important;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:800!important;font-size:14.5px!important;padding:0 14px!important;white-space:nowrap;border:0!important;opacity:1!important;filter:none!important;line-height:1!important}
+html .hbbt .hbmk{flex:1;background:var(--ac)!important;color:#fff!important;box-shadow:0 var(--psh) 0 var(--prish)!important}
+html .hbbt .hbmk.soon{background:var(--c2)!important;color:var(--mu)!important;box-shadow:none!important}
+html .hbbt .hbfd{flex:0 0 104px;background:var(--card)!important;color:var(--tx)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
+html .hbbt svg{width:17px;height:17px;flex:none}
+html .mkr{display:none!important}
 html .hdots i.on{background:var(--hl)!important}html.th-d .hbs.hbw button,html.th-d .hbs.hbu button{color:#1b2333!important}
 html .hgr{margin:4px 0 8px;font-size:15px;font-weight:600;color:var(--tx);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html .hgr b{color:var(--hl);font-weight:800}html .hgr:empty{display:none}
 
