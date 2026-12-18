@@ -4304,16 +4304,25 @@ html .drw-th .tnseg{padding:3px 3px 4px}
 html .drw-th .tnseg button{flex:0 0 auto}
 
 /* v320: ลดระยะห่างระหว่างส่วนลงนิดหน่อย */
-html .hdots{margin:6px 0 1px}
-html .mkr{margin:9px 0 0}
-html .hst{margin:10px 2px 5px}
-html .hgr,html #hGr{margin-bottom:5px}
+html .hdots{margin:5px 0 0}
+html .mkr{margin:7px 0 0}
+html .hst{margin:8px 2px 4px}
+html .hgr,html #hGr{margin-top:2px;margin-bottom:3px}
+html .gmq{padding-bottom:2px}
 html .setl{margin:14px 4px 6px}
 html .mi{padding-top:8px;padding-bottom:8px}
 html .drw-th .mi{padding:0}
 html .drw-th .tnseg{gap:0;justify-content:space-between;flex-wrap:nowrap}
 html .drw-th .tnseg button{width:30px;height:30px}
 html .drw-th .tnseg button i{width:10px;height:10px}
+
+/* v322: ธีมและสีในเมนู = พับไว้ กดแล้วค่อยกาง */
+html .drw-th{margin:0;padding:0;background:none;box-shadow:none;border-radius:0;gap:0}
+html .drw-th .drw-tt{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;border-radius:12px;padding:13px 10px;font-size:15.5px;font-weight:500;color:var(--tx);text-align:left}
+html .drw-th .drw-tt .chev{margin-left:auto;transition:transform .2s;transform:rotate(45deg)}
+html .drw-th.open .drw-tt .chev{transform:rotate(135deg)}
+html .drw-th .drw-tb{display:none;margin:0 0 8px;padding:10px 12px 12px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);flex-direction:column;gap:10px}
+html .drw-th.open .drw-tb{display:flex}
 </style>
 </head>
 <body>
@@ -4528,7 +4537,7 @@ html .drw-th .tnseg button i{width:10px;height:10px}
 <div class="drw" id="drw" hidden><div class="drw-bd" data-dr="x"></div><nav class="drw-p" aria-label="เมนู">
   <div class="drw-h"><span class="drw-lg" id="drLg"></span><button type="button" class="drw-x" data-dr="x" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="drw-l">
-    <div class="drw-th"><div class="drw-tl">ธีมและสี</div><div class="mi thrw"><span>ธีม</span><span class="thseg" id="thSeg"><button type="button" data-th="d">มืด</button><button type="button" data-th="l">สว่าง</button></span></div><div class="mi thrw tnrw" id="tnRow"><span>โทนสี <small style="color:var(--mu);font-weight:400">(ธีมสว่าง)</small></span><span class="tnseg" id="tnSeg"><button type="button" data-tn="" aria-label="ครีม" style="--tc:#f5f1ea;--ta:#e0483a"><i></i></button><button type="button" data-tn="sky" aria-label="ฟ้าเช้า" style="--tc:#edf3fb;--ta:#2f7de1"><i></i></button><button type="button" data-tn="mint" aria-label="มิ้นต์" style="--tc:#edf7f1;--ta:#17946a"><i></i></button><button type="button" data-tn="lav" aria-label="ลาเวนเดอร์" style="--tc:#f2eefb;--ta:#6a4cd6"><i></i></button><button type="button" data-tn="peach" aria-label="พีชอบอุ่น" style="--tc:#fff4e4;--ta:#dd6f17"><i></i></button><button type="button" data-tn="white" aria-label="ขาวสะอาด" style="--tc:#f6f6f8;--ta:#ff4d5e"><i></i></button></span></div></div>
+    <div class="drw-th" id="drTh"><button type="button" class="drw-tt" id="drThT" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span>ธีมและสี</span><i class="chev" aria-hidden="true"></i></button><div class="drw-tb"><div class="mi thrw"><span>ธีม</span><span class="thseg" id="thSeg"><button type="button" data-th="d">มืด</button><button type="button" data-th="l">สว่าง</button></span></div><div class="mi thrw tnrw" id="tnRow"><span>โทนสี <small style="color:var(--mu);font-weight:400">(ธีมสว่าง)</small></span><span class="tnseg" id="tnSeg"><button type="button" data-tn="" aria-label="ครีม" style="--tc:#f5f1ea;--ta:#e0483a"><i></i></button><button type="button" data-tn="sky" aria-label="ฟ้าเช้า" style="--tc:#edf3fb;--ta:#2f7de1"><i></i></button><button type="button" data-tn="mint" aria-label="มิ้นต์" style="--tc:#edf7f1;--ta:#17946a"><i></i></button><button type="button" data-tn="lav" aria-label="ลาเวนเดอร์" style="--tc:#f2eefb;--ta:#6a4cd6"><i></i></button><button type="button" data-tn="peach" aria-label="พีชอบอุ่น" style="--tc:#fff4e4;--ta:#dd6f17"><i></i></button><button type="button" data-tn="white" aria-label="ขาวสะอาด" style="--tc:#f6f6f8;--ta:#ff4d5e"><i></i></button></span></div></div></div>
     <button type="button" data-dr="set"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>ตั้งค่า</span></button>
     <button type="button" data-dr="rules"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>กติกาเกม</span></button>
     <button type="button" data-dr="onb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>วิธีใช้แอป</span></button>
@@ -4589,7 +4598,7 @@ html .drw-th .tnseg button i{width:10px;height:10px}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 320; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 322; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -4904,7 +4913,8 @@ $('peOk').onclick = () => {
   if (roomId) db.from('players').update({ name: me.name, avatar: avDb(), ring: myRg() }).eq('id', pid(roomId)).then(() => fetchRoom());
 };
 document.addEventListener('click', e => { const pc = $('profCard'); if (pc && !pc.hidden && pc.classList.contains('lite') && !e.target.closest('#profCard')) pc.hidden = true; });
-function drwOpen(on){ const d = $('drw'); if (on){ d.hidden = false; $('drV').textContent = 'เวอร์ชัน ' + (document.querySelector('.brand .ver') || {}).textContent; requestAnimationFrame(() => d.classList.add('on')); } else { d.classList.remove('on'); setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; }, 260); } }
+function drwOpen(on){ const d = $('drw'); if (on){ try { $('drTh').classList.remove('open'); $('drThT').setAttribute('aria-expanded', 'false'); } catch (e) {} d.hidden = false; $('drV').textContent = 'เวอร์ชัน ' + (document.querySelector('.brand .ver') || {}).textContent; requestAnimationFrame(() => d.classList.add('on')); } else { d.classList.remove('on'); setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; }, 260); } }
+$('drThT').onclick = () => { const o = $('drTh').classList.toggle('open'); $('drThT').setAttribute('aria-expanded', String(o)); };
 $('hamb').onclick = () => { if (!$('drLg').innerHTML) $('drLg').innerHTML = APP_ART; drwOpen(true); };
 $('goGames').onclick = () => { $('gAll').innerHTML = gOrd().map(g => `<button type="button" class="gcard" data-ga="${g.k}" style="--gbg:${g.bg}"><span class="gimg">${GIMG[g.k] || ''}${gLock(g.k) ? '<em class="gsoon">เร็วๆ นี้</em>' : ''}</span><b>${esc(g.n)}</b></button>`).join(''); $('gmPg').hidden = false; document.documentElement.classList.add('noscr'); };
 $('gmBack').onclick = () => { $('gmPg').hidden = true; document.documentElement.classList.remove('noscr'); };
@@ -6704,12 +6714,12 @@ const HORD = ['sf', 'ch', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
 let gmqSig = '', hbSig = '';
 /* ข้อความทักทายหน้าหลัก (v319): ช่วงละ 20 แบบ สุ่มใหม่ทุกครั้งที่กลับหน้าหลัก (ไม่ซ้ำอันเดิม) · ทักไม่ถี่: ห่างกันอย่างน้อย 15 นาที ถึงจะทักอีก */
 const HGR = {
-  m: ['อรุณสวัสดิ์ {n} ตื่นเช้าจัง', 'เช้าแล้วนะ {n} เมื่อคืนใครชนะ', 'เช้านี้ {n} ยังง่วงอยู่ใช่มั้ย', 'หวัดดีตอนเช้า {n} กาแฟก่อนสักแก้ว', '{n} มาแต่เช้า ขยันจริง', 'เช้าวันใหม่ {n} สดชื่นมั้ย', 'ตื่นแล้วเหรอ {n} วันนี้ทำอะไรดี', '{n} กินข้าวเช้ายัง', 'เช้านี้อากาศดีนะ {n}', 'สู้ๆ นะ {n} วันนี้ผ่านไปให้ได้', '{n} แวบมาทักตอนเช้าเหรอ', 'เช้าแบบนี้ {n} มีนัดเล่นกับใครมั้ย', '{n} เมื่อคืนนอนหลับดีมั้ย', 'ยิ้มรับเช้าวันใหม่หน่อย {n}', '{n} เตรียมตัวออกจากบ้านยัง', 'ตื่นเช้ากว่าใครเลยนะ {n}', 'เช้านี้ {n} มีแผนเล่นตอนเย็นมั้ย', 'ชาหรือกาแฟดี {n} เลือกเลย', '{n} วันนี้วันดีนะ ว่าไหม', 'ขอให้โชคดีตลอดวันนะ {n}'],
-  d: ['หวัดดี {n} พักเที่ยงเล่นสักตามั้ย', 'บ่ายแล้วนะ {n} ง่วงก็มาเล่นแก้ง่วง', '{n} แวบมาดูวงตอนกลางวันเหรอ', 'หวัดดีจ้า {n} วันนี้เป็นไงบ้าง', '{n} คิดถึงวงเพื่อนแล้วสิ', 'กลางวันแสกๆ {n} ก็ตั้งวงได้นะ', 'กินข้าวยัง {n}', '{n} แอบอู้งานมาเหรอ', 'พักสายตาสักแป๊บ {n} มาเล่นกัน', 'แดดร้อนๆ {n} หลบมาตั้งวงดีกว่า', '{n} ช่วงบ่ายแบบนี้ง่วงมั้ย', 'มื้อกลางวันอร่อยมั้ย {n}', '{n} วันนี้ยุ่งมั้ย แวบมาเล่นได้นะ', 'เหลืออีกครึ่งวัน {n} สู้ๆ', '{n} ชวนเพื่อนไว้ล่วงหน้าสำหรับคืนนี้', 'เที่ยงแล้ว {n} ชาร์จพลังก่อน', '{n} มีเวลาว่างสิบนาทีมั้ย', 'บ่ายนี้ {n} ใครว่างมาเล่นบ้าง', '{n} กลางวันนี้มีเรื่องสนุกอะไรมั้ย', 'ว่างเมื่อไหร่ก็ตั้งวงได้นะ {n}'],
-  e: ['เย็นแล้วนะ {n} เลิกงานยัง', '{n} คืนนี้นัดใครไว้ยัง', 'ใกล้ได้เวลาล้อมวงแล้วนะ {n}', 'เย็นนี้ {n} หิวหรือยัง', 'เตรียมตัวเลย {n} คืนนี้เล่นอะไรดี', 'ฟ้าเริ่มมืดแล้ว {n} ชวนเพื่อนยัง', '{n} กลับบ้านยัง รถติดมั้ย', 'เย็นนี้ {n} สั่งอะไรมากินกันดี', '{n} อีกไม่นานก็ถึงเวลาสนุกแล้ว', 'ตะวันใกล้ตกแล้ว {n} ตั้งวงรอได้เลย', '{n} วันนี้เหนื่อยมั้ย มาผ่อนคลายกัน', 'เลิกงานแล้วแวะมาเล่นก่อนนะ {n}', '{n} ทักเพื่อนไว้เลย คืนนี้วงต้องแน่น', 'ชั่วโมงทองก่อนค่ำ {n} ชวนใครดี', '{n} อาบน้ำก่อนมั้ย แล้วค่อยมาเล่น', 'เย็นนี้ {n} จะเป็นฝ่ายไหนดี', '{n} วางงานได้แล้ว ถึงเวลาพัก', '{n} เตรียมของกินไว้ ใกล้ได้เล่นแล้ว', 'ลมเย็นๆ แบบนี้ดีนะ {n}', 'ใกล้ค่ำแล้ว {n} เพื่อนๆ เริ่มออนไลน์กัน'],
-  n: ['คืนนี้ {n} ตั้งวงกันมั้ย', 'ได้เวลาล้อมวงแล้ว {n}', '{n} มาแล้ว วงเริ่มคึกละ', 'คืนนี้ {n} จะเป็นสายลับหรือหมาป่า', 'ชวนเพื่อนมาเลย {n} คืนยังยาว', 'วงไหนขาดคน {n} ไปเติมหน่อย', '{n} คืนนี้ใครจะโกหกเก่งสุด', 'หัวค่ำแบบนี้ {n} เล่นสักวงก่อนนอน', '{n} พร้อมหรือยัง เพื่อนๆ รออยู่', 'คืนนี้ใครจะเป็นแพะ {n}', '{n} ไฟเขียวแล้ว ตั้งวงได้เลย', 'คืนนี้อย่าไว้ใจใครนะ {n}', '{n} มีใครแอบเป็นโจรชีสมั้ย', 'ค่ำแล้ว {n} ได้เวลาหาเพื่อนเล่น', '{n} คืนนี้ขอสักสามรอบ', 'คืนนี้ {n} จะรอดหรือจะโดนโหวต', 'เสียงหัวเราะมาแล้ว {n} เข้าวงเลย', '{n} ชวนเพื่อนมาครบหรือยัง', 'อยากลองเกมไหนก่อนดี {n}', 'ค่ำนี้ {n} เป็นคนเริ่มวงหน่อยนะ'],
-  l: ['ดึกแล้วนะ {n} วงยังไม่เลิกใช่มั้ย', '{n} ยังไม่นอนอีกเหรอ', 'ดึกขนาดนี้ {n} ยังไหวอยู่', 'อีกตาเดียวนะ {n} แล้วค่อยนอน', '{n} ระวังหนูมาขโมยชีสตอนดึก', 'คนนอนดึกอย่าง {n} ต้องมีเพื่อนเล่น', '{n} พรุ่งนี้ตื่นไหวมั้ยเนี่ย', 'ดึกแล้ว {n} ดื่มน้ำก่อนนอนด้วยนะ', '{n} ตาสุดท้ายจริงๆ นะ', 'ดึกๆ แบบนี้ {n} มีใครยังตื่นอยู่บ้าง', '{n} ค่ำคืนนี้ยังไม่จบง่ายๆ', 'ยังตื่นอยู่เหรอ {n} งั้นอีกสักวง', '{n} ตาเดียวไม่พอหรอก รู้อยู่แล้ว', 'กลางคืนแบบนี้ {n} หมาป่าเริ่มหอนแล้ว', '{n} ใครยังไม่หลับ ยกมือขึ้น', 'ดึกแล้ว {n} ชวนคนที่ยังไม่หลับมาเล่น', '{n} เหลืออีกรอบเดียว สัญญานะ', 'คืนนี้ {n} ยังมีแรงเหลืออีกเหรอ', '{n} ดึกขนาดนี้สายลับยังทำงานอยู่เลย', 'โลกเงียบแล้ว {n} แต่วงยังไม่เงียบ'],
-  f: ['ศุกร์นี้ {n} ห้ามพลาดวงนะ', 'เย็นวันศุกร์ {n} ล้อมวงกันยาวๆ'],
+  m: ['อรุณสวัสดิ์ {n} ตื่นเช้าจัง', '{n} มาแต่เช้า ขยันจริง', 'เช้านี้อากาศดีนะ {n}', 'ตื่นเช้ากว่าใครเลยนะ {n}', 'ขอให้โชคดีตลอดวันนะ {n}'],
+  d: ['หวัดดี {n} พักเที่ยงเล่นสักตามั้ย', 'บ่ายแล้วนะ {n} ง่วงก็มาเล่นแก้ง่วง', '{n} คิดถึงวงเพื่อนแล้วสิ', 'กลางวันแสกๆ {n} ก็ตั้งวงได้นะ', 'พักสายตาสักแป๊บ {n} มาเล่นกัน', 'แดดร้อนๆ {n} หลบมาตั้งวงดีกว่า', 'เที่ยงแล้ว {n} ชาร์จพลังก่อน', 'ว่างเมื่อไหร่ก็ตั้งวงได้นะ {n}'],
+  e: ['ใกล้ได้เวลาล้อมวงแล้วนะ {n}', '{n} อีกไม่นานก็ถึงเวลาสนุกแล้ว', 'ลมเย็นๆ แบบนี้ดีนะ {n}', 'ใกล้ค่ำแล้ว {n} เพื่อนๆ เริ่มออนไลน์กัน'],
+  n: ['คืนนี้ {n} ตั้งวงกันมั้ย', 'ได้เวลาล้อมวงแล้ว {n}', '{n} มาแล้ว วงเริ่มคึกละ', 'คืนนี้ {n} จะเป็นสายลับหรือหมาป่า', '{n} คืนนี้ใครจะโกหกเก่งสุด', 'หัวค่ำแบบนี้ {n} เล่นสักวงก่อนนอน', 'คืนนี้ใครจะเป็นแพะ {n}', '{n} ไฟเขียวแล้ว ตั้งวงได้เลย', 'คืนนี้อย่าไว้ใจใครนะ {n}', '{n} มีใครแอบเป็นโจรชีสมั้ย', 'ค่ำแล้ว {n} ได้เวลาหาเพื่อนเล่น', 'คืนนี้ {n} จะรอดหรือจะโดนโหวต', 'เสียงหัวเราะมาแล้ว {n} เข้าวงเลย'],
+  l: ['ดึกขนาดนี้ {n} ยังไหวอยู่นะ', '{n} ระวังหนูมาขโมยชีสตอนดึก', 'คนนอนดึกอย่าง {n} ต้องมีเพื่อนเล่น', '{n} ค่ำคืนนี้ยังไม่จบง่ายๆ', '{n} ตาเดียวไม่พอหรอก รู้อยู่แล้ว', 'กลางคืนแบบนี้ {n} หมาป่าเริ่มหอนแล้ว', '{n} ดึกขนาดนี้สายลับยังทำงานอยู่เลย', 'โลกเงียบแล้ว {n} แต่วงยังไม่เงียบ'],
+  f: ['เย็นวันศุกร์ {n} ล้อมวงกันยาวๆ'],
   s: ['เสาร์ทั้งที {n} เล่นยาวๆ ไปเลย', 'วันหยุดแล้ว {n} ตั้งวงกันเถอะ'],
   u: ['วันอาทิตย์ {n} ขอสักวงก่อนเริ่มอาทิตย์ใหม่', 'อาทิตย์ชิลๆ {n} มาเล่นกันหน่อย']
 };
