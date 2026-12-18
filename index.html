@@ -4266,7 +4266,7 @@ html.th-l .spbl button{background:#f4f1ec}
 html.th-l .spbl button.on{border-color:#f25363;background:#f3f1ed}
 /* v308 fixes */
 html .wrh .wrt,html .wrh .wrt h2{background:none!important;box-shadow:none!important}
-html .room.rr .rwho .rwa{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-left:-7px;border:2px solid var(--card);background:var(--c2);overflow:hidden;flex:none;line-height:1}
+html .room.rr .rwho .rwa{position:relative;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-left:-7px;border:2px solid var(--card);background:var(--c2);overflow:hidden;flex:none;line-height:1}
 html .room.rr .rwho .rwa:first-child{margin-left:0}
 html .room.rr .rwho .rwa .ph{width:100%;height:100%;background-size:cover;background-position:center;display:block;border-radius:50%}
 html.th-d .lgw path[fill="#5aaef2"]{fill:#ffd23f;stroke:#ffd23f}html.th-l .lgw path[fill="#5aaef2"]{fill:#e0483a;stroke:#e0483a}
@@ -4545,7 +4545,7 @@ html.th-d .rcr{color:#7a5200!important}html.th-d .rcr.rv{color:#5b6270!important
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 311; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 312; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
