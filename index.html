@@ -3427,7 +3427,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 306; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 307; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3491,7 +3491,37 @@ function setConn(state){
 /* ---------- ตัวตนผู้เล่น (เก็บในเครื่อง) ---------- */
 const AVS = [DEFAV,'🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐸','🐵','🐧','🐤','🦄','🐙','🐳','🦋','🐞','🐢','🦖','🐷','🦦','🦔','🐹','🐥','🐮','🐔','🦉','🐝','🦀','🐬','🦒','🐘','🦜','🐌','🦩','🐿️','🌵','🌻'];
 const okImg = a => /^data:image\/(jpeg|png|webp);base64,/.test(a || '') && !/[\s"')]/.test(a);
-const avc = a => okImg(a) ? `<span class="ph" style="background-image:url(${a})"></span>` : esc(a || '🙂');
+const avc = a => { const v = avr(a); return okImg(v) ? `<span class="ph" style="background-image:url(${v})"></span>` : avIsH(a) ? `<span class="ph" data-avh="${String(a).slice(2)}"></span>` : esc(a || '🙂'); };
+/* รูปโปรไฟล์ (v307): รูปจริงเก็บในตาราง avatars ครั้งเดียว · players/presence ส่งแค่รหัส h:xxx · เครื่องจำรูปไว้ใน pg_avh */
+const avIsH = a => /^h:[a-z0-9]{4,24}$/.test(String(a || ''));
+const AVH = (() => { try { return JSON.parse(localStorage.getItem('pg_avh')) || {}; } catch (e) { return {}; } })();
+const avHash = s => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36); };
+const avSave = () => { try { const ks = Object.keys(AVH); while (ks.length > 80) delete AVH[ks.shift()]; localStorage.setItem('pg_avh', JSON.stringify(AVH)); } catch (e) {} };
+const avr = a => { if (!avIsH(a)) return a; const k = String(a).slice(2); if (AVH[k]) return AVH[k]; avWant(k); return a; };
+let avQ = new Set(), avQT = 0, avMiss = {};
+function avWant(k){ if (avMiss[k] && Date.now() - avMiss[k] < 60000) return; avQ.add(k); if (!avQT) avQT = setTimeout(avPull, 250); }
+async function avPull(){
+  avQT = 0; const ks = [...avQ]; avQ.clear(); if (!ks.length || !db) return;
+  ks.forEach(k => avMiss[k] = Date.now());
+  let r; try { r = await db.from('avatars').select('k,d').in('k', ks); } catch (e) { return; }
+  if (!r || r.error || !Array.isArray(r.data)) return;
+  r.data.forEach(x => { if (x && okImg(x.d) && avHash(x.d) === x.k){ AVH[x.k] = x.d; delete avMiss[x.k]; document.querySelectorAll('[data-avh="' + x.k + '"]').forEach(e => { e.style.backgroundImage = 'url(' + x.d + ')'; e.removeAttribute('data-avh'); }); } });
+  avSave(); try { avCssUp(); } catch (e) {}
+}
+let avUp = (() => { try { return localStorage.getItem('pg_avup') || ''; } catch (e) { return ''; } })();
+const avDb = () => { const a = (me && me.av) || '🙂'; if (!okImg(a)) return a; const k = avHash(a); return avUp === k ? 'h:' + k : a; };
+let avPushing = '';
+async function avPush(){
+  try { if (!db || !me || !okImg(me.av)) return; } catch (e) { return; }
+  const a = me.av, k = avHash(a); if (avUp === k || avPushing === k) return;
+  avPushing = k; AVH[k] = a; avSave();
+  try {
+    const { error } = await db.from('avatars').upsert({ k, d: a }, { onConflict: 'k', ignoreDuplicates: true });
+    if (error) return;
+    avUp = k; try { localStorage.setItem('pg_avup', k); } catch (e) {}
+    if (me.av === a){ if (roomId) db.from('players').update({ avatar: 'h:' + k }).eq('id', pid(roomId)).then(() => {}); try { pzSet(); } catch (e) {} }
+  } catch (e) {} finally { avPushing = ''; }
+}
 function dk(k){
   if (!/^#[0-9a-f]{6}$/i.test(k || '')) return k;
   const r = parseInt(k.slice(1, 3), 16) / 255, g = parseInt(k.slice(3, 5), 16) / 255, b = parseInt(k.slice(5, 7), 16) / 255;
@@ -3622,7 +3652,7 @@ $('bigAv').onclick = () => { const v = $('avView'); v.innerHTML = avc(selAv); se
 $('avvDlg').onclick = () => $('avvDlg').close(); $('avOk').onclick = () => $('avDlg').close();
 function paintMe(){ $('whoAv').innerHTML = avc(me.av); $('whoNm').textContent = me.name; $('whoChip').hidden = false; $('hamb').hidden = false; setRing($('whoAv'), myRg()); }
 function loadMe(){ try { return JSON.parse(localStorage.getItem('pg_me')); } catch(e){ return null; } }
-function saveMe(){ try { localStorage.setItem('pg_me', JSON.stringify(me)); } catch(e){} }
+function saveMe(){ try { localStorage.setItem('pg_me', JSON.stringify(me)); } catch(e){} setTimeout(avPush, 0); }
 let spOn = null;   // แอดมินกำลังดูเกมห้องอื่น { id, as: มุมมองของใคร }
 const pid = r => spOn && r === spOn.id ? spOn.as : r + '_' + me.id;
 const myRg = () => me.rg || 'rb';
@@ -3640,7 +3670,7 @@ async function authInit(){
 }
 async function boot(){
   if (!window.supabase){ setConn('err'); showErr('โหลดไลบรารีไม่ได้', 'เช็คอินเทอร์เน็ตแล้วเปิดใหม่'); return; }
-  useWS(); db = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: useFetch } });
+  useWS(); db = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: useFetch } }); setTimeout(avPush, 1500);
   const au = await Promise.race([authInit(), new Promise(ok => setTimeout(() => ok(false), 8000))]);
   if (!au) toast('เข้าระบบไม่ได้ บางอย่างอาจใช้ไม่ได้ ลองเปิดใหม่');
   if (wmGet()) wmCheck(wmGet()).then(ok => { if (!ok && wmWhy === 'รหัสไม่ถูกต้อง') wmClear(); });
@@ -3682,7 +3712,7 @@ $('nameGo').onclick = () => {
   const wasEdit = editFrom, last = localStorage.getItem('pg_room'), r = roomId || last;
   editFrom = null; $('nameGo').textContent = 'เข้าไปเลย'; $('nameNo').hidden = true;
   if (wasEdit === 'room' && r){
-    db.from('players').update({ name: me.name, avatar: me.av || '🙂', ring: myRg() }).eq('id', pid(r)).then(async () => {
+    db.from('players').update({ name: me.name, avatar: avDb(), ring: myRg() }).eq('id', pid(r)).then(async () => {
       if (roomId){ show('room'); fetchRoom(); } else if (!(await tryRejoin(r))) goHome();
     });
   } else goHome(lastPg());
@@ -3706,7 +3736,7 @@ $('peIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('peOk').cl
 $('peOk').onclick = () => {
   const v = $('peIn').value.trim(); if (!v) return toast('ใส่ชื่อก่อนนะ');
   me = { ...me, name: v, av: selAv, rg: selRg, au: 0 }; saveMe(); paintMe(); $('peDlg').close();
-  if (roomId) db.from('players').update({ name: me.name, avatar: me.av || '🙂', ring: myRg() }).eq('id', pid(roomId)).then(() => fetchRoom());
+  if (roomId) db.from('players').update({ name: me.name, avatar: avDb(), ring: myRg() }).eq('id', pid(roomId)).then(() => fetchRoom());
 };
 document.addEventListener('click', e => { const pc = $('profCard'); if (pc && !pc.hidden && pc.classList.contains('lite') && !e.target.closest('#profCard')) pc.hidden = true; });
 function drwOpen(on){ const d = $('drw'); if (on){ d.hidden = false; $('drV').textContent = 'เวอร์ชัน ' + (document.querySelector('.brand .ver') || {}).textContent; requestAnimationFrame(() => d.classList.add('on')); } else { d.classList.remove('on'); setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; }, 260); } }
@@ -3878,7 +3908,7 @@ async function directJoin(room, n){
   if (n >= (room.maxp || 8)) return toast('ห้องเต็มแล้ว');
   if (isBusy(room)) return toast('ห้องนี้กำลังเล่นอยู่ เข้าได้ตอนจบเกม');
   if (await bzFull(room.id)) return;
-  const { error } = await db.from('players').upsert({ id: pid(room.id), room_id: room.id, name: me.name, avatar: me.av || '🙂', ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
+  const { error } = await db.from('players').upsert({ id: pid(room.id), room_id: room.id, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
   if (error) return showErr('เข้าห้องไม่ได้', error);
   wasPending = false; enterRoom(room.id);
 }
@@ -3930,7 +3960,7 @@ async function fetchHome(){
 let pzCh = null, pzOnl = [], gFlt = 'all';
 const pzHide = () => { try { return localStorage.getItem('pg_hide') === '1'; } catch (e) { return false; } };
 const pzNoInv = () => { try { return localStorage.getItem('pg_noinv') === '1'; } catch (e) { return false; } };
-const pzMeta = () => { const a = me.av || '🙂', r = roomId && lastRoom && lastRoom.id === roomId ? lastRoom : null, ph = r && r.state && r.state.phase;
+const pzMeta = () => { const a = avDb(), r = roomId && lastRoom && lastRoom.id === roomId ? lastRoom : null, ph = r && r.state && r.state.phase;
   return { id: me.id, n: me.name, a: a.length > 14000 ? '🙂' : a, r: myRg(), h: pzHide() ? 1 : 0, ni: pzNoInv() ? 1 : 0, rm: roomId ? (r ? roomLabel(r) : String(roomId)) : null, pl: ph ? 1 : 0, g: r ? gameOf(cfgOf(r)) || null : null }; };
 let pzSig = '';
 function pzConn(){
@@ -4419,7 +4449,7 @@ async function invJoin(r){
   const ps = b.data || [], mine = ps.find(x => x.id === pid(r));
   if (!(mine && mine.status === 'in') && ps.filter(x => x.status === 'in' && fresh(x)).length >= (room.maxp || 8)) return toast('ห้องเต็มแล้ว');
   if (await bzFull(r)) return;
-  const { error } = await db.from('players').upsert({ id: pid(r), room_id: r, name: me.name, avatar: me.av || '🙂', ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
+  const { error } = await db.from('players').upsert({ id: pid(r), room_id: r, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
   if (error) return showErr('เข้าห้องไม่ได้', error);
   wasPending = false; enterRoom(r);
 }
@@ -4438,7 +4468,7 @@ async function createRoom(md, pw, gk){
     const [mineRoom, ex0] = await Promise.all([db.from('rooms').select('id').eq('owner_id', me.id).limit(1), db.from('rooms').select('id').eq('id', c0).maybeSingle()]);
     if (mineRoom.data && mineRoom.data.length){
       const id0 = mineRoom.data[0].id;
-      await db.from('players').upsert({ id: pid(id0), room_id: id0, name: me.name, avatar: me.av || '🙂', ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
+      await db.from('players').upsert({ id: pid(id0), room_id: id0, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
       toast('คุณมีห้องอยู่แล้ว'); return enterRoom(id0);
     }
     if (!wmGet()){ await bzCheck(true); if (bzOn) return toast('ตอนนี้คนเยอะ สร้างห้องใหม่ยังไม่ได้ เข้าห้องที่เปิดอยู่แทนนะ'); }
@@ -4448,7 +4478,7 @@ async function createRoom(md, pw, gk){
     const name = id;
     const cfg = gk ? await defCfg(gk) : null;
     let { error } = await db.from('rooms').insert({ id, name, has_pw: !!pw, owner_id: me.id, ...(md === 'private' ? { mode: 'private' } : {}), ...(cfg ? { state: { cfg } } : {}) });
-    if (!error) ({ error } = await db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: me.av || '🙂', ring: myRg(), status: 'in', last_seen: new Date().toISOString() }));
+    if (!error) ({ error } = await db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() }));
     if (!error && pw){ const sp = await db.rpc('room_set_pw', { p_room: id, p_owner: me.id, p_pw: pw }); error = sp.error || (sp.data === false ? { message: 'ตั้งรหัสห้องไม่ได้' } : null); }
     if (error) return showErr('สร้างห้องไม่ได้', error);
     $('rPass').value = ''; statEv('room', 'r' + id + rid(5)); playAdd('r' + id + ':' + Date.now(), 'room', id, me.name, null, 0, 0, null);
@@ -4484,7 +4514,7 @@ async function joinRoom(room, n){
     if (isBusy(room)) return toast('ห้องนี้กำลังเล่นอยู่ เข้าได้ตอนจบเกม');
     const w = rqLeft(room.id); if (w) return toast('ขอใหม่ได้อีก ' + (w >= 60 ? Math.ceil(w / 60) + ' นาที' : w + ' วิ'));
     if (hReq) await hReqCancel();
-    const { error } = await db.from('players').upsert({ id: pid(room.id), room_id: room.id, name: me.name, avatar: me.av || '🙂', ring: myRg(), status: 'pending', last_seen: new Date().toISOString() });
+    const { error } = await db.from('players').upsert({ id: pid(room.id), room_id: room.id, name: me.name, avatar: avDb(), ring: myRg(), status: 'pending', last_seen: new Date().toISOString() });
     if (error){ hReq = null; drawHomeRooms(); drawRooms(); return showErr('ขอเข้าห้องไม่ได้', error); }
     hReq = { id: room.id, at: Date.now() }; vib(15); drawHomeRooms(); drawRooms(); clearInterval(hReqT); hReqT = setInterval(hReqTick, 2500);
     return;
@@ -4509,7 +4539,7 @@ $('passOk').onclick = async () => {
     if (ck.error) return showErr('เช็ครหัสไม่ได้ (รัน SQL v132 แล้วหรือยัง?)', ck.error);
     if (ck.data !== true){ $('passErr').textContent = 'รหัสไม่ถูก ลองอีกที'; return; } }
   if (await bzFull(r.id)) return $('passDlg').close();
-  const { error } = await db.from('players').upsert({ id: pid(r.id), room_id: r.id, name: me.name, avatar: me.av || '🙂', ring: myRg(), status: hasPw ? 'in' : 'pending', last_seen: new Date().toISOString() });
+  const { error } = await db.from('players').upsert({ id: pid(r.id), room_id: r.id, name: me.name, avatar: avDb(), ring: myRg(), status: hasPw ? 'in' : 'pending', last_seen: new Date().toISOString() });
   $('passDlg').close();
   if (error) return showErr('ขอเข้าห้องไม่ได้', error);
   if (!hasPw) try { localStorage.setItem('pg_rq_' + r.id, Date.now()); } catch (e) {}
@@ -4535,7 +4565,7 @@ async function enterRoom(r){
   subRoom(); fetchChat(true);
   clearInterval(hb); clearInterval(poll);
   hb = setInterval(beat, 15000);
-  pollAt = Date.now(); poll = setInterval(() => { if (!roomId || document.hidden || Date.now() - pollAt < (rtOk ? 15000 : 6000)) return; pollAt = Date.now(); fetchRoom(); fetchChat(); }, 1000);   // realtime ปกติถามซ้ำทุก 15 วิ · หลุดถามทุก 6 วิ · พับแอปไม่ถาม
+  pollAt = Date.now(); poll = setInterval(() => { if (!roomId || document.hidden || Date.now() - pollAt < (rtOk ? 25000 : 6000)) return; pollAt = Date.now(); fetchRoom(); fetchChat(); }, 1000);   // realtime ปกติถามซ้ำทุก 25 วิ · หลุดถามทุก 6 วิ · พับแอปไม่ถาม
   clearInterval(timerIv); timerIv = setInterval(tickTimer, 250);
 }
 /* ถ้าเปลี่ยนแค่ last_seen ใช้ข้อมูลเดิมวาดต่อ ไม่ยิงไปเซิร์ฟเวอร์ (ทุกคนในห้องจะได้ไม่โหลดซ้ำทุกไม่กี่วินาที) */
@@ -4996,7 +5026,7 @@ async function endRound(){
     lastPS.filter(x => x.status === 'in' && x.word).forEach(p => { hist[p.id] = (hist[p.id] || []).concat([p.rpts || 0]); });
     if (st.round >= st.rounds){
       const results = lastPS.filter(x => x.status === 'in' && x.word).sort((a, b) => b.score - a.score)
-        .map(p => ({ name: p.name, avatar: (p.avatar || '').startsWith('data:') ? '' : p.avatar, score: p.score, rounds: hist[p.id] || [] }));
+        .map(p => ({ name: p.name, avatar: (p.avatar || '').startsWith('data:') || avIsH(p.avatar) ? '' : p.avatar, score: p.score, rounds: hist[p.id] || [] }));
       const hr = await db.from('history').upsert({ game_key: roomId + ':' + (st.gid || st.round), room_id: roomId, game: st.game === 'taboo' ? 'คำต้องห้าม' : 'ทายคำบนหัว', category: st.category, rounds: st.rounds, results }, { onConflict: 'game_key', ignoreDuplicates: true });
       if (hr.error) showErr('บันทึกประวัติไม่ได้', hr.error);
     }
@@ -6481,11 +6511,13 @@ function syncAv(ps){
     else if (c.a !== p.avatar || c.r !== p.ring){ c.a = p.avatar; c.r = p.ring; ch = true; }
   });
   if (!ch) return;
-  const css = Object.values(avCache).filter(c => okImg(c.a)).map(c => `.pa-${c.k}{background-image:url(${c.a})}`).join('\n');
-  if (css !== avCss){ avCss = css; let st = document.getElementById('avStyle'); if (!st){ st = document.createElement('style'); st.id = 'avStyle'; document.head.appendChild(st); } st.textContent = css; }
-  renderChat();
+  avCssUp(); renderChat();
 }
-const cav = (id, nm) => { const c = avCache[id]; return `<div class="av cav" title="${esc(nm || '')}"${c ? rs(c.r) : ''}>${c && okImg(c.a) ? `<span class="ph pa-${c.k}"></span>` : esc((c && c.a) || '🙂')}</div>`; };
+function avCssUp(){
+  const css = Object.values(avCache).filter(c => okImg(avr(c.a))).map(c => `.pa-${c.k}{background-image:url(${avr(c.a)})}`).join('\n');
+  if (css !== avCss){ avCss = css; let st = document.getElementById('avStyle'); if (!st){ st = document.createElement('style'); st.id = 'avStyle'; document.head.appendChild(st); } st.textContent = css; }
+}
+const cav = (id, nm) => { const c = avCache[id]; return `<div class="av cav" title="${esc(nm || '')}"${c ? rs(c.r) : ''}>${c && (okImg(avr(c.a)) || avIsH(c.a)) ? `<span class="ph pa-${c.k}"></span>` : esc((c && c.a) || '🙂')}</div>`; };
 const hm = t => { const d = new Date(t); return isNaN(d) ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 const WWDM = '\u2063';
 let chPriv = false;
@@ -7160,8 +7192,9 @@ async function sumShare(){
       c.fillStyle = md ? md[2] : '#5d6880'; c.font = F(700, 36); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(rk), 140, my + 2); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
     const ax = 230, ay = y + (rowH - 20) / 2, ar = (rowH - 44) / 2;
     c.save(); c.beginPath(); c.arc(ax, ay, ar, 0, Math.PI * 2); c.fillStyle = '#f4f7fc'; c.fill(); c.clip();
-    if (okImg(p.avatar)){ const im = await loadImg(p.avatar); if (im) c.drawImage(im, ax - ar, ay - ar, ar * 2, ar * 2); }
-    else { c.font = `${Math.round(ar * 1.15)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.avatar || '🙂', ax, ay + 2); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
+    const pa = avr(p.avatar);
+    if (okImg(pa)){ const im = await loadImg(pa); if (im) c.drawImage(im, ax - ar, ay - ar, ar * 2, ar * 2); }
+    else { c.font = `${Math.round(ar * 1.15)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(avIsH(p.avatar) ? '🙂' : (p.avatar || '🙂'), ax, ay + 2); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
     c.restore(); c.beginPath(); c.arc(ax, ay, ar, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = '#e3e8f0'; c.stroke();
     c.fillStyle = INK; c.font = F(700, 42); let nm = String(p.name || ''); while (c.measureText(nm).width > 520 && nm.length > 1) nm = nm.slice(0, -1); if (nm !== String(p.name || '')) nm += '…';
     c.fillText(nm, 300, y + rowH / 2 + 2);
