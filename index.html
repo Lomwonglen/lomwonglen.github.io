@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script>try{document.documentElement.classList.add('th-'+(localStorage.getItem('pg_th')==='l'?'l':'d'))}catch(e){document.documentElement.classList.add('th-d')}</script>
+<script>try{var _l=localStorage.getItem('pg_th')==='l';document.documentElement.classList.add('th-'+(_l?'l':'d'));var _t=localStorage.getItem('pg_tn');if(_l&&/^(sky|mint|lav|peach|white)$/.test(_t))document.documentElement.classList.add('tn-'+_t)}catch(e){document.documentElement.classList.add('th-d')}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18143a">
@@ -3165,11 +3165,11 @@ html.th-d body,html.th-l body{background:var(--bg)!important;color:var(--tx)}
 /* โลโก้ */
 html .lgw path{stroke-width:34}
 html.th-d .lgw path[fill^="url"]{fill:#ffd23f}html.th-d .lgw path[stroke="#6f8ff2"]{stroke:#ffd23f}
-html.th-l .lgw path[fill^="url"]{fill:#e0483a}html.th-l .lgw path[stroke="#6f8ff2"]{stroke:#e0483a}
-html.th-d .top .brand i{-webkit-text-stroke-color:#ffd23f!important}html.th-l .top .brand i{-webkit-text-stroke-color:#e0483a!important}
+html.th-l .lgw path[fill^="url"]{fill:var(--hl)}html.th-l .lgw path[stroke="#6f8ff2"]{stroke:var(--hl)}
+html.th-d .top .brand i{-webkit-text-stroke-color:#ffd23f!important}html.th-l .top .brand i{-webkit-text-stroke-color:var(--hl)!important}
 /* เมนูล่าง */
 html.th-d body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#ffd23f!important}
-html.th-l body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#e0483a!important}
+html.th-l body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:var(--hl)!important}
 html .bnav{background:var(--bg)!important;border-top:1.5px solid var(--line)!important}
 /* หน้าหลัก: แบนเนอร์ (รูปเต็ม ไม่เฟด) + ปุ่มอยู่กับที่ */
 html .hbbt{display:none!important}
@@ -4097,13 +4097,13 @@ html.th-l .ansb{box-shadow:0 3px 10px -4px rgba(255,91,107,0.6)}
 html.th-l #ownerPanel .opn button.pri{box-shadow:0 3px 10px -4px rgba(255,91,107,0.6)}
 html.th-l .lact.st{box-shadow:0 4px 14px -6px rgba(255,91,107,0.6)}
 html.th-l .wrap>.top{background:rgba(245,242,237,0.82)}
-html.th-l .modbar.act{background:var(--acs);color:#e0483a}
+html.th-l .modbar.act{background:var(--acs);color:var(--hl)}
 html.th-l .pseat.turn{box-shadow:0 0 0 2px var(--ac)}
-html.th-l .gs.me .gn{color:#e0483a}
-html.th-l .cd-k,html.th-l .cd .cdn{color:#e0483a}
+html.th-l .gs.me .gn{color:var(--hl)}
+html.th-l .cd-k,html.th-l .cd .cdn{color:var(--hl)}
 html.th-l .chat{background:#f3f1ec}
 html.th-l .av.big{box-shadow:0 10px 30px -10px rgba(255,91,107,0.45)}
-html.th-l .modbar.act{background:var(--acs);color:#e0483a}
+html.th-l .modbar.act{background:var(--acs);color:var(--hl)}
 html.th-l .gset{color:#ff5b6b}
 html.th-l button.pri,html.th-l .ansb,html.th-l .ansc:not(.ansx):not(:disabled),html.th-l .lact.st:not(.dis),html.th-l #ownerPanel .opn button.pri,html.th-l .jbar .ja,html.th-l .chi .send{box-shadow:0 6px 16px -6px rgba(255,91,107,0.55),inset 0 1px 0 rgba(255,255,255,.4)!important}
 html.th-l .gamerow .gset{color:#ff5b6b}
@@ -4131,7 +4131,7 @@ html.th-l .gimg{background:var(--gbg,#f4f1ec)}
 html.th-l .rst.play{background:#f6f1e8}
 html.th-l .mkg.on{box-shadow:0 0 0 3px rgba(255,91,107,0.18)}
 html.th-l .st-st.ok{background:#f3f2eb}
-html.th-l .st-more a{color:#e0483a}
+html.th-l .st-more a{color:var(--hl)}
 html.th-l .gimg{background:#f6f1e9}
 html.th-l .spw i{background:linear-gradient(90deg,#ff5b6b,#9a7cf5)}
 html.th-l .onb{background:#f6f1e9}
@@ -4163,7 +4163,7 @@ html.th-l .hrr.sk{background:#f4f1ec}
 html.th-l .hrt .gimg{background:#f5f2ed}
 html.th-l .hrr button{background:#f4f1ed}
 html.th-l .stbar{background:linear-gradient(rgba(245,242,237,0.0),#f5f2ed 32%)}
-html.th-l .wwov{background:linear-gradient(#f5f1ea,#f4f1ed 40%,#f5f2ed)}
+html.th-l .wwov{background:linear-gradient(var(--bg),var(--bg) 40%,var(--bg))}
 html.th-l .wwov.ov{background:linear-gradient(#f6f2e8,#f5f2ed 45%)}
 html.th-l .wwov:not(.nt) .wwo-sel button{background:#f4f1ed}
 html.th-l .wgl .ok{background:#f3f2eb}
@@ -4188,7 +4188,7 @@ html.th-l .wsum{background:var(--line2,#f5f2ec)}
 html.th-l .wsum span{background:#f3f1ed}
 html.th-l .drw-x:active{background:#f4f1ec}
 html.th-l .pe-x{background:#f4f1ec}
-html.th-l .pe-av .cam{color:#e0483a}
+html.th-l .pe-av .cam{color:var(--hl)}
 html.th-l .wst.won{background:#f2f1ed!important}
 html.th-l .wweye{background:#f4f1ec}
 html.th-l .wrt.whid{background:#f4f1ec}
@@ -4207,13 +4207,13 @@ html.th-l .inct i{background:#f4f1ec}
 html.th-l .wrt.inlast{background:#f4f1ec}
 html.th-l .wrt.inmt{background:#f2f1ed}
 html.th-l .inbr.me{background:#f5f2ed}
-html.th-l .inic.mod{background:#e0483a}
+html.th-l .inic.mod{background:var(--hl)}
 html.th-l .inrv-i.es{background:linear-gradient(160deg,#fff 0%,#f6f1e8 100%)}
 html.th-l .wrt.wvn{background:#f4f1ec}
 html.th-l .verbar #verGo{background:#ff5b6b}
 html.th-l .chrp{background:#f4f1ed;border-left:3px solid #ff5b6b}
-html.th-l .chrp b{color:#e0483a}
-html.th-l .nb-ic{background:#f3f1ed;color:#e0483a}
+html.th-l .chrp b{color:var(--hl)}
+html.th-l .nb-ic{background:#f3f1ed;color:var(--hl)}
 html.th-l .nban .nb-y{background:#ff5b6b}
 html.th-l .nban .nb-n{background:#f4f1ec}
 html.th-l .hin .c1.hn{background:#f4f1ec!important}
@@ -4222,9 +4222,9 @@ html.th-l #avDlg .avx{background:#f4f1ec}
 html.th-l .oltg{background:#f4f1ec}
 html.th-l .fbf button{background:#f4f1ec}
 html.th-l .fbi{background:#f5f2ec}
-html.th-l .fbi.nw{box-shadow:inset 3px 0 0 #e0483a,0 0 0 1.5px #d6e6f8}
+html.th-l .fbi.nw{box-shadow:inset 3px 0 0 var(--hl),0 0 0 1.5px #d6e6f8}
 html.th-l .fbi.ok{background:#f4f2eb}
-html.th-l .fbnw{background:#e0483a}
+html.th-l .fbnw{background:var(--hl)}
 html.th-l .fabi i.c1{background:#ff5b6b}
 html.th-l .mkr .mkt{background:#f1f1ed}
 html.th-l .chpvh button{background:#f6f2e8}
@@ -4248,7 +4248,7 @@ html .wrh .wrt,html .wrh .wrt h2{background:none!important;box-shadow:none!impor
 html .room.rr .rwho .rwa{position:relative;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-left:-7px;border:2px solid var(--card);background:var(--c2);overflow:hidden;flex:none;line-height:1}
 html .room.rr .rwho .rwa:first-child{margin-left:0}
 html .room.rr .rwho .rwa .ph{width:100%;height:100%;background-size:cover;background-position:center;display:block;border-radius:50%}
-html.th-d .lgw path[fill="#5aaef2"]{fill:#ffd23f;stroke:#ffd23f}html.th-l .lgw path[fill="#5aaef2"]{fill:#e0483a;stroke:#e0483a}
+html.th-d .lgw path[fill="#5aaef2"]{fill:#ffd23f;stroke:#ffd23f}html.th-l .lgw path[fill="#5aaef2"]{fill:var(--hl);stroke:var(--hl)}
 html.th-d .rcr{color:#7a5200!important}html.th-d .rcr.rv{color:#5b6270!important;background:#dfe2e8!important}
 
 /* ===== v317: ธีมมืด กล่องสร้างห้อง/หาห้อง (แบบ A) + ชิปเกมกรอบขาวบาง ===== */
@@ -4267,6 +4267,24 @@ html.th-d .gmq .gcard .gimg,html.th-d .gmq .gcard:active .gimg{box-shadow:0 0 0 
 html .gmq .gcard:active .gimg{transform:none}
 html.th-d .gall .gcard .gimg{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
 
+/* ===== TONES v319: โทนสีธีมสว่าง (tn-*) ครีม+แดงอิฐ = ค่าเริ่มต้น ===== */
+html.th-l.tn-sky{background:#edf3fb!important;--bg:#edf3fb;--line:#d9e4f3;--line2:#e6eef9;--c2:#e6eef9;--hl:#2f7de1;--ac:#2f7de1;--pb:#2f7de1;--pb-h:#1f6fd6;--pb-t:#2f7de1;--acs:#e6effb;--ac-g:linear-gradient(#2f7de1,#2f7de1);--ac-sh:0 2.5px 0 #1b60b9;--sh1:0 0 0 1.5px #d9e4f3;--sh2:0 0 0 1.5px #d9e4f3;--prish:#1b60b9;--fade:237,243,251}
+html.th-l.tn-mint{background:#edf7f1!important;--bg:#edf7f1;--line:#d3e8dc;--line2:#e2f1e8;--c2:#e2f1e8;--hl:#17946a;--ac:#17946a;--pb:#17946a;--pb-h:#15855f;--pb-t:#17946a;--acs:#e3f2ed;--ac-g:linear-gradient(#17946a,#17946a);--ac-sh:0 2.5px 0 #127353;--sh1:0 0 0 1.5px #d3e8dc;--sh2:0 0 0 1.5px #d3e8dc;--prish:#127353;--fade:237,247,241}
+html.th-l.tn-lav{background:#f2eefb!important;--bg:#f2eefb;--line:#e2daf3;--line2:#ebe5f8;--c2:#ebe5f8;--hl:#6a4cd6;--ac:#6a4cd6;--pb:#6a4cd6;--pb-h:#5634d1;--pb-t:#6a4cd6;--acs:#edeafa;--ac-g:linear-gradient(#6a4cd6,#6a4cd6);--ac-sh:0 2.5px 0 #492ab8;--sh1:0 0 0 1.5px #e2daf3;--sh2:0 0 0 1.5px #e2daf3;--prish:#492ab8;--fade:242,238,251}
+html.th-l.tn-peach{background:#fff4e4!important;--bg:#fff4e4;--line:#f1e0c6;--line2:#f8ead4;--c2:#f8ead4;--hl:#dd6f17;--ac:#dd6f17;--pb:#dd6f17;--pb-h:#c76415;--pb-t:#dd6f17;--acs:#fbeee3;--ac-g:linear-gradient(#dd6f17,#dd6f17);--ac-sh:0 2.5px 0 #ac5712;--sh1:0 0 0 1.5px #f1e0c6;--sh2:0 0 0 1.5px #f1e0c6;--prish:#ac5712;--fade:255,244,228}
+html.th-l.tn-white{background:#f6f6f8!important;--bg:#f6f6f8;--line:#e4e4ea;--line2:#eeeef2;--c2:#eeeef2;--hl:#ff4d5e;--ac:#ff4d5e;--pb:#ff4d5e;--pb-h:#ff2c40;--pb-t:#ff4d5e;--acs:#ffeaec;--ac-g:linear-gradient(#ff4d5e,#ff4d5e);--ac-sh:0 2.5px 0 #ff041c;--sh1:0 0 0 1.5px #e4e4ea;--sh2:0 0 0 1.5px #e4e4ea;--prish:#ff041c;--fade:246,246,248}
+.tnrw{flex-direction:column;align-items:stretch!important;gap:10px}
+.tnseg{display:flex;gap:10px;flex-wrap:wrap}
+.tnseg button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0;background:var(--tc);cursor:pointer;position:relative}
+.tnseg button[aria-pressed="true"]{border-color:var(--tx);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tc)}
+.tnseg button i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--ta);border:2px solid var(--card)}
+html .tnrw[hidden]{display:none!important}
+
+/* v319: ปุ่มรอผลจากเซิร์ฟเวอร์ = จุดหมุน กันกดซ้ำ */
+html .lw-wait{pointer-events:none;color:transparent!important;text-shadow:none!important}
+html .lw-wait>*{opacity:0!important}
+html .lw-wait::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2.5px solid var(--lwc,#fff);border-right-color:transparent;border-radius:50%;animation:lwspin .7s linear infinite;box-sizing:border-box}
+@keyframes lwspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -4489,7 +4507,7 @@ html.th-d .gall .gcard .gimg{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
 <div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
-<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">การแสดงผล</div><div class="setc"><div class="mi thrw"><span>ธีม</span><span class="thseg" id="thSeg"><button type="button" data-th="d">มืด</button><button type="button" data-th="l">สว่าง</button></span></div></div><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button><button type="button" class="mi" data-s="push" id="setPush" aria-pressed="false"><span>แจ้งเตือนข้อความใหม่</span><i class="sw"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v263</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
+<div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><div class="setl">ธีมและสี</div><div class="setc"><div class="mi thrw"><span>ธีม</span><span class="thseg" id="thSeg"><button type="button" data-th="d">มืด</button><button type="button" data-th="l">สว่าง</button></span></div><div class="mi thrw tnrw" id="tnRow"><span>โทนสี <small style="color:var(--mu);font-weight:400">(ธีมสว่าง)</small></span><span class="tnseg" id="tnSeg"><button type="button" data-tn="" aria-label="ครีม" style="--tc:#f5f1ea;--ta:#e0483a"><i></i></button><button type="button" data-tn="sky" aria-label="ฟ้าเช้า" style="--tc:#edf3fb;--ta:#2f7de1"><i></i></button><button type="button" data-tn="mint" aria-label="มิ้นต์" style="--tc:#edf7f1;--ta:#17946a"><i></i></button><button type="button" data-tn="lav" aria-label="ลาเวนเดอร์" style="--tc:#f2eefb;--ta:#6a4cd6"><i></i></button><button type="button" data-tn="peach" aria-label="พีชอบอุ่น" style="--tc:#fff4e4;--ta:#dd6f17"><i></i></button><button type="button" data-tn="white" aria-label="ขาวสะอาด" style="--tc:#f6f6f8;--ta:#ff4d5e"><i></i></button></span></div></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button><button type="button" class="mi" data-s="push" id="setPush" aria-pressed="false"><span>แจ้งเตือนข้อความใหม่</span><i class="sw"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v263</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
   <div class="wws-top"><button type="button" class="wwx" data-ww="leave" aria-label="ออกเกม"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wws-ph"><small id="wwoS"></small><b id="wwoTm"></b></div><button type="button" class="wwme wwic" data-ww="sc" id="wwScB" hidden aria-label="ตารางคะแนน"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg></button><button type="button" class="wwme wwic" data-ww="dc" id="wwDcB" hidden aria-label="แชทคนตาย"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9.5h.01M15 9.5h.01M9.5 13c1.5 1 3.5 1 5 0"/></svg></button><button type="button" class="wwme" data-ww="peek">บทของฉัน</button></div>
@@ -4541,7 +4559,7 @@ html.th-d .gall .gcard .gimg{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 318; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 319; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -4576,11 +4594,14 @@ let selCh = null;
 let lobbySince = 0, expiring = false, prevOwner = null, prevVice = null, seenEv = null, prevFresh = null, cdN = null, cdHide = 0, actx = null, lastArea = '', wasMyTurn = false, wl = null;
 
 /* ---------- ตัวช่วยหน้าจอ ---------- */
+let showCur = '';
 function show(name){
   document.querySelector('.brand').style.visibility = name === 'name' ? 'hidden' : 'visible';
   if (name === 'name') setTimeout(() => { try { nameCntUp(); } catch (e) {} }, 0);
   $('hamb').style.visibility = name === 'name' ? 'hidden' : '';
+  const hgrPrev = showCur; showCur = name;
   ['s-name','s-start','s-home','s-room'].forEach(s => $(s).hidden = (s !== 's-'+name));
+  if (name === 'start' && hgrPrev !== 'start'){ try { hgrBack(); } catch (e) {} }
   if (name !== 'room') document.body.classList.remove('gfs', 'gfch', 'gfsc');
 }
 let tt;
@@ -6651,32 +6672,55 @@ let hbBtT = 0;
 const HB_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', HB_FIND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
 const HORD = ['sf', 'ch', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
 let gmqSig = '', hbSig = '';
-/* ข้อความทักทายหน้าหลัก (v314): บรรทัดเดียว เปลี่ยนตามช่วงเวลา/วัน สุ่มครั้งเดียวต่อช่วง */
+/* ข้อความทักทายหน้าหลัก (v319): ช่วงละ 20 แบบ สุ่มใหม่ทุกครั้งที่กลับหน้าหลัก (ไม่ซ้ำอันเดิม) · ทักไม่ถี่: ห่างกันอย่างน้อย 15 นาที ถึงจะทักอีก */
 const HGR = {
-  m: ['อรุณสวัสดิ์ {n} ตื่นเช้าจัง', 'เช้าแล้วนะ {n} เมื่อคืนใครชนะ', 'เช้านี้ {n} ยังง่วงอยู่ใช่มั้ย', 'หวัดดีตอนเช้า {n} กาแฟก่อนสักแก้ว', '{n} มาแต่เช้า ขยันจริง', 'เช้าวันใหม่ {n} สดชื่นมั้ย'],
-  d: ['หวัดดี {n} พักเที่ยงเล่นสักตามั้ย', 'บ่ายแล้วนะ {n} ง่วงก็มาเล่นแก้ง่วง', '{n} แวบมาดูวงตอนกลางวันเหรอ', 'หวัดดีจ้า {n} วันนี้เป็นไงบ้าง', '{n} คิดถึงวงเพื่อนแล้วสิ', 'กลางวันแสกๆ {n} ก็ตั้งวงได้นะ'],
-  e: ['เย็นแล้วนะ {n} เลิกงานยัง', '{n} คืนนี้นัดใครไว้ยัง', 'ใกล้ได้เวลาล้อมวงแล้วนะ {n}', 'เย็นนี้ {n} หิวหรือยัง', 'เตรียมตัวเลย {n} คืนนี้เล่นอะไรดี', 'ฟ้าเริ่มมืดแล้ว {n} ชวนเพื่อนยัง'],
-  n: ['คืนนี้ {n} ตั้งวงกันมั้ย', 'ได้เวลาล้อมวงแล้ว {n}', '{n} มาแล้ว วงเริ่มคึกละ', 'คืนนี้ {n} จะเป็นสายลับหรือหมาป่า', 'ชวนเพื่อนมาเลย {n} คืนยังยาว', 'วงไหนขาดคน {n} ไปเติมหน่อย'],
-  l: ['ดึกแล้วนะ {n} วงยังไม่เลิกใช่มั้ย', '{n} ยังไม่นอนอีกเหรอ', 'ดึกขนาดนี้ {n} ยังไหวอยู่', 'อีกตาเดียวนะ {n} แล้วค่อยนอน', '{n} ระวังหนูมาขโมยชีสตอนดึก', 'คนนอนดึกอย่าง {n} ต้องมีเพื่อนเล่น'],
+  m: ['อรุณสวัสดิ์ {n} ตื่นเช้าจัง', 'เช้าแล้วนะ {n} เมื่อคืนใครชนะ', 'เช้านี้ {n} ยังง่วงอยู่ใช่มั้ย', 'หวัดดีตอนเช้า {n} กาแฟก่อนสักแก้ว', '{n} มาแต่เช้า ขยันจริง', 'เช้าวันใหม่ {n} สดชื่นมั้ย', 'ตื่นแล้วเหรอ {n} วันนี้ทำอะไรดี', '{n} กินข้าวเช้ายัง', 'เช้านี้อากาศดีนะ {n}', 'สู้ๆ นะ {n} วันนี้ผ่านไปให้ได้', '{n} แวบมาทักตอนเช้าเหรอ', 'เช้าแบบนี้ {n} มีนัดเล่นกับใครมั้ย', '{n} เมื่อคืนนอนหลับดีมั้ย', 'ยิ้มรับเช้าวันใหม่หน่อย {n}', '{n} เตรียมตัวออกจากบ้านยัง', 'ตื่นเช้ากว่าใครเลยนะ {n}', 'เช้านี้ {n} มีแผนเล่นตอนเย็นมั้ย', 'ชาหรือกาแฟดี {n} เลือกเลย', '{n} วันนี้วันดีนะ ว่าไหม', 'ขอให้โชคดีตลอดวันนะ {n}'],
+  d: ['หวัดดี {n} พักเที่ยงเล่นสักตามั้ย', 'บ่ายแล้วนะ {n} ง่วงก็มาเล่นแก้ง่วง', '{n} แวบมาดูวงตอนกลางวันเหรอ', 'หวัดดีจ้า {n} วันนี้เป็นไงบ้าง', '{n} คิดถึงวงเพื่อนแล้วสิ', 'กลางวันแสกๆ {n} ก็ตั้งวงได้นะ', 'กินข้าวยัง {n}', '{n} แอบอู้งานมาเหรอ', 'พักสายตาสักแป๊บ {n} มาเล่นกัน', 'แดดร้อนๆ {n} หลบมาตั้งวงดีกว่า', '{n} ช่วงบ่ายแบบนี้ง่วงมั้ย', 'มื้อกลางวันอร่อยมั้ย {n}', '{n} วันนี้ยุ่งมั้ย แวบมาเล่นได้นะ', 'เหลืออีกครึ่งวัน {n} สู้ๆ', '{n} ชวนเพื่อนไว้ล่วงหน้าสำหรับคืนนี้', 'เที่ยงแล้ว {n} ชาร์จพลังก่อน', '{n} มีเวลาว่างสิบนาทีมั้ย', 'บ่ายนี้ {n} ใครว่างมาเล่นบ้าง', '{n} กลางวันนี้มีเรื่องสนุกอะไรมั้ย', 'ว่างเมื่อไหร่ก็ตั้งวงได้นะ {n}'],
+  e: ['เย็นแล้วนะ {n} เลิกงานยัง', '{n} คืนนี้นัดใครไว้ยัง', 'ใกล้ได้เวลาล้อมวงแล้วนะ {n}', 'เย็นนี้ {n} หิวหรือยัง', 'เตรียมตัวเลย {n} คืนนี้เล่นอะไรดี', 'ฟ้าเริ่มมืดแล้ว {n} ชวนเพื่อนยัง', '{n} กลับบ้านยัง รถติดมั้ย', 'เย็นนี้ {n} สั่งอะไรมากินกันดี', '{n} อีกไม่นานก็ถึงเวลาสนุกแล้ว', 'ตะวันใกล้ตกแล้ว {n} ตั้งวงรอได้เลย', '{n} วันนี้เหนื่อยมั้ย มาผ่อนคลายกัน', 'เลิกงานแล้วแวะมาเล่นก่อนนะ {n}', '{n} ทักเพื่อนไว้เลย คืนนี้วงต้องแน่น', 'ชั่วโมงทองก่อนค่ำ {n} ชวนใครดี', '{n} อาบน้ำก่อนมั้ย แล้วค่อยมาเล่น', 'เย็นนี้ {n} จะเป็นฝ่ายไหนดี', '{n} วางงานได้แล้ว ถึงเวลาพัก', '{n} เตรียมของกินไว้ ใกล้ได้เล่นแล้ว', 'ลมเย็นๆ แบบนี้ดีนะ {n}', 'ใกล้ค่ำแล้ว {n} เพื่อนๆ เริ่มออนไลน์กัน'],
+  n: ['คืนนี้ {n} ตั้งวงกันมั้ย', 'ได้เวลาล้อมวงแล้ว {n}', '{n} มาแล้ว วงเริ่มคึกละ', 'คืนนี้ {n} จะเป็นสายลับหรือหมาป่า', 'ชวนเพื่อนมาเลย {n} คืนยังยาว', 'วงไหนขาดคน {n} ไปเติมหน่อย', '{n} คืนนี้ใครจะโกหกเก่งสุด', 'หัวค่ำแบบนี้ {n} เล่นสักวงก่อนนอน', '{n} พร้อมหรือยัง เพื่อนๆ รออยู่', 'คืนนี้ใครจะเป็นแพะ {n}', '{n} ไฟเขียวแล้ว ตั้งวงได้เลย', 'คืนนี้อย่าไว้ใจใครนะ {n}', '{n} มีใครแอบเป็นโจรชีสมั้ย', 'ค่ำแล้ว {n} ได้เวลาหาเพื่อนเล่น', '{n} คืนนี้ขอสักสามรอบ', 'คืนนี้ {n} จะรอดหรือจะโดนโหวต', 'เสียงหัวเราะมาแล้ว {n} เข้าวงเลย', '{n} ชวนเพื่อนมาครบหรือยัง', 'อยากลองเกมไหนก่อนดี {n}', 'ค่ำนี้ {n} เป็นคนเริ่มวงหน่อยนะ'],
+  l: ['ดึกแล้วนะ {n} วงยังไม่เลิกใช่มั้ย', '{n} ยังไม่นอนอีกเหรอ', 'ดึกขนาดนี้ {n} ยังไหวอยู่', 'อีกตาเดียวนะ {n} แล้วค่อยนอน', '{n} ระวังหนูมาขโมยชีสตอนดึก', 'คนนอนดึกอย่าง {n} ต้องมีเพื่อนเล่น', '{n} พรุ่งนี้ตื่นไหวมั้ยเนี่ย', 'ดึกแล้ว {n} ดื่มน้ำก่อนนอนด้วยนะ', '{n} ตาสุดท้ายจริงๆ นะ', 'ดึกๆ แบบนี้ {n} มีใครยังตื่นอยู่บ้าง', '{n} ค่ำคืนนี้ยังไม่จบง่ายๆ', 'ยังตื่นอยู่เหรอ {n} งั้นอีกสักวง', '{n} ตาเดียวไม่พอหรอก รู้อยู่แล้ว', 'กลางคืนแบบนี้ {n} หมาป่าเริ่มหอนแล้ว', '{n} ใครยังไม่หลับ ยกมือขึ้น', 'ดึกแล้ว {n} ชวนคนที่ยังไม่หลับมาเล่น', '{n} เหลืออีกรอบเดียว สัญญานะ', 'คืนนี้ {n} ยังมีแรงเหลืออีกเหรอ', '{n} ดึกขนาดนี้สายลับยังทำงานอยู่เลย', 'โลกเงียบแล้ว {n} แต่วงยังไม่เงียบ'],
   f: ['ศุกร์นี้ {n} ห้ามพลาดวงนะ', 'เย็นวันศุกร์ {n} ล้อมวงกันยาวๆ'],
   s: ['เสาร์ทั้งที {n} เล่นยาวๆ ไปเลย', 'วันหยุดแล้ว {n} ตั้งวงกันเถอะ'],
   u: ['วันอาทิตย์ {n} ขอสักวงก่อนเริ่มอาทิตย์ใหม่', 'อาทิตย์ชิลๆ {n} มาเล่นกันหน่อย']
 };
-let hgrPick = {};
-function hgrUp(){
-  const el = $('hGr'); if (!el) return;
+const HGR_GAP = 15 * 60 * 1000;
+let hgrCur = null, hgrLast = 0, hgrText = '';
+function hgrSlot(){
   const d = new Date(), h = d.getHours(), w = d.getDay();
   const sl = h >= 5 && h < 10 ? 'm' : h < 16 && h >= 10 ? 'd' : h >= 16 && h < 19 ? 'e' : h >= 19 && h < 23 ? 'n' : 'l';
+  return { sl, w, h, key: sl + w };
+}
+function hgrRoll(){
+  const { sl, w, h } = hgrSlot();
   let pool = HGR[sl].slice();
   if (w === 5 && h >= 16) pool = pool.concat(HGR.f, HGR.f);
   if (w === 6 && h >= 10) pool = pool.concat(HGR.s, HGR.s);
   if (w === 0 && h >= 10 && h < 23) pool = pool.concat(HGR.u, HGR.u);
-  const key = sl + w;
-  if (!hgrPick[key]) hgrPick = { [key]: pool[Math.floor(Math.random() * pool.length)] };
-  const nm = esc(String((me && me.name) || 'เพื่อน').slice(0, 14));
-  el.innerHTML = esc(hgrPick[key]).replace('{n}', '<b>' + nm + '</b>');
+  let t = pool[Math.floor(Math.random() * pool.length)];
+  for (let i = 0; i < 8 && t === hgrText && pool.length > 1; i++) t = pool[Math.floor(Math.random() * pool.length)];
+  return t;
 }
-setInterval(() => { try { hgrUp(); } catch (e) {} }, 60000);
+function hgrPaint(){
+  const el = $('hGr'); if (!el) return;
+  if (hgrCur && hgrCur.key !== hgrSlot().key) hgrCur = null;
+  if (!hgrCur){ el.innerHTML = ''; return; }
+  const nm = esc(String((me && me.name) || 'เพื่อน').slice(0, 14));
+  el.innerHTML = esc(hgrCur.t).replace('{n}', '<b>' + nm + '</b>');
+}
+/* กลับมาหน้าหลัก: สุ่มข้อความใหม่ แต่ทักเฉพาะเมื่อห่างจากครั้งก่อน 15 นาทีขึ้นไป */
+function hgrBack(){
+  const now = Date.now();
+  if (!hgrLast || now - hgrLast >= HGR_GAP){ const t = hgrRoll(); hgrText = t; hgrCur = { t, key: hgrSlot().key }; hgrLast = now; }
+  else hgrCur = null;
+  hgrPaint();
+}
+function hgrUp(){ try { hgrPaint(); } catch (e) {} }
+setInterval(hgrUp, 60000);
+let hgrHidAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ hgrHidAt = Date.now(); return; }
+  if (hgrHidAt && Date.now() - hgrHidAt >= HGR_GAP && $('s-start') && !$('s-start').hidden) hgrBack();
+});
 function drawGames(){
   try { hgrUp(); } catch (e) {}
   const gs = HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
@@ -7851,7 +7895,9 @@ const fmtDur = s => { s = Math.round(s || 0); if (s < 60) return s + ' วิ'; 
 const dLab = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
 /* นับข้อมูลที่โหลดจาก Supabase (ประมาณ) ไว้ดูว่าใกล้เต็มแพ็กหรือยัง */
 var useB = 0, useAt = Date.now() - 240000;
-function useFetch(u, o){ return fetch(u, o).then(r => { try { r.clone().arrayBuffer().then(b => { useB += b.byteLength + 600; }, () => {}); } catch (e) {} return r; }); }
+let lwNetN = 0;
+function lwNetEv(){ try { document.dispatchEvent(new Event('lwnet')); } catch (e) {} }
+function useFetch(u, o){ lwNetN++; lwNetEv(); return fetch(u, o).then(r => { try { r.clone().arrayBuffer().then(b => { useB += b.byteLength + 600; }, () => {}); } catch (e) {} return r; }).finally(() => { lwNetN--; lwNetEv(); }); }
 function useWS(){
   const W = window.WebSocket; if (!W || W.lwCount) return;
   window.WebSocket = class extends W { constructor(...a){ super(...a); this.addEventListener('message', e => { const d = e.data; useB += typeof d === 'string' ? d.length : (d && (d.byteLength || d.size)) || 0; }); } };
@@ -8139,9 +8185,21 @@ async function doInstall(){
   if (isIOS()) return iosGuide();
   openDoc('ติดตั้งลงหน้าจอ Android', '1. เปิดเว็บนี้ด้วย Chrome\n2. กดเมนู ⋮ มุมขวาบน\n3. เลือก "เพิ่มลงในหน้าจอหลัก" หรือ "ติดตั้งแอป"\n4. กด "ติดตั้ง"');
 }
-function thSet(t){ t = t === 'l' ? 'l' : 'd'; try { localStorage.setItem('pg_th', t); } catch (e) {} const h = document.documentElement; h.classList.remove('th-d', 'th-l'); h.classList.add('th-' + t); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'l' ? '#f5f1ea' : '#18143a'; }
+const TN_BG = { '': '#f5f1ea', sky: '#edf3fb', mint: '#edf7f1', lav: '#f2eefb', peach: '#fff4e4', white: '#f6f6f8' };
+function tnGet(){ try { const v = localStorage.getItem('pg_tn') || ''; return v in TN_BG ? v : ''; } catch (e) { return ''; } }
+function tnPaint(){
+  const t = tnGet(), h = document.documentElement, l = h.classList.contains('th-l');
+  Object.keys(TN_BG).forEach(k => { if (k) h.classList.remove('tn-' + k); });
+  if (t) h.classList.add('tn-' + t);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = l ? TN_BG[t] : '#18143a';
+  document.querySelectorAll('#tnSeg [data-tn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tn === t)));
+  const r = $('tnRow'); if (r) r.hidden = !l;
+}
+function tnSet(t){ t = t in TN_BG ? t : ''; try { if (t) localStorage.setItem('pg_tn', t); else localStorage.removeItem('pg_tn'); } catch (e) {} tnPaint(); }
+function thSet(t){ t = t === 'l' ? 'l' : 'd'; try { localStorage.setItem('pg_th', t); } catch (e) {} const h = document.documentElement; h.classList.remove('th-d', 'th-l'); h.classList.add('th-' + t); tnPaint(); document.querySelectorAll('#thSeg [data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === t))); }
 thSet((() => { try { return localStorage.getItem('pg_th'); } catch (e) { return 'd'; } })());
 $('thSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) thSet(b.dataset.th); });
+$('tnSeg').addEventListener('click', e => { const b = e.target.closest('[data-tn]'); if (b) tnSet(b.dataset.tn); });
 function openSet(){ $('profCard').hidden = true; setPaint(); $('setPg').hidden = false; $('setPg').scrollTop = 0; document.documentElement.classList.add('noscr'); }
 function closeSet(){ $('setPg').hidden = true; document.documentElement.classList.remove('noscr'); }
 $('setBack').onclick = closeSet;
@@ -10140,7 +10198,7 @@ async function ucDeal(order, c, used){
   const [a, b] = pair.trim().split(/\s+/), sw = Math.random() < .5, wd = sw ? { c: b, u: a } : { c: a, u: b };
   const [nc, nu, nw] = ucRoles(order.length, c);
   const ids = shuffle(order.slice()), ro = {}; ids.forEach((id, i) => { ro[id] = i < nu ? 'u' : i < nu + nw ? 'w' : 'c'; });
-  return { pair, wd, ro, al: Object.fromEntries(order.map(id => [id, 1])), co: [], ci: 0, cy: 1, cl: [], kind: 'n', cand: null, ot: null, gs: null, gd: 0, res: null };
+  return { pair, wd, ro, dok: [], al: Object.fromEntries(order.map(id => [id, 1])), co: [], ci: 0, cy: 1, cl: [], kind: 'n', cand: null, ot: null, gs: null, gd: 0, res: null };
 }
 let ucRs = false;
 async function ucRestart(w){
@@ -10226,10 +10284,30 @@ function ucVrHtml(U, my){
   const top = sorted.filter(id => cnt[id] === mx), rest = sorted.filter(id => (cnt[id] || 0) < mx);
   return `<div class="wvh">น่าสงสัยที่สุด</div>` + grid(top, 'vtp') + (rest.length ? '<div class="wvh sub">คนอื่นๆ</div>' + grid(rest, 'rest') : '');
 }
+/* v319: มีคนหลุดก่อนเริ่มใบ้ → เตือนว่าเกมอาจเสียสมดุล ให้หัวห้องเลือกเล่นต่อ หรือแจกบทใหม่เฉพาะคนที่เหลือ (คนที่โดนโหวตออกไม่เกี่ยว) */
+let ucDropOn = false;
+function ucDropAsk(U, gone){
+  if (ucDropOn) return; ucDropOn = true;
+  const live = U.order.filter(id => ucIn(id)), nm = gone.map(id => (U.nm && U.nm[id]) || (wwPx(id) || {}).name || 'ผู้เล่น').join(', ');
+  const can = live.length >= 4 && live.length <= UC_MAX, dlg = $('cfDlg');
+  const cont = () => ucPut(J => ({ dok: [...(J.dok || []), ...gone] }), J => J.pk === U.pk);
+  const redeal = async () => {
+    const c = U.cfg, d = await ucDeal(live, c, U.used || []); if (!d) return;
+    await db.from('players').update({ votes: {} }).eq('room_id', roomId);
+    ucPut(J => ucNext(J, { ...d, st: 'see', order: live, dok: [], used: [...(J.used || []), d.pair], vr: null, np: null, tie: null, to: null, pz: null }), J => J.pk === U.pk);
+  };
+  ask('เกมอาจเสียสมดุล\n' + nm + ' ออกก่อนเริ่มใบ้ เหลือ ' + live.length + ' คน' + (can ? ' · เล่นต่อเลย หรือแจกบทใหม่ให้คนที่เหลือ' : ' · เหลือไม่ถึง 4 คน แจกใหม่ไม่ได้'), can ? 'แจกบทใหม่' : 'เล่นต่อ', can ? 'เล่นต่อเลย' : 'ปิด', can ? redeal : cont);
+  if (can) $('cfNo').onclick = () => { dlg.close(); cont(); };
+  dlg.addEventListener('close', () => { ucDropOn = false; }, { once: true });
+}
 async function ucTick(){
   const U = ucW(); if (!U || !lastRoom || lastRoom.owner_id !== me.id || ucBusy || U.pz != null) return;
   const left = wwLeft(U), L = ucLive(U); let nx = null;
-  if (U.st === 'see'){ if (L.length && L.every(id => ucSub(U, id))) nx = ucNext(U, { st: 'clue', kind: 'n', co: shuffle(L.slice()), ci: 0, cy: 1, to: wwIso(U.cfg.tClue * 1000) }); }
+  if (U.st === 'see'){
+    const gone = U.order.filter(id => !ucIn(id) && !(U.dok || []).includes(id));
+    if (gone.length){ ucDropAsk(U, gone); return; }
+    if (L.length && L.every(id => ucSub(U, id))) nx = ucNext(U, { st: 'clue', kind: 'n', co: shuffle(L.slice()), ci: 0, cy: 1, to: wwIso(U.cfg.tClue * 1000) });
+  }
   else if (U.st === 'clue'){ const g = U.co[U.ci]; if (g === undefined) nx = ucNext(U, { st: 'talk', to: wwIso(U.cfg.tTalk * 1000) }); else if (!ucIn(g) || !U.al[g]) nx = ucAdv(U, g, '', 1); }
   else if (U.st === 'talk'){ if (left <= 0) nx = ucNext(U, { st: 'vote', to: null }); }
   else if (U.st === 'vote'){ if (L.length && L.every(id => ucSub(U, id))) nx = ucResolve(U); }
@@ -10386,8 +10464,8 @@ function ucDraw(){
     if (!inG) field = ucGrid(U, my, 'see');
     else if (r === 'w') field = `<div class="wwo-card tt inrc inpop">${eart('mrw', 'wwo-e eic')}<em class="wwo-you">คุณคือ</em><b>Mr white</b><small>ไม่มีคำ</small><p>ฟังคำใบ้ แล้วใบ้ให้เนียน ถ้าโดนโหวตออก ยังมีสิทธิ์ทายคำ</p></div>` + ucGrid(U, my, 'see');
     else field = inWordCard(ucWord(U, my), 'คำของคุณ') + `<p class="innote">ไม่มีใครรู้ว่าตัวเองอยู่ฝั่งไหน · ใบ้ให้พอเนียน แล้วหาคนที่คำไม่เหมือนกัน</p>` + ucGrid(U, my, 'see');
-    const [nc, nu, nw] = ucRoles(U.order.length, U.cfg);
-    field = field.replace('<div class="wwgd', `<p class="innote ucinf">เล่น ${U.order.length} คน · คนธรรมดา <b>${nc}</b> · Undercover <b>${nu}</b>${nw ? ' · Mr white <b>' + nw + '</b>' : ''}</p><div class="wwgd`);
+    const rl = { c: 0, u: 0, w: 0 }; L.forEach(id => { if (rl[U.ro[id]] != null) rl[U.ro[id]]++; }); const nc = rl.c, nu = rl.u, nw = rl.w;
+    field = field.replace('<div class="wwgd', `<p class="innote ucinf">เล่น ${L.length} คน · คนธรรมดา <b>${nc}</b> · Undercover <b>${nu}</b>${nw ? ' · Mr white <b>' + nw + '</b>' : ''}</p><div class="wwgd`);
     if (inG) bt = did ? '' : '<button type="button" class="pri" data-uc="ack">รับทราบ</button>';
     if (did) nar[1] = 'รอคนอื่นกดรับทราบ';
     const dn = L.filter(id => ucSub(U, id) || (id === my && ucAckSent === U.pk)).length; pr = 'รับทราบแล้ว ' + dn + '/' + L.length;
@@ -11779,6 +11857,38 @@ if (!lsGet('pg_onb')) onbOpen();
       setTimeout(() => { busy.delete(b); again(t, b); }, DELAY);
     }, Math.max(0, HOLD - (performance.now() - c.t0)));
   }, true);
+})();
+</script>
+<script>
+/* v319: ปุ่มที่รอผลจากเซิร์ฟเวอร์ → ขึ้นจุดหมุน + กันกดซ้ำ */
+(function(){
+  const SEL = '.pri,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n,#mk,#passOk,#gmGo,.hbgo,#homeMk,#homeFind,.room.rr';
+  const SKIP = '.soon,.dis,.full,.busy,[disabled],[aria-disabled="true"]';
+  let w = null, tm = 0;
+  const done = () => {
+    if (!w) return; const { b, pos } = w; clearTimeout(w.to); clearTimeout(tm); w = null;
+    b.classList.remove('lw-wait'); b.removeAttribute('aria-busy'); b.style.removeProperty('--lwc'); if (pos) b.style.position = '';
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest(SEL);
+    if (w){ if (b === w.b || (b && w.b.contains(b))){ e.stopImmediatePropagation(); e.preventDefault(); } return; }
+    if (!b || b.matches(SKIP) || b.closest('dialog:not([open])') ) return;
+    const n0 = lwNetN, t0 = performance.now();
+    const on = () => {
+      if (w || !b.isConnected) return;
+      document.removeEventListener('lwnet', on);
+      if (performance.now() - t0 > 450 || lwNetN < 1) return;
+      const cs = getComputedStyle(b), pos = cs.position === 'static';
+      b.style.setProperty('--lwc', cs.color); if (pos) b.style.position = 'relative';
+      b.classList.add('lw-wait'); b.setAttribute('aria-busy', 'true');
+      w = { b, pos, to: setTimeout(done, 8000) };
+    };
+    document.addEventListener('lwnet', on); setTimeout(() => document.removeEventListener('lwnet', on), 460);
+  }, true);
+  document.addEventListener('lwnet', () => {
+    if (!w) return; clearTimeout(tm);
+    if (lwNetN < 1) tm = setTimeout(() => { if (lwNetN < 1) done(); }, 250);
+  });
 })();
 </script>
 </body>
