@@ -3422,7 +3422,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 298; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 299; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5415,7 +5415,17 @@ $('cCancel').onclick = async () => { await db.from('rooms').update({ state: keep
 
 /* เลือกหมวด */
 const cfgOf = r => (r && r.state && r.state.cfg) || null;
-const keepCfg = () => { const c = cfgOf(lastRoom), st = (lastRoom && lastRoom.state) || {}, v = st.vice, f = (st.ww && st.ww.first) || st.first; return { ...(c ? { cfg: c } : {}), ...(v ? { vice: v } : {}), ...(f ? { first: f } : {}), ...(st.locked ? { locked: true } : {}) }; };
+const keepCfg = () => { const c = cfgOf(lastRoom), st = (lastRoom && lastRoom.state) || {}, v = st.vice, f = (st.ww && st.ww.first) || st.first; return { ...(c ? { cfg: c } : {}), ...(v ? { vice: v } : {}), ...(f ? { first: f } : {}), ...(st.locked ? { locked: true } : {}), ...(st.wu ? { wu: st.wu } : {}) }; };
+/* ความจำคำที่ห้องนี้เล่นไปแล้ว (ข้ามเกม) · ไม่ซ้ำจนกว่าคำในคลังจะหมด */
+const WU_MAX = 300;
+const wuMem = k => { const w = lastRoom && lastRoom.state && lastRoom.state.wu; return w && Array.isArray(w[k]) ? w[k] : []; };
+function wuPools(k, all, used, need, key){ key = key || (x => x); need = need || 1; const u = new Set(used || []), m = new Set(wuMem(k));
+  const rc = wuMem(k).slice(-Math.floor(all.length / 2)), r = new Set(rc), out = [];
+  const a = all.filter(x => !u.has(key(x)) && !m.has(key(x))), h = all.filter(x => !u.has(key(x)) && !r.has(key(x))), b = all.filter(x => !u.has(key(x)));
+  if (a.length >= need) out.push({ pool: a, keep: null }); if (h.length >= need) out.push({ pool: h, keep: [...rc, ...(used || [])] }); if (b.length >= need) out.push({ pool: b, keep: used || [] }); out.push({ pool: all, keep: [] }); return out; }
+const wuNext = (st, k, picked, keep) => { const w = (st && st.wu) || {}, m = keep ? keep : Array.isArray(w[k]) ? w[k] : []; return { ...w, [k]: [...m.filter(x => !picked.includes(x)), ...picked].slice(-WU_MAX) }; };
+async function wuSave(k, picked, keep){ let nw = null; await setState(cur => { nw = wuNext(cur, k, picked, keep); return { wu: nw }; }); if (nw && lastRoom && lastRoom.state) lastRoom.state = { ...lastRoom.state, wu: nw }; }
+function wuOne(k, all, used, key){ const P = wuPools(k, all, used, 1, key)[0], x = P.pool[Math.floor(Math.random() * P.pool.length)]; return { x, keep: P.keep }; }
 const durTxt = ms => (ms / 60000) + ' นาที';
 const catLabel = c => c === '__custom' ? 'สร้างคำเอง' : c === '__taboo' ? 'สุ่มคำ' : c === '__rand' ? 'สุ่มหมวด' : c;
 let pickGame = 'guess';
@@ -5741,19 +5751,21 @@ async function beginRound(cat, round, rounds, dur, used, hist, gid, opt){
   else {
     const { data: ws, error } = await (isT ? fetchAll(() => db.from('taboo_words').select('word').order('word')) : fetchAll(() => db.from('words').select('word,added_by').eq('category', wcat).order('word')));
     if (error) return showErr(isT ? 'อ่านคำไม่ได้ (รัน SQL คลังคำต้องห้ามแล้วหรือยัง?)' : 'อ่านคำไม่ได้', error);
-    let pool = ws.filter(w => !used.includes(w.word));
-    if (pool.length < players.length) pool = ws;
-    if (pool.length < players.length) return toast('คำในหมวดนี้ไม่พอสำหรับทุกคน');
-    let pick = null;
-    for (let i = 0; i < 300 && !pick; i++){
-      const sh = shuffle(pool.slice()).slice(0, ord.length);
-      if (isT || ord.every((id, j) => sh[j].added_by !== id.slice(roomId.length + 1))) pick = sh;
+    if (ws.length < players.length) return toast('คำในหมวดนี้ไม่พอสำหรับทุกคน');
+    const wk = isT ? 'tb' : 'gw:' + wcat;
+    let pick = null, keep = null;
+    for (const P of wuPools(wk, ws, used, players.length, w => w.word)){
+      for (let i = 0; i < 300 && !pick; i++){
+        const sh = shuffle(P.pool.slice()).slice(0, ord.length);
+        if (isT || ord.every((id, j) => sh[j].added_by !== id.slice(roomId.length + 1))) pick = sh;
+      }
+      if (pick){ keep = P.keep; break; }
     }
     if (!pick) return toast('แจกคำไม่ลงตัว ลองหมวดอื่น');
     const res = await Promise.all(ord.map((id, j) => db.from('players').update({ word: pick[j].word }).eq('id', id)));
     const bad = res.find(x => x.error);
     if (bad) return showErr('แจกคำไม่ได้', bad.error);
-    r = await db.from('rooms').update({ state: { ...base, used: used.concat(pick.map(w => w.word)), phase: 'play', elapsed: 0, ...(() => { const t = new Date(Date.now() + (opt.noCd ? 0 : CD_LEN)).toISOString(); return { runStart: t, cdTo: opt.noCd ? null : t, cdKind: 'intro' }; })(), turn: 0 } }).eq('id', roomId);
+    r = await db.from('rooms').update({ state: { ...base, wu: wuNext(lastRoom && lastRoom.state, wk, pick.map(w => w.word), keep), used: used.concat(pick.map(w => w.word)), phase: 'play', elapsed: 0, ...(() => { const t = new Date(Date.now() + (opt.noCd ? 0 : CD_LEN)).toISOString(); return { runStart: t, cdTo: opt.noCd ? null : t, cdKind: 'intro' }; })(), turn: 0 } }).eq('id', roomId);
   }
   if (r.error) showErr('เริ่มไม่ได้', r.error);
   else if (round === 1) statEv('game', 'g' + base.gid + base.rs, { g: gm, n: players.length });
@@ -8511,8 +8523,8 @@ async function inWordsGet(){
 async function inPickWord(used){
   const ws = await inWordsGet(); if (!ws) return null;
   if (!ws.length){ toast('ยังไม่มีคำจอมบงการ'); return null; }
-  const u = Array.isArray(used) ? used : []; let c = ws.filter(w => !u.includes(w)); if (!c.length) c = ws;
-  return c[Math.floor(Math.random() * c.length)];
+  const { x, keep } = wuOne('ins', ws, Array.isArray(used) ? used : []);
+  await wuSave('ins', [x], keep); return x;
 }
 let inQ = Promise.resolve();
 function inPut(fn, cond){
@@ -8944,8 +8956,8 @@ async function ucPairs(){
 async function ucDeal(order, c, used){
   const ws = await ucPairs(); if (!ws) return null;
   if (!ws.length){ toast('ยังไม่มีคู่คำ Undercover · เพิ่มที่หน้าจัดการคำ'); return null; }
-  let pool = ws.filter(w => !used.includes(w)); if (!pool.length) pool = ws;
-  const pair = pool[Math.floor(Math.random() * pool.length)], [a, b] = pair.trim().split(/\s+/), sw = Math.random() < .5, wd = sw ? { c: b, u: a } : { c: a, u: b };
+  const { x: pair, keep } = wuOne('uc', ws, used); await wuSave('uc', [pair], keep);
+  const [a, b] = pair.trim().split(/\s+/), sw = Math.random() < .5, wd = sw ? { c: b, u: a } : { c: a, u: b };
   const [nc, nu, nw] = ucRoles(order.length, c);
   const ids = shuffle(order.slice()), ro = {}; ids.forEach((id, i) => { ro[id] = i < nu ? 'u' : i < nu + nw ? 'w' : 'c'; });
   return { pair, wd, ro, al: Object.fromEntries(order.map(id => [id, 1])), co: [], ci: 0, cy: 1, cl: [], kind: 'n', cand: null, ot: null, gs: null, gd: 0, res: null };
@@ -9378,8 +9390,8 @@ async function sfDeal(order, used){
   const L = await sfLocs(); if (!L) return null;
   const names = Object.keys(L).sort((a, b) => a.localeCompare(b, 'th'));
   if (!names.length){ toast('ยังไม่มีสถานที่ที่มีบทครบ ' + SF_NEED + ' บท · เพิ่มที่หน้าจัดการคำ'); return null; }
-  let pool = names.filter(n => !used.includes(n)); if (!pool.length) pool = names;
-  const loc = pool[Math.floor(Math.random() * pool.length)], roles = shuffle(L[loc].slice()), spy = order[Math.floor(Math.random() * order.length)];
+  const { x: loc, keep } = wuOne('sf', names, used); await wuSave('sf', [loc], keep);
+  const roles = shuffle(L[loc].slice()), spy = order[Math.floor(Math.random() * order.length)];
   const ro = {}; order.filter(id => id !== spy).forEach((id, i) => { ro[id] = roles[i % roles.length]; });
   return { loc, ro, spy, q: order[Math.floor(Math.random() * order.length)], locs: names, vr: null, res: null, gs: null };
 }
