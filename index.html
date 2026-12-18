@@ -3011,7 +3011,8 @@ body.spv .sfspy{display:none!important}
 .chov .chseat .chcl,.chov .chseat.top .chcl{top:-7px;left:50%;margin:0 0 0 7px;transform:none}
 .chov .chring .chseat .wwav .chcn{position:absolute;z-index:5;top:-6px;right:-7px;left:auto;bottom:auto;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#ffc53d;color:#4a3200;border:2px solid #fff;font:700 13px/18px sans-serif;font-style:normal;text-align:center;pointer-events:none}
 .chov .chring .chseat .wwav:has(.chcn) .wck{top:auto;bottom:-4px;right:-6px;left:auto}
-.chov .chgos .wwav .av,.chscene .chm.ask .chmb{outline:0!important;animation:none!important;box-shadow:none!important}
+.chov .chgos .wwav .av{outline:0!important;animation:none!important;box-shadow:none!important}
+.chscene:has(.chm.sel) .chm.ask:not(.sel) .chmb{outline:0!important;animation:none!important;box-shadow:none!important}.chscene:has(.chm.sel) .chm.ask:not(.sel) .chmm{animation:none!important}
 .chscene .chm.ask:not(.sel) .chmm{animation:hop .42s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.chscene .chm.ask:not(.sel) .chmm{animation:none}}
 .wwov.chov.s-see .wwo-f{justify-content:flex-start}
@@ -3019,6 +3020,8 @@ body.spv .sfspy{display:none!important}
 .chnb i{font-style:normal;font-size:30px;line-height:1.3;color:#ffd34d;white-space:nowrap}
 .chrev{align-self:center;width:100%;max-width:272px;box-sizing:border-box;background:#fff;border-radius:20px;padding:13px 12px 11px;text-align:center;color:#1b2333;box-shadow:0 0 0 2px #f3b1ba}
 .chrev.cg{box-shadow:0 0 0 2px #a9e0c4}
+.chrev.pw{box-shadow:0 0 0 2px #d9c6ad}.chrev.pw>b em{color:#8a5a2b}
+.chcuptip{margin:2px 0 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--mu)}
 .chrev .av{width:66px!important;height:66px!important;font-size:36px!important;margin:0 auto!important}
 .chrev>b{display:block;margin-top:6px;font-size:18px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
 .chrev>b em{display:block;font-style:normal;font-size:22px;color:#c9293f}
@@ -3414,7 +3417,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 295; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 296; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -4700,7 +4703,7 @@ function render(room, ps, mine){
     $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('') + (area === 'lobby' && isOwner && wmGet() && cfg && cfg.game ? (inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv bott" id="botAdd"><div class="avw"><div class="av">+</div></div><div class="gn">บอท</div></button>' : '') + (inn.some(x => isBot(x.id)) ? '<button type="button" class="gs inv bott" id="botDel"><div class="avw"><div class="av">−</div></div><div class="gn">ลบบอท</div></button>' : '') : '') + (area === 'lobby' && isOwner && inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv" id="invTile"><div class="avw"><div class="av">+</div></div><div class="gn">เชิญ</div></button>' : '');
     const gk0 = gameOf(cfg);
     drawGameDd(); $('gamePick').hidden = !isOwner || !gk0;
-    $('cfgSum').innerHTML = cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor ? ' · มีหนูยาจก' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
+    $('cfgSum').innerHTML = cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor && nIn >= 6 ? ' · มีหนูยาจก' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
     $('readySum').classList.toggle('warn', !!(cfg && cfg.game) && nIn < minP && minP > 2);
     $('readySum').textContent = cfg && cfg.game && nIn < minP && minP > 2 ? 'เกมนี้ต้องมี ' + minP + ' คนขึ้นไป (ตอนนี้ ' + nIn + ')' : nIn < 2 ? 'รอเพื่อนมาอย่างน้อย 1 คน' : hasR && g.total ? (g.wait.length ? 'พร้อมแล้ว ' + (g.total - g.wait.length) + '/' + g.total + ' · รอ ' + g.wait.map(x => x.name).join(', ') : '') : ''; }
   { const vp = viceOf(room, ps), vid = vp ? vp.id : '';
@@ -5474,7 +5477,7 @@ const GAMES = [
 ];
 let gmK = null, mkGk = 'guess', soloLob = null, outSeen = { k: '', a: [] }, endSolo = false;
 const HBAN = { ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก?', n: 'เล่นได้ 4–8 คน', c: 'hbc' }, sf: { t: 'เร็วๆ นี้', d: 'ใครกันแน่คือสายลับ?', n: 'เล่นได้ 4–8 คน', c: 'hbsf' }, uc: { t: 'เกมตีเนียน', d: 'ใครได้คำไม่เหมือนเพื่อน?', n: 'เล่นได้ 4–12 คน', c: 'hbu' }, ins: { t: 'เกมหักมุม', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbn' }, wolf: { t: 'เกมระดับตำนาน', d: 'ใครคือหมาป่าในวงนี้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'คำบนหัวของคุณคือ?', n: 'เล่นได้ 2–10 คน', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครเผลอพูดคำตัวเองก่อน?', n: 'เล่นได้ 2–10 คน', c: 'hbt' } };
-const HORD = ['ch', 'sf', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
+const HORD = ['sf', 'ch', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
 let gmqSig = '', hbSig = '';
 function drawGames(){
   const gs = HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
@@ -5595,7 +5598,7 @@ async function defCfg(k){
 const gameName = k => (GAMES.find(g => g.k === k) || {}).n || '';
 /* เกมที่ยังพัฒนาอยู่: มาสเตอร์เลือก/เปิดห้องได้คนเดียว (คนอื่นเข้ามาเล่นในห้องของมาสเตอร์ได้) */
 const isSysCat = c => c === '__insider' || c === '__undercover' || String(c || '').startsWith('__sf:');
-const G_SOON = ['ch', 'sf'];
+const G_SOON = ['sf'];
 const gLock = k => G_SOON.includes(k) && !wmGet();
 const gSoonT = k => gameName(k) + ' เปิดให้เล่นเร็วๆ นี้';
 const gOrd = () => HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
@@ -9869,10 +9872,11 @@ function chRing(C, my, o){
 }
 const chSpTag = (C, id) => { const k = C.ro[id], f = (C.fl || []).includes(id); return k === 't' ? '<i class="chrm t">หนูตัวจี๊ด</i>' : k === 'p' ? '<i class="chrm f">ยาจก' + (f ? '·สมุน' : '') + '</i>' : f || k === 'f' ? '<i class="chrm f">สมุน</i>' : ''; };
 const chGot = d => `<div class="chgot" style="animation-delay:${chRoll && !chRoll.shut ? Math.min(1450, chRoll.at + 1450 - Date.now()) : -999}ms"><p class="dz">${[...new Set(d)].map(chDie).join('')}</p><p class="tx"><em>คุณได้เวลา</em><b>${[...new Set(d)].map(chHr).join(' และ ')}</b></p></div>`;
-const chClaimRow = (C, my, go) => C.order.includes(my) ? `<div class="chclm"><strong>คุณตื่นกี่โมง? (โกหกได้)</strong><div>${[1, 2, 3, 4, 5, 6].map(h => `<button type="button" data-chc="${h}" class="${chClaim(C, my) === h ? 'on' : ''}">${chHr(h)}</button>`).join('')}</div></div>` : '';
+const chClaimRow = (C, my, go) => C.order.includes(my) ? `<div class="chclm"><strong>คุณตื่นกี่โมง? (เลือกโกหก หรือไม่บอกก็ได้)</strong><div>${[1, 2, 3, 4, 5, 6].map(h => `<button type="button" data-chc="${h}" class="${chClaim(C, my) === h ? 'on' : ''}">${chHr(h)}</button>`).join('')}</div></div>` : '';
 /* แก้วครอบเต๋าหน้าทุกคน บนโต๊ะ · ของเราแตะค้างเปิดดู */
-let chLooked = '', chMine = '';   // chMine = รอบที่เราเปิดแก้วตัวเองค้างไว้ (กลางวัน)
+let chLooked = '', chMine = '';   // chMine = รอบที่เรากำลังแตะค้างเปิดแก้วตัวเอง (กลางวัน)
 const chShut = C => !(chRoll && chRoll.pk === C.pk && !chRoll.shut);   // แก้วปิดเมื่อผู้เล่นกดปิดเองเท่านั้น
+const chCupTip = (C, my) => C.order.includes(my) && chMyDie(C, my) && chShut(C) ? '<p class="chcuptip">แตะค้างที่แก้วของคุณ เพื่อเปิดดูเต๋า</p>' : '';
 const chHasDie = (C, id) => !!((C.die[id] || []).length || (chRaw(C, id) || {}).d);
 function chCups(C, my, o){
   const { ids, n, pos } = chSeatPos(C, my), at = Math.max(0, ids.indexOf(my));
@@ -9899,12 +9903,13 @@ const chCol = (C, id) => CH_COL[Math.max(0, C.order.indexOf(id)) % 8];
 const chCupSvg = (C, id) => { const c = chCol(C, id), m = { '#f98a2e': c[0], '#e66a17': c[1], '#c9540f': c[2], '#ffc53d': c[0] }; return CH_CUP.replace(/#(f98a2e|e66a17|c9540f|ffc53d)/g, x => m[x]); };
 const CH_K = { see: .88, night: .88, pick: .88, talk: .77, vote: .77, rev: .93 };
 function chLay(C){
-  const nt = C.st === 'rev', k = CH_K[C.st] || .82, H = nt ? 400 : 440, oy = .3 * H - 215;
+  const nt = C.st === 'rev', k = C.st === 'see' && (C.order || []).length >= 6 ? .8 : CH_K[C.st] || .82,   // ทอยเต๋า 6 คนขึ้นไป ย่อโต๊ะนิด ให้กล่องเวลาไม่ทับชื่อ
+    H = nt ? 400 : 440, oy = .3 * H - 215;
   const P = (x, y, z) => { z = z || 0; const y2 = y * .5736 - z * .8192, p = 900 / (900 - (y * .8192 + z * .5736)); return [x * p, oy + (y2 - oy) * p, p]; };
   const top = nt ? -152 : -180, bot = nt ? 174 : 196, ps = 900 / (900 - (222 + 8) * .8192) * k; at = (X, Y) => `left:calc(50% + ${(X * k).toFixed(1)}px);top:${((Y - top) * k).toFixed(1)}px`;
   const R = nt ? 104 : Math.min(134, (173 - 53 * ps) / k);
   const n = (C.order || []).length, n4 = n <= 4, CB = n >= 8 ? 86 : 78, CF = 88;   // แก้ว: 4 คนชิดขอบโต๊ะ · 5 คนขึ้นไปถอยเข้าไม่ให้ทับชื่อ
-  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 124) * sn) : P(150 * Math.cos(a), (sn < 0 ? 150 : 222) * sn + 8); if (!nt){ const w = Math.pow(Math.cos(a), 8); q[0] += Math.sign(Math.cos(a)) * (R * k + 2 + 26.5 * ps - 150 * k) * w / k; if (n4) q[1] += 34 * w / k; } return `${at(q[0], q[1])};--s:${(nt ? q[2] * k : ps).toFixed(3)}`; };
+  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 124) * sn) : P(150 * Math.cos(a), (sn < 0 ? 150 : 222) * sn + 8); if (!nt){ const w = Math.pow(Math.cos(a), 8); q[0] += Math.sign(Math.cos(a)) * (R * k + 2 + 26.5 * ps - 150 * k) * w / k; if (n4) q[1] += 34 * w / k; if (n >= 8){ q[1] += 24 * w / k; q[0] -= Math.sign(Math.cos(a)) * 18 * w / k; } } return `${at(q[0], q[1])};--s:${(nt ? q[2] * k : ps).toFixed(3)}`; };
   const cup = a => { const sn = Math.sin(a), rx = nt ? 80 : n4 ? R - 27 : sn < -.1 ? CB : CF, ry = sn < -.1 ? (nt ? 70 : n4 ? 88 : CB) : rx, q = P(rx * Math.cos(a), ry * sn + (nt ? 8 : sn < -.1 ? 17 : 15)); return `${at(q[0], q[1])};--s:${(nt ? 900 / (900 - 105 * .8192) * .88 : 900 / (900 - 105 * .8192) * k).toFixed(3)}`; };
   const ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
   const path = a => 'M' + a.join('L') + 'Z', W = 380 * k, h = (bot - top) * k;
@@ -10247,7 +10252,7 @@ function chDraw(){
   } else if (C.st === 'talk'){
     const claimed = !!chClaim(C, my);
     nar = ['ใครกันนะเป็นคนขโมยไป !', !inG ? 'ผู้เล่นกำลังคุยกัน' : !claimed ? 'คุยกันในวงเพื่อหาจอมโจรตัวจี๊ด' : own ? 'คุยกันเสร็จ กด ไปโหวต' : 'คุยกันในวงเพื่อหาจอมโจรตัวจี๊ด'];
-    field = chClaimRow(C, my, !claimed) + chRing(C, my, { claim: true, mark: true, center: '', cups: {} });
+    field = chClaimRow(C, my, !claimed) + chRing(C, my, { claim: true, mark: true, center: '', cups: {} }) + chCupTip(C, my);
   } else if (C.st === 'vote'){
     const sent = !!chSub(C, my), can = inG && !sent;
     if (chSel.pk !== C.pk) chSel = { pk: C.pk, a: [] };
@@ -10264,7 +10269,8 @@ function chDraw(){
     const R = C.res, t = chThief(C);
     nar = [chWin(R.win) + '!', R.win === 's' ? 'จับหนูตัวจี๊ดได้ · หนูดีคนละ 1 คะแนน' : R.win === 't' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ จับหนูตัวจี๊ดไม่ได้ · ' : '') + (C.fl.length ? 'หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน' : 'หนูตัวจี๊ดได้ 1 คะแนน') : R.win === 'p' ? 'หนูยาจกโดนโหวตมากสุด · ได้ 1 คะแนนคนเดียว' : 'หนูตัวจี๊ดออกจากห้อง'];
     const gs = Object.entries(C.gs || {}).filter(([, a]) => a.length);
-    field = `<div class="chrev${R.win === 's' ? ' cg' : ''}">${wwAv(t)}<b>${inNm(t)}<em>คือหนูตัวจี๊ด</em></b><span>หยิบชีสตอน<b>${C.took ? chHr(C.took) : '-'}</b></span></div>`
+    const pp = R.win === 'p' ? C.order.find(id => C.ro[id] === 'p') : null;
+    field = (pp ? `<div class="chrev pw">${wwAv(pp)}<b>${inNm(pp)}<em>คือหนูยาจก</em></b><span>โดนโหวตมากสุด · ชนะคนเดียว</span></div>` : `<div class="chrev${R.win === 's' ? ' cg' : ''}">${wwAv(t)}<b>${inNm(t)}<em>คือหนูตัวจี๊ด</em></b><span>หยิบชีสตอน<b>${C.took ? chHr(C.took) : '-'}</b></span></div>`)
       + chTeams(C, my)
       + (false ? `<div class="chgs"><b>เดาสมุนเล่นๆ</b>${gs.map(([id, a]) => { const hit = a.filter(x => x !== id && C.fl.includes(x)).length; return `<div><span>${inNm(id)}</span><span>${chNames(a)}</span><em class="${hit ? 'ok' : ''}">${hit ? 'ถูก ' + hit : 'ไม่ถูก'}</em></div>`; }).join('')}</div>` : '')
       + ucBoard(C, my);
@@ -10302,7 +10308,8 @@ document.addEventListener('pointerdown', e => { const b = e.target.closest && e.
 ['pointerup', 'pointercancel', 'blur'].forEach(ev => window.addEventListener(ev, () => { if (!chHold) return; const cup = chHold === 'cup', C = chW(); chHold = ''; chHoldPaint();
   if (cup && C && ['talk', 'vote'].includes(C.st) && chLooked !== chCr(C)){ chLooked = chCr(C); setTimeout(chDraw, 220); } }, true));
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-chh],[data-chmine]')) e.preventDefault(); });
-document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-chmine]'); if (!b || !chW() || spOn) return; e.preventDefault(); const k = chCr(chW()); chMine = chMine === k ? '' : k; vib(8); chDraw(); });
+document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-chmine]'); if (!b || !chW() || spOn) return; e.preventDefault(); chMine = chCr(chW()); vib(8); chDraw(); });   // แตะค้างเปิดแก้วตัวเอง ปล่อยนิ้วปิด
+['pointerup', 'pointercancel', 'blur'].forEach(ev => window.addEventListener(ev, () => { if (!chMine) return; chMine = ''; if (chW()) chDraw(); }, true));
 function chClock(){
   const C = chW(); if (!C) return;
   const left = wwLeft(C), tot = C.to && C.t0 ? new Date(C.to) - new Date(C.t0) : 0, on = ['night', 'pick', 'talk', 'vres'].includes(C.st);
