@@ -2941,7 +2941,7 @@ body.spv .sfspy{display:none!important}
 .chmnc{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border-radius:24px;padding:22px 26px 20px;min-width:240px;text-align:center;color:#1b2333;animation:wdpIn .4s ease both}
 .chmnc small{font-size:14px;font-weight:600;color:#a24a00;background:#fde9d5;border-radius:99px;padding:2px 12px}.chmnc b{font-size:24px;font-weight:700}.chmnc .av{width:64px;height:64px;font-size:34px}.chmnc span{font-size:15px;color:#5b6475}.chmnc span em{font-style:normal;font-weight:700;color:#b3243a}
 .chgot p{margin:0}.chgot .dz{display:flex;gap:4px;background:#fff;border-radius:12px;padding:5px}.chgot .chdie{width:34px!important;height:34px!important;display:block}
-.chgot .tx{display:flex;flex-direction:column;line-height:1.25;text-align:left}.chgot .tx em{font-style:normal;font-size:12.5px;font-weight:600;color:#2b78c2}.chgot .tx b{font-size:22px;font-weight:700;color:#1f5f9e}
+.chgot .tx{display:flex;flex-direction:column;gap:5px;line-height:1.3;text-align:left}.chgot .tx em{line-height:1.45!important}.chgot .tx b{line-height:1.3!important}.chgot .tx em{font-style:normal;font-size:12.5px;font-weight:600;color:#2b78c2}.chgot .tx b{font-size:22px;font-weight:700;color:#1f5f9e}
 .chdpk button.wig .chdie{animation:hop .42s ease-in-out infinite}.chdpk button.wig+button.wig .chdie{animation-delay:.2s}
 @media (prefers-reduced-motion:reduce){.chbite.wig svg,.chseat.wig .wwav,.chdpk button.wig .chdie{animation:none}}
 .chm .chmb{z-index:1;will-change:transform}.chm>b{position:relative;z-index:1}
@@ -3094,7 +3094,9 @@ button.chinfo.off span{color:var(--tx)}
 .chov .chring.c3 .chseat,.chov .chring.c3.many .chseat{width:72px;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%}
 .chov .chring.c3 .chseat:not(.chm) .wwav .av{width:52px!important;height:52px!important;font-size:28px!important}
 .chov .chring.c3 .chseat::before{content:'';position:absolute;left:50%;bottom:-8px;width:54px;height:22px;margin-left:-27px;border-radius:50%;background:rgba(0,0,0,.15);z-index:-1}
-.chov .chring.c3 .chseat:not(.chm)::before{bottom:-5px;width:42px;height:12px;margin-left:-21px;background:rgba(72,96,140,.08)}
+.chov .chring.c3 .chseat:not(.chm)::before{display:none}
+.chov .chring.c3 .chseat:not(.chm)>b{box-sizing:border-box;max-width:76px;margin-top:3px;padding:0 8px;border-radius:999px;background:#fff;color:#1b2333!important;box-shadow:0 0 0 1.5px #d7dde8;line-height:1.65}.chov .chring.c3 .chseat.me:not(.chm)>b{max-width:150px}
+.chov .chgot{margin-top:auto!important;margin-bottom:auto!important;padding-top:6px!important;padding-bottom:6px!important}
 .wwov.chov:not(.s-rev):not(.ov):not(.s-vres):not(.s-res) .wwo-f{margin-left:-12px;margin-right:-12px;padding-left:14px!important;padding-right:14px!important}
 .chov .chring .chseat:not(.chm) .wwav .av{--ring:linear-gradient(var(--cc),var(--cc))!important;border-width:3px}
 .chov .chring .chseat.chm>b{box-shadow:inset 0 -3px 0 var(--cc)}
@@ -3417,7 +3419,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 296; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 297; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9909,7 +9911,7 @@ function chLay(C){
   const top = nt ? -152 : -180, bot = nt ? 174 : 196, ps = 900 / (900 - (222 + 8) * .8192) * k; at = (X, Y) => `left:calc(50% + ${(X * k).toFixed(1)}px);top:${((Y - top) * k).toFixed(1)}px`;
   const R = nt ? 104 : Math.min(134, (173 - 53 * ps) / k);
   const n = (C.order || []).length, n4 = n <= 4, CB = n >= 8 ? 86 : 78, CF = 88;   // แก้ว: 4 คนชิดขอบโต๊ะ · 5 คนขึ้นไปถอยเข้าไม่ให้ทับชื่อ
-  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 124) * sn) : P(150 * Math.cos(a), (sn < 0 ? 150 : 222) * sn + 8); if (!nt){ const w = Math.pow(Math.cos(a), 8); q[0] += Math.sign(Math.cos(a)) * (R * k + 2 + 26.5 * ps - 150 * k) * w / k; if (n4) q[1] += 34 * w / k; if (n >= 8){ q[1] += 24 * w / k; q[0] -= Math.sign(Math.cos(a)) * 18 * w / k; } } return `${at(q[0], q[1])};--s:${(nt ? q[2] * k : ps).toFixed(3)}`; };
+  const seat = a => { const sn = Math.sin(a), q = nt ? P(138 * Math.cos(a), (sn > 0 ? 205 : 124) * sn) : P(150 * Math.cos(a), (sn < 0 ? 150 : 222) * sn + 8); if (!nt){ const w = Math.pow(Math.cos(a), 8); q[0] += Math.sign(Math.cos(a)) * (R * k + 2 + 26.5 * ps - 150 * k) * w / k; if (n4) q[1] += 34 * w / k; if (n >= 8){ q[1] += 12 * w / k; q[0] -= Math.sign(Math.cos(a)) * 2 * w / k; } } return `${at(q[0], q[1])};--s:${(nt ? q[2] * k : ps).toFixed(3)}`; };
   const cup = a => { const sn = Math.sin(a), rx = nt ? 80 : n4 ? R - 27 : sn < -.1 ? CB : CF, ry = sn < -.1 ? (nt ? 70 : n4 ? 88 : CB) : rx, q = P(rx * Math.cos(a), ry * sn + (nt ? 8 : sn < -.1 ? 17 : 15)); return `${at(q[0], q[1])};--s:${(nt ? 900 / (900 - 105 * .8192) * .88 : 900 / (900 - 105 * .8192) * k).toFixed(3)}`; };
   const ring = (r, z) => Array.from({ length: 48 }, (_, i) => { const q = P(r * Math.cos(i * Math.PI / 24), r * Math.sin(i * Math.PI / 24), z); return ((q[0] + 190) * k).toFixed(1) + ' ' + ((q[1] - top) * k).toFixed(1); });
   const path = a => 'M' + a.join('L') + 'Z', W = 380 * k, h = (bot - top) * k;
@@ -10267,10 +10269,10 @@ function chDraw(){
     if (own) bt = '<button type="button" class="pri" data-ch="go">เปิดเผยบท</button>'; else nar[1] += ' · รอกัปตันเปิดบท';
   } else if (C.st === 'res'){
     const R = C.res, t = chThief(C);
-    nar = [chWin(R.win) + '!', R.win === 's' ? 'จับหนูตัวจี๊ดได้ · หนูดีคนละ 1 คะแนน' : R.win === 't' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ จับหนูตัวจี๊ดไม่ได้ · ' : '') + (C.fl.length ? 'หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน' : 'หนูตัวจี๊ดได้ 1 คะแนน') : R.win === 'p' ? 'หนูยาจกโดนโหวตมากสุด · ได้ 1 คะแนนคนเดียว' : 'หนูตัวจี๊ดออกจากห้อง'];
+    nar = [chWin(R.win) + '!', R.win === 's' ? 'จับหนูตัวจี๊ดได้ · หนูดีคนละ 1 คะแนน' : R.win === 't' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ จับหนูตัวจี๊ดไม่ได้ · ' : '') + (C.fl.length ? 'หนูตัวจี๊ดกับสมุนคนละ 1 คะแนน' : 'หนูตัวจี๊ดได้ 1 คะแนน') : R.win === 'p' ? (((C.vr || {}).top || []).length > 1 ? 'โหวตเสมอ ' + C.vr.top.length + ' คน มีหนูยาจกอยู่ด้วย · กติกา: ยาจกอยู่ในกลุ่มเสียงมากสุด (รวมเสมอ) ชนะคนเดียว' : 'หนูยาจกโดนโหวตมากสุด · ได้ 1 คะแนนคนเดียว') : 'หนูตัวจี๊ดออกจากห้อง'];
     const gs = Object.entries(C.gs || {}).filter(([, a]) => a.length);
     const pp = R.win === 'p' ? C.order.find(id => C.ro[id] === 'p') : null;
-    field = (pp ? `<div class="chrev pw">${wwAv(pp)}<b>${inNm(pp)}<em>คือหนูยาจก</em></b><span>โดนโหวตมากสุด · ชนะคนเดียว</span></div>` : `<div class="chrev${R.win === 's' ? ' cg' : ''}">${wwAv(t)}<b>${inNm(t)}<em>คือหนูตัวจี๊ด</em></b><span>หยิบชีสตอน<b>${C.took ? chHr(C.took) : '-'}</b></span></div>`)
+    field = (pp ? `<div class="chrev pw">${wwAv(pp)}<b>${inNm(pp)}<em>คือหนูยาจก</em></b><span>${((C.vr || {}).top || []).length > 1 ? 'เสียงเสมอกับคนอื่น · ยาจกชนะคนเดียว' : 'โดนโหวตมากสุด · ชนะคนเดียว'}</span></div>` : `<div class="chrev${R.win === 's' ? ' cg' : ''}">${wwAv(t)}<b>${inNm(t)}<em>คือหนูตัวจี๊ด</em></b><span>หยิบชีสตอน<b>${C.took ? chHr(C.took) : '-'}</b></span></div>`)
       + chTeams(C, my)
       + (false ? `<div class="chgs"><b>เดาสมุนเล่นๆ</b>${gs.map(([id, a]) => { const hit = a.filter(x => x !== id && C.fl.includes(x)).length; return `<div><span>${inNm(id)}</span><span>${chNames(a)}</span><em class="${hit ? 'ok' : ''}">${hit ? 'ถูก ' + hit : 'ไม่ถูก'}</em></div>`; }).join('')}</div>` : '')
       + ucBoard(C, my);
