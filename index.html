@@ -3422,7 +3422,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 300; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 302; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5491,7 +5491,7 @@ const GAMES = [
   { k: 'ch', n: 'ชีสหนูอยู่ไหน', d: 'ใครแอบขโมยชีสตอนดึก?', pl: '4–8 คน', bg: '#fde3c2', how: ['ทุกคนแตะแก้วทอยลูกเต๋าเอง เลขที่ได้คือเวลาตื่น ตี 1 ถึง 6 โมง', 'กลางคืนทุกคนกดพร้อมกันครั้งเดียว ใครตื่นเวลาเดียวกันจะเจอกัน คนที่ตื่นพร้อมหนูตัวจี๊ดจะเห็นว่าใครขโมยชีส', 'ตั้งแต่ 5 คน มีลูกสมุน และหนูดีที่ตื่นคนเดียวแอบดูเต๋าเพื่อนได้ 1 คน · 4 คน ได้เต๋าคนละ 2 ลูก', 'เช้ามาคุยกัน กดบอกเวลาตื่นของตัวเองได้ (จะโกหกก็ได้) แล้วโหวตพร้อมกัน หนูตัวจี๊ดได้เสียงมากสุด (เสมอก็นับ) หนูดีชนะ ถ้าไม่ หนูตัวจี๊ดกับลูกสมุนชนะ', 'หนูยาจก (เปิดได้ตั้งแต่ 6 คน) ถ้าโดนโหวตมากสุด (เสมอก็นับ) ชนะคนเดียว'] },
 ];
 let gmK = null, mkGk = 'guess', soloLob = null, outSeen = { k: '', a: [] }, endSolo = false;
-const HBAN = { ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก?', n: 'เล่นได้ 4–8 คน', c: 'hbc' }, sf: { t: 'เร็วๆ นี้', d: 'ใครกันแน่คือสายลับ?', n: 'เล่นได้ 4–8 คน', c: 'hbsf' }, uc: { t: 'เกมตีเนียน', d: 'ใครได้คำไม่เหมือนเพื่อน?', n: 'เล่นได้ 4–12 คน', c: 'hbu' }, ins: { t: 'เกมหักมุม', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbn' }, wolf: { t: 'เกมระดับตำนาน', d: 'ใครคือหมาป่าในวงนี้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'คำบนหัวของคุณคือ?', n: 'เล่นได้ 2–10 คน', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครเผลอพูดคำตัวเองก่อน?', n: 'เล่นได้ 2–10 คน', c: 'hbt' } };
+const HBAN = { ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก?', n: 'เล่นได้ 4–8 คน', c: 'hbc' }, sf: { t: 'เกมใหม่', d: 'ใครกันแน่คือสายลับ?', n: 'เล่นได้ 4–8 คน', c: 'hbsf' }, uc: { t: 'เกมตีเนียน', d: 'ใครได้คำไม่เหมือนเพื่อน?', n: 'เล่นได้ 4–12 คน', c: 'hbu' }, ins: { t: 'เกมหักมุม', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbn' }, wolf: { t: 'เกมระดับตำนาน', d: 'ใครคือหมาป่าในวงนี้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'คำบนหัวของคุณคือ?', n: 'เล่นได้ 2–10 คน', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครเผลอพูดคำตัวเองก่อน?', n: 'เล่นได้ 2–10 คน', c: 'hbt' } };
 const HORD = ['sf', 'ch', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
 let gmqSig = '', hbSig = '';
 function drawGames(){
@@ -5613,7 +5613,7 @@ async function defCfg(k){
 const gameName = k => (GAMES.find(g => g.k === k) || {}).n || '';
 /* เกมที่ยังพัฒนาอยู่: มาสเตอร์เลือก/เปิดห้องได้คนเดียว (คนอื่นเข้ามาเล่นในห้องของมาสเตอร์ได้) */
 const isSysCat = c => c === '__insider' || c === '__undercover' || String(c || '').startsWith('__sf:');
-const G_SOON = ['sf'];
+const G_SOON = [];
 const gLock = k => G_SOON.includes(k) && !wmGet();
 const gSoonT = k => gameName(k) + ' เปิดให้เล่นเร็วๆ นี้';
 const gOrd = () => HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
@@ -9536,9 +9536,9 @@ function sfResTxt(R){
   if (!R) return ['', ''];
   if (R.how === 'mid' && !R.ok && !R.g) return ['สปายทายไม่ทัน!', 'หมดเวลาทายสถานที่ · คนอื่นได้คนละ 1'];
   if (R.how === 'mid') return R.ok ? ['สปายทายถูก!', 'เปิดเผยตัวแล้วทายสถานที่ถูก · สปาย +2'] : ['สปายทายผิด!', 'เปิดเผยตัวแต่ทายสถานที่ผิด · คนอื่นได้คนละ 1'];
-  if (R.caught) return ['จับสปายได้!', 'คนอื่นได้คนละ 1' + (R.ok ? ' · สปายทายสถานที่ถูก +1' : '')];
-  if (R.g && !R.ok) return ['สปายตอบผิด!', 'จับสปายไม่ได้ สปาย +1 · ทายสถานที่ผิด'];
-  return ['สปายรอด!', 'จับสปายไม่ได้ · สปาย +1' + (R.ok ? ' · ทายสถานที่ถูกอีก +1' : '')];
+  const a = R.caught ? 'จับสปายได้ คนอื่นได้คนละ 1' : 'จับสปายไม่ได้ สปาย +1';
+  if (!R.g) return ['สปายทายไม่ทัน!', a];
+  return R.ok ? ['สปายทายถูก!', a + ' · ทายสถานที่ถูก +1'] : ['สปายทายผิด!', a + ' · ทายสถานที่ผิด'];
 }
 const sfHistTxt = h => h.how === 'mid' ? (h.ok ? 'สปายเปิดตัว ทายถูก' : 'สปายเปิดตัว ทายผิด') : (h.caught ? 'จับสปายได้' : 'สปายรอด') + (h.ok ? ' · ทายถูก' : h.g ? ' · ทายผิด' : '');
 function sfVrHtml(S, my){ return ucVrHtml({ order: S.order, al: Object.fromEntries(S.order.map(id => [id, 1])), vr: S.vr }, my); }
@@ -9548,7 +9548,7 @@ function sfFx(S, my){
   if (S.st === 'reveal'){ vib([90, 60, 90]); beep(660, .35); wwFxShow(`<div class="infx"><small>เปิดเผยตัว</small><div class="infx-a">${wwAv(S.spy)}<em>${inNm(S.spy)}</em></div><b class="ino">คือสปาย!</b><span>หยุดเวลา · กำลังทายสถานที่</span></div>`, 3000, 'inx'); }
   if (S.st === 'vote'){ vib([90, 60, 90]); beep(660, .35); wwFxShow('<div class="infx"><b>หมดเวลา!</b><span>โหวตหาสปาย 1 คน</span></div>', 2000, 'inx'); }
   if (S.st === 'vrev'){ try { sfx('y'); } catch (e) {} const c = S.vr && S.vr.caught; wwFxShow(`<div class="infx"><small>สปายคือ…</small><div class="infx-a">${wwAv(S.spy)}<em>${inNm(S.spy)}</em></div><b class="${c ? 'iok' : 'ino'}">${c ? 'จับได้!' : 'จับไม่ได้!'}</b></div>`, 3200, 'inx'); }
-  if (S.st === 'res'){ try { sfx('y'); } catch (e) {} wwFxShow(`<div class="infx"><small>จบรอบ</small><b class="iok">${esc(sfResTxt(S.res)[0])}</b></div>`, 2800, 'inx'); }
+  if (S.st === 'res'){ try { sfx('y'); } catch (e) {} wwFxShow(`<div class="infx"><small>${S.res && S.res.g ? 'สปายทายว่า ' + esc(S.res.g) : 'จบรอบ'}</small><b class="iok">${esc(sfResTxt(S.res)[0])}</b></div>`, 2800, 'inx'); }
 }
 function sfDraw(){
   const S = sfW(); if (!S) return;
