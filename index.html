@@ -1018,6 +1018,8 @@ input[type=text]:focus,input[type=password]:focus,#wmDlg input:focus,.srch input
 .agames em{font-style:normal;font-size:13px;font-weight:600;color:var(--pb-t);background:var(--acs);border-radius:999px;padding:4px 12px}
 .agames em.soon{color:var(--mu);background:var(--line2)}
 .hello:has(#nameNo:not([hidden])) .about{display:none}
+#nameSkip{display:block;margin:10px auto 0;padding:6px 10px;background:none;border:0;box-shadow:none;font-family:inherit;font-size:12px;font-weight:400;color:#8a93a6;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hello:has(#nameNo:not([hidden])) #nameSkip{display:none}
 /* my seat: clearer + my turn strong */
 .pseat.me{background:#f5faff;box-shadow:0 0 0 2px #9fcff5}
 .pseat.turn,.pseat.me.turn{box-shadow:0 0 0 2.5px var(--pb),0 0 0 6px rgba(90,174,242,.18)}
@@ -3192,6 +3194,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
       <div class="nmw"><input type="text" id="nameIn" maxlength="14" autocomplete="off" placeholder="ใส่ชื่อของคุณ เพื่อเข้าเล่น" aria-label="ชื่อของคุณ" style="text-align:center"></div>
       <div style="height:16px"></div>
       <div class="row"><button class="pri" id="nameGo">เข้าไปเลย</button><button id="nameNo" hidden>ยกเลิก</button></div>
+      <button type="button" id="nameSkip">ข้าม ใช้ชื่ออัตโนมัติ</button>
       <div class="about">
         <p>ไม่ต้องพกการ์ด หรือจดคะแนนให้วุ่นวาย</p>
         <p>สร้างห้อง เลือกเกม แล้วไปสนุกกันเล้ยยย</p>
@@ -3422,7 +3425,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 302; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 304; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3666,10 +3669,13 @@ async function tryRejoin(r){
 }
 
 /* ---------- ชื่อ ---------- */
+let autoPick = null;
+const autoName = used => { const u = used || new Set(); for (let i = 0; i < 300; i++){ const n = 'Player' + String(1 + Math.floor(Math.random() * 99)).padStart(2, '0'); if (!u.has(n)) return n; } return 'Player' + (100 + Math.floor(Math.random() * 900)); };
+$('nameSkip').onclick = () => { autoPick = autoName(); $('nameIn').value = autoPick; nameCntUp(); $('nameGo').click(); };
 $('nameGo').onclick = () => {
   const v = $('nameIn').value.trim();
   if (!v) return toast('ใส่ชื่อก่อนนะ');
-  me = { id: me && me.id || rid(10), name: v, av: selAv, rg: selRg };
+  me = { id: me && me.id || rid(10), name: v, av: selAv, rg: selRg, au: autoPick === v ? 1 : 0 }; autoPick = null;
   saveMe(); paintMe(); clearDraft();
   const wasEdit = editFrom, last = localStorage.getItem('pg_room'), r = roomId || last;
   editFrom = null; $('nameGo').textContent = 'เข้าไปเลย'; $('nameNo').hidden = true;
@@ -3697,7 +3703,7 @@ $('peX').onclick = $('peNo').onclick = () => $('peDlg').close();
 $('peIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('peOk').click(); });
 $('peOk').onclick = () => {
   const v = $('peIn').value.trim(); if (!v) return toast('ใส่ชื่อก่อนนะ');
-  me = { ...me, name: v, av: selAv, rg: selRg }; saveMe(); paintMe(); $('peDlg').close();
+  me = { ...me, name: v, av: selAv, rg: selRg, au: 0 }; saveMe(); paintMe(); $('peDlg').close();
   if (roomId) db.from('players').update({ name: me.name, avatar: me.av || '🙂', ring: myRg() }).eq('id', pid(roomId)).then(() => fetchRoom());
 };
 document.addEventListener('click', e => { const pc = $('profCard'); if (pc && !pc.hidden && pc.classList.contains('lite') && !e.target.closest('#profCard')) pc.hidden = true; });
@@ -4605,6 +4611,7 @@ async function fetchRoom(){
       return goHome();
     }
     if (mine.status === 'in') wasPending = false;
+    if (me.au && ps.findIndex(x => x.id === mine.id) > ps.findIndex(x => x.name === mine.name)){ const nn = autoName(new Set(ps.map(x => x.name))); me.name = nn; saveMe(); paintMe(); mine.name = nn; await db.from('players').update({ name: nn }).eq('id', mine.id); }
     if (readyPend){ if (Date.now() > readyPend.until || mine.ready === readyPend.v) readyPend = null; else mine.ready = readyPend.v; }
     await maybeTakeOver(room, ps);
     if (!idleMe()) idleSweep(room, ps);
@@ -9571,7 +9578,7 @@ function sfDraw(){
     if (inG && !did) bt = '<button type="button" class="pri" data-sf="ack">พร้อม</button>';
     const dn = L.filter(id => sfSub(S, id) || (id === my && sfAckSent === S.pk)).length; pr = 'พร้อมแล้ว ' + dn + '/' + L.length;
   } else if (S.st === 'play'){
-    nar = [(S.q === my ? 'คุณ (' + wwNm(S.q) + ')' : wwNm(S.q)) + ' ถามคนแรก!', 'เลือกถามใครก็ได้ คนที่ถูกถามตอบแล้วถามคนอื่นต่อ (ห้ามถามกลับ) · วนไปจนหมดเวลา'];
+    nar = [(S.q === my ? 'คุณ (' + wwNm(S.q) + ')' : wwNm(S.q)) + ' ถามคนแรก!', 'เลือกถามใครก็ได้ เมื่อคนที่ถูกถามตอบแล้ว ถามคนต่อไปได้เลย (ห้ามถามกลับคนที่ถามเรา) วนไปจนหมดเวลา'];
     field = card + listBtn + sfGrid(S, my, 'see');
     if (inG) bt = '<button type="button" class="sfspy" data-sf="spy">ฉันคือสปาย</button>';
   } else if (S.st === 'reveal' || S.st === 'last'){
