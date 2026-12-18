@@ -3172,13 +3172,12 @@ html.th-d body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#ffd23f!
 html.th-l body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#e0483a!important}
 html .bnav{background:var(--bg)!important;border-top:1.5px solid var(--line)!important}
 /* หน้าหลัก: แบนเนอร์ (รูปเต็ม ไม่เฟด) + ปุ่มอยู่กับที่ */
-html .hbbt{display:flex;gap:8px;margin:12px 0 0}
+html .hbbt{display:none!important}
 html .hbbt button{margin:0!important;height:44px!important;border-radius:14px!important;display:flex!important;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:800!important;font-size:14.5px!important;padding:0 14px!important;white-space:nowrap;border:0!important;opacity:1!important;filter:none!important;line-height:1!important}
 html .hbbt .hbmk{flex:1;background:var(--ac)!important;color:#fff!important;box-shadow:0 var(--psh) 0 var(--prish)!important}
 html .hbbt .hbmk.soon{background:var(--c2)!important;color:var(--mu)!important;box-shadow:none!important}
 html .hbbt .hbfd{flex:0 0 104px;background:var(--card)!important;color:var(--tx)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
 html .hbbt svg{width:17px;height:17px;flex:none}
-html .mkr{display:none!important}
 html .hdots i.on{background:var(--hl)!important}html.th-d .hbs.hbw button,html.th-d .hbs.hbu button{color:#1b2333!important}
 html .hgr{margin:4px 0 8px;font-size:15px;font-weight:600;color:var(--tx);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html .hgr b{color:var(--hl);font-weight:800}html .hgr:empty{display:none}
 
@@ -3679,10 +3678,6 @@ html.th-d .wdk span i{background:#221d52}
 html.th-d .wmb button,html.th-d .wwo-mod button{background:rgba(34,29,82,0.12)}
 html.th-d .wmb button:first-child{color:#a8b6d1}
 html.th-d .wwov:not(.nt) .wwo-mod button{background:#2f3670;color:#a8b4d1}
-html.th-d .hbs.hbw button{color:#a8b6d1}
-html.th-d .hbs.hbg{color:#f2d188}
-html.th-d .hbs.hbg small{color:#f2c988}
-html.th-d .hbs.hbt button{background:#221d52}
 html.th-d .hdots i{background:#33376c}
 html.th-d .gmq .gcard .gimg{background:var(--gbg,#221d52)}
 html.th-d .hrr{background:#221d52}
@@ -3840,7 +3835,6 @@ html.th-d .wweye.off{background:#100d26}
 html.th-d .wwov.nt .wweye{background:rgba(34,29,82,0.14)}
 html.th-d .wrt.whid{background:#34376c;color:#a9a3d6}
 html.th-d .wrt.wuse{background:#574948;color:#f2cd88}
-html.th-d .hbs.hbu button{color:#a8b6d1}
 html.th-d .ucw{background:#221d52}
 html.th-d .ucw b.hd{color:#8f89bd}
 html.th-d .ucw.w{background:#2c2563}
@@ -3863,7 +3857,6 @@ html.th-d .ucwarn b{color:#f2cd88}
 html.th-d .ucwarn span{color:#e0c899}
 html.th-d .ucrv.w{box-shadow:0 0 0 1.5px #000000,0 10px 24px -16px rgba(27,35,51,.35)}
 html.th-d .ucwd2>div{background:#221d52}
-html.th-d .hbs.hbn button{background:#221d52;color:#94e6c7}
 html.th-d .inwd{background:#221d52}
 html.th-d .inwd b{color:#a8b6d1}
 html.th-d .wwo-card .inwd{background:#574748}
@@ -3997,8 +3990,6 @@ html.th-d .chdpk button.on{background:#221d52;outline:4px solid #f25363}
 html.th-d .chclm button{background:#221d52}
 html.th-d .chclm button.on{color:#f2cf88}
 html.th-d .chov.nt .chdpk button.on{color:#ffffff}
-html.th-d .hbs.hbc button{background:#221d52;color:#f2b288}
-html.th-d .hbs.hbsf button{background:#221d52;color:#a9a3d6}
 html.th-d .sfcd{background:#221d52}
 html.th-d .sfcd .sfcf b{color:#a8b6d1}
 html.th-d .sfcd .sfcf span{color:#ffffff}
@@ -4534,7 +4525,7 @@ html.th-d .rcr{color:#7a5200!important}html.th-d .rcr.rv{color:#5b6270!important
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 315; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 316; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
