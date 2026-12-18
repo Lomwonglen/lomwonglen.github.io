@@ -4020,7 +4020,10 @@ html.th-d .chmn span b{color:#f2b888}
 html.th-d .rcr.rk,html.th-d .pseat .rcr.rk,html.th-d .pseat>.rcr.rk,html.th-d .gs .rcr.rk{background:#221d52;color:#f2ca88}
 html.th-d .lhead #lockBtn.on{color:#f2cf88}
 html.th-d .bzbar{background:#574748;color:#f2d388}
-html.th-d .chov .chring.c3 .chseat:not(.chm)>b{background:#221d52;color:#a8b6d1!important;box-shadow:0 0 0 1.5px #342c78}
+html.th-d .chov .chring.c3 .chseat:not(.chm)>b{background:#3b3391;color:#fff!important;box-shadow:0 0 0 1.5px #5b52c2}
+/* v330: ปุ่มที่ควรใส/มีสีของตัวเอง ไม่ให้โดนพื้นปุ่มธีมมืดทับ */
+html.th-d .wwcl,html.th-d .chseat,html.th-d .wri,html.th-d .sflb,html.th-d .olhd2{background:none}
+html.th-d .chrl-ok{background:#ffd34d}html.th-d .chnew{background:var(--ac)}html.th-d .srchb{background:var(--pb)}html.th-d .srchb:active{background:var(--pb-h)}html.th-d .wpe-s{background:var(--acc,#3b82f6)}html.th-d .kpill{background:#e5484d}html.th-d .spbh button{background:#e5484d}
 html.th-d .chdsh{background:#100d26}
 html.th-d body.spv #spBar{background:#221d52;border:1px solid #342c78}
 html.th-d .spbh b{color:#a8b6d1}
@@ -4578,7 +4581,7 @@ html{--g1:-2px;--g2:4.5px;--g3a:4px;--g3b:11px;--g4:8.125px;--g5:4.125px;--g6:4.
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 329; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 330; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
