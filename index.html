@@ -2833,6 +2833,23 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 /* ===== v244 ชีสหนูอยู่ไหน ===== */
 .hbs.hbc{background:radial-gradient(120% 95% at 85% 10%,#ffb25c 0%,#f98a2e 55%,#e66a17 100%)}.hbs.hbc small{color:#fff3c4}.hbs.hbc button{background:#fff;color:#b94f08}
 .hbs.hbc button.soon{opacity:1;filter:none}
+.hbs p .hbn2{white-space:nowrap}
+.hbs.hbsf{background:radial-gradient(120% 95% at 85% 10%,#7d8ca3 0%,#5d6c84 55%,#46536a 100%)}.hbs.hbsf small{color:#fff3c4}.hbs.hbsf button{background:#fff;color:#46536a}.hbs.hbsf button.soon{opacity:1;filter:none}
+#cd[data-g=sf]{background:radial-gradient(130% 75% at 82% 4%,#8a99b0 0%,#5d6c84 50%,#46536a 100%)}
+.sfcd{position:relative;align-self:center;width:100%;max-width:320px;min-height:132px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line2);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer;overflow:hidden}
+.sfcd .sfcf,.sfcd .sfcb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 16px;text-align:center}
+.sfcd .sfcf{visibility:hidden}.sfcd.op .sfcf{visibility:visible}.sfcd.op .sfcb{visibility:hidden}
+.sfcd .sfcb{background:#5d6c84;color:#fff}.sfcd .sfcb b{font-size:16px;font-weight:800;line-height:1.5}.sfcd .sfcb span{font-size:12px;opacity:.8}
+.sfcd .sfcf small{font-size:12px;color:var(--mut);font-weight:700;line-height:1.6}.sfcd .sfcf b{font-size:26px;font-weight:800;line-height:1.5;color:#1b2333;word-break:keep-all;overflow-wrap:anywhere}.sfcd .sfcf b.sfsp{font-size:34px;letter-spacing:4px;color:#c23a52}
+.sfcd .sfcf span{font-size:13px;color:#3a4256;line-height:1.5}.sfcd .sfcf u{text-decoration:none;font-weight:800}
+.sfspy{align-self:center;width:100%;max-width:320px;border:0;border-radius:16px;padding:14px;font:inherit;font-size:18px;font-weight:800;background:#46536a;color:#fff;cursor:pointer}
+.sflb{align-self:center;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#46536a;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;cursor:pointer}
+.sflc{align-self:center;width:100%;max-width:400px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sflc>*{font:inherit;font-size:13px;line-height:1.5;padding:5px 11px;border-radius:999px;background:#fff;color:#1b2333;box-shadow:0 0 0 1px var(--line2);border:0}
+.sflc.pk>button{cursor:pointer;font-size:14px;padding:7px 13px}.sflc>.on{background:#46536a;color:#fff;box-shadow:none}.sflc>.ok{background:#2fae7d;color:#fff;box-shadow:none;font-weight:800}.sflc>.no{background:#fdeaea;color:#c23a52;box-shadow:0 0 0 1px #f3c3cd;text-decoration:line-through}
+.sfov .wwcl .ucrt{white-space:normal;max-width:100%;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+body.spv .sfspy{display:none!important}
+.wwav .sfqt{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800;white-space:nowrap;background:#ffd34d;color:#1b2333;border-radius:99px;padding:1px 7px;line-height:1.5}
 .hbs.hbc b{font-size:20px;white-space:nowrap;max-width:none}
 .chmine{display:flex;justify-content:center;gap:12px;margin:0 0 12px}
 .chhold{flex:1;max-width:158px;border:0;border-radius:18px;background:#fff;color:var(--tx);padding:8px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 0 1.5px var(--line2)}
@@ -3397,7 +3414,7 @@ body.spv #s-room{padding-bottom:128px}body.spv #s-room .chat,body.spv #myPanel,b
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 294; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 295; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -3424,7 +3441,7 @@ const fresh = p => {
 };
 
 let db, me, roomId = null, wasPending = false, roomAway = false;
-let chRoom = null, chHome = null, hb = null, poll = null, busy = false, queued = false;
+let chRoom = null, chHome = null, hb = null, poll = null, busy = false, queued = false, rtOk = false, pollAt = 0;
 const DEFAV = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAIXklEQVR42u2daXeiShOA6epuNkWJJsZsY878/5/lMiavokEWgYb3Q024ZjIzN7mytKbrQ06O5gR4KKqra4OsN76mpH4BhUCBVqCVKNAKtAKtRIFWoJUo0Aq0Aq1EgVaglSjQCrQCrUSBVqCVKNAKtAKtpH5hJ3GWRVFomkYIIYQcflh+rkAfy5cQAgCEEMSaZdk/p85Y+VWe5/jHCvSnEQMApVQIEYZhGEZhGKZpliQJ0iyKQtd1zplt27ZtmabJGMvzPM9zOXETOQtoKKVJkmw22+32JY7jPM/RQrwzHZqmFQBgmma/33Pdvq7rQggF+t8VmVJaFMXz8//W63WSpKXpKC31m7N//RxNh67zwWBwdXVJCBFCSKXaEoEuioIxFobRfD4PghAAAOA93D9eCSFoOjod+/b21ratLMvkYS0LaKS8Xnvz+SLPc9Tr/3I9hAghAOD29mYwuJCHtSx+NGNstVpPp7PSehxpfKbT2Wq1Zowpr+PN0rdarWezOQD81hb/B6eQEDKbzTVNGw4HMiyP7Ws0AOx2wXy+QMrV/uf5fLHbBZX/59MDjSYVVa8mmc3mMngg0Lo6L5fPcRzXpHQAEMfxcvnculJDu+ochpHnecesfh9ZGz3PC8OoXaWGdjfZnufV/VyjdfI871Ne+fmABoAkSV5e/LqvH+/oy4ufJEmLBgRaVGffD5q5eLypvh+0qNRt2ugoCs/4cFKABgAhRBhGzagYPkBhGOHu/GtpdJZlh1H8szxi+6AJIUmSNhnxIYRkWYZx1y/n3n2Rg6osuNJopdEVCuesYQcAADhnX27DwjlnjDWmYpjB4Zx/rQ0LXrZh6E2CNgy9yVsrC2hCiG3bzVS9YJGNbdv4y9fyo/HKm9wZNnZf5VoMsS7Atq08zxs4lm1bnY7dwLFk9KMBwHXdurUMnx7XddtNsrR5bCGE6/Yty6o1Sy2EsCzLdfvt5sLbzxmOx9d1H2U8vv7SOUO0nr2ec3k5rCOhhUmsy8thr+e0aJ1liXUIIcbj6263W20wD8N13W53PL5WBTT/yLdvD52OXRVrpNzp2N++PWiqh+VtUQA8Pk46nc7xrF8pdx4fJ5S2mfmWtGwX/bDF4sdqtf5sze4vlbvD4eDmZtziPvAEKv4ppZ63+fFjiQnyj5Q94hOAiHVdH4+vLy5c2er+ZWytoJSmabparTebzX6fYvPEa0cW+SW8jOX+mkYMg7uuOxwOOOcSdlfICBpDEwCQZdnLi+/7fhzHSZKW/W6lIhNCdJ2bpuk4Tq/nyNwvRKSdtotbcyzLE0Ls9/skSff7fdm3YhiGrnPDMCil6DLL3AFHJB9rXLZsAsBvTQe2Ccnf1il752yJrwT6/lvVOVsXdE1lwZWcsEYXhUbIH11pQgj+gQJ97CwDgL8Z4p9tyq8/pV0YmZTexc+dnhBCCJEkCSGQpskvlXPYk8y5XhS5ruv0VQ6bluWBzmRwlg/95TAMoyiKon2SJGmaIus/1RmVEBEx51zXdcsyLMsq/Wsk3rqL3ZofXW7/8jzf7/dRFPn+DneAGKQnr/J3l6OkX7wKJm5ed4xdhI4HanHT2AJoDIoSAkmS7HbBdrsNglAIoWnkZ0jjD7MMPu4CIvE8LzStoJR2Ona/3+92O7quF0UuRAu4GwVdanEURauV5/s+Djr5y6CI4/3ugyETuuM4w+GFZVnNa3dDoN8iXm82W+xyaKx7pwxVU0pdtz8cDhrG3RBoSiFNs6enZ8/bCCFwmWo+Ko8HxRO4uHBHoyvOmRD5yYMuFbmM5beF+Le4yyxBA6pdI2hsD86ybLH44XmbJg3Fp4zJxYV7czNmjNXaw1sXaCzMDYJwOp3G8b7FetmPZHJN07i/v68wDd8Q6Krm9jQ5yqLu6UBQE+WDuT0gM+XSrz+cDlTHCbOaKB/M7dFOJED4ZjpQ5XoNdViMkvLJCQDMZvP12qtcr6HaMoEgCBeLxUmnQgghi8UiCEIMBEoHGpeU6XTWSiSh6rUxn05n1Xp7UOl0pKc4jqtVBK2lCp44jpfLpwoNIFRF2fd3q9Vack/uU1ut1Wrt+7uqWENV9eTL5ZN2drJcPlVVwQ6V3Pzt9iUIgjMwGu/W9mC7fankMYVKAjTb7VaqGtkK02zb7baSNBgcb53DMMIpxOdnOgAgCEIcSdQmaLzVu91OtqnY1fqsu93u+OcVjo80BkFwfnbjUJOCIDg+Wn0s6DRN43h/lupcXmMc79M0bRl0kqTnajcOrcfxU6+OB51I+0aOChMx5WtJWgCNRjlNU+0LCF7mMesQfOWa5SYvU9VHq0J0Bfpw863r+rk60YeutK7rR27E4ejxdfzszTQhhHPe8hbcMLi0NRuVTo7jbW7Bi6JgjNu2dd6gbdtirG3QTY6va3FsnBRBJcdxOOetz9LR6plExDl3HKfloBKeimkajtM9v434qxp1TdM4Xo2qybD0+/1zzbD0+30pMiyo1I7TxcFyZ6PUGLRz3T4+rLLsDIuiGI2uGGNFkZ+LOueMsdHoqqrHtDLQpmleX4+aaVPQmhgSl19fj0zTlAs0jq8bDge9nnPqBgSNRq/nVPvGyYqrSe/v70zTkPOF0R/XGNM07u/v5K0mxd3qw8M9Y6daGFYUBWP04eFe6rJdVAfbtieTn5P9TsiGoHtKKUwmE9u2K38ooY7em07Hnkwm+EKsk2BdtrFMJpOaWoagpj4n27a+f3+0LFOqt6D/5YQty/z+/bG+17bX2P5GKRVCzGaLzWZTdntLaJTzPHdd9+7uBk/4lNrfDttmCSGr1frp6SnLhGz1eXmeM0ZHo9FwOEDip9fQqb15iz2Nong2m7f+ht33gea7u1vLMrOsdn/0/3FuKJo59Ch5AAAAAElFTkSuQmCC';
 let nfs = [], nfUnread = 0, prevIn = null, kicked = new Set(), ddOpen = null, photoBusy = false, limKey = '', homeRooms = [], leaving = false, editFrom = null, pickRounds = 3, selRg = 'rb', selAv = DEFAV, resolving = false, pickDur = 600000, picking = false, pickCat = null, catCounts = {}, lastPS = [], lastRoom = null, autoEnding = false, timerIv = null;
 
@@ -3721,7 +3738,7 @@ const mkSet = segInit('mk', 'rPass'), rsSet = segInit('rs', 'rsPass');
 const rPw = r => !!(r && (r.has_pw || r.password));
 const roomMode = r => r && r.mode === 'private' ? 'private' : rPw(r) ? 'pw' : 'open';
 const isLocked = r => !!(r && r.state && r.state.locked);   // หัวห้องล็อก = ไม่รับคนขอเข้าเพิ่ม
-const isBusy = r => !!(r && r.state && ['play', 'final', 'end', 'custom', 'ww', 'ins', 'uc', 'cheese'].includes(r.state.phase));
+const isBusy = r => !!(r && r.state && ['play', 'final', 'end', 'custom', 'ww', 'ins', 'uc', 'cheese', 'sf'].includes(r.state.phase));
 const isBot = id => /_bot\d+$/.test(id || '');
 const gMinP = k => { const g = GAMES.find(x => x.k === k); return g ? parseInt(g.pl, 10) || 2 : 2; };
 const EYEOFF = '<svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.2M6.3 7.6C4.2 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>';
@@ -4029,6 +4046,10 @@ function spView(room, ps){
   } else if (ph === 'uc' && S.uc){
     const U = S.uc; g = 'Undercover'; ids = U.order; st = 'รอบ ' + U.rd;
     f = id => [UC_RL[U.ro[id]] || '', U.ro[id] !== 'c', [U.wd && ucWord(U, id) ? 'คำ: ' + esc(ucWord(U, id)) : '', U.alive && !U.alive[id] || (U.out || []).includes && (U.out || []).includes(id) ? 'ออกแล้ว' : '', sel(by[id], U.pk)]];
+  } else if (ph === 'sf' && S.sf){
+    const F = S.sf; g = 'Spyfall'; ids = F.order; st = 'รอบ ' + F.rd;
+    top = F.loc ? `<div class="spw">สถานที่: <b>${esc(F.loc)}</b></div>` : '';
+    f = id => [id === F.spy ? 'สปาย' : esc(F.ro[id] || ''), id === F.spy, [sel(by[id], F.pk)]];
   } else {
     g = gameName(gameOf(cfgOf(room))) || '';
     st = ({ play: 'กำลังเล่น', final: 'ช่วงตอบ', end: 'จบรอบ', custom: 'กำลังตั้งคำ' }[ph]) || (ph ? 'กำลังเล่น' : 'รอเริ่มเกม');
@@ -4049,13 +4070,14 @@ function spGuard(){
     return new Proxy(q, { get: (o, k) => ['insert', 'update', 'upsert', 'delete'].includes(k) ? no : typeof o[k] === 'function' ? o[k].bind(o) : o[k] }); };
 }
 /* ห้องที่เข้าไปดูข้างในได้ · ทายคำบนหัว/คำต้องห้าม: ดูเป็นคนนอกวง เห็นคำทุกคน */
-const spKind = S => { const ph = (S || {}).phase; return ['ww', 'cheese', 'ins', 'uc'].includes(ph) && S[ph] ? 'ov' : ['play', 'final', 'end'].includes(ph) && Array.isArray(S.order) ? 'cl' : ''; };
+const spKind = S => { const ph = (S || {}).phase; return ['ww', 'cheese', 'ins', 'uc', 'sf'].includes(ph) && S[ph] ? 'ov' : ['play', 'final', 'end'].includes(ph) && Array.isArray(S.order) ? 'cl' : ''; };
 let spTm = 0;
 function spDefault(S){
   if (spKind(S) === 'cl') return '__sp';
   if (S.phase === 'cheese') return S.cheese.order.find(id => S.cheese.ro[id] === 't') || S.cheese.order[0];
   if (S.phase === 'ins') return S.ins.ins || S.ins.mod || S.ins.order[0];
   if (S.phase === 'uc') return S.uc.order.find(id => S.uc.ro[id] && S.uc.ro[id] !== 'c') || S.uc.order[0];
+  if (S.phase === 'sf') return S.sf.spy || S.sf.order[0];
   const W = S.ww; return W.order.find(id => W.alive[id] && wwIsW(W.roles[id])) || W.order.find(id => W.alive[id]) || W.order[0];
 }
 function spEnter(room, ps){
@@ -4096,7 +4118,7 @@ function spApply(room, ps){
   lastRoom = { ...room, state: { ...S, out: [] } }; lastPS = ps; ps.forEach(p => { psMem[p.id] = p; });
   try { syncAv(ps); } catch (e) {}
   chRoleClose();
-  if (ph === 'ww'){ wwHideMine = false; wwRender(); } else if (ph === 'ins') insRender(); else if (ph === 'uc') ucRender(); else chRender();
+  if (ph === 'ww'){ wwHideMine = false; wwRender(); } else if (ph === 'ins') insRender(); else if (ph === 'uc') ucRender(); else if (ph === 'sf') sfRender(); else chRender();
   $('wwOv').hidden = false; document.body.classList.add('wwov-on');
   spBarDraw();
 }
@@ -4130,6 +4152,7 @@ function spBarDraw(){
     if (ph === 'ww'){ r = wwRN(G.roles[id]); hot = wwIsW(G.roles[id]) || G.roles[id] === 'minion'; if (!G.alive[id]) x = ' · ตาย'; }
     else if (ph === 'ins'){ r = id === G.mod ? 'คนดำเนินเกม' : id === G.ins ? 'จอมบงการ' : 'คนทั่วไป'; hot = id === G.ins; const w = G.word && (G.word.w || G.word); if (w && (id === G.mod || id === G.ins)) x = ' · ' + w; }
     else if (ph === 'uc'){ r = UC_RL[G.ro[id]] || ''; hot = G.ro[id] !== 'c'; const w = G.wd && ucWord(G, id); if (w) x = ' · ' + w; if ((G.out || []).includes && (G.out || []).includes(id) || (G.al && !G.al[id])) x += ' · ออกแล้ว'; }
+    else if (ph === 'sf'){ r = id === G.spy ? 'สปาย' : G.ro[id] || ''; hot = id === G.spy; if (id !== G.spy) x = ' · ' + G.loc; }
     else { const k = G.ro[id] === 'p' ? 'p' : (G.fl || []).includes(id) ? 'f' : G.ro[id], d = chMyDie(G, id); r = (CH_RL[k] || '') + (k === 'p' && (G.fl || []).includes(id) ? ' (สมุน)' : ''); hot = k === 't' || k === 'f'; if (d && d.length) x = ' · ' + [...new Set(d)].map(chHr).join('/'); }
     return `<button type="button" data-spas="${esc(id)}" class="${id === spOn.as ? 'on' : ''}"><b>${esc(wwNm(id))}</b><small class="${hot ? 'hot' : ''}">${esc(r + x)}</small></button>`; }).join('');
   const l = $('spBl'); if (l && l._h !== h){ l._h = h; const x = l.scrollLeft; l.innerHTML = h; l.scrollLeft = x; }
@@ -4208,6 +4231,10 @@ function myHistResult(room, ps){
   if (s.phase === 'cheese'){
     const I = s.cheese || {}, sc = I.sc || {}; if (I.st !== 'over' || !Object.values(sc).some(v => v > 0)) return null;
     const o = rank(I.order || [], id => +sc[id] || 0); return o && { g: 'ch', ...o };
+  }
+  if (s.phase === 'sf'){
+    const I = s.sf || {}, sc = I.sc || {}; if (I.st !== 'over' || !Object.values(sc).some(v => v > 0)) return null;
+    const o = rank(I.order || [], id => +sc[id] || 0); return o && { g: 'sf', ...o };
   }
   if (s.phase === 'uc'){
     const I = s.uc || {}, sc = I.sc || {}; if (I.st !== 'over' || !Object.values(sc).some(v => v > 0)) return null;
@@ -4492,7 +4519,7 @@ async function enterRoom(r){
   subRoom(); fetchChat(true);
   clearInterval(hb); clearInterval(poll);
   hb = setInterval(beat, 15000);
-  poll = setInterval(() => { fetchRoom(); fetchChat(); }, 6000);
+  pollAt = Date.now(); poll = setInterval(() => { if (!roomId || document.hidden || Date.now() - pollAt < (rtOk ? 15000 : 6000)) return; pollAt = Date.now(); fetchRoom(); fetchChat(); }, 1000);   // realtime ปกติถามซ้ำทุก 15 วิ · หลุดถามทุก 6 วิ · พับแอปไม่ถาม
   clearInterval(timerIv); timerIv = setInterval(tickTimer, 250);
 }
 /* ถ้าเปลี่ยนแค่ last_seen ใช้ข้อมูลเดิมวาดต่อ ไม่ยิงไปเซิร์ฟเวอร์ (ทุกคนในห้องจะได้ไม่โหลดซ้ำทุกไม่กี่วินาที) */
@@ -4511,6 +4538,7 @@ function subRoom(){
   if (spOn) return;
   subGift();
   if (chRoom) db.removeChannel(chRoom);
+  rtOk = false;
   const c = db.channel('room-' + roomId + '-' + rid(3)); chRoom = c;
   c.on('postgres_changes', { event:'*', schema:'public', table:'players', filter:'room_id=eq.' + roomId }, onPlayerEv)
     .on('postgres_changes', { event:'DELETE', schema:'public', table:'players' }, pl => { const id = pl && pl.old && pl.old.id; if (id && String(id).startsWith(roomId + '_')) fetchRoom(); })
@@ -4519,12 +4547,12 @@ function subRoom(){
     .on('postgres_changes', { event:'UPDATE', schema:'public', table:'chat', filter:'room_id=eq.' + roomId }, pl => addChat([pl.new]))
     .subscribe(st => {
       if (c !== chRoom) return;
-      if (st === 'SUBSCRIBED'){ setConn('on'); fetchRoom(); fetchChat(); }
-      else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED'){ setConn('err'); setTimeout(() => { if (c === chRoom && roomId) subRoom(); }, 3000); }
+      if (st === 'SUBSCRIBED'){ rtOk = true; setConn('on'); fetchRoom(); fetchChat(); }
+      else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED'){ rtOk = false; setConn('err'); setTimeout(() => { if (c === chRoom && roomId) subRoom(); }, 3000); }
     });
 }
 function stopRoom(){
-  clearInterval(hb); clearInterval(poll);
+  clearInterval(hb); clearInterval(poll); rtOk = false;
   clearInterval(timerIv); wlOff();
   if (chRoom){ const c = chRoom; chRoom = null; db.removeChannel(c); }
   if (chGift){ const c = chGift; chGift = null; db.removeChannel(c); }
@@ -4608,7 +4636,7 @@ function render(room, ps, mine){
   { const cf = (room.state && room.state.chatClr) || 0; if (cf > chatFloor){ chatFloor = cf; chat = chat.filter(m => m.id > cf); renderChat(true); } }
   if (mine.status === 'in' && chatOk && !chvPend && !chvGet().some(x => x[1] == null)){ chvPend = true; fetchChat(true).finally(() => { chvPend = false; }); }
   if (trayId && !ps.some(x => x.id === trayId && x.status === 'in')) closeTray();
-  const phase0 = room.state && room.state.phase, gOver = (phase0 === 'ww' && ((room.state.ww || {}).st === 'over')) || (phase0 === 'ins' && ((room.state.ins || {}).st === 'over')) || (phase0 === 'uc' && ((room.state.uc || {}).st === 'over')) || (phase0 === 'cheese' && ((room.state.cheese || {}).st === 'over'));
+  const phase0 = room.state && room.state.phase, gOver = (phase0 === 'ww' && ((room.state.ww || {}).st === 'over')) || (phase0 === 'ins' && ((room.state.ins || {}).st === 'over')) || (phase0 === 'uc' && ((room.state.uc || {}).st === 'over')) || (phase0 === 'cheese' && ((room.state.cheese || {}).st === 'over')) || (phase0 === 'sf' && ((room.state.sf || {}).st === 'over'));
   const mineOut = !!phase0 && ((room.state && room.state.out) || []).includes(room.id + '_' + me.id);
   { const out = (room.state && room.state.out) || [], k = room.id + ':' + ((room.state && room.state.gid) || '') + ':' + (phase0 || '');
     if (outSeen.k !== k) outSeen = { k, a: out.slice() };
@@ -4618,13 +4646,13 @@ function render(room, ps, mine){
     if (gone) setState({ ww: wwQuit(W, wwNm(gone)) }, cur => cur.phase === 'ww' && cur.ww && cur.ww.pk === W.pk);
   }
   if (isOwner && phase0 && !gOver && phase0 !== 'end' && !endSolo){
-    const st = room.state, ord = phase0 === 'ww' ? (st.ww || {}).order : phase0 === 'ins' ? (st.ins || {}).order : phase0 === 'uc' ? (st.uc || {}).order : phase0 === 'cheese' ? (st.cheese || {}).order : st.order;
+    const st = room.state, ord = phase0 === 'ww' ? (st.ww || {}).order : phase0 === 'ins' ? (st.ins || {}).order : phase0 === 'uc' ? (st.uc || {}).order : phase0 === 'cheese' ? (st.cheese || {}).order : phase0 === 'sf' ? (st.sf || {}).order : st.order;
     const act = (ord || []).filter(id => { const p = ps.find(x => x.id === id); return p && p.status === 'in' && !(st.out || []).includes(id); });
     if (ord && ord.length > 1 && act.length <= 1){ endSolo = true; toast('ผู้เล่นเหลือคนเดียว จบเกมแล้ว'); doEnd('lobby').finally(() => { endSolo = false; }); }
   }
   if (soloLob && (soloLob !== room.id || !gOver)) soloLob = null;
   const phase = soloLob || mineOut ? null : phase0;
-  const wolfOn = phase === 'ww' || phase === 'ins' || phase === 'uc' || phase === 'cheese', playing = phase === 'play' || phase === 'final' || phase === 'end' || wolfOn;
+  const wolfOn = phase === 'ww' || phase === 'ins' || phase === 'uc' || phase === 'cheese' || phase === 'sf', playing = phase === 'play' || phase === 'final' || phase === 'end' || wolfOn;
   if (phase !== 'end' && $('sumDlg').open) $('sumDlg').close();
   if (playing || phase === 'custom') picking = false;
   $('leave').textContent = (playing || phase === 'custom') ? 'ออกเกม' : 'ออกห้อง';
@@ -4644,7 +4672,7 @@ function render(room, ps, mine){
   }
   if (area === 'pick') renderCats();
   if (area === 'play') renderPlay(room, ps, mine, isOwner);
-  if (area === 'wolf'){ if (phase === 'ins') insRender(); else if (phase === 'uc') ucRender(); else if (phase === 'cheese') chRender(); else wwRender(); }
+  if (area === 'wolf'){ if (phase === 'ins') insRender(); else if (phase === 'uc') ucRender(); else if (phase === 'sf') sfRender(); else if (phase === 'cheese') chRender(); else wwRender(); }
   if (area === 'custom') renderCustom(room, ps, mine, isOwner);
   const inn = ps.filter(x => x.status === 'in');
   $('pCount').textContent = inn.length + ' คน';
@@ -4662,7 +4690,7 @@ function render(room, ps, mine){
     const gs = p => {
       const isO = p === ownerRow, mineP = p.id === mine.id, rl = isO ? 'h' : viceP && viceP.id === p.id ? 'v' : '';
       const badge = hasR && !isO ? `<i class="rb${p.ready ? ' on' : ''}">${p.ready ? '✓' : ''}</i>` : '';
-      const ing = !!phase0 && !mineP && !outOf(p.id) && (phase0 !== 'ww' && phase0 !== 'ins' && phase0 !== 'uc' && phase0 !== 'cheese' || ((room.state[phase0 === 'ww' ? 'ww' : phase0 === 'uc' ? 'uc' : phase0 === 'cheese' ? 'cheese' : 'ins'] || {}).order || []).includes(p.id));
+      const ing = !!phase0 && !mineP && !outOf(p.id) && (phase0 !== 'ww' && phase0 !== 'ins' && phase0 !== 'uc' && phase0 !== 'cheese' && phase0 !== 'sf' || ((room.state[phase0 === 'ww' ? 'ww' : phase0 === 'uc' ? 'uc' : phase0 === 'cheese' ? 'cheese' : phase0 === 'sf' ? 'sf' : 'ins'] || {}).order || []).includes(p.id));
       return `<div class="gs${fresh(p) ? '' : ' off'}${mineP ? ' me' : ''}${ing ? ' ing' : ''}" data-seat="${esc(p.id)}"><div class="avw"><div class="av"${rs(p.ring)}>${avc(p.avatar)}</div>${roleB(rl)}${ing ? '' : badge}</div><div class="gn">${esc(p.name)}</div>${ing ? `<em class="ingb">${gOver ? 'ดูผลอยู่' : 'กำลังเล่น'}</em>` : ''}</div>`;
     };
     $('lobAct').innerHTML = isOwner ? `<button type="button" class="lact st${canStart ? '' : ' dis'}" data-act="start">เริ่มเกม</button>`
@@ -4672,7 +4700,7 @@ function render(room, ps, mine){
     $('barGuests').innerHTML = (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs).join('') + (area === 'lobby' && isOwner && wmGet() && cfg && cfg.game ? (inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv bott" id="botAdd"><div class="avw"><div class="av">+</div></div><div class="gn">บอท</div></button>' : '') + (inn.some(x => isBot(x.id)) ? '<button type="button" class="gs inv bott" id="botDel"><div class="avw"><div class="av">−</div></div><div class="gn">ลบบอท</div></button>' : '') : '') + (area === 'lobby' && isOwner && inn.length < (room.maxp || 8) ? '<button type="button" class="gs inv" id="invTile"><div class="avw"><div class="av">+</div></div><div class="gn">เชิญ</div></button>' : '');
     const gk0 = gameOf(cfg);
     drawGameDd(); $('gamePick').hidden = !isOwner || !gk0;
-    $('cfgSum').innerHTML = cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor ? ' · มีหนูยาจก' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
+    $('cfgSum').innerHTML = cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor ? ' · มีหนูยาจก' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
     $('readySum').classList.toggle('warn', !!(cfg && cfg.game) && nIn < minP && minP > 2);
     $('readySum').textContent = cfg && cfg.game && nIn < minP && minP > 2 ? 'เกมนี้ต้องมี ' + minP + ' คนขึ้นไป (ตอนนี้ ' + nIn + ')' : nIn < 2 ? 'รอเพื่อนมาอย่างน้อย 1 คน' : hasR && g.total ? (g.wait.length ? 'พร้อมแล้ว ' + (g.total - g.wait.length) + '/' + g.total + ' · รอ ' + g.wait.map(x => x.name).join(', ') : '') : ''; }
   { const vp = viceOf(room, ps), vid = vp ? vp.id : '';
@@ -4825,7 +4853,7 @@ let secN = 0, secIv = 0;
 function secShow(n, what){ const el = $('secw'); $('secwS').textContent = what + 'จะมาใน'; if (el.hidden) el.hidden = false; if (n !== secN){ secN = n; $('secwN').textContent = n; const e = $('secwN'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); beep(n === 1 ? 880 : 660, .1); vib(20); } }
 function secHide(){ $('secw').hidden = true; secN = 0; clearInterval(secIv); secIv = 0; }
 function secRun(what, then){ clearInterval(secIv); let n = 5; secShow(n, what); secIv = setInterval(() => { n--; if (n <= 0){ secHide(); if (then) then(); } else secShow(n, what); }, 1000); }
-const ovEnd = s => s && s.cdTo && (s.phase === 'play' || s.phase === 'custom' || s.phase === 'ww' || s.phase === 'ins' || s.phase === 'uc' || s.phase === 'cheese') && !outOf(pid(roomId)) ? new Date(s.cdTo).getTime() : 0;
+const ovEnd = s => s && s.cdTo && (s.phase === 'play' || s.phase === 'custom' || s.phase === 'ww' || s.phase === 'ins' || s.phase === 'uc' || s.phase === 'cheese' || s.phase === 'sf') && !outOf(pid(roomId)) ? new Date(s.cdTo).getTime() : 0;
 let cdPlan = [], cdRaf = 0, cdTips = [], cdTipI = -1, cdTotal = CD_LEN;
 /* แผนโหลดของแต่ละคน: เดินไม่เท่ากัน มีสะดุด แล้วไปจบ 100% ก่อนเวลาหมด */
 function mkPlan(){
@@ -4835,20 +4863,20 @@ function mkPlan(){
   k.push([f, 100]); return k.sort((a, b) => a[0] - b[0]);
 }
 const planAt = (k, x) => { for (let i = 1; i < k.length; i++) if (x <= k[i][0]) { const [a, pa] = k[i - 1], [b, pb] = k[i]; return Math.floor(pa + (pb - pa) * ((x - a) / Math.max(1e-6, b - a))); } return 100; };
-const CD_SLOG = { ch: 'ใครแอบขโมยชีสตอนดึก?', guess: 'คำบนหัวของคุณคืออะไร?', taboo: 'ใครจะหลุดพูดคำของตัวเองก่อนกัน?', ins: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', uc: 'พบบุคคลต้องสงสัย แฝงตัวอยู่ในฝูงชน', wolf: 'ใครคือหมาป่าในวงนี้?' };
+const CD_SLOG = { ch: 'ใครแอบขโมยชีสตอนดึก?', guess: 'คำบนหัวของคุณคืออะไร?', taboo: 'ใครจะหลุดพูดคำของตัวเองก่อนกัน?', ins: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', uc: 'ใครได้คำไม่เหมือนเพื่อน?', sf: 'ใครกันแน่คือสายลับ?', wolf: 'ใครคือหมาป่าในวงนี้?' };
 function cdFill(s){
-  const tb = s.game === 'taboo', ww = s.phase === 'ww', ins = s.phase === 'ins', uc = s.phase === 'uc', ch = s.phase === 'cheese', G = ww ? s.ww || {} : ins ? s.ins || {} : uc ? s.uc || {} : ch ? s.cheese || {} : null, mini = s.cdKind === 'go', ps = mini ? [] : ((G ? G.order : s.order) || []).map(id => lastPS.find(x => x.id === id)).filter(Boolean);
+  const tb = s.game === 'taboo', ww = s.phase === 'ww', ins = s.phase === 'ins', uc = s.phase === 'uc', ch = s.phase === 'cheese', sf = s.phase === 'sf', G = ww ? s.ww || {} : ins ? s.ins || {} : uc ? s.uc || {} : ch ? s.cheese || {} : sf ? s.sf || {} : null, mini = s.cdKind === 'go', ps = mini ? [] : ((G ? G.order : s.order) || []).map(id => lastPS.find(x => x.id === id)).filter(Boolean);
   const cd = $('cd'); cd.classList.toggle('mini', mini); cd.classList.remove('done');
   cdTotal = s.cdLen || CD_LEN;
   $('cdK').textContent = mini ? 'ได้คำครบแล้ว' : 'กำลังโหลดเกม';
-  const gk = ww ? 'wolf' : ins ? 'ins' : uc ? 'uc' : ch ? 'ch' : tb ? 'taboo' : 'guess';
+  const gk = ww ? 'wolf' : ins ? 'ins' : uc ? 'uc' : ch ? 'ch' : sf ? 'sf' : tb ? 'taboo' : 'guess';
   cd.dataset.g = gk; $('cdArt').innerHTML = GIMG[gk] || ''; $('cdSlog').textContent = CD_SLOG[gk];
   $('cdGame').textContent = gameName(gk);
-  $('cdRd').textContent = ww ? '' : (ins || uc || ch) ? 'รอบ 1/' + (G.rds || 1) : 'รอบ ' + s.round + '/' + s.rounds;
-  if (G) $('cdMeta').innerHTML = (ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : ch ? [(G.rds || 1) + ' รอบ', 'เล่น 4–8 คน'] : uc ? [(G.rds || 1) + ' รอบ', 'ใบ้ ' + ((G.cfg || {}).tClue || 45) + ' วิ'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
+  $('cdRd').textContent = ww ? '' : (ins || uc || ch || sf) ? 'รอบ 1/' + (G.rds || 1) : 'รอบ ' + s.round + '/' + s.rounds;
+  if (G) $('cdMeta').innerHTML = (ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : sf ? [(G.rds || 1) + ' รอบ', 'ถาม ' + ((G.cfg || {}).tMin || 5) + ' นาที'] : ch ? [(G.rds || 1) + ' รอบ', 'เล่น 4–8 คน'] : uc ? [(G.rds || 1) + ' รอบ', 'ใบ้ ' + ((G.cfg || {}).tClue || 45) + ' วิ'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
   else $('cdMeta').innerHTML = [(tb ? 'โหมด ' : 'หมวด ') + (s.cat === '__custom' && tb ? 'คิดคำให้กัน' : s.category || ''), s.rounds + ' รอบ', durTxt(s.dur)].map(x => '<span>' + esc(x) + '</span>').join('');
   $('cdCnt').textContent = ps.length ? ps.length + ' ผู้เล่น' : '';
-  cdTips = mini ? ['เตรียมตัวให้พร้อม'] : ch ? ['ทอยเต๋าเอง เลขคือเวลาตื่น', 'กลางคืนทุกคนต้องกดยืนยัน', 'ระวังหนูตัวจี๊ด'] : ww ? ['ดูบทของตัวเองเงียบๆ', 'อย่าให้ใครเห็นจอ', 'หมาป่าซ่อนอยู่ในวงนี้'] : ins ? ['คนดำเนินเกมรู้คำ คอยตอบคำถาม', 'จอมบงการแอบรู้คำ แต่ต้องทำเนียน', 'ถามได้แค่ ใช่ / ไม่ใช่ / ไม่แน่ใจ'] : s.phase === 'custom' ? ['เตรียมคิดคำให้เพื่อน', 'คำยากแค่ไหนก็ได้ แต่ต้องผ่านโหวต', 'ห้ามบอกใบ้เจ้าตัวนะ']
+  cdTips = mini ? ['เตรียมตัวให้พร้อม'] : sf ? ['แตะค้างที่การ์ดเพื่อดูบท', 'ถามให้เนียน อย่าเผยสถานที่', 'สปายซ่อนอยู่ในวงนี้'] : ch ? ['ทอยเต๋าเอง เลขคือเวลาตื่น', 'กลางคืนทุกคนต้องกดยืนยัน', 'ระวังหนูตัวจี๊ด'] : ww ? ['ดูบทของตัวเองเงียบๆ', 'อย่าให้ใครเห็นจอ', 'หมาป่าซ่อนอยู่ในวงนี้'] : ins ? ['คนดำเนินเกมรู้คำ คอยตอบคำถาม', 'จอมบงการแอบรู้คำ แต่ต้องทำเนียน', 'ถามได้แค่ ใช่ / ไม่ใช่ / ไม่แน่ใจ'] : s.phase === 'custom' ? ['เตรียมคิดคำให้เพื่อน', 'คำยากแค่ไหนก็ได้ แต่ต้องผ่านโหวต', 'ห้ามบอกใบ้เจ้าตัวนะ']
     : tb ? ['อย่าเผลอพูดคำของตัวเอง', 'ชวนเพื่อนคุยให้หลุดคำตัวเองออกมา', 'รอดถึงหมดเวลาได้คะแนน'] : ['เตรียมคำถามให้พร้อม', 'ถามได้แค่ ใช่ หรือ ไม่ใช่', 'ตอบถูกก่อน ได้คะแนนเยอะกว่า'];
   cdTipI = -1;
   $('cdPl').innerHTML = ps.map((p, i) => {
@@ -4886,8 +4914,8 @@ function cdTick(s){
     if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc')){ if (left <= 5000){ secShow(Math.ceil(left / 1000), s.phase === 'uc' ? 'คำ' : 'บท'); const G = s.ww || s.uc; if (G) secSeen.add(G.pk); } else secHide(); }
   } else if (cdN !== null){
     cdN = null;
-    if (!s || (s.phase !== 'play' && s.phase !== 'custom' && s.phase !== 'ww' && s.phase !== 'ins' && s.phase !== 'uc' && s.phase !== 'cheese')){ $('cd').hidden = true; secHide(); return; }
-    if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'cheese')){ try { if (s.phase === 'uc') ucRender(); else if (s.phase === 'cheese') chRender(); else wwRender(); } catch (e) {}
+    if (!s || (s.phase !== 'play' && s.phase !== 'custom' && s.phase !== 'ww' && s.phase !== 'ins' && s.phase !== 'uc' && s.phase !== 'cheese' && s.phase !== 'sf')){ $('cd').hidden = true; secHide(); return; }
+    if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'cheese' || s.phase === 'sf')){ try { if (s.phase === 'sf') sfRender(); else if (s.phase === 'uc') ucRender(); else if (s.phase === 'cheese') chRender(); else wwRender(); } catch (e) {}
       secHide(); $('cd').hidden = true; $('cd').classList.remove('done'); beep(988, .2); vib([60, 40, 60]); fetchRoom(); return; }
     cdPlan.forEach(c => { c.pc.textContent = 'พร้อม'; c.u.style.width = '100%'; c.el.classList.add('ok'); });
     $('cdPc').textContent = '100%'; $('cdBar').style.width = '100%'; $('cd').classList.add('done');
@@ -5236,6 +5264,7 @@ function botTick(){
   if (!isBusy(lastRoom)) bots.forEach(b => { if (b.ready === false && !botRdy[b.id]){ botRdy[b.id] = 1; setTimeout(() => { delete botRdy[b.id]; db.from('players').update({ ready: true }).eq('id', b.id).then(() => fetchRoom()); }, 800 + Math.random() * 2500); } });
   botWord(bots, now);
   ucBots(bots, now);
+  sfBots(bots, now);
   chBots(bots, now);
   { const I = inW(); if (I && I.st === 'see' && I.rv) bots.forEach(b => {
     const id = b.id, k = I.pk + id + 'a'; if (id === I.mod || !I.order.includes(id) || inSub(I, id)) return;
@@ -5394,6 +5423,7 @@ let gimgN = 0;
 const gimgU = v => { if (typeof v !== 'string' || v.indexOf(' id="') < 0) return v; const n = ++gimgN, ids = [...v.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   ids.forEach(id => { v = v.split('id="' + id + '"').join('id="' + id + '_' + n + '"').split('url(#' + id + ')').join('url(#' + id + '_' + n + ')'); }); return v; };
 GIMG0.ch = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#fff1c9"/><circle cx="100" cy="100" r="100" fill="#fff1c9"/><g transform="translate(100 100) scale(.85) translate(-100 -100) translate(0 -12.7)"><g transform="translate(0 0.9)"><g transform="translate(100 101) scale(.7) translate(-100 -101)"><ellipse cx="100" cy="116" rx="40" ry="34" fill="#9098b3" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-9 100 80)"><g transform="translate(31 5) scale(.69)"><circle cx="48" cy="54" r="31" fill="#9098b3" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="54" r="17" fill="#ffb3bd"/><circle cx="152" cy="54" r="31" fill="#9098b3" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="152" cy="54" r="17" fill="#ffb3bd"/><path d="M100 48 C138 48 160 74 160 104 C160 126 128 152 100 156 C72 152 40 126 40 104 C40 74 62 48 100 48Z" fill="#a9b1c8" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 92 Q70 76 100 90 Q130 76 153 92 Q150 118 124 116 Q108 114 100 104 Q92 114 76 116 Q50 118 47 92Z" fill="#1c2233"/><circle cx="78" cy="96" r="10" fill="#fff"/><circle cx="122" cy="96" r="10" fill="#fff"/><circle cx="82" cy="97" r="5.5" fill="#1c2233"/><circle cx="126" cy="97" r="5.5" fill="#1c2233"/><ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><path d="M26 125.8 L146.1 87 Q173.8 103 173.8 125.8 Z" fill="#ffe27a" /><path d="M26 125.8 H173.8 V166.8 Q173.8 173.6 164.6 173.6 H35.2 Q26 173.6 26 166.8 Z" fill="#ffc53d" /><ellipse cx="63" cy="143.1" rx="13.9" ry="10.3" fill="#e79a12"/><ellipse cx="121.5" cy="136" rx="9.2" ry="6.8" fill="#e79a12"/><ellipse cx="143" cy="159.6" rx="10.8" ry="8" fill="#e79a12"/><ellipse cx="121.5" cy="110.9" rx="12.3" ry="5.1" fill="#f2b526"/><g transform="translate(0 0.9)"><g transform="translate(100 101) scale(.7) translate(-100 -101)" fill="none" stroke="#1c2233" stroke-width="2.6" stroke-linecap="round"><path d="M86 90L66 86M87 96L68 99M118 87L134 80M118 93L138 91"/></g></g><ellipse cx="79" cy="114.5" rx="11" ry="5" fill="#eaae22"/><ellipse cx="124" cy="100.0" rx="11" ry="5" fill="#eaae22"/><ellipse cx="78" cy="109.0" rx="10.5" ry="8.5" fill="#b9c0d5" stroke="none" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="123" cy="94.5" rx="10.5" ry="8.5" fill="#b9c0d5" stroke="none" stroke-linejoin="round" stroke-linecap="round"/></g></svg>';
+GIMG0.sf = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e6ebf2"/><clipPath id="hd50"><ellipse cx="50" cy="58" rx="20" ry="22"/></clipPath><ellipse cx="30" cy="60" rx="4" ry="4.4" fill="#fbc29c"/><ellipse cx="70" cy="60" rx="4" ry="4.4" fill="#e9a57e"/><ellipse cx="50" cy="58" rx="20" ry="22" fill="#eaa882"/><g clip-path="url(#hd50)"><ellipse cx="47.5" cy="56.6" rx="20" ry="22" fill="#fbc29c"/></g><g transform="translate(0 -3)"><path d="M32 58Q32 53 37 53H46Q49 53 49 57Q48 64 41 64Q33 64 32 58Z" fill="#1c2233"/><path d="M68 58Q68 53 63 53H54Q51 53 51 57Q52 64 59 64Q67 64 68 58Z" fill="#1c2233"/><rect x="47" y="54.4" width="6" height="2.2" rx="1" fill="#1c2233"/></g><path d="M37 56.5l3.5-1.6M56 56.5l3.5-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><g transform="translate(0 0) rotate(0 50 40)"><ellipse cx="50" cy="40" rx="33" ry="7" fill="#2b2f42"/><path d="M31 40C31 24 37 16 50 16C63 16 69 24 69 40Z" fill="#3a3f55"/><path d="M50 16C63 16 69 24 69 40H60C60 26 57 18 50 16Z" fill="#2b2f42"/><path d="M31.4 33H68.6L69 40H31Z" fill="#c0473f"/></g><g transform="rotate(-3 50 84.0)"><rect x="17" y="61" width="66" height="46" rx="3" fill="#f4efe3"/><rect x="17" y="61" width="33.0" height="46" fill="#ebe4d2"/><rect x="22" y="65" width="23.0" height="4.6" rx="1.5" fill="#3a3f55"/><rect x="55.0" y="65" width="23.0" height="4.6" rx="1.5" fill="#3a3f55"/><rect x="22.0" y="74" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="79" width="18" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="84" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="89" width="16" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="94" width="20" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="74" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="79" width="18" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="84" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="89" width="14" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="94" width="20" height="2" rx="1" fill="#cfc6b0"/><ellipse cx="18" cy="86.3" rx="4.6" ry="5.4" fill="#fbc29c"/><ellipse cx="82" cy="86.3" rx="4.6" ry="5.4" fill="#e9a57e"/></g></svg>';
 const GIMG = new Proxy(GIMG0, { get: (t, k) => gimgU(t[k]) });
 /* รูปวาดแทนอิโมจิในเกม (ลายเส้นหมึก + สีเหลื่อม แบบเดียวกับรูปเกม) */
 const EART = (() => {
@@ -5434,22 +5464,23 @@ const eart = (k, cls) => `<span class="${cls || 'eic'}">${k === 'ins' ? GIMG.ins
 const wwThumb = (r, cls, src) => `<span class="${cls} rth"><img src="${src || (WART[r] || WART.vill)[0]}" alt=""></span>`;
 const WARN_IC = '<svg class="wic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.900Q12 1.200 13.700 3.900L22.3 18.300Q23.6 21.2 20.5 21.2H3.500Q.4 21.2 1.700 18.300Z" fill="#f2a93b"/><path d="M12 9v5.500M12 17.6v.2" stroke="#3a2a00" stroke-width="2.600" stroke-linecap="round"/></svg>';
 const GAMES = [
+  { k: 'sf', n: 'Spyfall', d: 'ใครกันแน่คือสายลับ?', pl: '4–8 คน', bg: '#e6ebf2', how: ['ทุกคนได้การ์ดสถานที่และบทบาท ยกเว้นสปาย 1 คนที่ไม่รู้ว่าที่นี่คือที่ไหน · แตะค้างที่การ์ดเพื่อดู', 'แอปสุ่มคนถามคนแรก แล้วผลัดกันถามใครก็ได้ในวงแบบปากเปล่า คนที่ถูกถามห้ามถามกลับคนที่เพิ่งถามตัวเอง', 'สปายกดปุ่ม ฉันคือสปาย ได้ทุกเมื่อ แล้วทายสถานที่ ถูกได้ 2 คะแนน ผิด คนอื่นได้คนละ 1', 'หมดเวลาทุกคนโหวตหาสปาย จับได้ คนอื่นได้คนละ 1 · จับไม่ได้หรือเสียงเสมอ สปายได้ 1', 'หลังโหวตสปายได้ทายสถานที่อีกครั้ง ถูกได้เพิ่มอีก 1'] },
   { k: 'guess', n: 'ทายคำบนหัว', d: 'ถามเพื่อน แล้วทายคำตัวเอง', pl: '2–10 คน', bg: '#fdebb0', how: ['ทุกคนได้คำบนหัว เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ถึงตาเรา ถามเพื่อนได้ 1 ข้อ หรือจะกดตอบเลยก็ได้', 'ทายถูกเร็วกว่าเพื่อน ได้คะแนนมากกว่า'] },
   { k: 'wolf', n: 'ล่าหมาป่า', d: 'หาตัวหมาป่าในหมู่บ้าน', pl: '4 คนขึ้นไป', bg: '#eef0fb', how: ['ทุกคนได้บทลับ ดูบทของตัวเองเงียบๆ หมาป่าซ่อนตัวอยู่ในหมู่บ้าน', 'กลางวันคุยกันในวง แล้วโหวตในแอปว่าใครน่าสงสัย คนที่ได้เสียงมากสุดขึ้นแท่น', 'คนบนแท่นมีเวลาแก้ตัว จากนั้นทุกคนกด เผา หรือ ไม่เผา เสียงเท่ากันถือว่ารอด', 'กลางคืนทุกคนจิ้มในจอ จะได้ไม่มีใครรู้ว่าใครมีพลัง หมาป่าเลือกเหยื่อ บทพิเศษใช้พลังของตัวเอง', 'เช้ามาแอปประกาศว่าใครตาย คนตายห้ามพูดในวง แชทได้เฉพาะกับคนตายด้วยกัน', 'ชาวบ้านชนะเมื่อหมาป่าตายหมด หมาป่าชนะเมื่อมีจำนวนเท่ากับคนที่เหลือ', 'จิ้มที่ชื่อบทในแถบด้านบนระหว่างเล่น เพื่อดูความสามารถของแต่ละบท'] },
   { k: 'ins', n: 'จอมบงการ', d: 'หาคำให้เจอ แล้วจับคนที่แอบรู้', pl: '4 คนขึ้นไป', bg: '#dde9e6', how: ['เลือกคนดำเนินเกม 1 คน เขารู้คำ คอยตอบ และไม่ร่วมโหวต', 'ในวงมีจอมบงการ 1 คนที่แอบรู้คำ ที่เหลือไม่รู้', 'ถามปากเปล่าได้เฉพาะคำถามที่ตอบว่า ใช่ / ไม่ใช่ / ไม่แน่ใจ คนดำเนินเกมกดบันทึกในแอป', 'ทายคำถูกในเวลา แล้วคุยกันหาว่าใครคือจอมบงการ จากนั้นโหวตชี้ตัว', 'เสียงส่วนมากชี้ถูก คนที่ชี้ถูกได้คนละ 2 คะแนน คนที่ชี้ผิดอด', 'ชี้ถูกแค่เสียงส่วนน้อย หรือเสียงเสมอ คนที่ชี้ถูกได้คนละ 1 จอมบงการได้ 1', 'ไม่มีใครชี้ถูกเลย จอมบงการได้ 2 คะแนน', 'คนดำเนินเกมไม่นับคะแนน', 'หมดเวลาแล้วยังไม่มีใครทายถูก ทุกคนได้ 0'] },
   { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามเผลอพูดคำตัวเอง', pl: '2–10 คน', bg: '#fff0f3', how: ['ทุกคนได้คำต้องห้าม เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ชวนคุยล่อให้เพื่อนเผลอพูดคำของเขาออกมา', 'ใครเผลอพูดคำตัวเองตุย คนที่หลอกให้พูดได้ 1 คะแนน', 'รอดจนหมดเวลาได้ 1 คะแนน ถ้าเหลือรอดคนเดียวเพราะคนอื่นตุยหมด ไม่ได้คะแนนรอด', 'จบรอบทุกคนทายคำตัวเอง ถูกได้ 1 คะแนน'] },
-  { k: 'uc', n: 'Undercover', d: 'พบบุคคลต้องสงสัย แฝงตัวอยู่ในฝูงชน', pl: '4–12 คน', bg: '#e6dcff', how: ['ทุกคนได้คำลับ คนส่วนใหญ่ได้คำเดียวกัน Undercover ได้คำที่คล้ายกัน ส่วน Mr white ไม่ได้คำเลย', 'ผลัดกันพิมพ์คำใบ้คนละ 1 คำ ห้ามพิมพ์คำของตัวเอง แล้วคุยกันหาคนที่คำไม่ตรงกับชาวบ้าน', 'โหวตไล่ทีละคน คนธรรมดาชนะเมื่อไล่ Undercover ออกหมด Undercover ชนะเมื่อเหลือเท่าคนธรรมดา', 'โหวตเสมอ คนที่เสมอกันขึ้นแท่นใบ้เพิ่มคนละ 1 คำ แล้วโหวตใหม่ ถ้ายังเสมออีก ยกประโยชน์ให้จำเลย Undercover ชนะ', 'Mr white ถ้าถูกโหวตออก มีสิทธิ์ทายคำของคนธรรมดา ถ้าถูกชนะคนเดียว ถ้ารอดจนจบได้คะแนนเลยไม่ต้องทาย', 'คะแนน: คนธรรมดา 1 · Undercover 1 · Mr white 2']},
+  { k: 'uc', n: 'Undercover', d: 'ใครได้คำไม่เหมือนเพื่อน?', pl: '4–12 คน', bg: '#e6dcff', how: ['ทุกคนได้คำลับ คนส่วนใหญ่ได้คำเดียวกัน Undercover ได้คำที่คล้ายกัน ส่วน Mr white ไม่ได้คำเลย', 'ผลัดกันพิมพ์คำใบ้คนละ 1 คำ ห้ามพิมพ์คำของตัวเอง แล้วคุยกันหาคนที่คำไม่ตรงกับชาวบ้าน', 'โหวตไล่ทีละคน คนธรรมดาชนะเมื่อไล่ Undercover ออกหมด Undercover ชนะเมื่อเหลือเท่าคนธรรมดา', 'โหวตเสมอ คนที่เสมอกันขึ้นแท่นใบ้เพิ่มคนละ 1 คำ แล้วโหวตใหม่ ถ้ายังเสมออีก ยกประโยชน์ให้จำเลย Undercover ชนะ', 'Mr white ถ้าถูกโหวตออก มีสิทธิ์ทายคำของคนธรรมดา ถ้าถูกชนะคนเดียว ถ้ารอดจนจบได้คะแนนเลยไม่ต้องทาย', 'คะแนน: คนธรรมดา 1 · Undercover 1 · Mr white 2']},
   { k: 'ch', n: 'ชีสหนูอยู่ไหน', d: 'ใครแอบขโมยชีสตอนดึก?', pl: '4–8 คน', bg: '#fde3c2', how: ['ทุกคนแตะแก้วทอยลูกเต๋าเอง เลขที่ได้คือเวลาตื่น ตี 1 ถึง 6 โมง', 'กลางคืนทุกคนกดพร้อมกันครั้งเดียว ใครตื่นเวลาเดียวกันจะเจอกัน คนที่ตื่นพร้อมหนูตัวจี๊ดจะเห็นว่าใครขโมยชีส', 'ตั้งแต่ 5 คน มีลูกสมุน และหนูดีที่ตื่นคนเดียวแอบดูเต๋าเพื่อนได้ 1 คน · 4 คน ได้เต๋าคนละ 2 ลูก', 'เช้ามาคุยกัน กดบอกเวลาตื่นของตัวเองได้ (จะโกหกก็ได้) แล้วโหวตพร้อมกัน หนูตัวจี๊ดได้เสียงมากสุด (เสมอก็นับ) หนูดีชนะ ถ้าไม่ หนูตัวจี๊ดกับลูกสมุนชนะ', 'หนูยาจก (เปิดได้ตั้งแต่ 6 คน) ถ้าโดนโหวตมากสุด (เสมอก็นับ) ชนะคนเดียว'] },
 ];
 let gmK = null, mkGk = 'guess', soloLob = null, outSeen = { k: '', a: [] }, endSolo = false;
-const HBAN = { ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก? เล่นได้ 4–8 คน', c: 'hbc' }, uc: { t: 'เกมใหม่', d: 'พบบุคคลต้องสงสัย แฝงตัวอยู่ในฝูงชน', c: 'hbu' }, ins: { t: 'เกมใหม่', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', c: 'hbn' }, wolf: { t: 'เกมใหม่', d: 'ใครคือหมาป่าในวงนี้ เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'หาให้เจอ คำบนหัวของคุณคือ?', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครจะหลุดพูดคำของตัวเองก่อนกัน?', c: 'hbt' } };
-const HORD = ['ch', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
+const HBAN = { ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก?', n: 'เล่นได้ 4–8 คน', c: 'hbc' }, sf: { t: 'เร็วๆ นี้', d: 'ใครกันแน่คือสายลับ?', n: 'เล่นได้ 4–8 คน', c: 'hbsf' }, uc: { t: 'เกมตีเนียน', d: 'ใครได้คำไม่เหมือนเพื่อน?', n: 'เล่นได้ 4–12 คน', c: 'hbu' }, ins: { t: 'เกมหักมุม', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbn' }, wolf: { t: 'เกมระดับตำนาน', d: 'ใครคือหมาป่าในวงนี้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'คำบนหัวของคุณคือ?', n: 'เล่นได้ 2–10 คน', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครเผลอพูดคำตัวเองก่อน?', n: 'เล่นได้ 2–10 คน', c: 'hbt' } };
+const HORD = ['ch', 'sf', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
 let gmqSig = '', hbSig = '';
 function drawGames(){
   const gs = HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
   const sig = gs.map(g => g.k).join() + (wmGet() ? '|m' : '');
   if (hbSig !== sig){ hbSig = sig;
-    $('hBan').innerHTML = gs.map(g => { const b = HBAN[g.k] || { t: 'เกม', d: g.d, c: 'hbg' }; return `<div class="hbs ${b.c}"><span class="hbi">${GIMG[g.k] || ''}</span><small>${esc(b.t)}</small><b>${esc(g.n)}</b><p>${esc(b.d)}</p><button type="button" data-g="${g.k}"${gLock(g.k) ? ' class="soon" aria-disabled="true"' : ''}>${g.k === 'ch' && gLock(g.k) ? 'เร็วๆ นี้' : 'เล่นเลย'}</button></div>`; }).join('');
+    $('hBan').innerHTML = gs.map(g => { const b = HBAN[g.k] || { t: 'เกม', d: g.d, c: 'hbg' }; return `<div class="hbs ${b.c}"><span class="hbi">${GIMG[g.k] || ''}</span><small>${esc(b.t)}</small><b>${esc(g.n)}</b><p>${esc(b.d)}${b.n ? `<br><span class="hbn2">${esc(b.n)}</span>` : ''}</p><button type="button" data-g="${g.k}"${gLock(g.k) ? ' class="soon" aria-disabled="true"' : ''}>${gLock(g.k) ? 'เร็วๆ นี้' : 'เล่นเลย'}</button></div>`; }).join('');
     $('hDots').innerHTML = gs.map((g, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
   }
   if (gmqSig !== sig){ gmqSig = sig;
@@ -5555,6 +5586,7 @@ async function defCfg(k){
   if (k === 'taboo') return { game: k, cat: '__taboo', rounds: 3, dur: 300000 };
   if (k === 'ins') return { game: k, cat: '__ins', rounds: 1, dur: 0, ins: inSaved() };
   if (k === 'uc') return { game: k, cat: '__uc', rounds: 1, dur: 0, uc: ucSaved() };
+  if (k === 'sf') return { game: k, cat: '__sf', rounds: 1, dur: 0, sf: sfSaved() };
   if (k === 'ch') return { game: k, cat: '__ch', rounds: 1, dur: 0, ch: chSaved() };
   const { data } = await fetchAll(() => db.from('words').select('category').order('category'));
   const c = {}; (data || []).forEach(w => { if (!isSysCat(w.category)) c[w.category] = (c[w.category] || 0) + 1; });
@@ -5562,8 +5594,8 @@ async function defCfg(k){
 }
 const gameName = k => (GAMES.find(g => g.k === k) || {}).n || '';
 /* เกมที่ยังพัฒนาอยู่: มาสเตอร์เลือก/เปิดห้องได้คนเดียว (คนอื่นเข้ามาเล่นในห้องของมาสเตอร์ได้) */
-const isSysCat = c => c === '__insider' || c === '__undercover';
-const G_SOON = ['ch'];
+const isSysCat = c => c === '__insider' || c === '__undercover' || String(c || '').startsWith('__sf:');
+const G_SOON = ['ch', 'sf'];
 const gLock = k => G_SOON.includes(k) && !wmGet();
 const gSoonT = k => gameName(k) + ' เปิดให้เล่นเร็วๆ นี้';
 const gOrd = () => HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
@@ -5583,6 +5615,7 @@ async function setGame(k){
   if (k === 'wolf') cfg = { game: k, cat: '__wolf', rounds: 1, dur: 0, ww: wwSaved() };
   if (k === 'ins') cfg = { game: k, cat: '__ins', rounds: 1, dur: 0, ins: inSaved() };
   if (k === 'uc') cfg = { game: k, cat: '__uc', rounds: 1, dur: 0, uc: ucSaved() };
+  if (k === 'sf') cfg = { game: k, cat: '__sf', rounds: 1, dur: 0, sf: sfSaved() };
   if (k === 'ch') cfg = { game: k, cat: '__ch', rounds: 1, dur: 0, ch: chSaved() };
   if (k === 'guess'){
     const { data } = await fetchAll(() => db.from('words').select('category').order('category'));
@@ -5610,6 +5643,7 @@ async function openPick(){
   if (pickGame === 'ins'){ pickIN = c0 && c0.ins ? { ...IN_DEF, ...c0.ins } : inSaved(); return fetchRoom(); }
   if (pickGame === 'ch'){ pickCH = c0 && c0.ch ? { ...CH_DEF, ...c0.ch } : chSaved(); return fetchRoom(); }
   if (pickGame === 'uc'){ pickUC = c0 && c0.uc ? { ...UC_DEF, ...c0.uc } : ucSaved(); return fetchRoom(); }
+  if (pickGame === 'sf'){ pickSF = c0 && c0.sf ? { ...SF_DEF, ...c0.sf } : sfSaved(); return fetchRoom(); }
   if (pickGame === 'wolf'){ pickWW = c0 && c0.ww && c0.ww.set ? { ...WW_DEF, ...c0.ww, set: { ...c0.ww.set } } : wwSaved(); return fetchRoom(); }
   const { data, error } = await fetchAll(() => db.from('words').select('category,word').order('category').order('word'));
   if (error){ picking = false; return showErr('อ่านหมวดไม่ได้', error); }
@@ -5653,7 +5687,8 @@ async function doReady(){
   fetchRoom();
 }
 function renderCats(){
-  $('wwCfgBox').hidden = !['wolf', 'ins', 'uc', 'ch'].includes(pickGame); $('pkGen').hidden = ['wolf', 'ins', 'uc', 'ch'].includes(pickGame);
+  $('wwCfgBox').hidden = !['wolf', 'ins', 'uc', 'ch', 'sf'].includes(pickGame); $('pkGen').hidden = ['wolf', 'ins', 'uc', 'ch', 'sf'].includes(pickGame);
+  if (pickGame === 'sf'){ sfCfgDraw(); $('saveCfg').disabled = false; return; }
   if (pickGame === 'ch'){ chCfgDraw(); $('saveCfg').disabled = false; return; }
   if (pickGame === 'ins'){ inCfgDraw(); $('saveCfg').disabled = false; return; }
   if (pickGame === 'uc'){ ucCfgDraw(); $('saveCfg').disabled = false; return; }
@@ -5722,6 +5757,7 @@ async function doEnd(k){
   if (k === 'all' && s.game === 'ins'){ await inStart(true); return fetchRoom(); }
   if (k === 'all' && s.game === 'ch'){ await chStart(true); return fetchRoom(); }
   if (k === 'all' && s.game === 'uc'){ await ucStart(true); return fetchRoom(); }
+  if (k === 'all' && s.game === 'sf'){ await sfStart(true); return fetchRoom(); }
   if (k === 'all'){ await beginRound(s.cat, 1, s.rounds, s.dur, [], {}, null, { restart: true, noCd: true }); return fetchRoom(); }
   if (k === 'round'){
     const ended = s.phase === 'end', ps = lastPS.filter(x => x.status === 'in');
@@ -5737,13 +5773,14 @@ async function doEnd(k){
   }
 }
 $('saveCfg').onclick = async () => {
-  if (!pickCat && !['wolf', 'ins', 'uc', 'ch'].includes(pickGame)) return;
+  if (!pickCat && !['wolf', 'ins', 'uc', 'ch', 'sf'].includes(pickGame)) return;
+  if (pickGame === 'sf') try { localStorage.setItem('pg_sfcfg', JSON.stringify(pickSF)); } catch (e) {}
   $('saveCfg').disabled = true;
   if (pickGame === 'wolf') try { localStorage.setItem('pg_wwcfg', JSON.stringify(pickWW)); } catch (e) {}
   if (pickGame === 'ins') try { localStorage.setItem('pg_incfg', JSON.stringify(pickIN)); } catch (e) {}
   if (pickGame === 'uc') try { localStorage.setItem('pg_uccfg', JSON.stringify(pickUC)); } catch (e) {}
   if (pickGame === 'ch') try { localStorage.setItem('pg_chcfg', JSON.stringify(pickCH)); } catch (e) {}
-  const ncfg = pickGame === 'ch' ? { game: 'ch', cat: '__ch', rounds: 1, dur: 0, ch: { ...pickCH } } : pickGame === 'uc' ? { game: 'uc', cat: '__uc', rounds: 1, dur: 0, uc: { ...pickUC } } : pickGame === 'ins' ? { game: 'ins', cat: '__ins', rounds: 1, dur: 0, ins: { ...pickIN } } : pickGame === 'wolf' ? { game: 'wolf', cat: '__wolf', rounds: 1, dur: 0, ww: { ...pickWW } } : { game: pickGame, cat: pickCat, rounds: pickRounds, dur: pickDur };
+  const ncfg = pickGame === 'sf' ? { game: 'sf', cat: '__sf', rounds: 1, dur: 0, sf: { ...pickSF } } : pickGame === 'ch' ? { game: 'ch', cat: '__ch', rounds: 1, dur: 0, ch: { ...pickCH } } : pickGame === 'uc' ? { game: 'uc', cat: '__uc', rounds: 1, dur: 0, uc: { ...pickUC } } : pickGame === 'ins' ? { game: 'ins', cat: '__ins', rounds: 1, dur: 0, ins: { ...pickIN } } : pickGame === 'wolf' ? { game: 'wolf', cat: '__wolf', rounds: 1, dur: 0, ww: { ...pickWW } } : { game: pickGame, cat: pickCat, rounds: pickRounds, dur: pickDur };
   const { error } = await db.from('rooms').update({ state: { ...(lastRoom.state || {}), cfg: ncfg } }).eq('id', roomId);
   if (error){ $('saveCfg').disabled = false; return showErr('บันทึกการตั้งค่าไม่ได้', error); }
   picking = false; fetchRoom();
@@ -5752,7 +5789,7 @@ let starting = false, startWhy = '', deadSeen = new Set(), deadInit = false;
 async function doStart(){
   const c = cfgOf(lastRoom); if (!c || !c.cat || starting) return;
   starting = true;
-  try { if (c.game === 'ins') await inStart(false); else if (c.game === 'uc') await ucStart(false); else if (c.game === 'ch') await chStart(false); else if (c.game === 'wolf') await wwStart(false); else await beginRound(c.cat, 1, c.rounds, c.dur, []); } finally { starting = false; fetchRoom(); }
+  try { if (c.game === 'ins') await inStart(false); else if (c.game === 'sf') await sfStart(false); else if (c.game === 'uc') await ucStart(false); else if (c.game === 'ch') await chStart(false); else if (c.game === 'wolf') await wwStart(false); else await beginRound(c.cat, 1, c.rounds, c.dur, []); } finally { starting = false; fetchRoom(); }
 }
 $('lobAct').addEventListener('click', e => {
   const b = e.target.closest('.lact'); if (!b) return;
@@ -6020,12 +6057,14 @@ const wmKeep = c => { if (c && !wmExtra.includes(c)) wmExtra.push(c); try { loca
 const WM_PS = 20;
 const wmTaboo = () => wmG === 'taboo';
 async function wmStart(){ $('wmGate').hidden = true; $('wmMain').hidden = false; await wmLoad(); }
-function wmCats(){ return [...new Set([...wmRows.map(x => x.category), ...wmExtra])].filter(c => !isSysCat(c)); }
+function wmCats(){ const a = [...new Set([...wmRows.map(x => x.category), ...wmExtra])]; return wmG === 'sf' ? a.filter(c => String(c).startsWith(SF_PRE)).sort((x, y) => sfName(x).localeCompare(sfName(y), 'th')) : a.filter(c => !isSysCat(c)); }
+const wmCN = c => wmG === 'sf' ? sfName(c) : c;
 function wmPickers(){
-  ddRender('wmGameDd', [{ v: 'guess', t: 'ทายคำบนหัว' }, { v: 'taboo', t: 'คำต้องห้าม' }, { v: 'ins', t: 'จอมบงการ' }, { v: 'uc', t: 'Undercover' }], wmG, '', v => { if (v !== wmG){ wmG = v; $('wmQ').value = ''; wmPg = 0; wmSel.clear(); wmSelMode = false; wmLoad(); } }, null, wmPickers);
+  ddRender('wmGameDd', [{ v: 'guess', t: 'ทายคำบนหัว' }, { v: 'taboo', t: 'คำต้องห้าม' }, { v: 'ins', t: 'จอมบงการ' }, { v: 'uc', t: 'Undercover' }, { v: 'sf', t: 'Spyfall' }], wmG, '', v => { if (v !== wmG){ wmG = v; $('wmQ').value = ''; wmPg = 0; wmSel.clear(); wmSelMode = false; wmLoad(); } }, null, wmPickers);
   const t = wmTaboo() || wmG === 'ins' || wmG === 'uc';
   $('wmCatDd').hidden = t; $('wmCatBtns').hidden = t; if (t) $('wmCatRow').hidden = true;
-  if (!t) ddRender('wmCatDd', wmCats().map(c => ({ v: c, t: c, n: wmRows.filter(x => x.category === c).length })), wmC, 'เลือกหมวด', v => { wmC = v; wmEdit = null; wmPg = 0; wmSel.clear(); wmSelMode = false; wmRender(); }, null, wmPickers);
+  { const l = document.querySelector('#wmCatBtns .wml'); if (l) l.textContent = wmG === 'sf' ? 'สถานที่' : 'หมวด'; $('wmCatNew').placeholder = wmG === 'sf' ? 'ชื่อสถานที่ใหม่' : 'ชื่อหมวดใหม่'; $('wmCatAdd').title = $('wmCatAdd').ariaLabel = wmG === 'sf' ? 'เพิ่มสถานที่' : 'เพิ่มหมวด'; }
+  if (!t) ddRender('wmCatDd', wmCats().map(c => { const n = wmRows.filter(x => x.category === c).length; return { v: c, t: wmCN(c) + (wmG === 'sf' && n < SF_NEED ? ' · ' + n + '/' + SF_NEED : ''), n }; }), wmC, wmG === 'sf' ? 'เลือกสถานที่' : 'เลือกหมวด', v => { wmC = v; wmEdit = null; wmPg = 0; wmSel.clear(); wmSelMode = false; wmRender(); }, null, wmPickers);
 }
 async function wmLoad(){
   wmEdit = null;
@@ -6054,16 +6093,43 @@ function wmRender(){
   const off = wmPg * WM_PS; wmShown = rows.slice(off, off + WM_PS);
   $('wmAddLab').textContent = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด : ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
   $('wmNew').placeholder = t ? 'เพิ่มคำต้องห้าม' : (cat ? 'เพิ่มคำในหมวด ' + cat : 'เลือกหรือเพิ่มหมวดก่อน');
+  if (wmG === 'sf'){ $('wmAddLab').textContent = cat ? 'เพิ่มบทบาทใน : ' + sfName(cat) : 'เลือกหรือเพิ่มสถานที่ก่อน'; $('wmNew').placeholder = cat ? 'เพิ่มบทบาท' : 'เลือกหรือเพิ่มสถานที่ก่อน'; }
   if (wmG === 'ins'){ $('wmAddLab').textContent = 'เพิ่มคำจอมบงการ'; $('wmNew').placeholder = 'เพิ่มคำจอมบงการ'; }
   if (wmG === 'uc'){ $('wmAddLab').textContent = 'เพิ่มคู่คำ Undercover (คำแรก เว้นวรรค คำที่สอง)'; $('wmNew').placeholder = 'เช่น ไก่ นก'; }
   wmAll = rows;
-  $('wmCnt').textContent = wmSelMode ? 'เลือกแล้ว ' + wmSel.size : total + (wmG === 'uc' ? ' คู่' : ' คำ') + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
+  $('wmCnt').textContent = wmSelMode ? 'เลือกแล้ว ' + wmSel.size : total + (wmG === 'uc' ? ' คู่' : wmG === 'sf' ? (cat && total < SF_NEED ? '/' + SF_NEED + ' บท' : ' บท') : ' คำ') + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
   $('wmPgr').hidden = pages <= 1; $('wmPgr').innerHTML = pages > 1 ? `<button class="ghost" data-g="0"${wmPg <= 0 ? ' disabled' : ''} aria-label="หน้าแรก">«</button><button class="ghost" data-p="-1"${wmPg <= 0 ? ' disabled' : ''} aria-label="หน้าก่อน">‹</button><span>หน้า ${wmPg + 1} / ${pages}</span><button class="ghost" data-p="1"${wmPg >= pages - 1 ? ' disabled' : ''} aria-label="หน้าถัดไป">›</button><button class="ghost" data-g="${pages - 1}"${wmPg >= pages - 1 ? ' disabled' : ''} aria-label="หน้าสุดท้าย">»</button>` : '';
-  $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือก'; wmSelUi();
+  $('wmSelBtn').textContent = wmSelMode ? 'ยกเลิก' : 'เลือก'; wmSelUi(); wmSfSeedUi();
   if (wmSelMode) $('wmList').innerHTML = wmShown.map((x, i) => `<label class="wmr"><b class="wmn">${off + i + 1}</b><input type="checkbox" data-k="${i}"${wmSel.has(x.word) ? ' checked' : ''}><span>${esc(x.word)}</span></label>`).join('');
   else $('wmList').innerHTML = wmShown.map((x, i) => wmEdit === i
     ? `<div class="wmr"><b class="wmn">${off + i + 1}</b><input type="text" class="wme" value="${esc(x.word)}" maxlength="40"><button class="pri" data-s="${i}">บันทึก</button><button data-c="1">ยกเลิก</button></div>`
     : `<div class="wmr"><b class="wmn">${off + i + 1}</b><span>${esc(x.word)}</span><button class="ghost" data-e="${i}">แก้</button><button class="ghost" data-d="${i}" style="color:var(--bad)">ลบ</button></div>`).join('');
+}
+/* Spyfall: รายชื่อสถานที่ตั้งต้นจาก Prawit · กดนำเข้าครั้งเดียวที่หน้าจัดการคำ (ใช้ระบบเพิ่มคำเดิม) */
+const SF_SEED = {"full":[["คาสิโน",["เจ้ามือแจกไพ่","นักพนันกระเป๋าหนัก","นักพนันหน้าใหม่","การ์ด","พนักงานแลกชิป","พนักงานเสิร์ฟ","ผู้จัดการบ่อน","นักนับไพ่","ช่างซ่อมตู้สล็อต","คนทำความสะอาด","ดีลเลอร์ (คุมโต๊ะพนัน)","พีอาร์ (ต้อนรับVIP)"]],["งานเลี้ยงบริษัท",["ประธานบริษัท","พนักงานใหม่","พนักงานดีเด่น","ฝ่ายบุคคล","พิธีกร","ช่างภาพ","พนักงานเสิร์ฟ","ดีเจ","นักร้อง","นักดนตรี","คนคุมซาวด์","คนเมาประจำงาน"]],["ชายหาด",["นักท่องเที่ยวต่างชาติ","คนเล่นเซิร์ฟโต้คลื่น","คนขายของริมหาด","เจ้าหน้าที่ไลฟ์การ์ด","คนปล่อยเช่าเจ็ตสกี","ช่างภาพรับถ่ายรูป","พนักงานเก็บขยะ","คนเร่ร่อน","คนจูงม้า","นักล่าสมบัติ (เดินถือเครื่องตรวจจับโลหะ)","คนขับเรือกล้วย","คนขับเรือลากร่ม"]],["วัด",["เจ้าอาวาส","พระลูกวัด","สามเณร","เด็กวัด","กรรมการวัด","หมาวัด","มัคนายก","แม่ชี","สัปเหร่อ","แม่ค้าขายดอกไม้ธูปเทียน","คนมาทำบุญ","คนมาแก้บน","นักท่องเที่ยวต่างชาติ"]],["สถานีอวกาศ",["ผู้บัญชาการ","ลูกเรือสถานีอวกาศ","นักบินอวกาศ","นักวิทยาศาสตร์","วิศวกรซ่อมบำรุง","แพทย์ประจำสถานี","นักบินผู้บังคับยาน","นักท่องเที่ยวอวกาศกระเป๋าหนัก","เอเลี่ยน","หุ่นยนต์ผู้ช่วย"]],["มหาวิทยาลัย",["อธิการบดี","อาจารย์","นักศึกษาปี 1","นักศึกษาปี 4","เจ้าหน้าที่ทะเบียน","บรรณารักษ์ห้องสมุด","นักวิจัยป.โท","แม่ค้าโรงอาหาร","เจ้าหน้าที่รักษาความปลอดภัย","พนักงานทำความสะอาด","นักศึกษาแลกเปลี่ยน","วินมอเตอร์ไซค์หน้ามอ"]],["โรงพยาบาล",["แพทย์ผ่าตัด","พยาบาลเวรดึก","คนไข้","เภสัชกรประจำห้องยา","เจ้าหน้าที่เวรเปล","ญาติที่มาเฝ้าไข้","พนักงานทำความสะอาด","เจ้าหน้าที่ประชาสัมพันธ์","พนักงานขับรถพยาบาล","นักศึกษาแพทย์ฝึกงาน","เจ้าหน้าที่รักษาความปลอดภัย","นักกายภาพบำบัด","อาจารย์หมอ","อาจารย์ใหญ่"]],["โรงเรียน",["ผู้อำนวยการ","ครูประจำชั้น","ครูฝ่ายปกครอง","นักเรียน","นักเรียนแลกเปลี่ยน","ภารโรง","คนสวน","แม่ค้าโรงอาหาร","พนักงานรักษาความปลอดภัย","ผู้ปกครอง (มารอรับลูก)","พยาบาล (ประจำห้องพยาบาล)","คนขับรถตู้รับ-ส่งนักเรียน"]],["โรงแรม",["ผู้จัดการโรงแรม","พนักงานต้อนรับ","เบลบอย (พนักงานยกกระเป๋า)","แม่บ้านทำความสะอาด","เชฟห้องอาหาร","บาร์เทนเดอร์","พนักงานสปา","เจ้าหน้าที่สระว่ายน้ำ","รปภ. โรงแรม","แขกที่มาพักผ่อน","นักธุรกิจที่มาประชุม","นักท่องเที่ยวต่างชาติ"]],["คอนเสิร์ต",["ผู้จัดงาน","ศิลปิน","ผู้จัดการศิลปิน","คนคุมซาวด์","ทีมงานเวที","การ์ดหน้าเวที","พนักงานตรวจบัตร","แม่ค้าขายของหน้างาน","ช่างภาพคอนเสิร์ต","แฟนคลับ","คนขายตั๋วผี","พนักงานขายเครื่องดื่ม","คนดูโซนวีไอพี"]],["ร้านอาหาร",["เจ้าของร้าน","ผู้จัดการร้าน","เชฟ","ผู้ช่วยเชฟ","พนักงานเสิร์ฟ","พนักงานต้อนรับ","แคชเชียร์","พนักงานล้างจาน","บาร์เทนเดอร์","ไรเดอร์รับออเดอร์","ลูกค้า","นักรีวิวอาหาร"]],["สวนสัตว์",["ผู้อำนวยการสวนสัตว์","สัตวแพทย์","คนดูแลสัตว์","คนฝึกสัตว์โชว์","คนขายตั๋ว","คนขับรถรางนำเที่ยว","เจ้าหน้าที่รักษาความปลอดภัย","แม่บ้านทำความสะอาด","คนขายของที่ระลึก","นักท่องเที่ยว","ช่างภาพ","เด็กที่มาทัศนศึกษา"]],["งานศพ",["เจ้าภาพงานศพ","พระสวดอภิธรรม","สัปเหร่อ","พิธีกรงานศพ","คนแจกน้ำ","คนแจกของชำร่วย","แม่ครัวโรงทาน","ญาติสนิทผู้เสียชีวิต","เพื่อนร่วมงานที่มาฟังสวด","คนมาส่งพวงหรีด","ช่างภาพงานศพ","นักดนตรีปี่พาทย์","คนขายลอตเตอรี่หน้างาน"]],["สวนสาธารณะ",["นักวิ่งออกกำลังกาย","คุณลุงรำไทเก๊ก","คนปั่นจักรยาน","คนพาสุนัขมาเดินเล่น","คู่รักมานั่งเดต","คนสวนหรือคนตัดหญ้า","รปภ. สวนสาธารณะ","แม่ค้าขายน้ำ","ช่างภาพถ่ายรูปรับปริญญา","คนปั่นเรือเป็ด","นักเต้นแอโรบิค","เด็กวิ่งเล่น"]],["ร้านหมูกระทะ",["เจ้าของร้าน","พนักงานต้อนรับ","พนักงานเติมถ่าน","พนักงานเสิร์ฟ","พนักงานเก็บโต๊ะ","พนักงานจัดไลน์อาหาร","แคชเชียร์","ลูกค้าสายกินจุ","ลูกค้ามาฉลองวันเกิด","ลูกค้าสายไลฟ์สดรีวิว","พนักงานล้างจาน","นักดนตรีโฟล์คซอง","ไรเดอร์มารับออเดอร์"]],["ตลาดสด",["เจ้าของตลาด","แม่ค้าขายผัก","พ่อค้าเขียงหมู","แม่ค้าขายอาหารทะเล","แม่ค้าขายข้าวแกง","คนขายพวงมาลัย","คนส่งน้ำแข็ง","รปภ. ตลาด","แม่บ้านมาจ่ายตลาด","คนตาบอดเดินร้องเพลง","หมาจรจัดเจ้าถิ่น","วินมอเตอร์ไซค์หน้าตลาด","พนักงานตั้งบูธโปรโมชัน","คนขายล็อตเตอรี่"]],["หมู่บ้านบางระจัน",["นายจันหนวดเขี้ยว","นายทองเหม็น","ขุนสรรค์ (มือปืนแม่นปืน)","พระอาจารย์ธรรมโชติ","ช่างตีดาบ","ชาวบ้านถือดาบสองมือออกรบ","หน่วยสอดแนม","แม่หญิงทำกับข้าวส่งเสบียง","หมอยาสมุนไพร","เด็กส่งกระสุน","คนขุดสนามเพลาะ","ไส้ศึกพม่า"]]],"empty":["ร้านเหล้า","ค่ายมวยไทย","เกาะ","ถ้ำ","สถานีขั้วโลกเหนือ","สถานีตำรวจ","ค่ายทหาร","ห้างสรรพสินค้า","สนามบิน","งานวัด","งานหมอลำ","ป่าช้า","งานวิ่งมาราธอน","ฟิตเนส","พิพิธภัณฑ์ศิลปะ","เหมืองถ่านหิน","ปั๊มน้ำมัน","คุก","ห้องสมุด","สนามแข่งรถ","บ้านพักคนชรา","สนามบอล","รถไฟใต้ดิน","งานแต่ง","งานบวช","ค่ายลูกเสือ"]};
+function wmSfSeedUi(){
+  let el = $('wmSfSeed');
+  if (!el){ el = document.createElement('div'); el.id = 'wmSfSeed'; el.className = 'wmf'; $('wmCatRow').after(el); el.addEventListener('click', e => { if (e.target.closest('button')) wmSfSeed(); }); }
+  if (wmG !== 'sf'){ el.hidden = true; return; }
+  const miss = SF_SEED.full.reduce((n, [l, r]) => n + r.filter(w => !wmRows.some(x => x.category === SF_PRE + l && x.word === w)).length, 0), emp = SF_SEED.empty.filter(l => !wmCats().includes(SF_PRE + l)).length;
+  el.hidden = !miss && !emp;
+  el.innerHTML = `<span class="wml"></span><button class="ghost" type="button" style="flex:1;white-space:nowrap">นำเข้ารายชื่อตั้งต้น (${SF_SEED.full.length + SF_SEED.empty.length} สถานที่)</button>`;
+}
+function wmSfSeed(){
+  const add = []; SF_SEED.full.forEach(([l, r]) => r.forEach(w => { if (!wmRows.some(x => x.category === SF_PRE + l && x.word === w)) add.push([SF_PRE + l, w]); }));
+  const emp = SF_SEED.empty.filter(l => !wmCats().includes(SF_PRE + l));
+  ask('นำเข้ารายชื่อตั้งต้น?\n' + (add.length ? 'บทบาท ' + add.length + ' บท ใน ' + SF_SEED.full.length + ' สถานที่' : '') + (emp.length ? (add.length ? ' · ' : '') + 'สถานที่ที่ยังไม่มีบท ' + emp.length + ' ที่ (บันทึกจริงเมื่อเพิ่มบทแรก)' : ''), 'นำเข้า', 'ยกเลิก', async () => {
+    emp.forEach(l => wmKeep(SF_PRE + l));
+    let done = 0, fail = 0;
+    for (let i = 0; i < add.length; i += 5){
+      const rs = await Promise.all(add.slice(i, i + 5).map(([c, w]) => db.rpc('gw_add', { p_pw: wmPw, p_cat: c, p_word: w })));
+      if (rs.find(r => r.error && /bad password/i.test(r.error.message || ''))){ wmClear(); wmGate('รหัสไม่ถูกต้อง'); return; }
+      rs.forEach(r => r.error ? fail++ : done++);
+      const b = $('wmSfSeed') && $('wmSfSeed').querySelector('button'); if (b) b.textContent = 'กำลังนำเข้า ' + (done + fail) + '/' + add.length;
+    }
+    toast('นำเข้าแล้ว ' + done + ' บท' + (fail ? ' · ไม่สำเร็จ ' + fail : '') + (emp.length ? ' · สถานที่ว่าง ' + emp.length + ' ที่' : ''));
+    await wmLoad();
+  });
 }
 async function wmCall(fn, args){
   const { error } = await db.rpc(fn, { p_pw: wmPw, ...args });
@@ -6077,7 +6143,7 @@ $('wmQ').addEventListener('input', () => { wmEdit = null; wmPg = 0; wmRender(); 
 $('wmPgr').addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
 $('wmPgr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = $('wmDlg'), y0 = $('wmPgr').getBoundingClientRect().top; wmPg = b.dataset.g !== undefined ? +b.dataset.g : wmPg + +b.dataset.p; wmEdit = null; wmRender(); d.scrollTop += $('wmPgr').getBoundingClientRect().top - y0; });
 async function wmExport(all){
-  const G = { guess: 'ทายคำบนหัว', taboo: 'คำต้องห้าม', ins: 'จอมบงการ', uc: 'Undercover' };
+  const G = { guess: 'ทายคำบนหัว', taboo: 'คำต้องห้าม', ins: 'จอมบงการ', uc: 'Undercover', sf: 'Spyfall' };
   const keys = all ? Object.keys(G) : [wmG];
   const az = a => [...new Set(a)].sort((x, y) => x.localeCompare(y, 'th'));
   let words = [], taboo = [];
@@ -6089,6 +6155,7 @@ async function wmExport(all){
     out.push('=== ' + G[k] + ' ===');
     const of = c => az(words.filter(x => x.category === c).map(x => x.word));
     if (k === 'guess') az(words.map(x => x.category).filter(c => !isSysCat(c))).forEach(c => sec('หมวด: ' + c, of(c), 'คำ'));
+    else if (k === 'sf') az(words.map(x => x.category).filter(c => String(c).startsWith(SF_PRE))).forEach(c => sec('สถานที่: ' + sfName(c), of(c), 'บท'));
     else if (k === 'taboo') sec('คำต้องห้าม', az(taboo.map(x => x.word)), 'คำ');
     else sec(k === 'ins' ? 'คำจอมบงการ' : 'คู่คำ (คำแรก เว้นวรรค คำที่สอง)', of(k === 'ins' ? '__insider' : '__undercover'), k === 'ins' ? 'คำ' : 'คู่');
     out.push('');
@@ -6103,18 +6170,20 @@ $('wmExp1').onclick = () => wmExport(false);
 $('wmExpAll').onclick = () => wmExport(true);
 $('wmCatAdd').onclick = () => { $('wmCatRow').hidden = !$('wmCatRow').hidden; if (!$('wmCatRow').hidden) $('wmCatNew').focus(); };
 $('wmCatOk').onclick = () => {
-  const c = $('wmCatNew').value.trim(); if (!c) return;
+  const c0 = $('wmCatNew').value.trim(); if (!c0) return;
+  const c = wmG === 'sf' ? SF_PRE + c0 : c0;
   if (!wmCats().includes(c)) wmKeep(c);
   wmC = c; wmPg = 0; $('wmCatNew').value = ''; $('wmCatRow').hidden = true; ddOpen = null; wmEdit = null; wmPickers(); wmRender();
-  toast('สร้างหมวด "' + c + '" แล้ว เพิ่มคำแรกเพื่อบันทึก');
+  toast(wmG === 'sf' ? 'สร้างสถานที่ "' + c0 + '" แล้ว เพิ่มบทแรกเพื่อบันทึก' : 'สร้างหมวด "' + c + '" แล้ว เพิ่มคำแรกเพื่อบันทึก');
 };
 $('wmCatNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('wmCatOk').click(); });
 $('wmCatDel').onclick = () => {
   if (!wmC) return;
   const c = wmC;
-  ask('ลบหมวด "' + c + '" พร้อมคำทั้งหมด?', 'ลบหมวด', 'ยกเลิก', async () => {
+  const sf = wmG === 'sf', cn = wmCN(c);
+  ask(sf ? 'ลบสถานที่ "' + cn + '" พร้อมบททั้งหมด?' : 'ลบหมวด "' + c + '" พร้อมคำทั้งหมด?', sf ? 'ลบสถานที่' : 'ลบหมวด', 'ยกเลิก', async () => {
     if (!wmRows.some(x => x.category === c)){ wmExtra = wmExtra.filter(x => x !== c); wmC = null; return wmLoad(); }
-    if (await wmCall('gw_delcat', { p_cat: c })){ toast('ลบหมวด "' + c + '" แล้ว'); wmExtra = wmExtra.filter(x => x !== c); wmC = null; await wmLoad(); }
+    if (await wmCall('gw_delcat', { p_cat: c })){ toast((sf ? 'ลบสถานที่ "' : 'ลบหมวด "') + cn + '" แล้ว'); wmExtra = wmExtra.filter(x => x !== c); wmC = null; await wmLoad(); }
   });
 };
 const wmRaw = () => $('wmNew').value.split(/[\n,，]+/).map(x => x.trim().replace(/\s+/g, ' ').slice(0, 40)).filter(Boolean);
@@ -6130,10 +6199,10 @@ $('wmAdd').onclick = async (ev, go) => {
   }
   const list = uc ? [...new Map(raw.map(w => [ucK(w), w])).values()] : [...new Set(raw)]; if (!list.length) return;
   const t = wmTaboo();
-  if (!t && !wmC) return toast('เลือกหรือเพิ่มหมวดก่อน');
+  if (!t && !wmC) return toast(wmG === 'sf' ? 'เลือกหรือเพิ่มสถานที่ก่อน' : 'เลือกหรือเพิ่มหมวดก่อน');
   const has = new Set(wmRows.filter(x => t || x.category === wmC).map(x => uc ? ucK(x.word) : x.word));
   const add = list.filter(w => !has.has(uc ? ucK(w) : w)), skip = raw.length - add.length;
-  const where = t ? 'คำต้องห้าม' : wmG === 'ins' ? 'คำจอมบงการ' : uc ? 'คู่คำ Undercover' : 'หมวด ' + wmC;
+  const where = t ? 'คำต้องห้าม' : wmG === 'ins' ? 'คำจอมบงการ' : uc ? 'คู่คำ Undercover' : wmG === 'sf' ? 'สถานที่ ' + sfName(wmC) : 'หมวด ' + wmC;
   if (!add.length) return toast('ไม่มีคำใหม่ · ซ้ำทั้งหมด ' + skip + (uc ? ' คู่' : ' คำ'));
   if (go !== true) return ask('เพิ่ม ' + add.length + (uc ? ' คู่' : ' คำ') + '?\n' + where + (skip ? ' · ซ้ำ ' + skip + (uc ? ' คู่' : ' คำ') + ' (ไม่เพิ่ม)' : '') + '\n' + add.slice(0, 8).join(', ') + (add.length > 8 ? ' …' : ''), 'เพิ่ม', 'ยกเลิก', () => $('wmAdd').onclick(null, true));
   wmAdding = true; const btn = $('wmAdd'); btn.disabled = true;
@@ -6367,7 +6436,7 @@ function tapAway(e){
     if (ucPeek){ ucPeek = false; $('wwoPk').hidden = true; }
     if (chW() && (chRl || chPeek)){ chRl = false; chPeek = false; $('wwoPk').hidden = true; }
     $('wwDc').hidden = true;
-    if ((inW() || ucW()) && !chatCol){ chatCol = true; applyCol(); }
+    if ((inW() || ucW() || sfW()) && !chatCol){ chatCol = true; applyCol(); }
   } else if (document.body.classList.contains('gfs') && !chatCol){ chatCol = true; applyCol(); }
 }
 ['s-room', 'wwOv'].forEach(id => $(id).addEventListener('click', tapAway, true));
@@ -6612,6 +6681,7 @@ function playCheck(room, ps){
   else if (S.phase === 'ins' && S.ins && S.ins.st === 'over' && S.ins.fin){ g = 'ins'; ids = S.ins.order; }
   else if (S.phase === 'uc' && S.uc && S.uc.st === 'over' && S.uc.fin){ g = 'uc'; ids = S.uc.order; }
   else if (S.phase === 'cheese' && S.cheese && S.cheese.st === 'over' && S.cheese.fin){ g = 'ch'; ids = S.cheese.order; }
+  else if (S.phase === 'sf' && S.sf && S.sf.st === 'over' && S.sf.fin){ g = 'sf'; ids = S.sf.order; }
   if (!g) return;
   const key = room.id + ':' + (S.g0 || S.gid || '');
   if (playSent.has(key)) return; playSent.add(key);
@@ -9271,6 +9341,316 @@ function ucBots(bots, now){
       const c = ucTargets(U, id); if (!c.length) return;
       const v = { k: U.pk, a: [c[Math.floor(Math.random() * c.length)]] }; b.votes = v; db.from('players').update({ votes: v }).eq('id', id).then(() => fetchRoom()); });
     else if (U.st === 'guess' && U.ot && U.ot.id === id) go(U.pk + id + 'g', 2500, () => ucPut(J => ucGuessDone(J, false), J => J.st === 'guess' && J.pk === U.pk));
+  });
+}
+/* ===== Spyfall (game 7) ===== */
+const SF_DEF = { rounds: 3, tMin: 5 };
+const SF_MIN = 4, SF_MAX = 8, SF_NEED = 8, SF_PRE = '__sf:';
+const sfName = c => String(c || '').slice(SF_PRE.length);
+function sfSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_sfcfg') || 'null'); if (v) return { ...SF_DEF, ...v }; } catch (e) {} return { ...SF_DEF }; }
+let pickSF = sfSaved();
+const sfW = () => wwHere('sf') ? lastRoom.state.sf : null;
+const sfIn = id => { const p = wwP(id); return !!p && p.status === 'in' && !outOf(id); };
+const sfLive = S => S.order.filter(sfIn);
+const sfSub = (S, id) => { const p = wwP(id); return p && p.votes && p.votes.k === S.pk ? p.votes : null; };
+const sfNext = (S, o) => ({ ...S, pz: null, ...o, pk: rid(6), t0: wwIso(0) });
+let sfSel = { pk: '', id: '' }, sfLoc = { pk: '', l: '' }, sfAckSent = '', sfPickSent = '', sfPrev = '', sfFxSeen = new Set(), sfPeek = false, sfBusy = false, sfQ = Promise.resolve(), sfList = false, sfHeld = false;
+function sfPut(fn, cond){
+  const run = () => setState(cur => ({ sf: { ...cur.sf, ...fn(cur.sf) } }), cur => cur.phase === 'sf' && !!cur.sf && (!cond || cond(cur.sf)));
+  sfQ = sfQ.then(run, run); return sfQ;
+}
+/* สถานที่ = หมวด __sf:ชื่อ · บทบาท = คำในหมวด · ใช้เฉพาะที่มีบทครบ 8 ขึ้นไป */
+async function sfLocs(){
+  const { data, error } = await fetchAll(() => db.from('words').select('category,word').like('category', SF_PRE + '%'));
+  if (error){ showErr('อ่านสถานที่ Spyfall ไม่ได้', error); return null; }
+  const m = {}; (data || []).forEach(x => { const k = sfName(x.category).trim(), w = String(x.word || '').trim(); if (k && w) (m[k] = m[k] || new Set()).add(w); });
+  return Object.fromEntries(Object.entries(m).filter(([, s]) => s.size >= SF_NEED).map(([k, s]) => [k, [...s]]));
+}
+async function sfDeal(order, used){
+  const L = await sfLocs(); if (!L) return null;
+  const names = Object.keys(L).sort((a, b) => a.localeCompare(b, 'th'));
+  if (!names.length){ toast('ยังไม่มีสถานที่ที่มีบทครบ ' + SF_NEED + ' บท · เพิ่มที่หน้าจัดการคำ'); return null; }
+  let pool = names.filter(n => !used.includes(n)); if (!pool.length) pool = names;
+  const loc = pool[Math.floor(Math.random() * pool.length)], roles = shuffle(L[loc].slice()), spy = order[Math.floor(Math.random() * order.length)];
+  const ro = {}; order.filter(id => id !== spy).forEach((id, i) => { ro[id] = roles[i % roles.length]; });
+  return { loc, ro, spy, q: order[Math.floor(Math.random() * order.length)], locs: names, vr: null, res: null, gs: null };
+}
+async function sfStart(restart){
+  if (verBlock()) return;
+  const ps = lastPS.filter(x => x.status === 'in' && fresh(x)), n = ps.length;
+  if (n < SF_MIN) return toast('Spyfall ต้องมีอย่างน้อย ' + SF_MIN + ' คน');
+  if (n > SF_MAX) return toast('Spyfall เล่นได้สูงสุด ' + SF_MAX + ' คน');
+  if (!restart && !readyGate().ok) return toast('ยังมีคนไม่พร้อม');
+  const c = { ...SF_DEF, ...((cfgOf(lastRoom) || {}).sf || {}) }, order = ps.map(p => p.id);
+  const d = await sfDeal(order, []); if (!d) return;
+  let r = await db.from('players').update({ votes: {}, word: null, proposal: null, score: 0 }).eq('room_id', roomId);
+  if (r.error) return showErr('เตรียมเกมไม่ได้', r.error);
+  const S = { cfg: c, order, rd: 1, rds: c.rounds, st: 'see', ...d, used: [d.loc], sc: Object.fromEntries(order.map(id => [id, 0])), hist: [], pk: rid(6), t0: wwIso(0), to: null, pz: null, nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
+  const gid = rid(8);
+  r = await db.from('rooms').update({ state: { ...keepCfg(), game: 'sf', phase: 'sf', gid, g0: Date.now(), rs: rid(5), cdTo: new Date(Date.now() + CD_SEC).toISOString(), cdKind: 'intro', sf: S } }).eq('id', roomId);
+  if (r.error) return showErr('เริ่มไม่ได้', r.error);
+  statEv('game', 'g' + gid, { g: 'sf', n });
+}
+const sfPlay = S => sfNext(S, { st: 'play', to: wwIso(((S.cfg || {}).tMin || 5) * 60000) });
+function sfFinish(S, res){
+  const sc = { ...(S.sc || {}) }; Object.entries(res.pts).forEach(([id, n]) => { sc[id] = (sc[id] || 0) + n; });
+  return sfNext(S, { st: 'res', to: null, res, sc, hist: [...(S.hist || []), { rd: S.rd, loc: S.loc, spy: S.spy, pts: res.pts, how: res.how, ok: res.ok, caught: res.caught }] });
+}
+/* สปายเปิดตัวกลางเกม: ทายถูก สปาย +2 · ทายผิด คนอื่นคนละ 1 */
+function sfMid(S, g){
+  const ok = !!g && g === S.loc, pts = {};
+  if (ok) pts[S.spy] = 2; else S.order.forEach(id => { if (id !== S.spy) pts[id] = 1; });
+  return sfFinish(S, { how: 'mid', ok, g: g || '', pts });
+}
+/* หลังโหวต: จับได้ คนอื่นคนละ 1 · จับไม่ได้ (รวมเสมอ) สปาย +1 · สปายทายสถานที่ถูก +1 เสมอ */
+function sfEnd(S, g){
+  const ok = !!g && g === S.loc, caught = !!(S.vr && S.vr.caught), pts = {};
+  if (caught) S.order.forEach(id => { if (id !== S.spy) pts[id] = 1; }); else pts[S.spy] = 1;
+  if (ok) pts[S.spy] = (pts[S.spy] || 0) + 1;
+  return sfFinish(S, { how: 'vote', ok, g: g || '', caught, pts });
+}
+function sfTally(S){
+  const v = {}; sfLive(S).forEach(id => { const s = sfSub(S, id), t = s && s.a && s.a[0]; if (!t || t === id || !S.order.includes(t)) return; v[id] = t; });
+  const cnt = {}; Object.values(v).forEach(t => { cnt[t] = (cnt[t] || 0) + 1; });
+  const mx = Math.max(0, ...Object.values(cnt)), top = Object.keys(cnt).filter(k => cnt[k] === mx);
+  return { v, cnt, mx, top, caught: mx > 0 && top.length === 1 && top[0] === S.spy };
+}
+const sfVres = S => sfNext(S, { st: 'vres', vr: sfTally(S), to: wwIso(15000) });
+const sfLast = S => sfNext(S, { st: 'last', to: wwIso(45000) });
+async function sfTick(){
+  const S = sfW(); if (!S || !lastRoom || lastRoom.owner_id !== me.id || sfBusy || S.pz != null) return;
+  const left = wwLeft(S), L = sfLive(S); let nx = null;
+  if (S.st === 'see'){ if (L.length && L.every(id => sfSub(S, id))) nx = sfPlay(S); }
+  else if (S.st === 'play'){ if (left <= 0) nx = sfNext(S, { st: 'vote', to: null }); }
+  else if (S.st === 'reveal'){ if (left <= 0) nx = sfMid(S, ''); }
+  else if (S.st === 'vote'){ if (L.length && L.every(id => sfSub(S, id))) nx = sfVres(S); }
+  else if (S.st === 'vres'){ if (left <= 0) nx = sfLast(S); }
+  else if (S.st === 'last'){ if (left <= 0) nx = sfEnd(S, ''); }
+  if (!nx) return;
+  sfBusy = true; try { await setState({ sf: nx }, cur => cur.phase === 'sf' && cur.sf && cur.sf.pk === S.pk); } finally { sfBusy = false; }
+}
+async function sfVoteSet(v){
+  const my = pid(roomId), mine = wwP(my); if (mine) mine.votes = v;
+  sfDraw();
+  const { error } = await db.from('players').update({ votes: v }).eq('id', my);
+  if (error) showErr('ส่งไม่ได้ ลองใหม่', error);
+  fetchRoom();
+}
+function sfAck(){ const S = sfW(); if (!S) return; sfAckSent = S.pk; vib(15); sfVoteSet({ k: S.pk, s: 1 }); }
+function sfVote(id){ const S = sfW(); if (!S) return; vib(15); sfVoteSet({ k: S.pk, a: [id] }); }
+/* ปุ่ม ฉันคือสปาย ขึ้นทุกคน (กันคนดูออก) · คนที่ไม่ใช่สปายกดแล้วเปิดเผยตัวไม่ได้ */
+function sfSpyBtn(){
+  const S = sfW(); if (!S || S.st !== 'play') return;
+  const my = pid(roomId); vib(12);
+  ask('คุณใช่สปายหรือไม่?\nถ้าใช่ จะเปิดเผยตัว แล้วทายสถานที่ทันที', 'ใช่', 'ไม่ใช่', () => {
+    const J0 = sfW(); if (!J0 || J0.st !== 'play') return;
+    if (J0.spy !== my) return ask('คุณไม่ใช่สปาย\nเปิดเผยตัวไม่ได้', 'ตกลง', 'ปิด', () => {});
+    vib([60, 40, 60]);
+    sfPut(J => sfNext(J, { st: 'reveal', pz: null, to: wwIso(60000) }), J => J.st === 'play' && J.pk === J0.pk && J.spy === my);
+  });
+}
+function sfPick(){
+  const S = sfW(), my = pid(roomId); if (!S || !['reveal', 'last'].includes(S.st) || S.spy !== my || sfLoc.pk !== S.pk || !sfLoc.l || sfPickSent === S.pk) return;
+  const g = sfLoc.l; vib(15); sfPickSent = S.pk; sfDraw();
+  sfPut(J => J.st === 'reveal' ? sfMid(J, g) : sfEnd(J, g), J => J.pk === S.pk && ['reveal', 'last'].includes(J.st));
+}
+function sfAct(a){
+  const S = sfW(); if (!S) return;
+  const my = pid(roomId), own = lastRoom.owner_id === me.id, same = J => J.pk === S.pk;
+  if (a === 'ack' && S.st === 'see' && sfLive(S).includes(my) && !sfSub(S, my)) return sfAck();
+  if (a === 'spy') return sfSpyBtn();
+  if (a === 'pick') return sfPick();
+  if (a === 'list'){ sfList = !sfList; wwCache.wwoF = null; return sfDraw(); }
+  if (a === 'force' && own && S.st === 'see') return ask('เริ่มเลย?\nยังมีคนไม่กดพร้อม ' + sfLive(S).filter(id => !sfSub(S, id) && !(id === my && sfAckSent === S.pk)).length + ' คน', 'เริ่มเลย', 'ยกเลิก', () => sfPut(J => sfPlay(J), J => J.st === 'see' && same(J)));
+  if (a === 'close' && own && S.st === 'vote') return sfPut(J => sfVres(J), J => J.st === 'vote' && same(J));
+  if (a === 'go' && own && S.st === 'vres') return sfPut(J => sfLast(J), J => J.st === 'vres' && same(J));
+  if (a === 'pause' && own) return sfPut(J => J.pz != null || !J.to ? {} : { pz: Math.max(0, wwLeft(J)) }, same);
+  if (a === 'play' && own) return sfPut(J => J.pz == null ? {} : { to: wwIso(J.pz), pz: null }, same);
+  if (a === 'more' && own) return sfPut(J => J.pz != null ? { pz: J.pz + 30000 } : J.to ? { to: new Date(new Date(J.to).getTime() + 30000).toISOString() } : {}, same);
+  if (a === 'next' && own && S.st === 'res'){
+    if (S.rd >= S.rds) return sfPut(J => sfNext(J, { st: 'over', fin: 1, to: null }), same);
+    return (async () => { const d = await sfDeal(S.order, S.used || []); if (!d) return;
+      await db.from('players').update({ votes: {} }).eq('room_id', roomId);
+      sfPut(J => sfNext(J, { st: 'see', rd: J.rd + 1, ...d, used: [...(J.used || []), d.loc], to: null }), J => J.st === 'res' && same(J)); })();
+  }
+  if (a === 'endq' && own) return ask('จบเกมนี้เลย?', 'จบเกม', 'ยกเลิก', () => sfPut(J => sfNext(J, { st: 'over', to: null }), same));
+  if (a === 'redoq' && own) return ask('เริ่มเกมใหม่?\nสุ่มสถานที่และสปายใหม่ ใช้ตั้งค่าเดิม', 'เริ่มใหม่', 'ยกเลิก', () => sfStart(true));
+  if (a === 'again' && own) return sfStart(true);
+  if (a === 'lobby' && S.st === 'over' && !own){ soloLob = roomId; return fetchRoom(); }
+  if (a === 'lobby' && own) return doEnd('lobby');
+  if (a === 'sc'){ sfPeek = !sfPeek; sfDraw(); }
+}
+/* การ์ดบท: ปิดไว้ แตะค้างถึงจะเห็น (หน้าตาเท่ากันทั้งสปายและคนทั่วไป) */
+function sfCard(S, my){
+  if (!S.order.includes(my)) return '';
+  const spy = S.spy === my, op = sfHeld || !!spOn;
+  const face = spy ? `<small>คุณคือ</small><b class="sfsp">SPY</b><span>หาให้ได้ว่าที่นี่คือที่ไหน</span>` : `<small>สถานที่</small><b>${esc(S.loc)}</b><span>บทของคุณ · <u>${esc(S.ro[my] || '')}</u></span>`;
+  return `<div class="sfcd${op ? ' op' : ''}" data-sfh="1"><div class="sfcf">${face}</div><div class="sfcb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>แตะค้างเพื่อดูบท</b><span>ปล่อยนิ้วแล้วการ์ดจะปิด</span></div></div>`;
+}
+function sfLocHtml(S, mode){
+  const pick = mode === 'pick', on = sfLoc.pk === S.pk ? sfLoc.l : '', shw = ['res', 'over'].includes(S.st) || mode === 'ans';
+  return `<div class="sflc${pick ? ' pk' : ''}">${(S.locs || []).map(l => pick ? `<button type="button" data-sfl="${esc(l)}" class="${l === on ? 'on' : ''}">${esc(l)}</button>` : `<span class="${shw && l === S.loc ? 'ok' : ''}${shw && S.res && S.res.g === l && l !== S.loc ? ' no' : ''}">${esc(l)}</span>`).join('')}</div>`;
+}
+function sfGrid(S, my, mode, vt){
+  const reveal = ['res', 'over'].includes(S.st), spyShown = reveal || ['reveal', 'vres', 'last'].includes(S.st), ids = S.order.filter(id => wwP(id) || reveal);
+  const tg = mode === 'pick' ? sfLive(S).filter(id => id !== my) : [];
+  return `<div class="wwgd ingd n${Math.min(ids.length, 9)}">${ids.map(id => {
+    const pick = tg.includes(id), on = pick && sfSel.pk === S.pk && sfSel.id === id, dn = S.st === 'vote' && !!sfSub(S, id);
+    const tag = spyShown && id === S.spy ? '<em class="ucrt u">สปาย</em>' : reveal ? `<em class="ucrt c">${esc(S.ro[id] || '')}</em>` : '';
+    const cnt = vt && vt.cnt[id] ? `<em class="uccnt">${vt.cnt[id]} เสียง</em>` : '';
+    const pts = reveal && S.res && S.res.pts && S.res.pts[id] ? '<i class="inpt">+' + S.res.pts[id] + '</i>' : '';
+    const q = S.st === 'play' && id === S.q ? '<i class="sfqt">ถามก่อน</i>' : '';
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${mode === 'pick' && !pick ? ' off' : ''}${id === my ? ' me' : ''}${q ? ' now' : ''}"${pick ? ` data-sfv="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}${q}</span><b>${inNm(id)}</b>${tag}${cnt}</${pick ? 'button' : 'div'}>`;
+  }).join('')}</div>`;
+}
+function sfResTxt(R){
+  if (!R) return ['', ''];
+  if (R.how === 'mid' && !R.ok && !R.g) return ['สปายทายไม่ทัน!', 'หมดเวลาทายสถานที่ · คนอื่นได้คนละ 1'];
+  if (R.how === 'mid') return R.ok ? ['สปายทายถูก!', 'เปิดเผยตัวแล้วทายสถานที่ถูก · สปาย +2'] : ['สปายทายผิด!', 'เปิดเผยตัวแต่ทายสถานที่ผิด · คนอื่นได้คนละ 1'];
+  if (R.caught) return ['จับสปายได้!', 'คนอื่นได้คนละ 1' + (R.ok ? ' · สปายทายสถานที่ถูก +1' : '')];
+  return ['สปายรอด!', 'จับสปายไม่ได้ · สปาย +1' + (R.ok ? ' · ทายสถานที่ถูกอีก +1' : '')];
+}
+const sfHistTxt = h => h.how === 'mid' ? (h.ok ? 'สปายเปิดตัว ทายถูก' : 'สปายเปิดตัว ทายผิด') : (h.caught ? 'จับสปายได้' : 'สปายรอด') + (h.ok ? ' · ทายถูก' : '');
+function sfVrHtml(S, my){ return ucVrHtml({ order: S.order, al: Object.fromEntries(S.order.map(id => [id, 1])), vr: S.vr }, my); }
+function sfFx(S, my){
+  const k = S.pk + S.st; if (sfFxSeen.has(k) || Date.now() - new Date(S.t0) > 8000) return; sfFxSeen.add(k);
+  if (S.st === 'play'){ vib([40, 30, 40]); wwFxShow(`<div class="infx"><b>เริ่มถามได้!</b><div class="infx-a">${wwAv(S.q)}<em>${inNm(S.q)}</em></div><span>${S.q === my ? 'คุณถามคนแรก' : 'ถามคนแรก'} · ถามใครก็ได้ในวง</span></div>`, 2600, 'inx'); }
+  if (S.st === 'reveal'){ vib([90, 60, 90]); beep(660, .35); wwFxShow(`<div class="infx"><small>เปิดเผยตัว</small><div class="infx-a">${wwAv(S.spy)}<em>${inNm(S.spy)}</em></div><b class="ino">คือสปาย!</b><span>หยุดเวลา · กำลังทายสถานที่</span></div>`, 3000, 'inx'); }
+  if (S.st === 'vote'){ vib([90, 60, 90]); beep(660, .35); wwFxShow('<div class="infx"><b>หมดเวลา!</b><span>โหวตหาสปาย 1 คน</span></div>', 2000, 'inx'); }
+  if (S.st === 'vres'){ try { sfx('y'); } catch (e) {} const c = S.vr && S.vr.caught; wwFxShow(`<div class="infx"><small>สปายคือ…</small><div class="infx-a">${wwAv(S.spy)}<em>${inNm(S.spy)}</em></div><b class="${c ? 'iok' : 'ino'}">${c ? 'จับได้!' : 'จับไม่ได้!'}</b></div>`, 3200, 'inx'); }
+  if (S.st === 'res'){ try { sfx('y'); } catch (e) {} wwFxShow(`<div class="infx"><small>จบรอบ</small><b class="iok">${esc(sfResTxt(S.res)[0])}</b></div>`, 2800, 'inx'); }
+}
+function sfDraw(){
+  const S = sfW(); if (!S) return;
+  if (ovEnd(lastRoom.state) > Date.now()) return;
+  const my = pid(roomId), own = lastRoom.owner_id === me.id, inG = S.order.includes(my), L = sfLive(S), isSpy = S.spy === my;
+  const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
+  if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
+  ov.className = 'wwov inov ucov sfov s-' + S.st + (S.st === 'over' ? ' ov' : '');
+  $('wwoS').textContent = S.st === 'over' ? 'จบเกม' : 'รอบ ' + S.rd + '/' + S.rds;
+  { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb) pb.textContent = 'คะแนน'; }
+  $('wwDcB').hidden = true; $('wwDc').hidden = true;
+  wwSet('wwoRc', ''); wwSet('wwoSel', '');
+  let nar = ['', ''], field = '', bt = '', pr = '';
+  const card = inG && !['res', 'over'].includes(S.st) ? sfCard(S, my) : '';
+  const listBtn = `<button type="button" class="sflb" data-sf="list">${sfList ? 'ซ่อนรายชื่อสถานที่' : 'ดูสถานที่ทั้งหมด (' + (S.locs || []).length + ')'}</button>` + (sfList ? sfLocHtml(S, 'see') : '');
+  if (S.st === 'see'){
+    const did = sfAckSent === S.pk || !!sfSub(S, my);
+    nar = ['ดูบทของคุณเงียบๆ', did ? 'รอคนอื่นกดพร้อม' : 'แตะค้างที่การ์ดเพื่อดู ดูเสร็จกดพร้อม'];
+    field = card + `<p class="innote">ทุกคนได้สถานที่เดียวกัน ยกเว้นสปาย 1 คน · อย่าให้ใครเห็นจอ</p>` + sfGrid(S, my, 'see');
+    if (inG && !did) bt = '<button type="button" class="pri" data-sf="ack">พร้อม</button>';
+    const dn = L.filter(id => sfSub(S, id) || (id === my && sfAckSent === S.pk)).length; pr = 'พร้อมแล้ว ' + dn + '/' + L.length;
+  } else if (S.st === 'play'){
+    nar = [S.q === my ? 'คุณถามคนแรก!' : wwNm(S.q) + ' ถามคนแรก', 'ถามใครก็ได้ในวง · คนที่ถูกถามห้ามถามกลับคนที่เพิ่งถาม'];
+    field = card + (inG ? '<button type="button" class="sfspy" data-sf="spy">ฉันคือสปาย</button>' : '') + listBtn + sfGrid(S, my, 'see');
+  } else if (S.st === 'reveal' || S.st === 'last'){
+    const mid = S.st === 'reveal', sent = sfPickSent === S.pk;
+    if (isSpy){
+      nar = [mid ? 'ทายสถานที่' : 'โอกาสสุดท้าย!', sent ? 'ส่งคำตอบแล้ว รอผล…' : 'เลือกสถานที่ที่คิดว่าใช่ · ตอบได้ครั้งเดียว'];
+      field = sent ? '<div class="ucsp"><b>ส่งคำตอบแล้ว</b><span>รอผล…</span></div>' : sfLocHtml(S, 'pick');
+      if (!sent) bt = `<button type="button" class="pri" data-sf="pick"${sfLoc.pk === S.pk && sfLoc.l ? '' : ' disabled'}>${sfLoc.pk === S.pk && sfLoc.l ? 'ยืนยัน: ' + esc(sfLoc.l) : 'เลือกสถานที่ก่อน'}</button>`;
+    } else {
+      nar = [wwNm(S.spy) + ' คือสปาย!', mid ? 'เปิดเผยตัวแล้ว · กำลังทายสถานที่' : 'กำลังทายสถานที่ ถ้าถูกได้เพิ่ม 1 คะแนน'];
+      field = `<div class="ucsp">${wwAv(S.spy)}<b>${inNm(S.spy)}</b><span>กำลังทายสถานที่…</span></div>` + (mid ? '' : sfVrHtml(S, my)) + sfLocHtml(S, 'see');
+    }
+  } else if (S.st === 'vote'){
+    const can = inG && L.includes(my), sent = !!sfSub(S, my);
+    if (sfSel.pk !== S.pk) sfSel = { pk: S.pk, id: '' };
+    nar = ['โหวตหาสปาย', can ? (sent ? 'โหวตแล้ว รอคนอื่น' : 'แตะคนที่สงสัย แล้วกดยืนยัน') : 'รอผู้เล่นโหวต'];
+    field = card + sfGrid(S, my, can && !sent ? 'pick' : 'see');
+    if (can && !sent) bt = `<button type="button" class="pri" data-sf="vote"${sfSel.id ? '' : ' disabled'}>ยืนยัน</button>`;
+    const dn = L.filter(id => sfSub(S, id)).length; pr = 'โหวตแล้ว ' + dn + '/' + L.length;
+  } else if (S.st === 'vres'){
+    const c = S.vr && S.vr.caught;
+    nar = [c ? 'จับสปายได้!' : 'จับสปายไม่ได้!', (S.vr && S.vr.mx && S.vr.top.length > 1 ? 'เสียงเสมอกัน ถือว่าจับไม่ได้ · ' : '') + 'ต่อไปสปายได้ทายสถานที่'];
+    field = `<div class="inrv2 ${c ? 'cg' : 'es'}"><small>สปายคือ</small><div class="inrv2-i">${wwAv(S.spy)}<span><b>${inNm(S.spy)}</b></span></div></div>` + sfVrHtml(S, my);
+    bt = own ? '<button type="button" class="pri" data-sf="go">ถัดไป</button>' : '';
+    if (!own) nar[1] += ' · รอกัปตันกดถัดไป';
+  } else if (S.st === 'res'){
+    const R = S.res || {}, [t1, t2] = sfResTxt(R), good = R.how === 'mid' ? !R.ok : R.caught && !R.ok;
+    nar = [t1, t2];
+    field = `<div class="inrv2 ${good ? 'cg' : 'es'}"><small>สถานที่ของรอบนี้</small><b class="w">${esc(S.loc)}</b><div class="inrv2-i">${wwAv(S.spy)}<span>สปาย <b>${inNm(S.spy)}</b>${R.g ? ' · ทาย ' + esc(R.g) + (R.ok ? ' ✓' : ' ✗') : R.how ? ' · ไม่ได้ทาย' : ''}</span></div></div>` + sfGrid(S, my, 'see') + ucBoard(S, my);
+    if (own) bt = `<button type="button" class="pri" data-sf="next">${S.rd >= S.rds ? 'ดูผลรวม' : 'รอบต่อไป'}</button>`;
+  } else if (S.st === 'over'){
+    const ids = S.order.slice(), top = Math.max(0, ...ids.map(id => (S.sc || {})[id] || 0)), win = ids.filter(id => ((S.sc || {})[id] || 0) === top);
+    field = `<canvas class="wcfc" id="wcfC"></canvas><div class="wwinb wv inwin"><small>${win.includes(my) ? 'คุณชนะ!' : 'จบเกม'}</small><b>${top ? 'ผู้ชนะ ' + top + ' คะแนน' : 'ไม่มีใครได้คะแนน'}</b><div class="wwr">${(top ? win : []).map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')}</div></div>${ucBoard(S, my)}<div class="inhs">${(S.hist || []).map(h => `<div><b>รอบ ${h.rd}</b><span>${esc(h.loc)}</span><em>${esc(sfHistTxt(h))}</em><small>สปาย ${esc(wwNm(h.spy))}</small></div>`).join('')}</div>`;
+    setTimeout(() => wwConfetti(S.pk), 60);
+    bt = own ? '<div class="row"><button type="button" class="pri" data-sf="again">เล่นอีกครั้ง</button><button type="button" data-sf="lobby">กลับห้องรอ</button></div>' : '<button type="button" data-sf="lobby">กลับห้องรอ</button>';
+  }
+  wwSet('wwoN', nar[0] ? `<b>${esc(nar[0])}</b>${nar[1] ? `<span>${esc(nar[1])}</span>` : ''}` : '');
+  wwSet('wwoT', ''); wwSet('wwoT2', '');
+  wwSet('wwoF', field);
+  wwSet('wwoBt', bt);
+  wwSet('wwoDn', pr ? `<span>${esc(pr)}</span>` : '');
+  const mb = [];
+  if (S.st !== 'over'){
+    if (own && S.st === 'vote') mb.push('<button type="button" data-sf="close">ดูผลเลย</button>');
+    if (own && S.to && ['play', 'reveal', 'vres', 'last'].includes(S.st)){ mb.push(S.pz != null ? '<button type="button" data-sf="play">เล่นต่อ</button>' : '<button type="button" data-sf="pause">หยุดเวลา</button>'); mb.push('<button type="button" data-sf="more">+30 วิ</button>'); }
+    if (own && S.st === 'see' && L.some(id => !sfSub(S, id) && !(id === my && sfAckSent === S.pk))) mb.push('<button type="button" data-sf="force">เริ่มเลยไม่รอ</button>');
+    if (own) mb.push('<button type="button" data-sf="redoq">เริ่มใหม่</button>');
+    if (own) mb.push('<button type="button" data-sf="endq" class="inend">จบเกม</button>');
+  }
+  wwSet('wwoMod', mb.join(''));
+  if (sfPeek) wwSet('wwoPk', ucBoard(S, my)); $('wwoPk').hidden = !sfPeek;
+  sfFx(S, my);
+}
+function sfClock(){
+  const S = sfW(); if (!S) return;
+  const left = wwLeft(S), tot = S.to && S.t0 ? new Date(S.to) - new Date(S.t0) : 0, on = ['play', 'reveal', 'vres', 'last'].includes(S.st);
+  $('wwoTm').textContent = !on ? '' : S.pz != null ? 'หยุด ' + fmt(S.pz) : S.to ? fmt(Math.max(0, left)) : '';
+  $('wwoBar').style.width = !on ? '0%' : S.pz != null ? '100%' : tot > 0 ? Math.max(0, Math.min(100, left / tot * 100)) + '%' : '0%';
+}
+setInterval(() => { if (sfW()) sfClock(); }, 250);
+setInterval(() => { if (sfW()) sfTick(); }, 1000);
+function sfRender(){
+  const S = sfW(); if (!S) return;
+  if (ovEnd(lastRoom.state) > Date.now()){ cdTick(lastRoom.state); wwOvHide(); return; }
+  if (S.st !== sfPrev){ if (['res', 'over'].includes(S.st)) vib([60, 40, 60]); if (!['play', 'reveal', 'last'].includes(S.st) || sfPrev === 'see') sfList = false; sfPrev = S.st; sfPeek = false; try { $('wwOv').scrollTo(0, 0); } catch (e) {} }
+  sfDraw(); sfClock(); sfTick();
+}
+document.addEventListener('click', e => {
+  if (!sfW()) return;
+  const b = e.target.closest('[data-sf],[data-sfv],[data-sfl],[data-ww]'); if (!b || b.disabled) return;
+  if (b.dataset.sfv){ const S = sfW(); vib(8); sfSel = { pk: S.pk, id: sfSel.pk === S.pk && sfSel.id === b.dataset.sfv ? '' : b.dataset.sfv }; wwCache.wwoF = null; return sfDraw(); }
+  if (b.dataset.sfl){ const S = sfW(); vib(8); sfLoc = { pk: S.pk, l: sfLoc.pk === S.pk && sfLoc.l === b.dataset.sfl ? '' : b.dataset.sfl }; wwCache.wwoF = null; return sfDraw(); }
+  if (b.dataset.sf){
+    if (b.dataset.sf === 'vote'){ const S = sfW(); if (S.st === 'vote' && sfSel.pk === S.pk && sfSel.id) return sfVote(sfSel.id); return; }
+    return sfAct(b.dataset.sf);
+  }
+  const a = b.dataset.ww;
+  if (a === 'peek') return sfAct('sc');
+  if (a === 'leave') return $('leave').onclick();
+});
+/* แตะค้างดูการ์ด: ติดแค่ตอนนิ้วแตะอยู่ */
+const sfHold = on => { if (sfHeld === on) return; sfHeld = on; document.querySelectorAll('.sfcd').forEach(c => c.classList.toggle('op', on || !!spOn)); wwCache.wwoF = null; };
+document.addEventListener('pointerdown', e => { if (sfW() && e.target.closest('[data-sfh]')){ sfHold(true); vib(8); } });
+['pointerup', 'pointercancel', 'blur'].forEach(t => (t === 'blur' ? window : document).addEventListener(t, () => { if (sfHeld) sfHold(false); }));
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-sfh]')) e.preventDefault(); });
+function sfCfgDraw(){
+  const c = pickSF;
+  const seg = (k, arr, f) => `<div class="seg">${arr.map(v => `<button type="button" data-sff="${k}:${v}" class="${c[k] === v ? 'on' : ''}">${f(v)}</button>`).join('')}</div>`;
+  $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า Spyfall</div>
+    <label>จำนวนรอบ</label>${seg('rounds', [1, 2, 3, 4, 5], v => v + ' รอบ')}
+    <label>เวลาถามต่อรอบ</label>${seg('tMin', [3, 5, 10], v => v + ' นาที')}
+    <small class="wsn" style="display:block;margin-top:10px">เล่น 4–8 คน · สปาย 1 คน · โหวตตอนหมดเวลา · สุ่มจากสถานที่ที่มีบท ${SF_NEED} บทขึ้นไป</small>`;
+}
+$('wwCfgBox').addEventListener('click', e => {
+  if (pickGame !== 'sf') return;
+  const b = e.target.closest('[data-sff]'); if (!b) return;
+  const [k, v] = b.dataset.sff.split(':'); pickSF[k] = +v; sfCfgDraw();
+});
+function sfBots(bots, now){
+  const S = sfW(); if (!S || S.pz != null) return;
+  const go = (k, ms, f) => { if (!botNext[k]){ botNext[k] = now + ms + Math.random() * 2000; return; } if (botNext[k] < 0 || now < botNext[k]) return; botNext[k] = -1; f(); };
+  bots.forEach(b => {
+    const id = b.id; if (!S.order.includes(id)) return;
+    if (S.st === 'see' && !sfSub(S, id)) go(S.pk + id + 'a', 800, () => { const v = { k: S.pk, s: 1 }; b.votes = v; db.from('players').update({ votes: v }).eq('id', id).then(() => fetchRoom()); });
+    else if (S.st === 'vote' && !sfSub(S, id)) go(S.pk + id + 'v', 1500, () => {
+      const c = sfLive(S).filter(x => x !== id); if (!c.length) return;
+      const v = { k: S.pk, a: [c[Math.floor(Math.random() * c.length)]] }; b.votes = v; db.from('players').update({ votes: v }).eq('id', id).then(() => fetchRoom()); });
+    else if (['reveal', 'last'].includes(S.st) && S.spy === id) go(S.pk + id + 'g', 2500, () => {
+      const ls = S.locs || [], g = Math.random() < .35 ? S.loc : ls[Math.floor(Math.random() * ls.length)];
+      sfPut(J => J.st === 'reveal' ? sfMid(J, g) : sfEnd(J, g), J => J.pk === S.pk && ['reveal', 'last'].includes(J.st)); });
   });
 }
 /* ===== ชีสหนูอยู่ไหน (game 6) ===== */
