@@ -4475,6 +4475,10 @@ html .mkr b{color:var(--tx)!important}html .mkr small{color:var(--mu)!important}
 html.th-d .mkr button,html.th-d .mkr .mka{background:var(--card)!important;border:1.5px solid var(--line)!important;border-bottom:3px solid var(--line)!important;box-shadow:none!important;color:var(--tx)!important}
 html.th-d .mkr .mkc,html.th-d .mkr .mkb .mkc,html.th-d .mkr .mka .mkc{color:var(--ac)!important}
 html.th-d .mkr .mka small{color:var(--mu)!important}
+
+/* v338: การ์ดห้อง (หน้าแรก + หาห้องเล่น) และกล่องไม่มีห้อง ให้เข้าชุดกับปุ่มสร้างห้อง/หาห้องเล่น */
+html .hrr,html .hrc .hrr,html .hemp,html .hrc .hemp,html .room.rr{background:color-mix(in srgb,var(--bg) 40%,#fff)!important;border:1.5px solid var(--line)!important;border-bottom:3px solid color-mix(in srgb,var(--line) 75%,#b9a88c)!important;box-shadow:none!important}
+html.th-d .hrr,html.th-d .hrc .hrr,html.th-d .hemp,html.th-d .hrc .hemp,html.th-d .room.rr{background:var(--card)!important;border-bottom-color:var(--line)!important}
 </style>
 </head>
 <body>
@@ -4750,7 +4754,7 @@ html.th-d .mkr .mka small{color:var(--mu)!important}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 337; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 338; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
