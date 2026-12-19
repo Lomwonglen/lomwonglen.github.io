@@ -2848,6 +2848,7 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .hbs.hbc button.soon{opacity:1;filter:none}
 .hbs p .hbn2{white-space:nowrap}
 .hbs.hbsf{background:radial-gradient(120% 95% at 85% 10%,#7d8ca3 0%,#5d6c84 55%,#46536a 100%)}.hbs.hbsf small{color:#fff3c4}.hbs.hbsf button{background:#fff;color:#46536a}.hbs.hbsf button.soon{opacity:1;filter:none}
+#cd[data-g=md]{background:radial-gradient(130% 75% at 82% 4%,#5fd8c8 0%,#17a597 50%,#0e7068 100%)}
 #cd[data-g=sf]{background:radial-gradient(130% 75% at 82% 4%,#8a99b0 0%,#5d6c84 50%,#46536a 100%)}
 .sfcd{position:relative;align-self:center;width:100%;max-width:320px;min-height:132px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line2);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer;overflow:hidden}
 .sfcd .sfcf,.sfcd .sfcb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 16px;text-align:center}
@@ -4722,7 +4723,7 @@ html.th-d .mdse .mdhp{color:#ffb070}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 331; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 332; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -6229,11 +6230,11 @@ function cdFill(s){
   const gk = ww ? 'wolf' : ins ? 'ins' : uc ? 'uc' : ch ? 'ch' : sf ? 'sf' : md ? 'md' : tb ? 'taboo' : 'guess';
   cd.dataset.g = gk; $('cdArt').innerHTML = GIMG[gk] || ''; $('cdSlog').textContent = CD_SLOG[gk];
   $('cdGame').textContent = gameName(gk);
-  $('cdRd').textContent = ww ? '' : (ins || uc || ch || sf) ? 'รอบ 1/' + (G.rds || 1) : 'รอบ ' + s.round + '/' + s.rounds;
-  if (G) $('cdMeta').innerHTML = (ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : sf ? [(G.rds || 1) + ' รอบ', 'ถาม ' + ((G.cfg || {}).tMin || 5) + ' นาที'] : ch ? [(G.rds || 1) + ' รอบ', 'เล่น 4–8 คน'] : uc ? [(G.rds || 1) + ' รอบ', 'ใบ้ ' + ((G.cfg || {}).tClue || 45) + ' วิ'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
+  $('cdRd').textContent = ww ? '' : (ins || uc || ch || sf || md) ? 'รอบ 1/' + (G.rds || 1) : 'รอบ ' + s.round + '/' + s.rounds;
+  if (G) $('cdMeta').innerHTML = (ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : md ? [(G.rds || 1) + ' รอบ', 'คิด ' + ((G.cfg || {}).tSec || 60) + ' วิ'] : sf ? [(G.rds || 1) + ' รอบ', 'ถาม ' + ((G.cfg || {}).tMin || 5) + ' นาที'] : ch ? [(G.rds || 1) + ' รอบ', 'เล่น 4–8 คน'] : uc ? [(G.rds || 1) + ' รอบ', 'ใบ้ ' + ((G.cfg || {}).tClue || 45) + ' วิ'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
   else $('cdMeta').innerHTML = [(tb ? 'โหมด ' : 'หมวด ') + (s.cat === '__custom' && tb ? 'คิดคำให้กัน' : s.category || ''), s.rounds + ' รอบ', durTxt(s.dur)].map(x => '<span>' + esc(x) + '</span>').join('');
   $('cdCnt').textContent = ps.length ? ps.length + ' ผู้เล่น' : '';
-  cdTips = mini ? ['เตรียมตัวให้พร้อม'] : sf ? ['แตะค้างที่การ์ดเพื่อดูบท', 'ถามให้เนียน อย่าเผยสถานที่', 'สปายซ่อนอยู่ในวงนี้'] : ch ? ['ทอยเต๋าเอง เลขคือเวลาตื่น', 'กลางคืนทุกคนต้องกดยืนยัน', 'ระวังหนูตัวจี๊ด'] : ww ? ['ดูบทของตัวเองเงียบๆ', 'อย่าให้ใครเห็นจอ', 'หมาป่าซ่อนอยู่ในวงนี้'] : ins ? ['คนดำเนินเกมรู้คำ คอยตอบคำถาม', 'จอมบงการแอบรู้คำ แต่ต้องทำเนียน', 'ถามได้แค่ ใช่ / ไม่ใช่ / ไม่แน่ใจ'] : s.phase === 'custom' ? ['เตรียมคิดคำให้เพื่อน', 'คำยากแค่ไหนก็ได้ แต่ต้องผ่านโหวต', 'ห้ามบอกใบ้เจ้าตัวนะ']
+  cdTips = mini ? ['เตรียมตัวให้พร้อม'] : md ? ['เลือกการ์ดคำจากมือคุณ', 'คิดคำที่อยู่ตรงกลางระหว่างสองคำ', 'ล็อกคำแล้ว เฉลยพร้อมกัน'] : sf ? ['แตะค้างที่การ์ดเพื่อดูบท', 'ถามให้เนียน อย่าเผยสถานที่', 'สปายซ่อนอยู่ในวงนี้'] : ch ? ['ทอยเต๋าเอง เลขคือเวลาตื่น', 'กลางคืนทุกคนต้องกดยืนยัน', 'ระวังหนูตัวจี๊ด'] : ww ? ['ดูบทของตัวเองเงียบๆ', 'อย่าให้ใครเห็นจอ', 'หมาป่าซ่อนอยู่ในวงนี้'] : ins ? ['คนดำเนินเกมรู้คำ คอยตอบคำถาม', 'จอมบงการแอบรู้คำ แต่ต้องทำเนียน', 'ถามได้แค่ ใช่ / ไม่ใช่ / ไม่แน่ใจ'] : s.phase === 'custom' ? ['เตรียมคิดคำให้เพื่อน', 'คำยากแค่ไหนก็ได้ แต่ต้องผ่านโหวต', 'ห้ามบอกใบ้เจ้าตัวนะ']
     : tb ? ['อย่าเผลอพูดคำของตัวเอง', 'ชวนเพื่อนคุยให้หลุดคำตัวเองออกมา', 'รอดถึงหมดเวลาได้คะแนน'] : ['เตรียมคำถามให้พร้อม', 'ถามได้แค่ ใช่ หรือ ไม่ใช่', 'ตอบถูกก่อน ได้คะแนนเยอะกว่า'];
   cdTipI = -1;
   $('cdPl').innerHTML = ps.map((p, i) => {
@@ -11158,7 +11159,7 @@ const mdNrm = s => String(s || '').toLowerCase().replace(/[\s.,!?'"“”‘’\
 const mdHash = (w, k) => { let h = 5381; for (const c of mdNrm(w) + '|' + k) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 const mdOnSt = (M, id) => id === M.a || id === M.b;
 const mdPt = tr => Math.max(0, 4 - (tr || 1));
-let mdRvT = 0, mdWords = null, mdBusy = false, mdQ = Promise.resolve(), mdPrev = '', mdFxSeen = new Set(), mdPeek = false, mdTxt = { pk: '', v: '' }, mdPsel = '', mdPubSent = '', mdAutoSent = '';
+let mdCsel = { pk: '', i: -1 }, mdVQ = Promise.resolve(), mdRvT = 0, mdWords = null, mdBusy = false, mdQ = Promise.resolve(), mdPrev = '', mdFxSeen = new Set(), mdPeek = false, mdTxt = { pk: '', v: '' }, mdPsel = '', mdPubSent = { pk: '', t: 0 }, mdAutoSent = '';
 function mdPut(fn, cond){
   const run = () => setState(cur => ({ md: { ...cur.md, ...fn(cur.md) } }), cur => cur.phase === 'md' && !!cur.md && (!cond || cond(cur.md)));
   mdQ = mdQ.then(run, run); return mdQ;
@@ -11286,12 +11287,12 @@ async function mdTick(){
   if (!nx) return;
   mdBusy = true; try { await setState({ md: nx }, cur => cur.phase === 'md' && cur.md && cur.md.pk === M.pk); } finally { mdBusy = false; }
 }
-async function mdVoteSet(v){
+/* เขียนโหวตของเราทีละครั้งตามลำดับ (กันอันเก่าทับอันใหม่) */
+function mdVoteSet(v){
   const my = pid(roomId), mine = wwP(my); if (mine) mine.votes = v;
-  mdDraw2();
-  const { error } = await db.from('players').update({ votes: v }).eq('id', my);
-  if (error) showErr('ส่งไม่ได้ ลองใหม่', error);
-  fetchRoom();
+  mdVQ = mdVQ.then(async () => { const { error } = await db.from('players').update({ votes: v }).eq('id', my); if (error) showErr('ส่งไม่ได้ ลองใหม่', error); }, () => {});
+  setTimeout(() => { wwCache.wwoF = null; mdDraw2(); }, 0);
+  return mdVQ.then(() => fetchRoom());
 }
 /* คำของเรา: เก็บในเครื่อง ส่งแค่รหัสตอนล็อก · ส่งคำจริงเมื่อคู่ล็อกแล้ว หรือหมดเวลา */
 const mdMineK = pk => 'pg_mdw_' + pk;
@@ -11303,13 +11304,15 @@ function mdLock(){
   if (M.cl && M.cl.some(c => mdNrm(c) === mdNrm(w))) return toast('ห้ามตอบคำที่อยู่ในโจทย์');
   try { sessionStorage.setItem(mdMineK(M.pk), w); } catch (e) {}
   mdTxt = { pk: M.pk, v: w }; beep(520, .1);
-  mdVoteSet({ k: M.pk, lk: 1, h: mdHash(w, M.pk) });
+  const o = mdSub(M, M.a === my ? M.b : M.a), both = !!(o && o.lk);
+  if (both) mdPubSent = { pk: M.pk, t: Date.now() };
+  mdVoteSet({ k: M.pk, lk: 1, h: mdHash(w, M.pk), ...(both ? { w } : {}) });
 }
 function mdAutoPub(M){
   const my = pid(roomId); if (!M || M.st !== 'think' || !mdOnSt(M, my) || M.pz != null) return;
   const s = mdSub(M, my), o = mdSub(M, M.a === my ? M.b : M.a), late = wwLeft(M) <= 0;
-  if (s && s.lk && !s.w && ((o && o.lk) || late) && mdPubSent !== M.pk){
-    const w = mdMine(M.pk); if (!w) return; mdPubSent = M.pk;
+  if (s && s.lk && !s.w && ((o && o.lk) || late) && !(mdPubSent.pk === M.pk && Date.now() - mdPubSent.t < 2500)){
+    const w = mdMine(M.pk); if (!w) return; mdPubSent = { pk: M.pk, t: Date.now() };
     return mdVoteSet({ ...s, w });
   }
   if (!s && late && mdAutoSent !== M.pk){
@@ -11317,13 +11320,14 @@ function mdAutoPub(M){
     const inp = $('mdIn'), w = String(inp ? inp.value : mdTxt.pk === M.pk ? mdTxt.v : '').trim().replace(/\s+/g, ' ').slice(0, 30);
     if (!w || (M.cl || []).some(c => mdNrm(c) === mdNrm(w))) return;
     try { sessionStorage.setItem(mdMineK(M.pk), w); } catch (e) {}
-    mdPubSent = M.pk; mdVoteSet({ k: M.pk, lk: 1, h: mdHash(w, M.pk), w });
+    mdPubSent = { pk: M.pk, t: Date.now() }; mdVoteSet({ k: M.pk, lk: 1, h: mdHash(w, M.pk), w });
   }
 }
 function mdAct(a){
   const M = mdW(); if (!M) return;
   const my = pid(roomId), own = lastRoom.owner_id === me.id, same = J => J.pk === M.pk;
-  if (a.startsWith('card:') && M.st === 'pick' && mdOnSt(M, my)){ beep(600, .08); return mdVoteSet({ k: M.pk, c: +a.slice(5) }); }
+  if (a.startsWith('card:') && M.st === 'pick' && mdOnSt(M, my) && !mdSub(M, my)){ const i = +a.slice(5); mdCsel = { pk: M.pk, i: mdCsel.pk === M.pk && mdCsel.i === i ? -1 : i }; beep(600, .06); wwCache.wwoF = null; wwCache.wwoBt = null; return mdDraw2(); }
+  if (a === 'pickok' && M.st === 'pick' && mdOnSt(M, my) && !mdSub(M, my) && mdCsel.pk === M.pk && mdCsel.i >= 0){ beep(700, .1); return mdVoteSet({ k: M.pk, c: mdCsel.i }); }
   if (a === 'lock') return mdLock();
   if (a === 'unlock' && M.st === 'think'){ const o = mdSub(M, M.a === my ? M.b : M.a); if (o && o.lk) return toast('คู่ของคุณล็อกแล้ว แก้ไม่ได้'); return mdVoteSet({ k: M.pk }); }
   if ((a === 'y' || a === 'n') && M.st === 'rev' && mdOnSt(M, my)){ beep(a === 'y' ? 660 : 440, .1); return mdVoteSet({ k: M.pk, d: a }); }
@@ -11394,8 +11398,8 @@ function mdFx(M, my){
   if (M.st === 'done' && M.how === 'miss') wwFxShow(`<div class="infx"><b class="ino">สัญญาณขาด…</b><span>ใจไม่ตรงกันเลย 555 · ตานี้ 0 แต้ม</span></div>`, 2600, 'inx');
 }
 function mdHand(M, my){
-  const s = mdSub(M, my), on = s && s.c != null ? s.c : -1, hd = M.hd[my] || [];
-  return `<div class="mdhd"><small>เลือกการ์ด 1 ใบจากมือคุณ</small><div>${hd.map((w, i) => `<button type="button" class="mdcd big${i === on ? ' on' : ''}" data-md="card:${i}"${on >= 0 ? ' disabled' : ''}>${esc(w)}</button>`).join('')}</div></div>`;
+  const s = mdSub(M, my), done = !!(s && s.c != null), on = done ? s.c : mdCsel.pk === M.pk ? mdCsel.i : -1, hd = M.hd[my] || [];
+  return `<div class="mdhd"><small>${done ? 'เลือกแล้ว รอคู่ของคุณ…' : 'แตะเลือกการ์ด 1 ใบ เปลี่ยนได้จนกว่าจะกดตกลง'}</small><div>${hd.map((w, i) => `<button type="button" class="mdcd big${i === on ? ' on' : ''}" data-md="card:${i}"${done ? ' disabled' : ''}>${esc(w)}</button>`).join('')}</div></div>`;
 }
 function mdBest(M){
   if (!M.duo) return null; const key = 'pg_mdbest_' + M.order.map(id => wwNm(id)).sort().join('|');
@@ -11432,6 +11436,7 @@ function mdDraw2(){
     else if (M.st === 'pick'){
       nar = [onS ? 'เลือกการ์ดของคุณ' : 'คู่บนเวทีกำลังเลือกการ์ด', onS ? 'การ์ดของคุณ + การ์ดของ ' + wwNm(other) + ' = โจทย์ของตานี้' : 'แต่ละคนลงการ์ดคนละใบเป็นโจทย์'];
       field = stage + (onS ? mdHand(M, my) : '') + aud;
+      if (onS && !mdSub(M, my)) bt = `<button type="button" class="pri" data-md="pickok"${mdCsel.pk === M.pk && mdCsel.i >= 0 ? '' : ' disabled'}>${mdCsel.pk === M.pk && mdCsel.i >= 0 ? 'ตกลง: ' + esc((M.hd[my] || [])[mdCsel.i] || '') : 'เลือกการ์ดก่อน'}</button>`;
     } else if (M.st === 'think'){
       const s = mdSub(M, my), o = mdSub(M, other), lk = !!(s && s.lk);
       nar = [onS ? 'คิดคำที่อยู่ตรงกลาง' : 'คู่บนเวทีกำลังคิด', onS ? 'ห้ามตอบคำที่อยู่ในโจทย์' : 'ลุ้นว่าจะพิมพ์คำเดียวกันไหม'];
