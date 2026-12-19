@@ -4758,7 +4758,7 @@ html .wwov button.mdoff{opacity:.45;pointer-events:none}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 340; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 341; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11288,7 +11288,7 @@ function mdDone(M, pts, how){
   const tl = [...(M.tl || []), { rd: M.rd, a: M.a, b: M.b, h: M.h || null, c0: (M.c0 || M.cl || []).slice(0, 2), w: pts ? M.wa || M.wb : '', tr: M.tr, pts }].slice(-40);
   return mdNext(M, { st: 'done', pts, how, sc, hist, tl, to: null });
 }
-const mdFail = M => (M.tr || 1) >= 3 ? mdDone(M, 0, 'miss') : mdNext(M, { st: 'think', tr: (M.tr || 1) + 1, ch: [...(M.ch || []), M.cl].slice(-2), cl: [M.wa, M.wb], wa: '', wb: '', ok: false, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
+const mdFail = M => (M.tr || 1) >= 3 ? (D => mdNext(D, mdTurn(D)))(mdDone(M, 0, 'miss')) : /* v341: พลาดครบ 3 ครั้ง ไปตาต่อไปเลย ไม่ขึ้นข้อความ */ mdNext(M, { st: 'think', tr: (M.tr || 1) + 1, ch: [...(M.ch || []), M.cl].slice(-2), cl: [M.wa, M.wb], wa: '', wb: '', ok: false, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
 function mdReveal(M){
   const g = id => { const s = mdSub(M, id); return s && s.lk && s.w && s.h === mdHash(s.w, M.pk) ? String(s.w).slice(0, 30) : ''; };
   const wa = g(M.a), wb = g(M.b), ok = !!wa && !!wb && mdNrm(wa) === mdNrm(wb);
@@ -11465,7 +11465,6 @@ function mdFx(M, my){
   }
   if (M.st === 'think' && (M.tr || 1) > 1) wwFxShow(`<div class="infx"><small>ครั้งที่ ${M.tr}/3</small><b>โจทย์ใหม่!</b><span>${esc(M.cl[0])} + ${esc(M.cl[1])}</span></div>`, 2000, 'inx');
   if (M.st === 'done' && ['both', 'vote'].includes(M.how)) wwFxShow(`<div class="infx"><b class="iok">${mdHowT[M.how]}</b><span>+${M.pts} แต้ม</span></div>`, 2400, 'inx');
-  if (M.st === 'done' && M.how === 'miss') wwFxShow(`<div class="infx"><b class="ino">สัญญาณขาด…</b><span>ใจไม่ตรงกันเลย 555 · ตานี้ 0 แต้ม</span></div>`, 2600, 'inx');
 }
 function mdHand(M, my){
   const s = mdSub(M, my), done = !!(s && s.c != null), on = done ? s.c : mdCsel.pk === M.pk ? mdCsel.i : -1, hd = M.hd[my] || [];
@@ -12449,12 +12448,14 @@ if (!lsGet('pg_onb')) onbOpen();
   const L3 = '.bell,.bell2,.hbell,.bk,.x,.hamb,.drw-x,.scanx,.wwx,.wes-x,.pe-x,.avx,.ansx,.gfbk,.bnav button,.drw-l button,.drw-out,.kpill,.rno,.mi,.hall,.cam,.chmenu button,.trg button,.tbg button,.gifts button,.inmk button';
   const L2 = '#gmGo,#homeMk,.hbgo,#mk,.pri,.ghost,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n';
   const NEVER = '.clr,.ri,.chnew,[disabled]';
-  /* v340: 3 ปุ่มเข้าเกม (สร้างห้องเกมนี้ / เล่นเลย / เริ่มเกม) ยุบค้างสั้นๆ เท่ากัน แล้วค่อยทำงาน ไม่มีประกาย */
+  /* v340: 3 ปุ่มเข้าเกม (สร้างห้องเกมนี้ / เล่นเลย / เริ่มเกม) ยุบค้างสั้นๆ เท่ากัน แล้วค่อยทำงาน ไม่มีประกาย
+     v341: ปุ่มในเกมทุกเกม (ยกเว้นปุ่มไอคอน/ปิด และการ์ดคำ) ยุบค้างเท่ากันด้วย */
   const LD = '#gmGo,.hbgo:not(.soon),.lact.st:not(.dis)', LD_MS = 100;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lvl = b => {
     if (b.matches(NEVER)) return 0;
     if (b.matches(LD)) return 4;
+    if (b.closest('.wwov,#playArea') && !b.matches(L3) && !(b.dataset.md || '').startsWith('card:')) return 4;
     if (b.matches(L1)) return (b.matches(L1X) || b.querySelector('.gsoon')) ? 3 : 1;
     if (b.matches(L3)) return 3;
     if (b.matches(L2)) return 2;
@@ -12513,6 +12514,7 @@ if (!lsGet('pg_onb')) onbOpen();
       let n = null;
       if (b.id) n = document.getElementById(b.id);
       else { const a = [...b.attributes].find(x => /^data-/.test(x.name)); if (a) n = document.querySelector(`${b.tagName}[${a.name}="${(window.CSS && CSS.escape) ? CSS.escape(a.value) : a.value}"]`); }
+      if (!n){ const tx = b.textContent.trim(), cl = b.className; n = [...document.querySelectorAll('button')].find(x => x.className === cl && x.textContent.trim() === tx && x.offsetParent) || null; } // v341: ปุ่มถูกวาดใหม่ระหว่างหน่วง หาตัวใหม่จากชื่อปุ่ม
       if (!n) return;
       t = n;
     }
