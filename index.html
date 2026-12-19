@@ -4308,7 +4308,7 @@ html #gCards~.hst{margin-top:var(--g6,0px);margin-bottom:var(--g7,0px)}
 html .hst+#hRooms{margin-top:0}
 html{--g1:-2px;--g2:4.5px;--g3a:4px;--g3b:11px;--g4:8.125px;--g5:4.125px;--g6:4.125px;--g7:8.125px}
 .wmseed{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 8px}.wmseed span,.wmseed small{font-size:13px;color:var(--mu)}
-/* ===== v331 หาคำตรงกลาง ===== */
+/* ===== v331 คำตรงกลาง ===== */
 .hbs.hbmd{background:radial-gradient(120% 95% at 85% 10%,#2fc4b2 0%,#17a597 55%,#0e8378 100%)}.hbs.hbmd small{color:#fff3a8}.hbs.hbmd button{background:#fff;color:#0e7068}.hbs.hbmd button.soon{opacity:1;filter:none}
 .mdov .wwo-f{gap:10px}
 .mdst{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0 8px}
@@ -4723,7 +4723,7 @@ html.th-d .mdse .mdhp{color:#ffb070}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 332; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 333; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5393,7 +5393,7 @@ function spView(room, ps){
     const U = S.uc; g = 'Undercover'; ids = U.order; st = 'รอบ ' + U.rd;
     f = id => [UC_RL[U.ro[id]] || '', U.ro[id] !== 'c', [U.wd && ucWord(U, id) ? 'คำ: ' + esc(ucWord(U, id)) : '', U.alive && !U.alive[id] || (U.out || []).includes && (U.out || []).includes(id) ? 'ออกแล้ว' : '', sel(by[id], U.pk)]];
   } else if (ph === 'md' && S.md){
-    const D = S.md; g = 'หาคำตรงกลาง'; ids = D.order; st = 'รอบ ' + D.rd;
+    const D = S.md; g = 'คำตรงกลาง'; ids = D.order; st = 'รอบ ' + D.rd;
     top = D.cl ? `<div class="spw">โจทย์: <b>${esc(D.cl[0])} + ${esc(D.cl[1])}</b></div>` : '';
     f = id => [id === D.a || id === D.b ? 'บนเวที' : 'คนดู', id === D.a || id === D.b, [((D.sc || {})[id] || 0) + ' แต้ม', 'การ์ด: ' + esc((D.hd[id] || []).join(', ')), sel(by[id], D.pk)]];
   } else if (ph === 'sf' && S.sf){
@@ -6221,7 +6221,7 @@ function mkPlan(){
   k.push([f, 100]); return k.sort((a, b) => a[0] - b[0]);
 }
 const planAt = (k, x) => { for (let i = 1; i < k.length; i++) if (x <= k[i][0]) { const [a, pa] = k[i - 1], [b, pb] = k[i]; return Math.floor(pa + (pb - pa) * ((x - a) / Math.max(1e-6, b - a))); } return 100; };
-const CD_SLOG = { md: 'คิดคำเดียวกับคู่ได้ไหม?', ch: 'ใครแอบขโมยชีสตอนดึก?', guess: 'คำบนหัวของคุณคืออะไร?', taboo: 'ใครจะหลุดพูดคำของตัวเองก่อนกัน?', ins: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', uc: 'ใครได้คำไม่เหมือนเพื่อน?', sf: 'ใครกันแน่คือสายลับ?', wolf: 'ใครคือหมาป่าในวงนี้?' };
+const CD_SLOG = { md: 'คุณใจตรงกันแค่ไหน?', ch: 'ใครแอบขโมยชีสตอนดึก?', guess: 'คำบนหัวของคุณคืออะไร?', taboo: 'ใครจะหลุดพูดคำของตัวเองก่อนกัน?', ins: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', uc: 'ใครได้คำไม่เหมือนเพื่อน?', sf: 'ใครกันแน่คือสายลับ?', wolf: 'ใครคือหมาป่าในวงนี้?' };
 function cdFill(s){
   const tb = s.game === 'taboo', ww = s.phase === 'ww', ins = s.phase === 'ins', uc = s.phase === 'uc', ch = s.phase === 'cheese', sf = s.phase === 'sf', md = s.phase === 'md', G = ww ? s.ww || {} : ins ? s.ins || {} : uc ? s.uc || {} : ch ? s.cheese || {} : sf ? s.sf || {} : md ? s.md || {} : null, mini = s.cdKind === 'go', ps = mini ? [] : ((G ? G.order : s.order) || []).map(id => lastPS.find(x => x.id === id)).filter(Boolean);
   const cd = $('cd'); cd.classList.toggle('mini', mini); cd.classList.remove('done');
@@ -6794,7 +6794,7 @@ const gimgU = v => { if (typeof v !== 'string' || v.indexOf(' id="') < 0) return
   ids.forEach(id => { v = v.split('id="' + id + '"').join('id="' + id + '_' + n + '"').split('url(#' + id + ')').join('url(#' + id + '_' + n + ')'); }); return v; };
 GIMG0.ch = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#fff1c9"/><circle cx="100" cy="100" r="100" fill="#fff1c9"/><ellipse cx="100" cy="158" rx="90" ry="31" fill="#e8d6a6"/><ellipse cx="100" cy="153" rx="90" ry="31" fill="#ffffff"/><ellipse cx="100" cy="153" rx="72" ry="22" fill="#f3eee4"/><ellipse cx="102" cy="156" rx="66" ry="9" fill="#e6dcc6"/><g transform="translate(100 100) scale(.85) translate(-100 -100) translate(0 -12.7)"><g transform="translate(0 0.9)"><g transform="translate(100 101) scale(.7) translate(-100 -101)"><ellipse cx="100" cy="116" rx="40" ry="34" fill="#9098b3" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-9 100 80)"><g transform="translate(31 5) scale(.69)"><circle cx="48" cy="54" r="31" fill="#9098b3" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="54" r="17" fill="#ffb3bd"/><circle cx="152" cy="54" r="31" fill="#9098b3" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="152" cy="54" r="17" fill="#ffb3bd"/><path d="M100 48 C138 48 160 74 160 104 C160 126 128 152 100 156 C72 152 40 126 40 104 C40 74 62 48 100 48Z" fill="#a9b1c8" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 92 Q70 76 100 90 Q130 76 153 92 Q150 118 124 116 Q108 114 100 104 Q92 114 76 116 Q50 118 47 92Z" fill="#1c2233"/><circle cx="78" cy="96" r="10" fill="#fff"/><circle cx="122" cy="96" r="10" fill="#fff"/><circle cx="82" cy="97" r="5.5" fill="#1c2233"/><circle cx="126" cy="97" r="5.5" fill="#1c2233"/><ellipse cx="100" cy="126" rx="11" ry="8" fill="#ff7f93" stroke="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><path d="M26 125.8 L146.1 87 Q173.8 103 173.8 125.8 Z" fill="#ffe27a" /><path d="M26 125.8 H173.8 V166.8 Q173.8 173.6 164.6 173.6 H35.2 Q26 173.6 26 166.8 Z" fill="#ffc53d" /><ellipse cx="63" cy="143.1" rx="13.9" ry="10.3" fill="#e79a12"/><ellipse cx="121.5" cy="136" rx="9.2" ry="6.8" fill="#e79a12"/><ellipse cx="143" cy="159.6" rx="10.8" ry="8" fill="#e79a12"/><ellipse cx="121.5" cy="110.9" rx="12.3" ry="5.1" fill="#f2b526"/><g transform="translate(0 0.9)"><g transform="translate(100 101) scale(.7) translate(-100 -101)" fill="none" stroke="#1c2233" stroke-width="2.6" stroke-linecap="round"><path d="M86 90L66 86M87 96L68 99M118 87L134 80M118 93L138 91"/></g></g><ellipse cx="79" cy="114.5" rx="11" ry="5" fill="#eaae22"/><ellipse cx="124" cy="100.0" rx="11" ry="5" fill="#eaae22"/><ellipse cx="78" cy="109.0" rx="10.5" ry="8.5" fill="#b9c0d5" stroke="none" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="123" cy="94.5" rx="10.5" ry="8.5" fill="#b9c0d5" stroke="none" stroke-linejoin="round" stroke-linecap="round"/></g></svg>';
 GIMG0.sf = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e6ebf2"/><g fill="#5b8a5a"><rect x="5" y="58" width="90" height="7" rx="2"/><rect x="5" y="69" width="90" height="7" rx="2"/><rect x="5" y="80" width="90" height="7" rx="2"/></g><g fill="#4c774b"><rect x="6" y="63" width="88" height="2"/><rect x="6" y="74" width="88" height="2"/><rect x="6" y="85" width="88" height="2"/></g><g fill="#2e3346"><rect x="7" y="54" width="4" height="46" rx="1.5"/><rect x="89" y="54" width="4" height="46" rx="1.5"/></g><clipPath id="hd50"><ellipse cx="50" cy="58" rx="20" ry="22"/></clipPath><ellipse cx="30" cy="60" rx="4" ry="4.4" fill="#fbc29c"/><ellipse cx="70" cy="60" rx="4" ry="4.4" fill="#e9a57e"/><ellipse cx="50" cy="58" rx="20" ry="22" fill="#eaa882"/><g clip-path="url(#hd50)"><ellipse cx="47.5" cy="56.6" rx="20" ry="22" fill="#fbc29c"/></g><g transform="translate(0 -3)"><path d="M32 58Q32 53 37 53H46Q49 53 49 57Q48 64 41 64Q33 64 32 58Z" fill="#1c2233"/><path d="M68 58Q68 53 63 53H54Q51 53 51 57Q52 64 59 64Q67 64 68 58Z" fill="#1c2233"/><rect x="47" y="54.4" width="6" height="2.2" rx="1" fill="#1c2233"/></g><path d="M37 56.5l3.5-1.6M56 56.5l3.5-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><g transform="translate(0 0) rotate(0 50 40)"><ellipse cx="50" cy="40" rx="33" ry="7" fill="#2b2f42"/><path d="M31 40C31 24 37 16 50 16C63 16 69 24 69 40Z" fill="#3a3f55"/><path d="M50 16C63 16 69 24 69 40H60C60 26 57 18 50 16Z" fill="#2b2f42"/><path d="M31.4 33H68.6L69 40H31Z" fill="#c0473f"/></g><g transform="rotate(-3 50 84.0)"><rect x="17" y="61" width="66" height="46" rx="3" fill="#f4efe3"/><rect x="17" y="61" width="33.0" height="46" fill="#ebe4d2"/><rect x="22" y="65" width="23.0" height="4.6" rx="1.5" fill="#3a3f55"/><rect x="55.0" y="65" width="23.0" height="4.6" rx="1.5" fill="#3a3f55"/><rect x="22.0" y="74" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="79" width="18" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="84" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="89" width="16" height="2" rx="1" fill="#cfc6b0"/><rect x="22.0" y="94" width="20" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="74" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="79" width="18" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="84" width="22" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="89" width="14" height="2" rx="1" fill="#cfc6b0"/><rect x="54.0" y="94" width="20" height="2" rx="1" fill="#cfc6b0"/><ellipse cx="18" cy="86.3" rx="4.6" ry="5.4" fill="#fbc29c"/><ellipse cx="82" cy="86.3" rx="4.6" ry="5.4" fill="#e9a57e"/></g></svg>';
-GIMG0.md = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#e6fbf7"/><g transform="translate(100 104) scale(.72) translate(-100 -100)"><rect x="25" y="24" width="150" height="32" rx="12" fill="#0e8378"/><text x="100" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">ความรัก · ดอกไม้</text><rect x="42" y="64" width="116" height="32" rx="12" fill="#2fc4b2"/><text x="100" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">หวาน · ชมพู</text><rect x="55" y="102" width="90" height="32" rx="12" fill="#ffd34d"/><text x="100" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#0e5f58">กุหลาบ</text><path d="M88 142h24l-12 14z" fill="#0e8378"/></g></svg>';
+GIMG0.md = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#e6fbf7"/><rect x="38.0" y="48.0" width="124.0" height="28" rx="14.0" fill="#0e8378"/><rect x="53.0" y="84.0" width="94.0" height="28" rx="14.0" fill="#2fc4b2"/><rect x="68.0" y="120.0" width="64.0" height="28" rx="14.0" fill="#ffd34d"/><text x="100" y="106.6" text-anchor="middle" font-size="24" font-weight="800" font-family="IBM Plex Sans Thai Looped,sans-serif" fill="#fff">?</text><path d="M88 156h24l-12 13.2z" fill="#0e8378" stroke="#0e8378" stroke-width="3" stroke-linejoin="round"/></svg>';
 const GIMG = new Proxy(GIMG0, { get: (t, k) => gimgU(t[k]) });
 /* รูปวาดแทนอิโมจิในเกม (ลายเส้นหมึก + สีเหลื่อม แบบเดียวกับรูปเกม) */
 const EART = (() => {
@@ -6841,11 +6841,11 @@ const GAMES = [
   { k: 'ins', n: 'จอมบงการ', d: 'หาคำให้เจอ แล้วจับคนที่แอบรู้', pl: '4 คนขึ้นไป', bg: '#dde9e6', how: ['เลือกคนดำเนินเกม 1 คน เขารู้คำ คอยตอบ และไม่ร่วมโหวต', 'ในวงมีจอมบงการ 1 คนที่แอบรู้คำ ที่เหลือไม่รู้', 'ถามปากเปล่าได้เฉพาะคำถามที่ตอบว่า ใช่ / ไม่ใช่ / ไม่แน่ใจ คนดำเนินเกมกดบันทึกในแอป', 'ทายคำถูกในเวลา แล้วคุยกันหาว่าใครคือจอมบงการ จากนั้นโหวตชี้ตัว', 'เสียงส่วนมากชี้ถูก คนที่ชี้ถูกได้คนละ 2 คะแนน คนที่ชี้ผิดอด', 'ชี้ถูกแค่เสียงส่วนน้อย หรือเสียงเสมอ คนที่ชี้ถูกได้คนละ 1 จอมบงการได้ 1', 'ไม่มีใครชี้ถูกเลย จอมบงการได้ 2 คะแนน', 'คนดำเนินเกมไม่นับคะแนน', 'หมดเวลาแล้วยังไม่มีใครทายถูก ทุกคนได้ 0'] },
   { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามเผลอพูดคำตัวเอง', pl: '2–10 คน', bg: '#fff0f3', how: ['ทุกคนได้คำต้องห้าม เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ชวนคุยล่อให้เพื่อนเผลอพูดคำของเขาออกมา', 'ใครเผลอพูดคำตัวเองตุย คนที่หลอกให้พูดได้ 1 คะแนน', 'รอดจนหมดเวลาได้ 1 คะแนน ถ้าเหลือรอดคนเดียวเพราะคนอื่นตุยหมด ไม่ได้คะแนนรอด', 'จบรอบทุกคนทายคำตัวเอง ถูกได้ 1 คะแนน'] },
   { k: 'uc', n: 'Undercover', d: 'ใครได้คำไม่เหมือนเพื่อน?', pl: '4–12 คน', bg: '#e6dcff', how: ['ทุกคนได้คำลับ คนส่วนใหญ่ได้คำเดียวกัน Undercover ได้คำที่คล้ายกัน ส่วน Mr white ไม่ได้คำเลย', 'ผลัดกันพิมพ์คำใบ้คนละ 1 คำ ห้ามพิมพ์คำของตัวเอง แล้วคุยกันหาคนที่คำไม่ตรงกับชาวบ้าน', 'โหวตไล่ทีละคน คนธรรมดาชนะเมื่อไล่ Undercover ออกหมด Undercover ชนะเมื่อเหลือเท่าคนธรรมดา', 'โหวตเสมอ คนที่เสมอกันขึ้นแท่นใบ้เพิ่มคนละ 1 คำ แล้วโหวตใหม่ ถ้ายังเสมออีก ยกประโยชน์ให้จำเลย Undercover ชนะ', 'Mr white ถ้าถูกโหวตออก มีสิทธิ์ทายคำของคนธรรมดา ถ้าถูกชนะคนเดียว ถ้ารอดจนจบได้คะแนนเลยไม่ต้องทาย', 'คะแนน: คนธรรมดา 1 · Undercover 1 · Mr white 2']},
-  { k: 'md', n: 'หาคำตรงกลาง', d: 'คิดคำเดียวกับคู่ได้ไหม?', pl: '2–8 คน', bg: '#e6fbf7', how: ['ทุกคนมีการ์ดคำในมือ 5 ใบ · 2 คนเล่นเป็นทีมเดียวกัน เก็บแต้มท้าทายตัวเอง · 3 คนขึ้นไปผลัดกันขึ้นเวทีทีละคู่', 'คู่บนเวทีลงการ์ดคนละใบ ได้โจทย์ 2 คำ แล้วต่างคนต่างพิมพ์คำที่อยู่ตรงกลางระหว่างสองคำนั้น ห้ามตอบคำในโจทย์', 'พิมพ์แล้วกดล็อกคำ คำยังไม่ถูกส่งให้ใครเห็น ทั้งคู่ล็อกครบ แอปนับ 3-2-1 แล้วเปิดพร้อมกัน', 'ตรงกันครั้งที่ 1 ได้ 3 แต้ม ครั้งที่ 2 ได้ 2 ครั้งที่ 3 ได้ 1 · ไม่ตรง เอาสองคำที่เพิ่งพิมพ์มาเป็นโจทย์ใหม่ พลาดครบ 3 ครั้งได้ 0', 'คำไม่ตรงเป๊ะแต่ความหมายเดียวกัน กด คำนี้ตรงกัน · เล่น 2 คนต้องกดทั้งคู่ · หลายคนให้คนดูโหวต เสียงเสมอถือว่าไม่ผ่าน', 'คนเป็นเลขคี่ คนที่เหลือคนสุดท้ายของรอบได้คู่ช่วยแบบสุ่ม คู่ช่วยไม่ได้แต้ม · คนเป็นเลขคู่ หัวห้องเลือกได้ว่าจะสุ่มคู่หรือจัดคู่เอง'] },
+  { k: 'md', n: 'คำตรงกลาง', d: 'คุณใจตรงกันแค่ไหน?', pl: '2–8 คน', bg: '#e6fbf7', how: ['ทุกคนมีการ์ดคำในมือ 5 ใบ · 2 คนเล่นเป็นทีมเดียวกัน เก็บแต้มท้าทายตัวเอง · 3 คนขึ้นไปผลัดกันขึ้นเวทีทีละคู่', 'คู่บนเวทีลงการ์ดคนละใบ ได้โจทย์ 2 คำ แล้วต่างคนต่างพิมพ์คำที่อยู่ตรงกลางระหว่างสองคำนั้น ห้ามตอบคำในโจทย์', 'พิมพ์แล้วกดล็อกคำ คำยังไม่ถูกส่งให้ใครเห็น ทั้งคู่ล็อกครบ แอปนับ 3-2-1 แล้วเปิดพร้อมกัน', 'ตรงกันครั้งที่ 1 ได้ 3 แต้ม ครั้งที่ 2 ได้ 2 ครั้งที่ 3 ได้ 1 · ไม่ตรง เอาสองคำที่เพิ่งพิมพ์มาเป็นโจทย์ใหม่ พลาดครบ 3 ครั้งได้ 0', 'คำไม่ตรงเป๊ะแต่ความหมายเดียวกัน กด คำนี้ตรงกัน · เล่น 2 คนต้องกดทั้งคู่ · หลายคนให้คนดูโหวต เสียงเสมอถือว่าไม่ผ่าน', 'คนเป็นเลขคี่ คนที่เหลือคนสุดท้ายของรอบได้คู่ช่วยแบบสุ่ม คู่ช่วยไม่ได้แต้ม · คนเป็นเลขคู่ หัวห้องเลือกได้ว่าจะสุ่มคู่หรือจัดคู่เอง'] },
   { k: 'ch', n: 'ชีสหนูอยู่ไหน', d: 'ใครแอบขโมยชีสตอนดึก?', pl: '4–8 คน', bg: '#fde3c2', how: ['ทุกคนแตะแก้วทอยลูกเต๋าเอง เลขที่ได้คือเวลาตื่น ตี 1 ถึง 6 โมง', 'กลางคืนทุกคนกดพร้อมกันครั้งเดียว ใครตื่นเวลาเดียวกันจะเจอกัน คนที่ตื่นพร้อมหนูตัวจี๊ดจะเห็นว่าใครขโมยชีส', 'ตั้งแต่ 5 คน มีลูกสมุน และหนูดีที่ตื่นคนเดียวแอบดูเต๋าเพื่อนได้ 1 คน · 4 คน ได้เต๋าคนละ 2 ลูก', 'เช้ามาคุยกัน กดบอกเวลาตื่นของตัวเองได้ (จะโกหกก็ได้) แล้วโหวตพร้อมกัน หนูตัวจี๊ดได้เสียงมากสุด (เสมอก็นับ) หนูดีชนะ ถ้าไม่ หนูตัวจี๊ดกับลูกสมุนชนะ', 'หนูยาจก (เปิดได้ตั้งแต่ 6 คน) ถ้าโดนโหวตมากสุด (เสมอก็นับ) ชนะคนเดียว'] },
 ];
 let gmK = null, mkGk = 'guess', soloLob = null, outSeen = { k: '', a: [] }, endSolo = false;
-const HBAN = { md: { t: 'เกมใหม่', d: 'คิดคำเดียวกับคู่ได้ไหม?', n: 'เล่นได้ 2–8 คน', c: 'hbmd' }, ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก?', n: 'เล่นได้ 4–8 คน', c: 'hbc' }, sf: { t: 'เกมใหม่', d: 'ใครกันแน่คือสายลับ?', n: 'เล่นได้ 4–8 คน', c: 'hbsf' }, uc: { t: 'เกมตีเนียน', d: 'ใครได้คำไม่เหมือนเพื่อน?', n: 'เล่นได้ 4–12 คน', c: 'hbu' }, ins: { t: 'เกมหักมุม', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbn' }, wolf: { t: 'เกมระดับตำนาน', d: 'ใครคือหมาป่าในวงนี้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'คำบนหัวของคุณคือ?', n: 'เล่นได้ 2–10 คน', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครเผลอพูดคำตัวเองก่อน?', n: 'เล่นได้ 2–10 คน', c: 'hbt' } };
+const HBAN = { md: { t: 'เกมใหม่', d: 'คุณใจตรงกันแค่ไหน?', n: 'เล่นได้ 2–8 คน', c: 'hbmd' }, ch: { t: 'เกมใหม่', d: 'ใครแอบขโมยชีสตอนดึก?', n: 'เล่นได้ 4–8 คน', c: 'hbc' }, sf: { t: 'เกมใหม่', d: 'ใครกันแน่คือสายลับ?', n: 'เล่นได้ 4–8 คน', c: 'hbsf' }, uc: { t: 'เกมตีเนียน', d: 'ใครได้คำไม่เหมือนเพื่อน?', n: 'เล่นได้ 4–12 คน', c: 'hbu' }, ins: { t: 'เกมหักมุม', d: 'ใครแอบรู้คำ แต่ทำเป็นไม่รู้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbn' }, wolf: { t: 'เกมระดับตำนาน', d: 'ใครคือหมาป่าในวงนี้?', n: 'เล่นได้ 4 คนขึ้นไป', c: 'hbw' }, guess: { t: 'เกมปาร์ตี้', d: 'คำบนหัวของคุณคือ?', n: 'เล่นได้ 2–10 คน', c: 'hbg' }, taboo: { t: 'เกมยอดฮิต', d: 'ใครเผลอพูดคำตัวเองก่อน?', n: 'เล่นได้ 2–10 คน', c: 'hbt' } };
 let hbBtT = 0;
 const HB_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', HB_FIND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
 const HORD = ['md', 'sf', 'ch', 'uc', 'wolf', 'ins', 'guess', 'taboo'];
@@ -7508,7 +7508,7 @@ async function wmStart(){ $('wmGate').hidden = true; $('wmMain').hidden = false;
 function wmCats(){ const a = [...new Set([...wmRows.map(x => x.category), ...wmExtra])]; return wmG === 'sf' ? a.filter(c => String(c).startsWith(SF_PRE)).sort((x, y) => sfName(x).localeCompare(sfName(y), 'th')) : a.filter(c => !isSysCat(c)); }
 const wmCN = c => wmG === 'sf' ? sfName(c) : c;
 function wmPickers(){
-  ddRender('wmGameDd', [{ v: 'guess', t: 'ทายคำบนหัว' }, { v: 'taboo', t: 'คำต้องห้าม' }, { v: 'ins', t: 'จอมบงการ' }, { v: 'uc', t: 'Undercover' }, { v: 'sf', t: 'Spyfall' }, { v: 'md', t: 'หาคำตรงกลาง' }], wmG, '', v => { if (v !== wmG){ wmG = v; $('wmNew').value = ''; wmAddLabel(); wmPg = 0; wmSel.clear(); wmSelMode = false; wmLoad(); } }, null, wmPickers);
+  ddRender('wmGameDd', [{ v: 'guess', t: 'ทายคำบนหัว' }, { v: 'taboo', t: 'คำต้องห้าม' }, { v: 'ins', t: 'จอมบงการ' }, { v: 'uc', t: 'Undercover' }, { v: 'sf', t: 'Spyfall' }, { v: 'md', t: 'คำตรงกลาง' }], wmG, '', v => { if (v !== wmG){ wmG = v; $('wmNew').value = ''; wmAddLabel(); wmPg = 0; wmSel.clear(); wmSelMode = false; wmLoad(); } }, null, wmPickers);
   const t = wmTaboo() || wmG === 'ins' || wmG === 'uc' || wmG === 'md';
   $('wmCatDd').hidden = t; $('wmCatBtns').hidden = t; if (t) $('wmCatRow').hidden = true;
   { const l = document.querySelector('#wmCatBtns .wml'); if (l) l.textContent = wmG === 'sf' ? 'สถานที่' : 'หมวด'; $('wmCatNew').placeholder = wmG === 'sf' ? 'ชื่อสถานที่ใหม่' : 'ชื่อหมวดใหม่'; $('wmCatAdd').title = $('wmCatAdd').ariaLabel = wmG === 'sf' ? 'เพิ่มสถานที่' : 'เพิ่มหมวด'; }
@@ -7544,7 +7544,7 @@ function wmRender(){
   $('wmNew').placeholder = t ? 'ค้นหา หรือเพิ่มคำต้องห้าม' : (cat ? 'ค้นหา หรือเพิ่มคำ' : 'เลือกหรือเพิ่มหมวดก่อน');
   if (wmG === 'sf'){ $('wmAddLab').textContent = cat ? 'เพิ่มบทบาทใน : ' + sfName(cat) : 'เลือกหรือเพิ่มสถานที่ก่อน'; $('wmNew').placeholder = cat ? 'ค้นหา หรือเพิ่มบทบาท' : 'เลือกหรือเพิ่มสถานที่ก่อน'; }
   if (wmG === 'ins'){ $('wmAddLab').textContent = 'เพิ่มคำจอมบงการ'; $('wmNew').placeholder = 'ค้นหา หรือเพิ่มคำ'; }
-  if (wmG === 'md'){ $('wmAddLab').textContent = 'เพิ่มคำการ์ด หาคำตรงกลาง'; $('wmNew').placeholder = 'ค้นหา หรือเพิ่มคำ'; }
+  if (wmG === 'md'){ $('wmAddLab').textContent = 'เพิ่มคำการ์ด คำตรงกลาง'; $('wmNew').placeholder = 'ค้นหา หรือเพิ่มคำ'; }
   if (wmG === 'uc'){ $('wmAddLab').textContent = 'เพิ่มคู่คำ Undercover (คำแรก เว้นวรรค คำที่สอง)'; $('wmNew').placeholder = 'ค้นหา หรือเพิ่มคู่ เช่น ไก่ นก'; }
   wmAll = rows;
   $('wmCnt').textContent = wmSelMode ? 'เลือกแล้ว ' + wmSel.size : total + (wmG === 'uc' ? ' คู่' : wmG === 'sf' ? (cat && total < SF_NEED ? '/' + SF_NEED + ' บท' : ' บท') : ' คำ') + (q ? ' · พบ ' + rows.length : '') + (pages > 1 ? ' · ' + pages + ' หน้า' : '');
@@ -7570,7 +7570,7 @@ $('wmNew').addEventListener('input', () => { wmEdit = null; wmPg = 0; wmRender()
 $('wmPgr').addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
 $('wmPgr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = $('wmSc'), y0 = $('wmPgr').getBoundingClientRect().top; wmPg = b.dataset.g !== undefined ? +b.dataset.g : wmPg + +b.dataset.p; wmEdit = null; wmRender(); d.scrollTop += $('wmPgr').getBoundingClientRect().top - y0; });
 async function wmExport(all){
-  const G = { guess: 'ทายคำบนหัว', taboo: 'คำต้องห้าม', ins: 'จอมบงการ', uc: 'Undercover', sf: 'Spyfall', md: 'หาคำตรงกลาง' };
+  const G = { guess: 'ทายคำบนหัว', taboo: 'คำต้องห้าม', ins: 'จอมบงการ', uc: 'Undercover', sf: 'Spyfall', md: 'คำตรงกลาง' };
   const keys = all ? Object.keys(G) : [wmG];
   const az = a => [...new Set(a)].sort((x, y) => x.localeCompare(y, 'th'));
   let words = [], taboo = [];
@@ -7584,7 +7584,7 @@ async function wmExport(all){
     if (k === 'guess') az(words.map(x => x.category).filter(c => !isSysCat(c))).forEach(c => sec('หมวด: ' + c, of(c), 'คำ'));
     else if (k === 'sf') az(words.map(x => x.category).filter(c => String(c).startsWith(SF_PRE))).forEach(c => sec('สถานที่: ' + sfName(c), of(c), 'บท'));
     else if (k === 'taboo') sec('คำต้องห้าม', az(taboo.map(x => x.word)), 'คำ');
-    else if (k === 'md') sec('คำการ์ด หาคำตรงกลาง', of(MD_CAT), 'คำ');
+    else if (k === 'md') sec('คำการ์ด คำตรงกลาง', of(MD_CAT), 'คำ');
     else sec(k === 'ins' ? 'คำจอมบงการ' : 'คู่คำ (คำแรก เว้นวรรค คำที่สอง)', of(k === 'ins' ? '__insider' : '__undercover'), k === 'ins' ? 'คำ' : 'คู่');
     out.push('');
   });
@@ -7630,7 +7630,7 @@ $('wmAdd').onclick = async (ev, go) => {
   if (!t && !wmC) return toast(wmG === 'sf' ? 'เลือกหรือเพิ่มสถานที่ก่อน' : 'เลือกหรือเพิ่มหมวดก่อน');
   const has = new Set(wmRows.filter(x => t || x.category === wmC).map(x => uc ? ucK(x.word) : x.word));
   const add = list.filter(w => !has.has(uc ? ucK(w) : w)), skip = raw.length - add.length;
-  const where = t ? 'คำต้องห้าม' : wmG === 'md' ? 'คำการ์ด หาคำตรงกลาง' : wmG === 'ins' ? 'คำจอมบงการ' : uc ? 'คู่คำ Undercover' : wmG === 'sf' ? 'สถานที่ ' + sfName(wmC) : 'หมวด ' + wmC;
+  const where = t ? 'คำต้องห้าม' : wmG === 'md' ? 'คำการ์ด คำตรงกลาง' : wmG === 'ins' ? 'คำจอมบงการ' : uc ? 'คู่คำ Undercover' : wmG === 'sf' ? 'สถานที่ ' + sfName(wmC) : 'หมวด ' + wmC;
   if (!add.length) return toast('ไม่มีคำใหม่ · ซ้ำทั้งหมด ' + skip + (uc ? ' คู่' : ' คำ'));
   if (go !== true) return ask('เพิ่ม ' + add.length + (uc ? ' คู่' : ' คำ') + '?\n' + where + (skip ? ' · ซ้ำ ' + skip + (uc ? ' คู่' : ' คำ') + ' (ไม่เพิ่ม)' : '') + '\n' + add.slice(0, 8).join(', ') + (add.length > 8 ? ' …' : ''), 'เพิ่ม', 'ยกเลิก', () => $('wmAdd').onclick(null, true));
   wmAdding = true; const btn = $('wmAdd'); btn.disabled = true;
@@ -11141,7 +11141,7 @@ function sfBots(bots, now){
       sfPut(J => J.st === 'reveal' ? sfMid(J, g) : sfEnd(J, g), J => J.pk === S.pk && ['reveal', 'last'].includes(J.st)); });
   });
 }
-/* ===== หาคำตรงกลาง (game 8) ===== */
+/* ===== คำตรงกลาง (game 8) ===== */
 /* 2 คน = ทีมเดียวกัน เก็บแต้มท้าทายตัวเอง · 3–8 คน = สลับคู่ขึ้นเวทีทีละคู่ คนที่เหลือดูและโหวต
    แต่ละคนมีการ์ดคำในมือ 5 ใบ ขึ้นเวทีเลือกลงคนละใบ แล้วพิมพ์คำตรงกลาง ล็อกคำ (ยังไม่ส่งให้ใครเห็น) ครบสองคนค่อยเฉลยพร้อมกัน
    ตรงครั้งที่ 1/2/3 ได้ 3/2/1 แต้ม · ไม่ตรง เอาสองคำที่พิมพ์มาเป็นโจทย์ใหม่ · คนเลขคี่: คนเหลือคนสุดท้ายได้คู่ช่วย (คู่ช่วยไม่ได้แต้ม) */
@@ -11203,8 +11203,8 @@ const mdNewRd = M => ({ ...M, rd: M.rd + 1, pl: [], fpd: [], tn: 0 });
 async function mdStart(restart){
   if (verBlock()) return;
   const ps = lastPS.filter(x => x.status === 'in' && fresh(x)), n = ps.length;
-  if (n < MD_MIN) return toast('หาคำตรงกลาง ต้องมีอย่างน้อย ' + MD_MIN + ' คน');
-  if (n > MD_MAX) return toast('หาคำตรงกลาง เล่นได้สูงสุด ' + MD_MAX + ' คน');
+  if (n < MD_MIN) return toast('คำตรงกลาง ต้องมีอย่างน้อย ' + MD_MIN + ' คน');
+  if (n > MD_MAX) return toast('คำตรงกลาง เล่นได้สูงสุด ' + MD_MAX + ' คน');
   if (!restart && !readyGate().ok) return toast('ยังมีคนไม่พร้อม');
   const c = { ...MD_DEF, ...((cfgOf(lastRoom) || {}).md || {}) }, order = ps.map(p => p.id);
   await mdLoadWords();
@@ -11535,7 +11535,7 @@ document.addEventListener('keydown', e => { if (e.target && e.target.id === 'mdI
 function mdCfgDraw(){
   const c = pickMD;
   const seg = (k, arr, f) => `<div class="seg">${arr.map(v => `<button type="button" data-mdf="${k}:${v}" class="${c[k] === v ? 'on' : ''}">${f(v)}</button>`).join('')}</div>`;
-  $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า หาคำตรงกลาง</div>
+  $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า คำตรงกลาง</div>
     <label>จำนวนรอบ</label>${seg('rounds', [1, 2, 3, 4, 5], v => v + ' รอบ')}
     <label>เวลาคิดต่อครั้ง</label>${seg('tSec', [45, 60, 90, 120], v => v + ' วิ')}
     <small class="wsn" style="display:block;margin-top:10px">เล่น 2–8 คน · 2 คนเล่นเป็นทีมเดียวกัน (รอบละ ${MD_DUO_T} คำ) · 3 คนขึ้นไป สลับคู่ขึ้นเวทีทีละคู่ · ตรงครั้งที่ 1/2/3 ได้ 3/2/1 แต้ม</small>`;
