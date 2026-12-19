@@ -2975,7 +2975,7 @@ body.spv .sfspy{display:none!important}
 .chov .chring .chtc.mine{width:46px;height:39px;margin:-20px 0 0 -23px;z-index:4;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chov .chring .chtc.mine::before{content:'';position:absolute;inset:-9px}
 .chov .chring{margin:6px auto 0!important}
-.chov .chseat.top .chcl{top:10px;left:calc(100% + 4px)}
+.chov .chseat.chtop .chcl{top:10px;left:calc(100% + 4px)}
 .chov .chinfo{margin:2px 0}
 .chov .chring.chplain{margin-bottom:4px!important}
 .chov .chclm>div.chgo{margin:0 5px;border-radius:12px;outline-offset:2px}
@@ -3024,7 +3024,7 @@ body.spv .sfspy{display:none!important}
 .chm.sel .chmb::after{content:'✓';position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:#3f97e8;color:#fff;font:700 13px/20px sans-serif;text-align:center}
 @media (prefers-reduced-motion:reduce){.chov .chgo,.chov .chgos .wwav .av,#chRole .chgo,.chscene .chloot.ask,.chm.ask .chmb{animation:none}}
 /* ป้ายเวลาที่บอกเพื่อน: มุมขวาบนของโปรไฟล์ */
-.chov .chseat .chcl,.chov .chseat.top .chcl{top:-7px;left:50%;margin:0 0 0 7px;transform:none}
+.chov .chseat .chcl,.chov .chseat.chtop .chcl{top:-7px;left:50%;margin:0 0 0 7px;transform:none}
 .chov .chring .chseat .wwav .chcn{position:absolute;z-index:5;top:auto;right:auto;left:50%;bottom:-9px;margin-left:-11px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#ffc53d;color:#4a3200;border:2px solid #fff;font:700 13px/18px sans-serif;font-style:normal;text-align:center;pointer-events:none}
 .chov .chring .chseat .wwav:has(.chcn) .wck{top:-4px;bottom:auto;right:-6px;left:auto}
 .chov .chring .chseat .wwav .chcn{width:20px!important;height:20px!important;bottom:-7px!important;margin-left:-10px!important;font-size:12px!important;line-height:16px!important}
@@ -4397,44 +4397,44 @@ html{--g1:-2px;--g2:4.5px;--g3a:4px;--g3b:11px;--g4:8.125px;--g5:4.125px;--g6:4.
 .mdx-cl{display:flex;align-items:center;gap:8px}.mdx-cl i{font-style:normal;color:#b9b4e6;font-weight:700}
 .mdx-cd{position:absolute;left:0;right:0;top:44%;height:0;display:flex;justify-content:center;z-index:3}
 .mdx-cd span{position:absolute;font-size:110px;font-weight:700;color:#ffd34d;opacity:0;transform:translateY(-50%) scale(.3);animation:mdcd .7s ease-out forwards}
-.mdx-cd span:nth-child(2){animation-delay:.7s}.mdx-cd span:nth-child(3){animation-delay:1.4s}
+.mdx-cd span:nth-child(2){animation-delay:.7s}.mdx-cd span:nth-child(3){animation-delay:1.4s}.mdx-cd span:nth-child(4){animation-delay:2.1s}
 @keyframes mdcd{0%{opacity:0;transform:translateY(-50%) scale(.3)}30%{opacity:1;transform:translateY(-50%) scale(1.15)}100%{opacity:0;transform:translateY(-50%) scale(1.6)}}
 .mdx-row{position:relative;width:100%;height:170px}
 .mdx-c{position:absolute;top:10px;width:132px;height:150px;perspective:600px}
 .mdx-c.l{left:calc(50% - 150px)}.mdx-c.r{right:calc(50% - 150px)}
-.mdx-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:mdflip .5s 2.1s forwards}
+.mdx-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:mdflip .5s 2.8s forwards}
 .mdx-b,.mdx-f{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:700;padding:8px;text-align:center}
 .mdx-b{background:#2a2466;box-shadow:inset 0 0 0 2px #3d3590;font-size:36px}
 .mdx-f{background:#fff;color:#1b2333;transform:rotateY(180deg);box-shadow:0 5px 0 #c9c3ef}
 .mdx-f i{font-style:normal;font-size:12px;color:#7a7f99;font-weight:600}
 .mdx-f b{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
 @keyframes mdflip{to{transform:rotateY(180deg)}}
-.mok .mdx-c.l{animation:mdgl .38s 2.7s cubic-bezier(.6,0,.4,1) forwards,mdfade .3s 3.1s forwards}
-.mok .mdx-c.r{animation:mdgr .38s 2.7s cubic-bezier(.6,0,.4,1) forwards}
+.mok .mdx-c.l{animation:mdgl .38s 3.4s cubic-bezier(.6,0,.4,1) forwards,mdfade .3s 3.8s forwards}
+.mok .mdx-c.r{animation:mdgr .38s 3.4s cubic-bezier(.6,0,.4,1) forwards}
 @keyframes mdgl{to{transform:translateX(84px)}}
 @keyframes mdgr{0%{transform:none}70%{transform:translateX(-84px)}85%{transform:translateX(-84px) scale(1.18)}100%{transform:translateX(-84px) scale(1.1)}}
 @keyframes mdfade{to{opacity:0}}
-.mok .mdx-f{animation:mdgrn .3s 3.4s forwards}
+.mok .mdx-f{animation:mdgrn .3s 4.1s forwards}
 @keyframes mdgrn{to{background:#22b36b;color:#fff;box-shadow:0 5px 0 #13774a}}
-.mok .mdx-f i{animation:mdgri .3s 3.4s forwards}@keyframes mdgri{to{color:#d8ffe9}}
-.mno .mdx-c.l{animation:mdbl .65s 2.7s forwards}.mno .mdx-c.r{animation:mdbr .65s 2.7s forwards}
+.mok .mdx-f i{animation:mdgri .3s 4.1s forwards}@keyframes mdgri{to{color:#d8ffe9}}
+.mno .mdx-c.l{animation:mdbl .65s 3.4s forwards}.mno .mdx-c.r{animation:mdbr .65s 3.4s forwards}
 @keyframes mdbl{0%{transform:none}45%{transform:translateX(44px)}75%{transform:translateX(-6px)}100%{transform:translateX(4px)}}
 @keyframes mdbr{0%{transform:none}45%{transform:translateX(-44px)}75%{transform:translateX(6px)}100%{transform:translateX(-4px)}}
-.mno .mdx-f{animation:mdred .25s 3.05s forwards}
+.mno .mdx-f{animation:mdred .25s 3.75s forwards}
 @keyframes mdred{to{background:#e5484d;color:#fff;box-shadow:0 5px 0 #9e2a33}}
-.mno .mdx-f i{animation:mdgri .25s 3.05s forwards}
-.mno .mdx-row{animation:mdsh .4s 3s}
+.mno .mdx-f i{animation:mdgri .25s 3.75s forwards}
+.mno .mdx-row{animation:mdsh .4s 3.7s}
 @keyframes mdsh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.mdx-hit{position:absolute;left:50%;top:85px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#fff;opacity:0;animation:mdht .35s 2.95s ease-out}
+.mdx-hit{position:absolute;left:50%;top:85px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#fff;opacity:0;animation:mdht .35s 3.65s ease-out}
 @keyframes mdht{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
-.mdx-ring{position:absolute;left:50%;top:85px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid #3ddc84;opacity:0;animation:mdrg .7s 3.4s ease-out}
-.mno .mdx-ring{border-color:#f25363;animation-delay:3.05s}
+.mdx-ring{position:absolute;left:50%;top:85px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid #3ddc84;opacity:0;animation:mdrg .7s 4.1s ease-out}
+.mno .mdx-ring{border-color:#f25363;animation-delay:3.75s}
 @keyframes mdrg{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
 .mdx-cf{position:absolute;left:50%;top:85px;width:0;height:0}
-.mdx-cf i{position:absolute;width:9px;height:5px;border-radius:2px;opacity:0;animation:mdcf 1.4s 3.4s ease-out forwards}
+.mdx-cf i{position:absolute;width:9px;height:5px;border-radius:2px;opacity:0;animation:mdcf 1.4s 4.1s ease-out forwards}
 @keyframes mdcf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 160px)) rotate(var(--r))}}
-.mdx-m{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;animation:mdin .35s 3.4s forwards}
-.mno .mdx-m{animation-delay:3.1s}
+.mdx-m{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;animation:mdin .35s 4.1s forwards}
+.mno .mdx-m{animation-delay:3.8s}
 .mdx-m b{font-size:34px;line-height:1.15}.mdx-m b.g{color:#3ddc84}.mdx-m b.r{color:#f25363}
 .mdx-m span{font-size:15px;color:#d6d2f5}
 html.th-d .mdpod{background:#4a3f9e;box-shadow:0 6px 0 #2f2770}
@@ -4448,6 +4448,22 @@ html.th-d .mdmode button{box-shadow:0 0 0 1.5px #3d3590,0 4px 0 #3d3590}
 html.th-d .mdtp input{background:#2a2466;border-color:#4a40a0;color:#fff}
 html.th-d .mdpq button,html.th-d .mdfree button,html.th-d .mdlk button{background:none}
 html.th-d .mdse .mdhp{color:#ffb070}
+
+/* v335 คำตรงกลาง: รอบกลางบน · ปุ่มคะแนนเป็นไอคอน · ภาพรวมลงกลางจอ · โจทย์ก่อนหน้า */
+.mdov .wws-top{position:relative}.mdov .wws-ph{position:static}
+.mdov .wws-ph small{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:17px;line-height:1.1;font-weight:700;opacity:1;color:var(--tx);white-space:nowrap;display:flex;flex-direction:column;align-items:center}.mdov .wws-ph small i{font-style:normal;font-size:12px;font-weight:700;color:var(--mu);margin-top:1px}
+.mdov .wws-top [data-ww="peek"]{width:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+.mdov.s-draw #wwoF>:first-child,.mdov.s-pick #wwoF>:first-child,.mdov.s-think #wwoF>:first-child,.mdov.s-rev #wwoF>:first-child,.mdov.s-ask #wwoF>:first-child,.mdov.s-done #wwoF>:first-child{margin-top:auto}
+.mdov.s-draw #wwoF>:last-child,.mdov.s-pick #wwoF>:last-child,.mdov.s-think #wwoF>:last-child,.mdov.s-rev #wwoF>:last-child,.mdov.s-ask #wwoF>:last-child,.mdov.s-done #wwoF>:last-child{margin-bottom:auto}
+.mdhs{display:flex;flex-direction:column;align-items:center;gap:5px}
+.mdhs-r{display:flex;align-items:center;gap:6px}.mdhs-r small{font-size:11.5px;font-weight:700;color:var(--mu);margin-right:2px}.mdhs-r i{font-style:normal;color:var(--mu);font-weight:700}
+.mdcd.p{font-size:14.5px;padding:4px 11px;border-radius:11px;background:#eef1f6;color:#4a5068;box-shadow:0 0 0 1.5px #dfe3ec}
+.mdnow{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px}.mdnow small{font-size:12.5px;font-weight:700;color:#0e8378}
+.mdcd.n{background:#e6fbf7;color:#0b4f49;box-shadow:0 0 0 2px #17a597,0 3px 0 #17a597}
+html.th-d .mdcd.p{background:#2c2563!important;color:#cfcaf2!important;box-shadow:0 0 0 1.5px #4a42a8}
+html.th-d .mdcd.n{background:#e6fbf7;color:#0b4f49}html.th-d .mdnow small{color:#5fd8c8}
+.mdcx{background:var(--c2,#eef1f6)!important;color:var(--tx)!important}
+.mdwt{margin:6px 0 0;text-align:center;font-size:13px;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -4723,7 +4739,7 @@ html.th-d .mdse .mdhp{color:#ffb070}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 333; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 335; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11146,7 +11162,7 @@ function sfBots(bots, now){
    แต่ละคนมีการ์ดคำในมือ 5 ใบ ขึ้นเวทีเลือกลงคนละใบ แล้วพิมพ์คำตรงกลาง ล็อกคำ (ยังไม่ส่งให้ใครเห็น) ครบสองคนค่อยเฉลยพร้อมกัน
    ตรงครั้งที่ 1/2/3 ได้ 3/2/1 แต้ม · ไม่ตรง เอาสองคำที่พิมพ์มาเป็นโจทย์ใหม่ · คนเลขคี่: คนเหลือคนสุดท้ายได้คู่ช่วย (คู่ช่วยไม่ได้แต้ม) */
 const MD_DEF = { rounds: 3, tSec: 60 };
-const MD_MIN = 2, MD_MAX = 8, MD_HAND = 5, MD_DUO_T = 5, MD_CAT = '__medium', MD_REV = 5600, MD_DRAW = 3400, MD_DONE = 4200, MD_DEC = 25000, MD_ASK = 25000, MD_GRACE = 3000;
+const MD_MIN = 2, MD_MAX = 8, MD_HAND = 5, MD_DUO_T = 5, MD_CAT = '__medium', MD_REV = 6300, MD_DRAW = 3400, MD_DONE = 4200, MD_DEC = 25000, MD_ASK = 25000, MD_GRACE = 3000;
 const MD_WORDS0 = 'ความรัก ดอกไม้ ผีเสื้อ คิดถึง หัวใจ กุหลาบ ชมพู หวาน ยิ้ม กอด จูบ แฟน เดท ช็อกโกแลต ตุ๊กตา หมีพูห์ ลูกโป่ง ของขวัญ วันเกิด เค้ก เทียน ดาว พระจันทร์ ดวงอาทิตย์ ท้องฟ้า เมฆ สายรุ้ง ฝน หิมะ ลม ทะเล ชายหาด ภูเขา น้ำตก แม่น้ำ ป่า ทุ่งหญ้า สวน ต้นไม้ ใบไม้ ดอกทานตะวัน ดอกบัว ดอกมะลิ ดอกซากุระ กล้วยไม้ กระบองเพชร หญ้า เห็ด ลูกสน ฟาง ทราย เปลือกหอย ปะการัง คลื่น เกาะ ประภาคาร ท่าเรือ เรือใบ สมอ แมว หมา กระต่าย หมี เพนกวิน แพนด้า ช้าง ยีราฟ ม้าลาย สิงโต เสือ ลิง นกฮูก นกแก้ว เป็ด ไก่ ลูกเจี๊ยบ หมู วัว แกะ ม้า ยูนิคอร์น มังกร ไดโนเสาร์ ปลา ปลาวาฬ โลมา ฉลาม ปลาหมึก ปู กุ้ง เต่า กบ หอยทาก ผึ้ง มด เต่าทอง แมงมุม หิ่งห้อย นกยูง แฮมสเตอร์ กระรอก จิ้งจอก หมาป่า หงส์ ฟลามิงโก ค้างคาว งู จระเข้ แมวน้ำ อูฐ จิงโจ้ โคอาล่า สลอธ ปลาทอง นกกระจอก นกพิราบ ห่าน ไก่ชน ลูกหมา ข้าว ข้าวเหนียว มะม่วง ส้มตำ ต้มยำ ผัดไทย ไข่เจียว ไก่ทอด หมูกระทะ ชาบู ซูชิ ราเมน พิซซ่า แฮมเบอร์เกอร์ เฟรนช์ฟรายส์ ไอศกรีม โดนัท ขนมปัง คุกกี้ วาฟเฟิล แพนเค้ก ฮันนี่โทสต์ บิงซู ชานมไข่มุก กาแฟ ชาเย็น โกโก้ นม น้ำผึ้ง น้ำแข็ง น้ำมะพร้าว โซดา น้ำส้ม แตงโม สตรอว์เบอร์รี องุ่น กล้วย แอปเปิ้ล ส้ม สับปะรด มะพร้าว ทุเรียน มังคุด เงาะ ลำไย มะนาว พริก กระเทียม หอมแดง แครอท ข้าวโพด ฟักทอง แตงกวา มะเขือเทศ ถั่ว ไข่ ชีส เนย แยม ขนมจีน ลูกชิ้น ไส้กรอก หมูปิ้ง โจ๊ก บะหมี่ เกี๊ยว ขนมครก ทองหยิบ ลอดช่อง บัวลอย ข้าวต้ม ปาท่องโก๋ น้ำพริก ป๊อปคอร์น ลูกอม หมากฝรั่ง เยลลี่ มาร์ชเมลโลว์ คาราเมล วนิลา บ้าน ห้องนอน ห้องครัว ห้องน้ำ ระเบียง หลังคา ประตู หน้าต่าง บันได ลิฟต์ โซฟา เตียง หมอน ผ้าห่ม ตุ๊กตาหมี โต๊ะ เก้าอี้ โคมไฟ พัดลม แอร์ ทีวี ตู้เย็น ไมโครเวฟ เตาอบ หม้อ กระทะ จาน ชาม แก้ว ช้อน ส้อม ตะเกียบ ผ้ากันเปื้อน ไม้กวาด ถังขยะ กระจก นาฬิกา ปฏิทิน รูปถ่าย กรอบรูป กระเป๋า กระเป๋าเงิน กุญแจ ร่ม แว่นตา หมวก รองเท้า ถุงเท้า เสื้อยืด กางเกง กระโปรง ชุดนอน ผ้าพันคอ เข็มขัด สร้อย แหวน ต่างหู กิ๊บ หวี ลิปสติก น้ำหอม สบู่ แชมพู แปรงสีฟัน ยาสีฟัน ผ้าเช็ดตัว ทิชชู่ พลาสเตอร์ มือถือ หูฟัง สายชาร์จ แบตเตอรี่ กล้อง โน้ตบุ๊ก คีย์บอร์ด เมาส์ ลำโพง ไมโครโฟน รีโมต เกมบอย ดินสอ ปากกา ยางลบ ไม้บรรทัด สมุด หนังสือ การ์ตูน นิทาน จดหมาย แสตมป์ ซองจดหมาย สติกเกอร์ กรรไกร กาว เทปใส สีเทียน สีน้ำ พู่กัน กระดาษ ปฏิทินตั้งโต๊ะ โรงเรียน ห้องเรียน กระดานดำ ครู นักเรียน การบ้าน สอบ ปิดเทอม ห้องสมุด สนามเด็กเล่น ชิงช้า ไม้ลื่น กระดานหก บ้านต้นไม้ ค่ายลูกเสือ ทัศนศึกษา ชุดนักเรียน กระเป๋านักเรียน ระฆัง รถโรงเรียน หมอ พยาบาล ตำรวจ ทหาร นักดับเพลิง เชฟ พ่อครัว ชาวนา ชาวประมง นักบิน แอร์โฮสเตส กัปตัน นักบินอวกาศ นักร้อง นักเต้น นักแสดง ช่างภาพ ช่างตัดผม ไปรษณีย์ ไรเดอร์ คนขับแท็กซี่ แม่ค้า ยาม โปรแกรมเมอร์ ยูทูบเบอร์ นักกีฬา นักมวย นักฟุตบอล โค้ช ผู้กำกับ นักวาดภาพ นักเขียน ศิลปิน นักวิทยาศาสตร์ นักสืบ โจรสลัด นินจา ซามูไร อัศวิน เจ้าหญิง เจ้าชาย ราชา ราชินี นางฟ้า แม่มด พ่อมด ซานตาคลอส เอลฟ์ นางเงือก ตัวตลก มนุษย์ต่างดาว หุ่นยนต์ ซูเปอร์ฮีโร่ ยักษ์ คนแคระ ผีน้อย ฮีโร่ ตัวร้าย เทวดา คิวปิด รถยนต์ รถไฟ รถเมล์ รถตุ๊กตุ๊ก มอเตอร์ไซค์ จักรยาน สกู๊ตเตอร์ เครื่องบิน เฮลิคอปเตอร์ จรวด ยานอวกาศ เรือ เรือดำน้ำ บอลลูน รถไฟเหาะ ม้าหมุน ชิงช้าสวรรค์ รถดับเพลิง รถพยาบาล รถขายไอติม สนามบิน สถานีรถไฟ ตลาด ตลาดนัด ห้างสรรพสินค้า ร้านกาแฟ ร้านหนังสือ ร้านดอกไม้ ร้านขนม ร้านสะดวกซื้อ โรงหนัง สวนสนุก สวนสัตว์ พิพิธภัณฑ์ ยิม สระว่ายน้ำ วัด โบสถ์ โรงพยาบาล คอนโด หมู่บ้าน เมือง ชนบท ไร่ นาข้าว เทศกาล คอนเสิร์ต ปาร์ตี้ งานแต่งงาน ฮันนีมูน ทริป แคมป์ปิ้ง ปิกนิก เต็นท์ กองไฟ ไฟฉาย แผนที่ เข็มทิศ ขุมทรัพย์ หีบสมบัติ ฟุตบอล บาสเกตบอล วอลเลย์บอล แบดมินตัน เทนนิส ปิงปอง ว่ายน้ำ วิ่ง โยคะ ปั่นจักรยาน เต้น ร้องเพลง คาราโอเกะ เล่นเกม ดูหนัง อ่านหนังสือ วาดรูป ทำอาหาร ตกปลา ปลูกต้นไม้ ถ่ายรูป เซลฟี่ ช้อปปิ้ง นอนกลางวัน ตื่นสาย อาบน้ำ แปรงฟัน ทำความสะอาด ซักผ้า รีดผ้า ล้างจาน จัดห้อง ตัดผม แต่งหน้า ทาเล็บ นวด สปา ซาวน่า เดินเล่น จูงมือ กีตาร์ เปียโน กลอง ไวโอลิน ขลุ่ย แตร ระนาด แคน ซอ เพลง ดนตรี จังหวะ เสียงหัวเราะ เสียงกรน เสียงนกร้อง ระฆังลม กริ่ง นกหวีด ฮัมเพลง เพลงกล่อมเด็ก สีแดง สีส้ม สีเหลือง สีเขียว สีฟ้า สีน้ำเงิน สีม่วง สีขาว สีดำ สีเทา สีทอง สีเงิน พาสเทล ลายจุด ลายทาง ลายสก๊อต แวววาว กากเพชร สีรุ้ง โปร่งใส ร้อน หนาว เย็นสบาย อุ่น นุ่ม แข็ง เหนียว กรอบ เปรี้ยว เค็ม เผ็ด ขม จืด หอม เหม็น ใหญ่ เล็ก ยาว สั้น สูง เตี้ย อ้วน ผอม กลม เหลี่ยม แบน หนัก เบา เร็ว ช้า ดัง เงียบ สว่าง มืด เก่า ใหม่ สะอาด สกปรก เปียก แห้ง น่ารัก สวย หล่อ ตลก ขี้อาย ขี้เกียจ ขยัน ใจดี ขี้โมโห ขี้เหงา ขี้งอน ขี้อ้อน ซน ฉลาด เก่ง เท่ เฟี้ยว ชิล ง่วง หิว อิ่ม เหนื่อย สนุก เบื่อ ตื่นเต้น กลัว ดีใจ เสียใจ เขิน อาย ภูมิใจ อิจฉา หวง เหงา อบอุ่น ปลอดภัย สบายใจ งง ตกใจ เช้า สาย เที่ยง บ่าย เย็น กลางคืน เที่ยงคืน วันหยุด สุดสัปดาห์ วันจันทร์ วันศุกร์ ฤดูร้อน ฤดูฝน ฤดูหนาว ใบไม้ผลิ ใบไม้ร่วง ปีใหม่ สงกรานต์ ลอยกระทง คริสต์มาส ตรุษจีน ฮาโลวีน วาเลนไทน์ วันแม่ วันพ่อ วันเด็ก อังเปา พลุ โคมลอย กระทง ต้นคริสต์มาส ถุงเท้าซานต้า ฟักทองฮาโลวีน หน้ากาก ชุดแฟนซี มงกุฎ ไม้กายสิทธิ์ ลูกแก้ววิเศษ พรมวิเศษ ตะเกียงวิเศษ ไฟ น้ำ ดิน อากาศ ฟ้าร้อง ฟ้าผ่า พายุ ลมหนาว แดดออก หมอก น้ำค้าง ภูเขาไฟ แผ่นดินไหว ทะเลทราย ขั้วโลก ดาวตก ดาวหาง กาแล็กซี หลุมดำ จักรวาล อวกาศ ดาวอังคาร โลก ดาวเสาร์ นักดาราศาสตร์ กล้องโทรทรรศน์ แม่เหล็ก ไฟฟ้า แบตสำรอง วายฟาย อินเทอร์เน็ต แชท สติกเกอร์ไลน์ อีโมจิ ไลก์ แชร์ ติ๊กต็อก ไลฟ์สด รีวิว โปรโมชัน เงิน กระปุกออมสิน บัตรเครดิต เงินเดือน โบนัส หวย ลอตเตอรี่ ทอง เพชร ไข่มุก มรกต ทับทิม คริสตัล แก้วโป่ง ลูกแก้ว ลูกเต๋า ไพ่ หมากรุก บิงโก จิ๊กซอว์ ซ่อนหา วิ่งไล่จับ เป่ายิ้งฉุบ กระโดดเชือก ว่าว ลูกข่าง ฟองสบู่ ปืนฉีดน้ำ บ่อบอล บ้านบอล ทรายเปียก ปราสาททราย ตุ๊กตาหิมะ สโนว์บอล สไลเดอร์ แทรมโพลีน เครื่องเล่น ตู้คีบตุ๊กตา ตู้เกม สติกเกอร์ติดผนัง เพื่อน เพื่อนสนิท พ่อ แม่ ปู่ ย่า ตา ยาย พี่ น้อง ลูก หลาน ป้า ลุง น้า อา คุณครู เพื่อนบ้าน คนแปลกหน้า ไอดอล แมวส้ม หมาชิบะ หมาปั๊ก แมวดำ ไก่ย่าง หมูเด้ง น้องหมา น้องแมว ทาส แมวอ้วน หมาเฝ้าบ้าน กรงนก ปลอกคอ กระดูก ปลาทู นมแมว ลูกบอลขนแมว ที่ลับเล็บ บ้านแมว อาหารหมา ฝันดี ฝันร้าย นอนหลับ กรน ละเมอ หาว จาม สะอึก ไอ คัน เกา หัวเราะ ร้องไห้ ยิ้มแฉ่ง กระซิบ ตะโกน เป่าปาก ปรบมือ โบกมือ กระพริบตา ความลับ ความฝัน ความทรงจำ ความหวัง ความกล้า ความสุข โชคดี โชคร้าย พรวิเศษ คำอธิษฐาน สัญญา คำขอโทษ คำขอบคุณ คำชม ข่าวดี เซอร์ไพรส์ ปริศนา คำใบ้ ทางลับ ประตูมิติ'.split(' ');
 function mdSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_mdcfg') || 'null'); if (v) return { ...MD_DEF, ...v }; } catch (e) {} return { ...MD_DEF }; }
 let pickMD = mdSaved();
@@ -11159,7 +11175,7 @@ const mdNrm = s => String(s || '').toLowerCase().replace(/[\s.,!?'"“”‘’\
 const mdHash = (w, k) => { let h = 5381; for (const c of mdNrm(w) + '|' + k) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 const mdOnSt = (M, id) => id === M.a || id === M.b;
 const mdPt = tr => Math.max(0, 4 - (tr || 1));
-let mdCsel = { pk: '', i: -1 }, mdVQ = Promise.resolve(), mdRvT = 0, mdWords = null, mdBusy = false, mdQ = Promise.resolve(), mdPrev = '', mdFxSeen = new Set(), mdPeek = false, mdTxt = { pk: '', v: '' }, mdPsel = '', mdPubSent = { pk: '', t: 0 }, mdAutoSent = '';
+let mdCsel = { pk: '', i: -1 }, mdVQ = Promise.resolve(), mdRvT = 0, mdWords = null, mdBusy = false, mdQ = Promise.resolve(), mdPrev = '', mdFxSeen = new Set(), mdPeek = false, mdTxt = { pk: '', v: '' }, mdPsel = '', mdPubSent = { pk: '', t: 0 }, mdTO = '', mdCf = '';
 function mdPut(fn, cond){
   const run = () => setState(cur => ({ md: { ...cur.md, ...fn(cur.md) } }), cur => cur.phase === 'md' && !!cur.md && (!cond || cond(cur.md)));
   mdQ = mdQ.then(run, run); return mdQ;
@@ -11180,7 +11196,7 @@ function mdDraw(M, n){
 const mdRoundEnd = M => M.rd >= M.rds ? { st: 'over', fin: 1, to: null } : { st: 'rend', to: null };
 /* คู่ต่อไป: สุ่มทีละตาจากคนที่ยังไม่ได้ขึ้นเวทีในรอบนี้ · เหลือคนเดียว สุ่มคู่ช่วยจากคนที่เล่นแล้ว (ไม่ซ้ำคนเดิมจนครบ) */
 function mdTurn(M){
-  const L = mdLive(M), base = { pz: null, to: null, cl: null, tr: 1, wa: '', wb: '', ok: false, pts: 0, how: '', cv: 0, vt: null };
+  const L = mdLive(M), base = { pz: null, to: null, cl: null, ch: [], tr: 1, wa: '', wb: '', ok: false, pts: 0, how: '', cv: 0, vt: null };
   if (M.duo){ if ((M.tn || 0) >= MD_DUO_T || L.length < 2) return mdRoundEnd(M); return { ...base, st: 'draw', a: M.order[0], b: M.order[1], h: null, tn: (M.tn || 0) + 1 }; }
   if (M.pm === 'f' && M.fp){
     if (M.fp.some(p => !p.every(mdIn))) return { ...mdTurn({ ...M, pm: 'r', fp: null }), pm: 'r', fp: null, cv: 1 };
@@ -11229,7 +11245,7 @@ function mdDone(M, pts, how){
   const tl = [...(M.tl || []), { rd: M.rd, a: M.a, b: M.b, h: M.h || null, c0: (M.c0 || M.cl || []).slice(0, 2), w: pts ? M.wa || M.wb : '', tr: M.tr, pts }].slice(-40);
   return mdNext(M, { st: 'done', pts, how, sc, hist, tl, to: null });
 }
-const mdFail = M => (M.tr || 1) >= 3 ? mdDone(M, 0, 'miss') : mdNext(M, { st: 'think', tr: (M.tr || 1) + 1, cl: [M.wa, M.wb], wa: '', wb: '', ok: false, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
+const mdFail = M => (M.tr || 1) >= 3 ? mdDone(M, 0, 'miss') : mdNext(M, { st: 'think', tr: (M.tr || 1) + 1, ch: [...(M.ch || []), M.cl].slice(-2), cl: [M.wa, M.wb], wa: '', wb: '', ok: false, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
 function mdReveal(M){
   const g = id => { const s = mdSub(M, id); return s && s.lk && s.w && s.h === mdHash(s.w, M.pk) ? String(s.w).slice(0, 30) : ''; };
   const wa = g(M.a), wb = g(M.b), ok = !!wa && !!wb && mdNrm(wa) === mdNrm(wb);
@@ -11255,7 +11271,7 @@ async function mdTick(){
         const hd = { ...M.hd }; ha.splice(ca.c, 1); hb.splice(cb.c, 1); hd[M.a] = ha; hd[M.b] = hb;
         const M1 = { ...M, hd, uw: [...(M.uw || []), x, y].slice(-200) }, nw = mdDraw(M1, 2);
         hd[M.a] = [...ha, nw[0]].filter(Boolean); hd[M.b] = [...hb, nw[1]].filter(Boolean);
-        nx = mdNext(M1, { st: 'think', cl: [x, y], c0: [x, y], tr: 1, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
+        nx = mdNext(M1, { st: 'think', cl: [x, y], c0: [x, y], ch: [], tr: 1, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
         mdBusy = true;
         try { await setState(cur => ({ md: nx, wu: wuNext(cur, 'md', [x, y]) }), cur => cur.phase === 'md' && cur.md && cur.md.pk === M.pk); } finally { mdBusy = false; }
         return;
@@ -11264,7 +11280,7 @@ async function mdTick(){
   }
   else if (M.st === 'think'){
     const sa = mdSub(M, M.a), sb = mdSub(M, M.b), pub = s => s && s.lk && s.w;
-    if ((pub(sa) && pub(sb)) || left <= -MD_GRACE) nx = mdReveal(M);
+    if (pub(sa) && pub(sb)) nx = mdReveal(M);
   }
   else if (M.st === 'rev'){
     if (el >= MD_REV){
@@ -11310,18 +11326,12 @@ function mdLock(){
 }
 function mdAutoPub(M){
   const my = pid(roomId); if (!M || M.st !== 'think' || !mdOnSt(M, my) || M.pz != null) return;
-  const s = mdSub(M, my), o = mdSub(M, M.a === my ? M.b : M.a), late = wwLeft(M) <= 0;
-  if (s && s.lk && !s.w && ((o && o.lk) || late) && !(mdPubSent.pk === M.pk && Date.now() - mdPubSent.t < 2500)){
+  const s = mdSub(M, my), o = mdSub(M, M.a === my ? M.b : M.a);
+  if (s && s.lk && !s.w && o && o.lk && !(mdPubSent.pk === M.pk && Date.now() - mdPubSent.t < 2500)){
     const w = mdMine(M.pk); if (!w) return; mdPubSent = { pk: M.pk, t: Date.now() };
     return mdVoteSet({ ...s, w });
   }
-  if (!s && late && mdAutoSent !== M.pk){
-    mdAutoSent = M.pk;
-    const inp = $('mdIn'), w = String(inp ? inp.value : mdTxt.pk === M.pk ? mdTxt.v : '').trim().replace(/\s+/g, ' ').slice(0, 30);
-    if (!w || (M.cl || []).some(c => mdNrm(c) === mdNrm(w))) return;
-    try { sessionStorage.setItem(mdMineK(M.pk), w); } catch (e) {}
-    mdPubSent = { pk: M.pk, t: Date.now() }; mdVoteSet({ k: M.pk, lk: 1, h: mdHash(w, M.pk), w });
-  }
+
 }
 function mdAct(a){
   const M = mdW(); if (!M) return;
@@ -11330,6 +11340,7 @@ function mdAct(a){
   if (a === 'pickok' && M.st === 'pick' && mdOnSt(M, my) && !mdSub(M, my) && mdCsel.pk === M.pk && mdCsel.i >= 0){ beep(700, .1); return mdVoteSet({ k: M.pk, c: mdCsel.i }); }
   if (a === 'lock') return mdLock();
   if (a === 'unlock' && M.st === 'think'){ const o = mdSub(M, M.a === my ? M.b : M.a); if (o && o.lk) return toast('คู่ของคุณล็อกแล้ว แก้ไม่ได้'); return mdVoteSet({ k: M.pk }); }
+  if (a === 'yc' && M.st === 'rev' && mdOnSt(M, my) && (mdSub(M, my) || {}).d === 'y'){ const o = mdSub(M, M.a === my ? M.b : M.a); if (o && o.d === 'y') return; return mdVoteSet({ k: M.pk }); }
   if ((a === 'y' || a === 'n') && M.st === 'rev' && mdOnSt(M, my)){ beep(a === 'y' ? 660 : 440, .1); return mdVoteSet({ k: M.pk, d: a }); }
   if ((a === 'v1' || a === 'v0') && M.st === 'ask' && !mdOnSt(M, my) && mdLive(M).includes(my)){ beep(a === 'v1' ? 660 : 440, .1); return mdVoteSet({ k: M.pk, v: a === 'v1' ? 1 : 0 }); }
   if (!own) { if (a === 'lobby' && M.st === 'over'){ soloLob = roomId; return fetchRoom(); } if (a === 'sc'){ mdPeek = !mdPeek; mdDraw2(); } return; }
@@ -11353,6 +11364,21 @@ function mdAct(a){
   if (a === 'lobby') return doEnd('lobby');
   if (a === 'sc'){ mdPeek = !mdPeek; mdDraw2(); }
 }
+/* อีกคนกด คำนี้ตรงกัน → ป๊อปอัปถามเรา */
+function mdAskPop(M, my, on){
+  const d = $('cfDlg');
+  if (!on){ if (mdCf && d.open && d.dataset.md === mdCf) d.close(); if (mdCf && mdCf !== M.pk) mdCf = ''; return; }
+  if (mdCf === M.pk) return; mdCf = M.pk;
+  const other = M.a === my ? M.b : M.a;
+  $('cfMsg').dataset.inv = '';
+  $('cfMsg').innerHTML = '<b>' + esc(wwNm(other)) + ' บอกว่าคำนี้ตรงกัน</b><span>"' + esc(M.wa) + '" กับ "' + esc(M.wb) + '" ตรงกันไหม?</span>';
+  $('cfYes').textContent = 'ตรงกัน ✓'; $('cfNo').textContent = 'ไม่ตรง ไปต่อ'; $('cfYes').classList.remove('danger');
+  $('cfYes').onclick = () => { d.close(); mdAct('y'); }; $('cfNo').onclick = () => { d.close(); mdAct('n'); };
+  if (d.open) d.close();
+  d.dataset.md = M.pk; d.addEventListener('close', () => { d.dataset.md = ''; }, { once: true });
+  d.showModal(); beep(660, .12);
+}
+const MD_TROPHY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>';
 /* ---------- หน้าจอ ---------- */
 const mdCard = (w, cls, attr) => `<span class="mdcd${cls ? ' ' + cls : ''}"${attr || ''}>${esc(w)}</span>`;
 function mdSeat(M, id, my, st){
@@ -11363,7 +11389,8 @@ function mdSeat(M, id, my, st){
   return `<div class="mdse${id === my ? ' me' : ''}" data-mdst="${esc(id)}"><span class="wwav">${wwAv(id)}</span><b>${inNm(id)}</b>${M.h === id ? '<small class="mdhp">คู่ช่วย · ไม่ได้แต้ม</small>' : ''}${tag}</div>`;
 }
 function mdStage(M, my){
-  const st = M.st, cl = M.cl && ['think', 'rev', 'ask', 'done'].includes(st) ? `<div class="mdcl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div>` : `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`;
+  const st = M.st, sh = M.cl && ['think', 'rev', 'ask', 'done'].includes(st), hs = sh ? (M.ch || []).filter(c => c && c[0]) : [];
+  const cl = sh ? (hs.length ? `<div class="mdhs">${hs.map((c, i) => `<div class="mdhs-r"><small>ครั้งที่ ${i + 1}</small>${mdCard(c[0], 'p')}<i>+</i>${mdCard(c[1], 'p')}</div>`).join('')}</div><div class="mdnow"><small>หาคำตรงกลางคู่นี้ ▾</small><div class="mdcl">${mdCard(M.cl[0], 'n')}<i>+</i>${mdCard(M.cl[1], 'n')}</div></div>` : `<div class="mdcl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div>`) : `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`;
   const tr = ['think', 'rev', 'ask'].includes(st) ? `<div class="mdtr">ครั้งที่ ${M.tr || 1}/3 · ตรงได้ ${mdPt(M.tr)} แต้ม</div>` : '';
   return `<div class="mdst">${cl}${tr}<div class="mdpr">${mdSeat(M, M.a, my, st)}${mdSeat(M, M.b, my, st)}</div><div class="mdpod"></div></div>`;
 }
@@ -11379,11 +11406,11 @@ function mdRevFx(M, my){
   const card = (w, n, s) => `<div class="mdx-c ${s}"><div class="mdx-in"><div class="mdx-b">🔒</div><div class="mdx-f"><i>${esc(n)}</i><b>${w ? esc(w) : '(ไม่ได้ตอบ)'}</b></div></div></div>`;
   const conf = M.ok ? Array.from({ length: 34 }, (_, i) => `<i style="--x:${Math.round(Math.cos(i * 2.4) * (80 + (i * 37) % 120))}px;--y:${Math.round(-60 - (i * 53) % 200)}px;--r:${(i * 47) % 360}deg;background:${['#3ddc84', '#22b36b', '#b6ffd6', '#fff', '#ffd34d'][i % 5]}"></i>`).join('') : '';
   const msg = M.ok ? '<b class="g">ใจตรงกัน!</b><span>+' + mdPt(M.tr) + ' แต้ม</span>' : !M.wa || !M.wb ? '<b class="r">ไม่ได้ตอบ!</b><span>' + (M.tr >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ลองใหม่') + '</span>' : '<b class="r">ยังไม่ตรง…</b><span>' + (M.duo ? 'คิดว่าตรงกันไหม?' : 'คู่นี้ขอให้นับได้') + '</span>';
-  wwFxShow(`<div class="mdx ${M.ok ? 'mok' : 'mno'}"><div class="mdx-cl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div><div class="mdx-cd"><span>3</span><span>2</span><span>1</span></div><div class="mdx-row">${card(M.wa, wwNm(M.a), 'l')}${card(M.wb, wwNm(M.b), 'r')}<div class="mdx-hit"></div><div class="mdx-ring"></div><div class="mdx-cf">${conf}</div></div><div class="mdx-m">${msg}</div></div>`, MD_REV - 200, 'mdfx');
-  [0, 700, 1400].forEach((t, i) => setTimeout(() => beep(520 + i * 40, .14), t));
-  setTimeout(() => beep(330, .08), 2150);
-  setTimeout(() => beep(140, .14), 2750);
-  if (M.ok){ setTimeout(() => beep(880, .3), 3200); setTimeout(() => beep(1320, .4), 3350); } else setTimeout(() => beep(180, .3), 2950);
+  wwFxShow(`<div class="mdx ${M.ok ? 'mok' : 'mno'}"><div class="mdx-cl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div><div class="mdx-cd"><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="mdx-row">${card(M.wa, wwNm(M.a), 'l')}${card(M.wb, wwNm(M.b), 'r')}<div class="mdx-hit"></div><div class="mdx-ring"></div><div class="mdx-cf">${conf}</div></div><div class="mdx-m">${msg}</div></div>`, MD_REV - 200, 'mdfx');
+  [0, 700, 1400, 2100].forEach((t, i) => setTimeout(() => beep(520 + i * 40, .14), t));
+  setTimeout(() => beep(330, .08), 2850);
+  setTimeout(() => beep(140, .14), 3450);
+  if (M.ok){ setTimeout(() => beep(880, .3), 3900); setTimeout(() => beep(1320, .4), 4050); } else setTimeout(() => beep(180, .3), 3650);
 }
 function mdFx(M, my){
   if (M.st === 'rev') return mdRevFx(M, my);
@@ -11415,8 +11442,8 @@ function mdDraw2(){
   const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
   ov.className = 'wwov inov ucov mdov s-' + M.st + (M.st === 'over' ? ' ov' : '');
-  $('wwoS').textContent = M.st === 'over' ? 'จบเกม' : M.duo ? 'รอบ ' + M.rd + '/' + M.rds + ' · คำ ' + (M.tn || 1) + '/' + MD_DUO_T : 'รอบ ' + M.rd + '/' + M.rds;
-  { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb) pb.textContent = 'คะแนน'; }
+  { const t = M.st === 'over' ? 'จบเกม' : 'รอบ ' + M.rd + '/' + M.rds, u = M.st !== 'over' && M.duo ? 'คำ ' + (M.tn || 1) + '/' + MD_DUO_T : ''; const e = $('wwoS'), h = esc(t) + (u ? '<i>' + esc(u) + '</i>' : ''); if (e.innerHTML !== h) e.innerHTML = h; }
+  { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb && !pb.querySelector('svg')){ pb.innerHTML = MD_TROPHY; pb.setAttribute('aria-label', 'คะแนน'); } }
   $('wwDcB').hidden = true; $('wwDc').hidden = true;
   wwSet('wwoRc', ''); wwSet('wwoSel', '');
   let nar = ['', ''], field = '', bt = '', pr = '';
@@ -11439,7 +11466,9 @@ function mdDraw2(){
       if (onS && !mdSub(M, my)) bt = `<button type="button" class="pri" data-md="pickok"${mdCsel.pk === M.pk && mdCsel.i >= 0 ? '' : ' disabled'}>${mdCsel.pk === M.pk && mdCsel.i >= 0 ? 'ตกลง: ' + esc((M.hd[my] || [])[mdCsel.i] || '') : 'เลือกการ์ดก่อน'}</button>`;
     } else if (M.st === 'think'){
       const s = mdSub(M, my), o = mdSub(M, other), lk = !!(s && s.lk);
-      nar = [onS ? 'คิดคำที่อยู่ตรงกลาง' : 'คู่บนเวทีกำลังคิด', onS ? 'ห้ามตอบคำที่อยู่ในโจทย์' : 'ลุ้นว่าจะพิมพ์คำเดียวกันไหม'];
+      const late = !!M.to && M.pz == null && wwLeft(M) <= 0;
+      nar = late ? (onS && !lk ? ['หมดเวลาแล้ว!', 'ใส่คำของคุณ แล้วกดล็อกคำ'] : onS ? ['หมดเวลาแล้ว!', 'รอคู่ของคุณใส่คำ…'] : ['หมดเวลาแล้ว!', 'รอคู่บนเวทีใส่คำ…'])
+        : [onS ? 'คิดคำที่อยู่ตรงกลาง' : 'คู่บนเวทีกำลังคิด', onS ? 'ห้ามตอบคำที่อยู่ในโจทย์' : 'ลุ้นว่าจะพิมพ์คำเดียวกันไหม'];
       let box = '';
       if (onS){
         if (mdTxt.pk !== M.pk) mdTxt = { pk: M.pk, v: '' };
@@ -11452,10 +11481,13 @@ function mdDraw2(){
     } else if (M.st === 'rev'){
       const fx = Date.now() - new Date(M.t0) < MD_REV - 300, s = mdSub(M, my);
       const res = `<div class="mdrs ${M.ok ? 'mok' : 'mno'}">${mdCard(M.wa || '(ไม่ได้ตอบ)', M.ok ? 'g' : 'r')}${M.ok ? '' : mdCard(M.wb || '(ไม่ได้ตอบ)', 'r')}</div>`;
-      nar = M.ok ? ['ใจตรงกัน!', '+' + mdPt(M.tr) + ' แต้ม'] : !M.wa || !M.wb ? ['ไม่ได้ตอบ', (M.tr || 1) >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ไปครั้งต่อไป'] : ['ยังไม่ตรง', M.duo ? 'ถ้าคิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ทั้งคู่' : onS ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้วงโหวต' : 'รอคู่บนเวทีตัดสินใจ'];
+      nar = M.ok ? ['ใจตรงกัน!', '+' + mdPt(M.tr) + ' แต้ม'] : !M.wa || !M.wb ? ['ไม่ได้ตอบ', (M.tr || 1) >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ไปครั้งต่อไป'] : ['ยังไม่ตรง', M.duo ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้อีกคนยืนยัน' : onS ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้วงโหวต' : 'รอคู่บนเวทีตัดสินใจ'];
       field = stage + (fx ? '' : res) + aud;
       if (fx){ clearTimeout(mdRvT); mdRvT = setTimeout(() => { wwCache.wwoF = null; mdDraw2(); }, Math.max(50, MD_REV - 250 - (Date.now() - new Date(M.t0)))); }
-      if (!fx && !M.ok && M.wa && M.wb && onS && !(s && s.d)) bt = `<div class="row"><button type="button" class="pri" data-md="y">คำนี้ตรงกัน</button><button type="button" data-md="n">${(M.tr || 1) >= 3 ? 'ยอมแพ้' : 'ไปต่อ'}</button></div>`;
+      const nx2 = (M.tr || 1) >= 3 ? 'ยอมแพ้' : 'ไปต่อ';
+      if (!fx && !M.ok && M.wa && M.wb && onS && !(s && s.d)) bt = `<div class="row"><button type="button" data-md="n">${nx2}</button><button type="button" class="pri" data-md="y">คำนี้ตรงกัน</button></div>`;
+      else if (!fx && !M.ok && M.duo && onS && s && s.d === 'y') bt = `<div class="row"><button type="button" data-md="n">${nx2}</button><button type="button" class="mdcx" data-md="yc">ยกเลิก</button></div><p class="mdwt">รอ ${esc(wwNm(other))} ยืนยัน · ถ้าไม่ตรงก็ไปต่อ</p>`;
+      mdAskPop(M, my, !fx && !M.ok && M.duo && onS && M.wa && M.wb && !(s && s.d) && (mdSub(M, other) || {}).d === 'y');
     } else if (M.st === 'ask'){
       const s = mdSub(M, my), t = mdTally(M), can = !onS && L.includes(my);
       nar = ['คำนี้ตรงกันไหม?', '"' + M.wa + '" กับ "' + M.wb + '" · ' + (can ? (s && s.v != null ? 'โหวตแล้ว รอคนอื่น' : 'คนดูช่วยตัดสิน') : 'รอคนดูโหวต')];
@@ -11505,7 +11537,7 @@ function mdClock(){
   const left = wwLeft(M), tot = M.to && M.t0 ? new Date(M.to) - new Date(M.t0) : 0, on = ['think', 'ask'].includes(M.st);
   $('wwoTm').textContent = !on ? '' : M.pz != null ? 'หยุด ' + fmt(M.pz) : M.to ? fmt(Math.max(0, left)) : '';
   $('wwoBar').style.width = !on ? '0%' : M.pz != null ? '100%' : tot > 0 ? Math.max(0, Math.min(100, left / tot * 100)) + '%' : '0%';
-  if (on && left <= 0) mdAutoPub(M);
+  if (M.st === 'think' && M.to && M.pz == null && left <= 0 && mdTO !== M.pk){ mdTO = M.pk; beep(300, .25); wwCache.wwoN = null; wwCache.wwoF = null; mdDraw2(); }
 }
 setInterval(() => { if (mdW()) mdClock(); }, 250);
 setInterval(() => { if (mdW()) mdTick(); }, 700);
@@ -11770,7 +11802,7 @@ function chRing(C, my, o){
     const a = (90 + (i - at) * 360 / n) * Math.PI / 180, x = (50 + 40.5 * Math.cos(a)).toFixed(2), y = (49 + 38 * Math.sin(a)).toFixed(2);
     const pick = !!o.pick && (id !== my || !!o.self) && (o.can || []).includes(id), on = pick && (o.sel || []).includes(id), c = o.claim ? chClaim(C, id) : null, w = o.tag ? o.tag(id) : '', tg = pick ? 'button' : 'div';
     const go = pick && o.blink && !on;
-    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' top' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${spOn ? chSpTag(C, id) : mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
+    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' chtop' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${spOn ? chSpTag(C, id) : mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
   }).join('')}</div>`;
 }
 const chSpTag = (C, id) => { const k = C.ro[id], f = (C.fl || []).includes(id); return k === 't' ? '<i class="chrm t">หนูตัวจี๊ด</i>' : k === 'p' ? '<i class="chrm f">ยาจก' + (f ? '·สมุน' : '') + '</i>' : f || k === 'f' ? '<i class="chrm f">สมุน</i>' : ''; };
@@ -12357,10 +12389,10 @@ if (!lsGet('pg_onb')) onbOpen();
 (function(){
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const HOLD = 130, DELAY = 160;
-  const L1 = '#homeMk,#homeFind,.hbgo,.gmq .gcard,#gAll .gcard,.room.rr,#gmGo,#mk,#passOk,.lact.st';
+  const L1 = '#homeFind,.gmq .gcard,#gAll .gcard,.room.rr,#gmGo,#passOk';
   const L1X = '.soon,.dis,.full,.busy';
   const L3 = '.bell,.bell2,.hbell,.bk,.x,.hamb,.drw-x,.scanx,.wwx,.wes-x,.pe-x,.avx,.ansx,.gfbk,.bnav button,.drw-l button,.drw-out,.kpill,.rno,.mi,.hall,.cam,.chmenu button,.trg button,.tbg button,.gifts button,.inmk button';
-  const L2 = '.pri,.ghost,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n';
+  const L2 = '#homeMk,.hbgo,#mk,.pri,.ghost,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n';
   const NEVER = '.clr,.ri,.chnew,[disabled]';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lvl = b => {
@@ -12471,7 +12503,7 @@ if (!lsGet('pg_onb')) onbOpen();
 /* v319: ปุ่มที่รอผลจากเซิร์ฟเวอร์ → ขึ้นจุดหมุน + กันกดซ้ำ */
 (function(){
   const SEL = '.pri,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n,#mk,#passOk,#gmGo,.hbgo,#homeMk,#homeFind,.room.rr';
-  const SKIP = '.soon,.dis,.full,.busy,[disabled],[aria-disabled="true"]';
+  const SKIP = '.soon,.dis,.full,.busy,[disabled],[aria-disabled="true"],#homeMk,#mk,.hbgo,.lact.st';
   let w = null, tm = 0;
   const done = () => {
     if (!w) return; const { b, pos } = w; clearTimeout(w.to); clearTimeout(tm); w = null;
