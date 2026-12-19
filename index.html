@@ -4479,6 +4479,10 @@ html.th-d .mkr .mka small{color:var(--mu)!important}
 /* v338: การ์ดห้อง (หน้าแรก + หาห้องเล่น) และกล่องไม่มีห้อง ให้เข้าชุดกับปุ่มสร้างห้อง/หาห้องเล่น */
 html .hrr,html .hrc .hrr,html .hemp,html .hrc .hemp,html .room.rr{background:color-mix(in srgb,var(--bg) 40%,#fff)!important;border:1.5px solid var(--line)!important;border-bottom:3px solid color-mix(in srgb,var(--line) 75%,#b9a88c)!important;box-shadow:none!important}
 html.th-d .hrr,html.th-d .hrc .hrr,html.th-d .hemp,html.th-d .hrc .hemp,html.th-d .room.rr{background:var(--card)!important;border-bottom-color:var(--line)!important}
+
+/* v339: ปุ่มในเกมคำตรงกลาง กดแล้วยุบค้างจนจอเปลี่ยน */
+html .wwov button.mdhit{transform:translateY(2px);box-shadow:none!important;filter:brightness(.93);pointer-events:none}
+html .wwov button.mdoff{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -4754,7 +4758,7 @@ html.th-d .hrr,html.th-d .hrc .hrr,html.th-d .hemp,html.th-d .hrc .hemp,html.th-
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 338; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 339; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5805,6 +5809,10 @@ $('mk').onclick = () => {
 async function createRoom(md, pw, gk){
   if (gLock(gk)) return toast(gSoonT(gk));
   if (creating) return; creating = true; $('mk').disabled = true; $('gmGo').disabled = true;
+  /* v339: เปลี่ยนไปหน้าห้องทันทีที่กด ไม่รอเซิร์ฟเวอร์ · สร้างไม่สำเร็จ = กลับหน้าเดิม */
+  const pv = showCur, pIn = $('inRoom').hidden, pWt = $('waiting').hidden; let went = false;
+  if ($('gmDlg').open) $('gmDlg').close(); if ($('mkDlg').open) $('mkDlg').close();
+  $('inRoom').hidden = true; $('waiting').hidden = true; show('room');
   try {
     const c0 = String(1000 + Math.floor(Math.random() * 9000));
     const cfgP = gk ? defCfg(gk) : null; if (cfgP) cfgP.catch(() => {});
@@ -5813,7 +5821,7 @@ async function createRoom(md, pw, gk){
     if (mineRoom.data && mineRoom.data.length){
       const id0 = mineRoom.data[0].id;
       await db.from('players').upsert({ id: pid(id0), room_id: id0, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() });
-      toast('คุณมีห้องอยู่แล้ว'); return enterRoom(id0);
+      toast('คุณมีห้องอยู่แล้ว'); went = true; return enterRoom(id0);
     }
     if (bzP){ await bzP; if (bzOn) return toast('ตอนนี้คนเยอะ สร้างห้องใหม่ยังไม่ได้ เข้าห้องที่เปิดอยู่แทนนะ'); }
     let id = ex0 && !ex0.data ? c0 : null;
@@ -5822,12 +5830,14 @@ async function createRoom(md, pw, gk){
     const name = id;
     const cfg = cfgP ? await cfgP : null;
     let { error } = await db.from('rooms').insert({ id, name, has_pw: !!pw, owner_id: me.id, ...(md === 'private' ? { mode: 'private' } : {}), ...(cfg ? { state: { cfg } } : {}) });
-    if (!error) ({ error } = await db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() }));
-    if (!error && pw){ const sp = await db.rpc('room_set_pw', { p_room: id, p_owner: me.id, p_pw: pw }); error = sp.error || (sp.data === false ? { message: 'ตั้งรหัสห้องไม่ได้' } : null); }
+    if (!error){ // v339: ใส่ผู้เล่น + ตั้งรหัสห้อง พร้อมกันรอบเดียว
+      const [up, sp] = await Promise.all([db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() }), pw ? db.rpc('room_set_pw', { p_room: id, p_owner: me.id, p_pw: pw }) : null]);
+      error = up.error || (sp && (sp.error || (sp.data === false ? { message: 'ตั้งรหัสห้องไม่ได้' } : null)));
+    }
     if (error) return showErr('สร้างห้องไม่ได้', error);
     $('rPass').value = ''; statEv('room', 'r' + id + rid(5)); playAdd('r' + id + ':' + Date.now(), 'room', id, me.name, null, 0, 0, null);
-    await enterRoom(id);
-  } finally { creating = false; $('mk').disabled = false; $('gmGo').disabled = false; }
+    went = true; await enterRoom(id);
+  } finally { creating = false; $('mk').disabled = false; $('gmGo').disabled = false; if (!went && showCur === 'room'){ $('inRoom').hidden = pIn; $('waiting').hidden = pWt; show(pv && pv !== 'room' ? pv : 'start'); } }
 }
 
 /* ---------- เข้าห้อง ---------- */
@@ -6300,7 +6310,7 @@ function cdTick(s){
   const end = ovEnd(s), left = end ? end - Date.now() : 0;
   if (left > 0){
     clearTimeout(cdHide); cdHide = 0;
-    if (cdN === null){ cdN = 1; cdFill(s); $('cd').hidden = false; beep(440, .12); }
+    if (cdN === null){ cdN = 1; cdPreOn = false; clearTimeout(cdPreT); cdFill(s); $('cd').hidden = false; beep(440, .12); }
     if (!cdRaf) cdRaf = requestAnimationFrame(cdAnim);
     if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc')){ if (left <= 5000){ secShow(Math.ceil(left / 1000), s.phase === 'uc' ? 'คำ' : 'บท'); const G = s.ww || s.uc; if (G) secSeen.add(G.pk); } else secHide(); }
   } else if (cdN !== null){
@@ -7265,17 +7275,32 @@ $('saveCfg').onclick = async () => {
   picking = false; fetchRoom();
 };
 let starting = false, startWhy = '', deadSeen = new Set(), deadInit = false;
+/* v339: กดเริ่มเกม = ขึ้นหน้าโหลดเกมทันที ไม่รอเซิร์ฟเวอร์ (ข้อมูลจริงมาแล้วเติมต่อ · เริ่มไม่ได้ = ปิดหน้าโหลด) */
+let cdPreOn = false, cdPreT = 0;
+function cdPre(c){
+  try {
+    const gk = c.game || 'guess', ph = { ins: 'ins', md: 'md', sf: 'sf', uc: 'uc', ch: 'cheese', wolf: 'ww' }[gk] || 'play';
+    const order = lastPS.filter(x => x.status === 'in' && fresh(x)).map(x => x.id), DF = { ins: IN_DEF, md: MD_DEF, sf: SF_DEF, uc: UC_DEF, ch: CH_DEF, wolf: WW_DEF }[gk] || {}, gc = { ...DF, ...(c[gk === 'wolf' ? 'ww' : gk] || {}) };
+    const G = { order, rds: gc.rounds || 1, cfg: gc }, s = { game: gk === 'taboo' ? 'taboo' : gk, phase: ph, order, round: 1, rounds: c.rounds || 1, cat: c.cat, category: c.category || '', dur: c.dur, cdKind: 'intro' };
+    if (ph !== 'play') s[ph] = G;
+    cdFill(s); $('cd').hidden = false; cdPreOn = true;
+    clearTimeout(cdPreT); cdPreT = setTimeout(cdPreOff, 8000);
+  } catch (e) {}
+}
+function cdPreOff(){ clearTimeout(cdPreT); if (cdPreOn && cdN === null){ $('cd').hidden = true; } cdPreOn = false; }
 async function doStart(){
   const c = cfgOf(lastRoom); if (!c || !c.cat || starting) return;
   starting = true;
-  try { if (c.game === 'ins') await inStart(false); else if (c.game === 'md') await mdStart(false); else if (c.game === 'sf') await sfStart(false); else if (c.game === 'uc') await ucStart(false); else if (c.game === 'ch') await chStart(false); else if (c.game === 'wolf') await wwStart(false); else await beginRound(c.cat, 1, c.rounds, c.dur, []); } finally { starting = false; fetchRoom(); }
+  let bad = false; const T0 = toast, E0 = showErr;
+  toast = (...a) => { bad = true; return T0(...a); }; showErr = (...a) => { bad = true; return E0(...a); };
+  cdPre(c);
+  try { if (c.game === 'ins') await inStart(false); else if (c.game === 'md') await mdStart(false); else if (c.game === 'sf') await sfStart(false); else if (c.game === 'uc') await ucStart(false); else if (c.game === 'ch') await chStart(false); else if (c.game === 'wolf') await wwStart(false); else await beginRound(c.cat, 1, c.rounds, c.dur, []); } catch (e) { bad = true; throw e; } finally { toast = T0; showErr = E0; starting = false; if (bad) cdPreOff(); fetchRoom(); }
 }
 $('lobAct').addEventListener('click', e => {
   const b = e.target.closest('.lact'); if (!b) return;
   e.stopPropagation();
   if (b.dataset.act === 'ready') return doReady();
   if (b.classList.contains('dis')) return toast(startWhy || 'ยังเริ่มไม่ได้');
-  b.textContent = 'กำลังเริ่ม';
   doStart();
 });
 
@@ -11565,9 +11590,20 @@ function mdRender(){
   if (M.st !== mdPrev){ if (['done', 'over'].includes(M.st)) {} mdPrev = M.st; mdPeek = false; if (!['think'].includes(M.st)) try { $('wwOv').scrollTo(0, 0); } catch (e) {} }
   mdDraw2(); mdClock(); mdTick();
 }
+/* v339: ปุ่มที่ส่งไปเซิร์ฟเวอร์ กดแล้วยุบค้างทันที (กันกดซ้ำ) ปุ่มข้างๆ จางลง จนกว่าจอจะเปลี่ยน */
+const MD_HIT = new Set(['pickok', 'lock', 'unlock', 'y', 'n', 'yc', 'v1', 'v0', 'pmr', 'pmf', 'prand', 'pgo', 'same', 'new', 'pause', 'play', 'more']);
+function mdHit(b){
+  b.classList.add('mdhit');
+  const row = b.parentElement; if (row && row.classList.contains('row')) [...row.children].forEach(x => { if (x !== b && x.tagName === 'BUTTON') x.classList.add('mdoff'); });
+  const un = () => { b.classList.remove('mdhit'); if (row) [...row.children].forEach(x => x.classList.remove('mdoff')); };
+  setTimeout(() => { if (b.isConnected) un(); }, 4000);
+  return un;
+}
 document.addEventListener('click', e => {
   if (!mdW()) return;
   const b = e.target.closest('[data-md],[data-mdp],[data-ww]'); if (!b || b.disabled) return;
+  if (b.classList.contains('mdhit') || b.classList.contains('mdoff')) return;
+  const un = b.dataset.md && MD_HIT.has(b.dataset.md) ? mdHit(b) : null;
   if (b.dataset.mdp){
     const M = mdW(); if (lastRoom.owner_id !== me.id || M.st !== 'pair') return;
     const id = b.dataset.mdp, fp = (M.fp || []).map(p => p.slice()), k = fp.findIndex(p => p.includes(id));
@@ -11575,7 +11611,7 @@ document.addEventListener('click', e => {
     if (!mdPsel || mdPsel === id){ mdPsel = mdPsel === id ? '' : id; wwCache.wwoF = null; return mdDraw2(); }
     fp.push([mdPsel, id]); mdPsel = ''; return mdPut(() => ({ fp }), J => J.st === 'pair' && J.pk === M.pk);
   }
-  if (b.dataset.md) return mdAct(b.dataset.md);
+  if (b.dataset.md){ const r = mdAct(b.dataset.md); if (un && !(r && typeof r.then === 'function')) un(); else if (un) r.catch(un); return r; }
   const a = b.dataset.ww;
   if (a === 'peek') return mdAct('sc');
   if (a === 'leave') return $('leave').onclick();
