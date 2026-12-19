@@ -4758,7 +4758,7 @@ html .wwov button.mdoff{opacity:.45;pointer-events:none}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 339; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 340; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -12449,9 +12449,12 @@ if (!lsGet('pg_onb')) onbOpen();
   const L3 = '.bell,.bell2,.hbell,.bk,.x,.hamb,.drw-x,.scanx,.wwx,.wes-x,.pe-x,.avx,.ansx,.gfbk,.bnav button,.drw-l button,.drw-out,.kpill,.rno,.mi,.hall,.cam,.chmenu button,.trg button,.tbg button,.gifts button,.inmk button';
   const L2 = '#gmGo,#homeMk,.hbgo,#mk,.pri,.ghost,.lact,.ansc,.jb,.wmn,.inend,.c1,.eo,.rok,.nb-y,.nb-n';
   const NEVER = '.clr,.ri,.chnew,[disabled]';
+  /* v340: 3 ปุ่มเข้าเกม (สร้างห้องเกมนี้ / เล่นเลย / เริ่มเกม) ยุบค้างสั้นๆ เท่ากัน แล้วค่อยทำงาน ไม่มีประกาย */
+  const LD = '#gmGo,.hbgo:not(.soon),.lact.st:not(.dis)', LD_MS = 100;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lvl = b => {
     if (b.matches(NEVER)) return 0;
+    if (b.matches(LD)) return 4;
     if (b.matches(L1)) return (b.matches(L1X) || b.querySelector('.gsoon')) ? 3 : 1;
     if (b.matches(L3)) return 3;
     if (b.matches(L2)) return 2;
@@ -12543,6 +12546,12 @@ if (!lsGet('pg_onb')) onbOpen();
     const c = cur;
     if (!c || !b || c.el !== b || c.rel || c.cancel || RM.matches) return;
     c.handled = 1; clearTimeout(c.up);
+    if (c.lv === 4){
+      e.stopImmediatePropagation(); e.preventDefault();
+      const t = e.target; busy.add(b);
+      setTimeout(() => { release(c, false); busy.delete(b); again(t, b); }, LD_MS);
+      return;
+    }
     if (c.lv !== 1){ release(c, false); return; }
     // ระดับ 1: ค้างยุบแวบนึง → เด้งกลับ + ประกาย → หน่วง → ค่อยทำงานจริง
     e.stopImmediatePropagation(); e.preventDefault();
