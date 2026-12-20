@@ -4736,10 +4736,22 @@ html body .mdnow{flex-direction:row;align-items:center;justify-content:center;ga
 @keyframes mdarb{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.mdar{animation:none}}
 /* v358 แถวผลถูก/ผิดมีกรอบขนาดเท่าแถวประวัติ */
-html body .mdrw.ro{background:#fff;box-shadow:0 0 0 2px #22b36b}
-html body .mdrw.rx{background:#fff;box-shadow:0 0 0 2px #e5484d}
-html.th-d body .mdrw.ro{background:#3b3396;box-shadow:0 0 0 2px #22b36b}
-html.th-d body .mdrw.rx{background:#3b3396;box-shadow:0 0 0 2px #e5484d}
+/* v360 */
+html body .mdrws{gap:6px}
+html body .mdrw,html.th-d body .mdrw,html body .mdrw.now{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;border:0!important}
+html body .mdrw:not(.ro):not(.rx):not(.now) .mdcd.p{background:#fff;color:#3d4260;box-shadow:0 0 0 2px #c3cbdd,0 3px 0 #c3cbdd}
+html.th-d body .mdrw:not(.ro):not(.rx):not(.now) .mdcd.p{background:#3a3290!important;color:#e4e0ff!important;box-shadow:0 0 0 2px #6e63e0,0 3px 0 #6e63e0!important}
+html body .mdrw .mdcd{min-height:28px;padding:3px 4px 1px}
+html body .mdrw.mg{grid-template-columns:150px;justify-content:center}
+html body .mdrw.mg .mdcd{min-height:36px;font-size:17px;font-weight:800;width:150px;padding:5px 6px 3px}
+html body .mdau{margin-top:20px;gap:8px}
+html body .mdau>small{gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:var(--mu)}
+html body .mdau>small:before,html body .mdau>small:after{border-top:2px solid #e3dccd;border-radius:2px}
+html.th-d body .mdau>small:before,html.th-d body .mdau>small:after{border-top-color:#3b3396}
+html body .mdau>small{white-space:nowrap}
+html body .mdsl.full{position:relative}
+html body .mdsl.full:after{content:"✕";position:absolute;top:-7px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--tc);color:#fff;font-size:10px;line-height:18px;text-align:center;font-style:normal}
+html body .mdtip{margin:6px 0 0;text-align:center;font-size:12.5px;color:var(--mu)}
 html .mdpl.tight{gap:6px}
 html .mdpl.tight .mdtm{padding:5px 8px 5px 10px;box-shadow:0 0 0 2px var(--line),0 3px 0 var(--line)}
 html .mdpl.tight .mdsl{height:52px;flex-direction:row;gap:6px;justify-content:flex-start;padding:4px 8px}
@@ -5064,7 +5076,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 359; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 360; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11547,6 +11559,9 @@ const mdPt = tr => Math.max(0, 4 - (tr || 1));
 const mdSeenAt = {}, mdAge = M => { if (!mdSeenAt[M.pk]) mdSeenAt[M.pk] = Date.now(); return Date.now() - mdSeenAt[M.pk]; };
 /* v342: คำที่ใช้ไปแล้วในตานี้ (โจทย์ตั้งต้น + คำที่ตอบมาทุกครั้ง) ห้ามตอบซ้ำ */
 const mdUsed = M => new Set([...(M.c0 || []), ...(M.ch || []).flat(), ...(M.cl || []), ...(M.at || []).flat()].filter(Boolean).map(mdNrm));
+let mdLoc = null;
+const mdFpNow = M => mdLoc && mdLoc.pk === M.pk && Date.now() < mdLoc.until ? mdLoc.fp : (M.fp || []);
+const mdFpSet = (M, fp) => { const o = mdLoc = { pk: M.pk, fp, until: Date.now() + 4000 }; mdPsel = ''; wwCache.wwoF = null; wwCache.wwoN = null; mdDraw2(); return mdPut(() => ({ fp }), J => J.st === 'pair' && J.pk === M.pk).finally(() => { if (mdLoc === o) mdLoc = null; }); };
 let mdCsel = { pk: '', i: -1 }, mdVQ = Promise.resolve(), mdRvT = 0, mdWords = null, mdBusy = false, mdQ = Promise.resolve(), mdPrev = '', mdFxSeen = new Set(), mdPeek = false, mdTxt = { pk: '', v: '' }, mdPsel = '', mdPubSent = { pk: '', t: 0 }, mdTO = '', mdCf = '';
 function mdPut(fn, cond){
   const run = () => setState(cur => ({ md: { ...cur.md, ...fn(cur.md) } }), cur => cur.phase === 'md' && !!cur.md && (!cond || cond(cur.md)));
@@ -11770,7 +11785,7 @@ const MD_NOI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stro
 const mdLn = w => { const n = String(w || '').replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length; return n > 11 ? ' s2' : n > 7 ? ' s1' : ''; };
 const mdAn = (w, c) => `<span class="mdan ${c}${mdLn(w)}">${w ? esc(w) : '(ไม่ได้ตอบ)'}</span>`;
 /* v347: แถวประวัติ = กรอบชิปครอบ "ครั้งที่ n" + กรอบคำ 2 คำ (คั่นด้วย :) กรอบคำกว้างเท่ากันทุกแถว คำเลยตรงกันเป็นแนวตั้ง */
-const mdRw = (lb, x, cls) => `<div class="mdrw${cls ? ' ' + cls : ''}"><small>${lb}</small>${mdCard(x[0] || '(ไม่ได้ตอบ)', 'p')}<i>:</i>${mdCard(x[1] || '(ไม่ได้ตอบ)', 'p')}</div>`;
+const mdRw = (lb, x, cls) => cls === 'ro' && x[0] ? `<div class="mdrw ro mg"><small>${lb}</small>${mdCard(x[0], 'p')}</div>` : `<div class="mdrw${cls ? ' ' + cls : ''}"><small>${lb}</small>${mdCard(x[0] || '(ไม่ได้ตอบ)', 'p')}<i>:</i>${mdCard(x[1] || '(ไม่ได้ตอบ)', 'p')}</div>`;
 const mdWho = M => { const t = M.pm === 'f' ? (M.fp || []).findIndex(q => q.includes(M.a)) : -1, w = id => `<span>${wwAv(id)}<em>${inNm(id)}</em>${M.h === id ? '<b>คู่ช่วย</b>' : ''}</span>`; return `<div class="mdwho">${t >= 0 ? '<small>ทีม ' + (t + 1) + '</small>' : ''}${w(M.a)}<i></i>${w(M.b)}</div>`; };
 const mdRws = (ps, last, lc) => `<div class="mdrws">${ps.map((x, i) => mdRw('ครั้งที่ ' + (i + 1), x)).join('')}${last ? mdRw('', last, lc) : ''}</div>`;
 function mdStage(M, my, mid){
@@ -11889,10 +11904,11 @@ function mdDraw2(){
     nar = ['แบ่งทีมยังไงดี?', own ? 'ทีมละ 2 คน ใช้ทีมนี้จนจบเกม' : 'รอกัปตันเลือกวิธีแบ่งทีม…'];
     field = own ? `<div class="mdmode"><button type="button" data-md="pmr"><b>สุ่มทีม</b><span>สุ่มให้เลย ใช้ทีมนี้จนจบเกม</span></button><button type="button" data-md="pmf"><b>กัปตันจัดทีม</b><span>เลือกเองว่าใครอยู่ทีมเดียวกัน</span></button></div>` : '<div class="ucsp"><b>รอกัปตัน…</b><span>กำลังเลือกวิธีแบ่งทีม</span></div>';
   } else if (M.st === 'pair'){
-    const fp = M.fp || [], inP = new Set(fp.flat()), free = L.filter(id => !inP.has(id)), T = Math.max(Math.floor(L.length / 2), fp.length), tcol = ['#ff5a6a', '#1fa593', '#8a6cf0', '#f0a020'], dis = own ? '' : ' disabled';
+    const fp = mdFpNow(M), inP = new Set(fp.flat()), free = L.filter(id => !inP.has(id)), T = Math.max(Math.floor(L.length / 2), fp.length), tcol = ['#ff5a6a', '#1fa593', '#8a6cf0', '#f0a020'], dis = own ? '' : ' disabled';
     const slot = (id, i) => id ? `<button type="button" class="mdsl full" data-mdp="${esc(id)}"${dis}>${wwAv(id)}<em>${esc(wwNm(id))}</em></button>` : `<button type="button" class="mdsl${mdPsel ? ' hl' : ''}" data-mdslot="${i}"${dis}><b>+</b><em>ว่าง</em></button>`;
     nar = ['จัดทีม', !own ? 'รอกัปตันจัดทีม…' : mdPsel && free.includes(mdPsel) ? 'เลือก ' + wwNm(mdPsel) + ' แล้ว · แตะช่องทีมที่กะพริบ' : free.length ? 'เลือกผู้เล่นก่อน แล้วค่อยเลือกช่องทีม' : 'จัดครบทุกคนแล้ว กดเริ่มเลย'];
     field = `<div class="mdpl tight">${Array.from({ length: T }, (_, i) => { const q = fp[i] || []; return `<div class="mdtm${q.length === 2 ? ' ok' : ''}" style="--tc:${tcol[i % 4]}"><small>ทีม ${i + 1}</small>${slot(q[0], i)}<i>+</i>${slot(q[1], i)}</div>`; }).join('')}</div>`
+      + (fp.some(q => q.length) && own ? '<p class="mdtip">เปลี่ยนใจ? แตะผู้เล่นในช่องทีมเพื่อเอาออก</p>' : '')
       + (free.length ? `<div class="mdfree"><small>ยังไม่มีทีม</small><div>${free.map(id => `<button type="button" data-mdp="${esc(id)}" class="${mdPsel === id ? 'on' : ''}"${dis}>${wwAv(id)}<em>${esc(wwNm(id))}</em></button>`).join('')}</div></div>` : '');
     if (own) bt = `<div class="row"><button type="button" data-md="prand">สุ่มให้</button><button type="button" class="pri" data-md="pgo"${free.length ? ' disabled' : ''}>เริ่มเลย</button></div>`;
   } else if (['draw', 'pick', 'think', 'rev', 'ask', 'done'].includes(M.st)){
@@ -12011,16 +12027,16 @@ document.addEventListener('click', e => {
   const un = b.dataset.md && MD_HIT.has(b.dataset.md) ? mdHit(b) : null;
   if (b.dataset.mdp){
     const M = mdW(); if (lastRoom.owner_id !== me.id || M.st !== 'pair') return;
-    const id = b.dataset.mdp, fp = (M.fp || []).map(q => q.slice()), k = fp.findIndex(q => q.includes(id));
-    if (k >= 0){ fp[k] = fp[k].filter(x => x !== id); mdPsel = ''; return mdPut(() => ({ fp }), J => J.st === 'pair' && J.pk === M.pk); }
+    const id = b.dataset.mdp, fp = mdFpNow(M).map(q => q.slice()), k = fp.findIndex(q => q.includes(id));
+    if (k >= 0){ fp[k] = fp[k].filter(x => x !== id); return mdFpSet(M, fp); }
     mdPsel = mdPsel === id ? '' : id; wwCache.wwoF = null; wwCache.wwoN = null; return mdDraw2();
   }
   if (b.dataset.mdslot){
     const M = mdW(); if (lastRoom.owner_id !== me.id || M.st !== 'pair') return;
     if (!mdPsel) return toast('เลือกผู้เล่นก่อน แล้วค่อยเลือกช่องทีม');
-    const k = +b.dataset.mdslot, fp = (M.fp || []).map(q => q.slice()); while (fp.length <= k) fp.push([]);
+    const k = +b.dataset.mdslot, fp = mdFpNow(M).map(q => q.slice()); while (fp.length <= k) fp.push([]);
     if (fp.flat().includes(mdPsel) || fp[k].length >= 2) return;
-    fp[k].push(mdPsel); mdPsel = ''; return mdPut(() => ({ fp }), J => J.st === 'pair' && J.pk === M.pk);
+    fp[k].push(mdPsel); return mdFpSet(M, fp);
   }
   if (b.dataset.md){ const r = mdAct(b.dataset.md); if (un && !(r && typeof r.then === 'function')) un(); else if (un) r.catch(un); return r; }
   const a = b.dataset.ww;
