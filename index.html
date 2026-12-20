@@ -4725,6 +4725,16 @@ html body .mdau span{width:44px;gap:2px}
 html body .mdau span.av{width:36px!important;height:36px!important;font-size:21px!important;flex:0 0 36px}
 html body .mdau span em{font-size:11.5px;max-width:44px}
 html body .mdau>small{font-size:12px}
+/* v357 */
+html body .mdrws{gap:4px}
+html body .mdrw{padding:3px 7px}
+html body .mdrw .mdcd{min-height:26px;padding:3px 4px 1px;font-size:14px}
+html body .mdrw.now .mdcd{min-height:34px;padding:5px 4px 3px;font-size:16.5px}
+html body .mdnow{flex-direction:row;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.mdar{flex:0 0 auto;animation:mdarb 1.3s ease-in-out infinite}
+.mdar.off{animation:none}
+@keyframes mdarb{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.mdar{animation:none}}
 html .mdpl.tight{gap:6px}
 html .mdpl.tight .mdtm{padding:5px 8px 5px 10px;box-shadow:0 0 0 2px var(--line),0 3px 0 var(--line)}
 html .mdpl.tight .mdsl{height:52px;flex-direction:row;gap:6px;justify-content:flex-start;padding:4px 8px}
@@ -5049,7 +5059,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 356; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 357; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11762,7 +11772,9 @@ function mdStage(M, my, mid){
   const st = M.st, sh = M.cl && ['think', 'rev', 'ask', 'done'].includes(st), hs = sh ? (M.ch || []).filter(c => c && c[0]) : [];
   const res = (st === 'rev' && mdAge(M) >= MD_REV - 300) || st === 'ask' || (st === 'done' && M.pts > 0), ok = st === 'done' || (st === 'rev' && M.ok);
   const wrong = res && !ok;
-  const now = `<div class="mdnow"><small>หาคำตรงกลางคู่นี้ ▾</small><div class="mdrw now"><small></small>${mdCard(M.cl ? M.cl[0] : '', 'n')}<i>:</i>${mdCard(M.cl ? M.cl[1] : '', 'n')}</div></div>`;
+  const sa = st === 'think' && mdSub(M, M.a), sb = st === 'think' && mdSub(M, M.b), bl = sa && sb && sa.lk && sb.lk;
+  const arw = d => st === 'think' ? `<svg class="mdar ${d}${bl ? ' off' : ''}" viewBox="0 0 16 24" width="16" height="24" aria-hidden="true"><path d="${d === 'l' ? 'M2 2L14 12L2 22Z' : 'M14 2L2 12L14 22Z'}" fill="#22b36b"/></svg>` : '';
+  const now = `<div class="mdnow">${arw('l')}<div class="mdrw now"><small></small>${mdCard(M.cl ? M.cl[0] : '', 'n')}<i>:</i>${mdCard(M.cl ? M.cl[1] : '', 'n')}</div>${arw('r')}</div>`;
   const cl = !sh ? `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`
     : wrong ? mdRws([...hs, M.cl], [M.wa, M.wb], 'x')
     : (hs.length ? mdRws(hs) : '') + now;
