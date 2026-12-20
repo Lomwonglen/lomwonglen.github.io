@@ -4977,7 +4977,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 350; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 351; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11742,21 +11742,24 @@ function mdThRun(k){
   const fin = rows.map(r => r.className), D = 600 + P * 15, t0 = performance.now();
   rows.forEach(r => { r.className = 'mdth-r'; }); cn.style.opacity = '0';
   const step = now => {
-    if (!q.isConnected) return;
+    const q = document.querySelector('.mdth-q'), b = document.querySelector('.mdth-b'), cn = document.querySelector('.mdth-c'), pc = document.querySelector('.mdpc'), rows = [...document.querySelectorAll('.mdth-r')];
+    if (!q || !b || !cn) return;
     const k2 = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k2, 3), h = H * e, i = Math.min(I, Math.floor(h / MD_TB)), p = Math.round(P * e);
     q.style.height = h + 'px'; b.textContent = p + '%'; b.style.background = MD_GC[i]; if (pc){ pc.textContent = '(' + p + '%)'; pc.style.color = MD_GC[i]; }
     rows.forEach((r, j) => r.classList.toggle('pa', j <= i));
-    if (k2 < 1) return requestAnimationFrame(step);
+    if (k2 < 1){ cn.style.opacity = '0'; return requestAnimationFrame(step); }
     rows.forEach((r, j) => { r.className = fin[j]; }); cn.style.opacity = ''; beep(880, .2);
   };
   requestAnimationFrame(step);
 }
+const mdBestMemo = {};
 function mdBest(M){
-  if (!M.duo) return null; const key = 'pg_mdbest_' + M.order.map(id => wwNm(id)).sort().join('|') + (mdDT(M) === MD_DUO_T ? '' : '#' + mdDT(M));
+  if (!M.duo) return null;
+  if (M.st === 'over' && mdBestMemo[M.pk]) return mdBestMemo[M.pk]; const key = 'pg_mdbest_' + M.order.map(id => wwNm(id)).sort().join('|') + (mdDT(M) === MD_DUO_T ? '' : '#' + mdDT(M));
   let b = 0; try { b = +localStorage.getItem(key) || 0; } catch (e) {}
   const t = (M.sc || {})[M.order[0]] || 0;
-  if (M.st === 'over' && M.fin && t > b){ try { localStorage.setItem(key, String(t)); } catch (e) {} return { b, t, nw: true }; }
-  return { b, t, nw: false };
+  if (M.st === 'over' && M.fin && t > b){ try { localStorage.setItem(key, String(t)); } catch (e) {} return (mdBestMemo[M.pk] = { b, t, nw: true }); }
+  return M.st === 'over' && M.fin ? (mdBestMemo[M.pk] = { b, t, nw: false }) : { b, t, nw: false };
 }
 function mdDraw2(){
   const M = mdW(); if (!M) return;
