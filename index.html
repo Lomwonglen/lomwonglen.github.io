@@ -3,7 +3,7 @@
 <head>
 <script>try{var _l=localStorage.getItem('pg_th')==='l';document.documentElement.classList.add('th-'+(_l?'l':'d'));var _t=localStorage.getItem('pg_tn');if(_l&&/^(sky|mint|lav|peach|white)$/.test(_t))document.documentElement.classList.add('tn-'+_t)}catch(e){document.documentElement.classList.add('th-d')}</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#18143a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v2.png">
@@ -4585,6 +4585,39 @@ html.th-d .mkr.mkn b{color:#fff!important}html.th-d .mkr.mkn small{color:rgba(25
 html .mkr.mkn .mkbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 html .mkr.mkn .mkill{position:absolute;bottom:-9px;height:64px;z-index:1;overflow:visible;pointer-events:none}
 html .mkr.mkn .mka .mkill{right:2px;width:72px}html .mkr.mkn .mkb .mkill{right:-1px;width:76px}
+/* v345: คำตรงกลาง — ป้ายคะแนนสะสมข้างถ้วย, หน้าจบตาหยุดรอ, คนดูตัวเท่าผู้เล่น, การ์ดในมือกระชับ, ชนช้าลง, ชื่อไม่ชนคำ, ห้ามซูม */
+html{touch-action:manipulation}
+html .wws-top [data-ww="peek"].mdscb{width:auto!important;min-width:0;padding:0 8px!important;display:inline-flex;align-items:center;gap:4px}
+html .mdsc{font-style:normal;font-size:13px;font-weight:700;color:var(--tx);white-space:nowrap}
+html .mdms-p{font-size:24px;font-weight:700;color:#17915a;margin-bottom:4px}
+html.th-d .mdms-p{color:#5fe0a0}
+html .mdms-g{grid-template-columns:auto minmax(0,112px) auto minmax(0,112px)}
+html .mdms-r>span,html .mdms-r>span:last-child{justify-content:center}
+html .mdau span{width:78px;gap:3px}
+html .mdau span .av{width:54px;height:54px;font-size:30px}
+html .mdau span em{font-size:13px;max-width:78px}
+html .mdau>div{gap:4px 6px}
+html .mdcd.big{font-size:14px;padding:6px 10px;min-height:38px;border-radius:12px}
+html .mdhd>div{gap:6px}
+html .mdov .wwo-f{justify-content:flex-start!important;padding-top:4px!important}
+html .wwov.mdov #wwoF>:first-child{margin-top:18px}
+html .mdst{padding-top:2px}
+html .mdx-f i{margin-bottom:4px;line-height:1.3}
+html .mdx-f b{line-height:1.45}
+html .mok .mdx-c.l{animation:mdgl .7s 3.4s cubic-bezier(.6,0,.4,1) forwards,mdfade .3s 4.1s forwards}
+html .mok .mdx-c.r{animation:mdgr .7s 3.4s cubic-bezier(.6,0,.4,1) forwards}
+html .mok .mdx-f{animation:mdgrn .3s 4.4s forwards}
+html .mok .mdx-f i{animation:mdgri .3s 4.4s forwards}
+html .mok .mdx-ring,html .mok .mdx-cf i{animation-delay:4.4s}
+html .mok .mdx-m{animation-delay:4.4s}
+html .mok .mdx-hit{animation-delay:3.95s}
+html .mno .mdx-c.l{animation:mdbl 1s 3.4s forwards}html .mno .mdx-c.r{animation:mdbr 1s 3.4s forwards}
+html .mno .mdx-f{animation:mdred .25s 3.85s forwards}
+html .mno .mdx-f i{animation:mdgri .25s 3.85s forwards}
+html .mno .mdx-row{animation:mdsh .4s 3.85s}
+html .mno .mdx-hit{animation-delay:3.85s}
+html .mno .mdx-ring{animation-delay:3.85s}
+html .mno .mdx-m{animation-delay:4.05s}
 </style>
 </head>
 <body>
@@ -4870,7 +4903,7 @@ html .mkr.mkn .mka .mkill{right:2px;width:72px}html .mkr.mkn .mkb .mkill{right:-
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 344; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 345; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -7382,9 +7415,12 @@ $('saveCfg').onclick = async () => {
   if (pickGame === 'uc') try { localStorage.setItem('pg_uccfg', JSON.stringify(pickUC)); } catch (e) {}
   if (pickGame === 'ch') try { localStorage.setItem('pg_chcfg', JSON.stringify(pickCH)); } catch (e) {}
   const ncfg = pickGame === 'md' ? { game: 'md', cat: '__md', rounds: 1, dur: 0, md: { ...pickMD } } : pickGame === 'sf' ? { game: 'sf', cat: '__sf', rounds: 1, dur: 0, sf: { ...pickSF } } : pickGame === 'ch' ? { game: 'ch', cat: '__ch', rounds: 1, dur: 0, ch: { ...pickCH } } : pickGame === 'uc' ? { game: 'uc', cat: '__uc', rounds: 1, dur: 0, uc: { ...pickUC } } : pickGame === 'ins' ? { game: 'ins', cat: '__ins', rounds: 1, dur: 0, ins: { ...pickIN } } : pickGame === 'wolf' ? { game: 'wolf', cat: '__wolf', rounds: 1, dur: 0, ww: { ...pickWW } } : { game: pickGame, cat: pickCat, rounds: pickRounds, dur: pickDur };
-  const { error } = await db.from('rooms').update({ state: { ...(lastRoom.state || {}), cfg: ncfg } }).eq('id', roomId);
-  if (error){ $('saveCfg').disabled = false; return showErr('บันทึกการตั้งค่าไม่ได้', error); }
-  picking = false; fetchRoom();
+  /* v345: ปิดหน้าตั้งค่าทันที ไม่รอเซิร์ฟเวอร์ (บันทึกไม่ได้ = กลับมาหน้าตั้งค่าพร้อมข้อความ) */
+  const st0 = lastRoom.state || {}; picking = false;
+  try { render({ ...lastRoom, state: { ...st0, cfg: ncfg } }, lastPS, lastPS.find(x => x.id === pid(roomId))); } catch (e) {}
+  const { error } = await db.from('rooms').update({ state: { ...st0, cfg: ncfg } }).eq('id', roomId);
+  if (error){ picking = true; $('saveCfg').disabled = false; fetchRoom(); return showErr('บันทึกการตั้งค่าไม่ได้', error); }
+  fetchRoom();
 };
 let starting = false, startWhy = '', deadSeen = new Set(), deadInit = false;
 /* v339: กดเริ่มเกม = ขึ้นหน้าโหลดเกมทันที ไม่รอเซิร์ฟเวอร์ (ข้อมูลจริงมาแล้วเติมต่อ · เริ่มไม่ได้ = ปิดหน้าโหลด) */
@@ -11330,6 +11366,8 @@ const mdNrm = s => String(s || '').toLowerCase().replace(/[\s.,!?'"“”‘’\
 const mdHash = (w, k) => { let h = 5381; for (const c of mdNrm(w) + '|' + k) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 const mdOnSt = (M, id) => id === M.a || id === M.b;
 const mdPt = tr => Math.max(0, 4 - (tr || 1));
+/* v345: นับเวลาจากตอนที่เครื่องนี้เห็นสถานะครั้งแรก (ไม่ใช้นาฬิกาเครื่องหัวห้อง) กันเอฟเฟกต์เฉลยไม่ขึ้นเมื่อนาฬิกาเครื่องต่างกัน/ข้อมูลมาช้า */
+const mdSeenAt = {}, mdAge = M => { if (!mdSeenAt[M.pk]) mdSeenAt[M.pk] = Date.now(); return Date.now() - mdSeenAt[M.pk]; };
 /* v342: คำที่ใช้ไปแล้วในตานี้ (โจทย์ตั้งต้น + คำที่ตอบมาทุกครั้ง) ห้ามตอบซ้ำ */
 const mdUsed = M => new Set([...(M.c0 || []), ...(M.ch || []).flat(), ...(M.cl || []), ...(M.at || []).flat()].filter(Boolean).map(mdNrm));
 let mdCsel = { pk: '', i: -1 }, mdVQ = Promise.resolve(), mdRvT = 0, mdWords = null, mdBusy = false, mdQ = Promise.resolve(), mdPrev = '', mdFxSeen = new Set(), mdPeek = false, mdTxt = { pk: '', v: '' }, mdPsel = '', mdPubSent = { pk: '', t: 0 }, mdTO = '', mdCf = '';
@@ -11400,7 +11438,7 @@ function mdDone(M, pts, how){
   Object.entries(add).forEach(([id, n]) => { cur.pts[id] = (cur.pts[id] || 0) + n; });
   if (i >= 0) hist[i] = cur; else hist.push(cur);
   const tl = [...(M.tl || []), { rd: M.rd, a: M.a, b: M.b, h: M.h || null, c0: (M.c0 || M.cl || []).slice(0, 2), w: pts ? M.wa || M.wb : '', tr: M.tr, pts }].slice(-40);
-  const at = how === 'miss' ? [...(M.at || []), [M.wa || '', M.wb || '']].slice(-3) : M.at || [];
+  const at = how === 'skip' || how === 'drop' ? M.at || [] : [...(M.at || []), [M.wa || '', M.wb || '']].slice(-3);
   return mdNext(M, { st: 'done', pts, how, sc, hist, tl, at, to: null });
 }
 const mdFail = M => (M.tr || 1) >= 3 ? /* v342: พลาดครบ 3 ครั้ง โชว์หน้าผลสั้นๆ (คำที่ลองทั้ง 3 ครั้ง) แล้วไปตาต่อไปเอง */ mdDone(M, 0, 'miss') : mdNext(M, { st: 'think', tr: (M.tr || 1) + 1, ch: [...(M.ch || []), M.cl].slice(-2), at: [...(M.at || []), [M.wa || '', M.wb || '']].slice(-3), cl: [M.wa, M.wb], wa: '', wb: '', ok: false, to: wwIso(((M.cfg || {}).tSec || 60) * 1000) });
@@ -11457,7 +11495,7 @@ async function mdTick(){
     if (t.y + t.n >= t.all || left <= 0) nx = t.y > t.n ? mdDone(M, mdPt(M.tr), 'vote') : mdFail({ ...M, vt: t });
     if (nx) nx = { ...nx, vt: t };
   }
-  else if (M.st === 'done'){ if (el >= MD_DONE) nx = mdNext(M, mdTurn(M)); }
+  else if (M.st === 'done'){ if (['skip', 'drop'].includes(M.how) && el >= MD_DONE) nx = mdNext(M, mdTurn(M)); }
   if (!nx) return;
   mdBusy = true; try { await setState({ md: nx }, cur => cur.phase === 'md' && cur.md && cur.md.pk === M.pk); } finally { mdBusy = false; }
 }
@@ -11511,6 +11549,7 @@ function mdAct(a){
     if (L.some(id => !inP.has(id))) return toast('จัดทีมให้ครบทุกคนก่อน');
     mdPsel = ''; return mdPut(J => { const K = { ...J, pm: 'f', fpd: [], tn: 0 }; return mdNext(K, mdTurn(K)); }, J => J.st === 'pair' && same(J));
   }
+  if (a === 'nx' && M.st === 'done') return mdPut(J => { const T = mdTurn(J); if (J.duo && T.st === 'rend'){ const K = mdNewRd(J); return mdNext(K, mdTurn(K)); } return mdNext(J, T); }, J => J.st === 'done' && same(J));
   if (a === 'same' && M.st === 'rend') return mdPut(J => { const K = mdNewRd(J); return mdNext(K, mdTurn(K)); }, J => J.st === 'rend' && same(J));
   if (a === 'pause') return mdPut(J => J.pz != null || !J.to ? {} : { pz: Math.max(0, wwLeft(J)) }, same);
   if (a === 'play') return mdPut(J => J.pz == null ? {} : { to: wwIso(J.pz), pz: null }, same);
@@ -11530,7 +11569,7 @@ function mdAskPop(M, my, on){
   const other = M.a === my ? M.b : M.a;
   $('cfMsg').dataset.inv = '';
   $('cfMsg').innerHTML = '<b>' + esc(wwNm(other)) + ' บอกว่าคำนี้ตรงกัน</b><span>"' + esc(M.wa) + '" กับ "' + esc(M.wb) + '" ตรงกันไหม?</span>';
-  $('cfYes').textContent = 'ตรงกัน ✓'; $('cfNo').textContent = 'ไม่ตรง ไปต่อ'; $('cfYes').classList.remove('danger');
+  $('cfYes').textContent = 'ตรงกัน ✓'; $('cfNo').textContent = 'ไม่ตรง'; $('cfYes').classList.remove('danger');
   $('cfYes').onclick = () => { d.close(); mdAct('y'); }; $('cfNo').onclick = () => { d.close(); mdAct('n'); };
   if (d.open) d.close();
   d.dataset.md = M.pk; d.addEventListener('close', () => { d.dataset.md = ''; }, { once: true });
@@ -11543,7 +11582,7 @@ function mdSeat(M, id, my, st, an){
   const s = mdSub(M, id); let tag = '';
   if (st === 'pick') tag = s && s.c != null ? '<em class="mdok">เลือกแล้ว ✓</em>' : '<em>กำลังเลือกการ์ด…</em>';
   else if (st === 'think') tag = s && s.lk ? '<em class="mdok">🔒 ล็อกแล้ว</em>' : '<em>กำลังคิด…</em>';
-  else if (st === 'rev' && !M.ok && M.wa && M.wb) tag = s && s.d ? `<em class="${s.d === 'y' ? 'mdok' : ''}">${s.d === 'y' ? 'คำนี้ตรงกัน' : 'ไปต่อ'}</em>` : '<em>…</em>';
+  else if (st === 'rev' && !M.ok && M.wa && M.wb) tag = s && s.d ? `<em class="${s.d === 'y' ? 'mdok' : ''}">${s.d === 'y' ? 'คำนี้ตรงกัน' : (M.tr || 1) >= 3 ? 'จบตานี้' : 'ครั้งถัดไป'}</em>` : '<em>…</em>';
   return `<div class="mdse${id === my ? ' me' : ''}" data-mdst="${esc(id)}"><span class="wwav">${wwAv(id)}</span><b>${inNm(id)}</b>${an || ''}${M.h === id ? '<small class="mdhp">คู่ช่วย · ไม่ได้คะแนน</small>' : ''}${tag}</div>`;
 }
 /* v342: คำที่ตอบเป็นชิปแนวนอนใต้ชื่อ · ตราตรงกลางบอกผล (ติ๊กเขียว = ตรง, กากบาทแดง = ไม่ตรง) */
@@ -11554,7 +11593,7 @@ const mdAn = (w, c) => `<span class="mdan ${c}${mdLn(w)}">${w ? esc(w) : '(ไ�
 function mdStage(M, my, mid){
   const st = M.st, sh = M.cl && ['think', 'rev', 'ask', 'done'].includes(st), hs = sh ? (M.ch || []).filter(c => c && c[0]) : [];
   const cl = sh ? (hs.length ? `<div class="mdhs">${hs.map((c, i) => `<div class="mdhs-r"><small>ครั้งที่ ${i + 1}</small>${mdCard(c[0], 'p')}<i>+</i>${mdCard(c[1], 'p')}</div>`).join('')}</div><div class="mdnow"><small>หาคำตรงกลางคู่นี้ ▾</small><div class="mdcl">${mdCard(M.cl[0], 'n')}<i>+</i>${mdCard(M.cl[1], 'n')}</div></div>` : `<div class="mdcl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div>`) : `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`;
-  const res = (st === 'rev' && Date.now() - new Date(M.t0) >= MD_REV - 300) || st === 'ask' || (st === 'done' && M.pts > 0), ok = st === 'done' || (st === 'rev' && M.ok);
+  const res = (st === 'rev' && mdAge(M) >= MD_REV - 300) || st === 'ask' || (st === 'done' && M.pts > 0), ok = st === 'done' || (st === 'rev' && M.ok);
   const c = ok ? 'g' : 'r';
   const ctr = res ? (st === 'ask' ? '' : `<span class="mdbg ${ok ? 'ok' : 'no'}">${ok ? MD_OKI : MD_NOI}</span>`) : mid || '';
   const pr = res ? `${mdSeat(M, M.a, my, st, mdAn(M.wa, c))}<div class="mdmid">${ctr}</div>${mdSeat(M, M.b, my, st, mdAn(M.wb, c))}` : `${mdSeat(M, M.a, my, st)}<div class="mdmid">${ctr}</div>${mdSeat(M, M.b, my, st)}`;
@@ -11568,19 +11607,19 @@ function mdAud(M, my){
 }
 const mdHowT = { hit: 'ใจตรงกัน!', both: 'ผ่าน ✓ ทั้งคู่กดว่าตรง', vote: 'ผ่าน ✓ วงโหวตว่าตรง', miss: 'ใจไม่ตรงกันเลย 555', drop: 'มีคนหลุด · ข้ามคู่นี้', skip: 'ข้ามคู่นี้' };
 function mdRevFx(M, my){
-  const k = 'r' + M.pk; if (mdFxSeen.has(k) || Date.now() - new Date(M.t0) > 4000) return; mdFxSeen.add(k);
+  const k = 'r' + M.pk; if (mdFxSeen.has(k) || mdAge(M) > 4000) return; mdFxSeen.add(k);
   const card = (w, n, s) => `<div class="mdx-c ${s}"><div class="mdx-in"><div class="mdx-b">🔒</div><div class="mdx-f"><i>${esc(n)}</i><b class="${mdLn(w || '(ไม่ได้ตอบ)').trim()}">${w ? esc(w) : '(ไม่ได้ตอบ)'}</b></div></div></div>`;
   const conf = M.ok ? Array.from({ length: 34 }, (_, i) => `<i style="--x:${Math.round(Math.cos(i * 2.4) * (80 + (i * 37) % 120))}px;--y:${Math.round(-60 - (i * 53) % 200)}px;--r:${(i * 47) % 360}deg;background:${['#3ddc84', '#22b36b', '#b6ffd6', '#fff', '#ffd34d'][i % 5]}"></i>`).join('') : '';
   const msg = M.ok ? '<b class="g">ใจตรงกัน!</b><span>+' + mdPt(M.tr) + ' คะแนน</span>' : !M.wa || !M.wb ? '<b class="r">ไม่ได้ตอบ!</b><span>' + (M.tr >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ลองใหม่') + '</span>' : '<b class="r">ยังไม่ตรง…</b><span>' + (M.duo ? 'คิดว่าตรงกันไหม?' : 'คู่นี้ขอให้นับได้') + '</span>';
   wwFxShow(`<div class="mdx ${M.ok ? 'mok' : 'mno'}"><div class="mdx-cl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div><div class="mdx-cd"><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="mdx-row">${card(M.wa, wwNm(M.a), 'l')}${card(M.wb, wwNm(M.b), 'r')}<div class="mdx-hit"></div><div class="mdx-ring"></div><div class="mdx-cf">${conf}</div></div><div class="mdx-m">${msg}</div></div>`, MD_REV - 200, 'mdfx');
   [0, 700, 1400, 2100].forEach((t, i) => setTimeout(() => beep(520 + i * 40, .14), t));
   setTimeout(() => beep(330, .08), 2850);
-  setTimeout(() => beep(140, .14), 3450);
-  if (M.ok){ setTimeout(() => beep(880, .3), 3900); setTimeout(() => beep(1320, .4), 4050); } else setTimeout(() => beep(180, .3), 3650);
+  setTimeout(() => beep(140, .14), M.ok ? 3950 : 3750);
+  if (M.ok){ setTimeout(() => beep(880, .3), 4350); setTimeout(() => beep(1320, .4), 4500); } else setTimeout(() => beep(180, .3), 4000);
 }
 function mdFx(M, my){
   if (M.st === 'rev') return mdRevFx(M, my);
-  const k = M.pk + M.st; if (mdFxSeen.has(k) || Date.now() - new Date(M.t0) > 6000) return; mdFxSeen.add(k);
+  const k = M.pk + M.st; if (mdFxSeen.has(k) || mdAge(M) > 6000) return; mdFxSeen.add(k);
   if (M.st === 'draw'){
     const ids = mdLive(M); if (M.duo && (M.tn || 1) > 1) return wwFxShow(`<div class="infx"><small>ตาที่ ${M.tn}/${mdDT(M)}</small><b>ตาต่อไป!</b></div>`, 1800, 'inx');
     wwFxShow(`<div class="mdrl"><small>${M.duo ? 'เริ่มเลย!' : M.pm === 'f' ? 'ทีมต่อไปบนเวที…' : 'คู่ต่อไปบนเวที…'}</small><div class="mdrl-g"><div class="mdrl-s">${ids.map((id, i) => `<span style="--i:${i}" class="${mdOnSt(M, id) ? 'hit' : ''}">${wwAv(id)}</span>`).join('')}</div><div class="mdrl-p">${wwAv(M.a)}<i>+</i>${wwAv(M.b)}</div></div><b>${esc(wwNm(M.a))} กับ ${esc(wwNm(M.b))}</b>${M.h ? '<span>' + esc(wwNm(M.h)) + ' มาเป็นคู่ช่วย (ไม่ได้คะแนน)</span>' : ''}</div>`, MD_DRAW - 200, 'mdfx');
@@ -11645,7 +11684,7 @@ function mdDraw2(){
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
   ov.className = 'wwov inov ucov mdov s-' + M.st + (M.st === 'over' ? ' ov' : '');
   { const t = M.st === 'over' ? 'จบเกม' : 'รอบ ' + M.rd + '/' + M.rds, u = ''; const e = $('wwoS'), h = esc(t) + (u ? '<i>' + esc(u) + '</i>' : ''); if (e.innerHTML !== h) e.innerHTML = h; }
-  { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb && !pb.querySelector('svg')){ pb.innerHTML = MD_TROPHY; pb.setAttribute('aria-label', 'คะแนน'); } }
+  { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb){ const tm = mdTeams(M), mine = M.duo ? M.order[0] : tm ? ((tm.find(t => t.p.includes(my)) || {}).p || [])[0] : my, sv = M.st !== 'over' && inG && mine ? ((M.sc || {})[mine] || 0) + '/' + M.rds * 3 : '', h = MD_TROPHY + (sv ? `<em class="mdsc">${sv}</em>` : ''); if (pb.dataset.mdh !== h){ pb.dataset.mdh = h; pb.innerHTML = h; pb.classList.toggle('mdscb', !!sv); } pb.setAttribute('aria-label', 'คะแนน'); } }
   $('wwDcB').hidden = true; $('wwDc').hidden = true;
   wwSet('wwoRc', ''); wwSet('wwoSel', '');
   let nar = ['', ''], field = '', bt = '', pr = '', narX = '';
@@ -11683,13 +11722,13 @@ function mdDraw2(){
       field = mdStage(M, my, mid) + hint + aud;
       pr = (o && o.lk && onS) ? 'คู่ของคุณล็อกคำแล้ว' : '';
     } else if (M.st === 'rev'){
-      const fx = Date.now() - new Date(M.t0) < MD_REV - 300, s = mdSub(M, my);
+      const fx = mdAge(M) < MD_REV - 300, s = mdSub(M, my);
       nar = M.ok ? ['ใจตรงกัน!', '+' + mdPt(M.tr) + ' คะแนน'] : !M.wa || !M.wb ? ['ไม่ได้ตอบ', (M.tr || 1) >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ไปครั้งต่อไป'] : ['ยังไม่ตรง', M.duo ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้อีกคนยืนยัน' : onS ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้วงโหวต' : 'รอคู่บนเวทีตัดสินใจ'];
       field = stage + aud;
-      if (fx){ clearTimeout(mdRvT); mdRvT = setTimeout(() => { wwCache.wwoF = null; mdDraw2(); }, Math.max(50, MD_REV - 250 - (Date.now() - new Date(M.t0)))); }
-      const nx2 = 'ไปต่อ';
+      if (fx){ clearTimeout(mdRvT); mdRvT = setTimeout(() => { wwCache.wwoF = null; mdDraw2(); }, Math.max(50, MD_REV - 250 - mdAge(M))); }
+      const nx2 = (M.tr || 1) >= 3 ? 'จบตานี้' : 'ครั้งถัดไป';
       if (!fx && !M.ok && M.wa && M.wb && onS && !(s && s.d)) bt = `<div class="row"><button type="button" data-md="n">${nx2}</button><button type="button" class="pri" data-md="y">คำนี้ตรงกัน</button></div>`;
-      else if (!fx && !M.ok && M.duo && onS && s && s.d === 'y') bt = `<div class="row"><button type="button" data-md="n">${nx2}</button><button type="button" class="mdcx" data-md="yc">ยกเลิก</button></div><p class="mdwt">รอ ${esc(wwNm(other))} ยืนยัน · ถ้าไม่ตรงก็ไปต่อ</p>`;
+      else if (!fx && !M.ok && M.duo && onS && s && s.d === 'y') bt = `<div class="row"><button type="button" data-md="n">${nx2}</button><button type="button" class="mdcx" data-md="yc">ยกเลิก</button></div><p class="mdwt">รอ ${esc(wwNm(other))} ยืนยัน · ถ้าไม่ตรงก็ไปครั้งถัดไป</p>`;
       mdAskPop(M, my, !fx && !M.ok && M.duo && onS && M.wa && M.wb && !(s && s.d) && (mdSub(M, other) || {}).d === 'y');
     } else if (M.st === 'ask'){
       const s = mdSub(M, my), t = mdTally(M), can = !onS && L.includes(my);
@@ -11700,9 +11739,11 @@ function mdDraw2(){
     } else if (M.st === 'done'){
       const ok = M.pts > 0;
       nar = [mdHowT[M.how] || (ok ? 'ผ่าน!' : 'จบตา'), ok ? (M.h ? wwNm(M.a) + ' +' + M.pts + ' คะแนน (คู่ช่วยไม่ได้คะแนน)' : 'ได้คนละ +' + M.pts + ' คะแนน') : 'ตานี้ 0 คะแนน'];
-      if (M.how === 'miss'){
+      if (!['skip', 'drop'].includes(M.how)){
         const at = (M.at || []).filter(x => x && (x[0] || x[1])), nx = mdTurn(M).st;
-        field = `<div class="mdms"><div class="mdms-g">${at.map((x, i) => `<div class="mdms-r"><small>ครั้งที่ ${i + 1}</small><span>${mdAn(x[0], 'r')}</span><i>+</i><span>${mdAn(x[1], 'r')}</span></div>`).join('')}</div><div class="mdms-b"><i style="animation-duration:${MD_DONE}ms"></i></div><p>${nx === 'over' ? 'จบเกมแล้ว…' : nx === 'rend' ? 'จบรอบแล้ว…' : 'ไปตาต่อไป…'}</p></div>` + aud;
+        field = `<div class="mdms">${ok ? `<div class="mdms-p">+${M.pts} คะแนน</div>` : ''}<div class="mdms-g">${at.map((x, i) => { const c = ok && i === at.length - 1 ? 'g' : 'r'; return `<div class="mdms-r"><small>ครั้งที่ ${i + 1}</small><span>${mdAn(x[0], c)}</span><i>+</i><span>${mdAn(x[1], c)}</span></div>`; }).join('')}</div></div>` + aud;
+        if (own) bt = `<button type="button" class="pri" data-md="nx">${nx === 'over' ? 'ดูสรุปผล' : M.duo ? 'รอบถัดไป' : nx === 'rend' ? 'ดูคะแนนรอบนี้' : M.pm === 'f' ? 'ทีมถัดไป' : 'คู่ถัดไป'}</button>`;
+        else pr = 'รอหัวห้องกดไปต่อ…';
       } else field = stage + aud;
     }
   } else if (M.st === 'rend'){
@@ -11758,7 +11799,7 @@ function mdRender(){
   mdDraw2(); mdClock(); mdTick();
 }
 /* v339: ปุ่มที่ส่งไปเซิร์ฟเวอร์ กดแล้วยุบค้างทันที (กันกดซ้ำ) ปุ่มข้างๆ จางลง จนกว่าจอจะเปลี่ยน */
-const MD_HIT = new Set(['pickok', 'lock', 'unlock', 'y', 'n', 'yc', 'v1', 'v0', 'pmr', 'pmf', 'prand', 'pgo', 'same', 'pause', 'play', 'more']);
+const MD_HIT = new Set(['pickok', 'lock', 'unlock', 'y', 'n', 'yc', 'v1', 'v0', 'pmr', 'pmf', 'prand', 'pgo', 'same', 'nx', 'pause', 'play', 'more']);
 function mdHit(b){
   b.classList.add('mdhit');
   const row = b.parentElement; if (row && row.classList.contains('row')) [...row.children].forEach(x => { if (x !== b && x.tagName === 'BUTTON') x.classList.add('mdoff'); });
