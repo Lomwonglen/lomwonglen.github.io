@@ -4674,6 +4674,42 @@ html .mdgp{display:flex;flex-direction:column;align-items:center;gap:4px;padding
 html .mdgp>b{padding:2px 8px 1px;border-radius:8px;background:var(--tc);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.5}
 html .mdgp>div{display:flex;gap:4px}
 html.th-d .mdgp{background:#2a2466}
+/* v355 compact stage + audience */
+html .mdst{gap:2px;padding:0 0 4px}
+html .mdtb{margin:0 0 4px}
+html .mdtb b{padding:1px 12px 0;font-size:12px;border-radius:9px}
+html .mdrw .mdcd{min-height:24px;padding:3px 4px 1px;font-size:13px}
+html .mdrw.now .mdcd{font-size:15.5px;min-height:32px;padding:4px 4px 2px}
+html .mdnow{margin-top:2px;gap:3px}html .mdnow small{font-size:12px;line-height:1.3}
+html .mdse .wwav .av{width:42px;height:42px;font-size:24px}
+html .mdse{gap:1px}html .mdse b{font-size:13px}html .mdse em{font-size:11.5px}
+html .mdpr{max-width:330px}
+html .mdhint{font-size:11.5px;line-height:1.4;margin-top:0}
+html .mdau{gap:3px}html .mdau>small{font-size:11.5px;line-height:1.2}
+html .mdtg{gap:5px}
+html .mdgp{padding:3px 6px 4px;gap:2px;border-radius:10px;box-shadow:0 0 0 1.5px var(--tc)}
+html .mdgp>b{padding:1px 6px 0;font-size:10.5px;border-radius:7px}
+html .mdgp>div{gap:2px}
+html .mdau span{width:40px;gap:1px}
+html body .mdau span.av{width:28px!important;height:28px!important;min-width:0;font-size:16px!important;flex:0 0 28px}
+html .mdau span em{font-size:10px;max-width:40px}
+/* v355 game select filters */
+html .gfl{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
+html .gsr{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--line);color:var(--mu)}
+html .gsr:focus-within{box-shadow:0 0 0 2px #17a597}
+html .gsr input{flex:1;min-width:0;border:0!important;background:none!important;outline:0!important;box-shadow:none!important;padding:0!important;font:inherit;font-size:15px;color:var(--tx);-webkit-appearance:none;appearance:none}
+html .gsr input::-webkit-search-cancel-button{display:none}
+html .gsr button{border:0;background:var(--line2);color:var(--mu);width:22px;height:22px;border-radius:50%;font-size:11px;line-height:22px;padding:0}
+html .gch{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+html .gch::-webkit-scrollbar{display:none}
+html .gch>span{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--mu);margin-right:2px}
+html .gch button{flex:0 0 auto;min-width:40px;height:32px;padding:0 13px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--line);font:inherit;font-size:13.5px;font-weight:600;color:var(--tx)}
+html .gch button.on{background:#17a597;box-shadow:none;color:#fff}
+html .gem{text-align:center;color:var(--mu);font-size:14px;margin:28px 0}
+html #gAll .gcard small{width:100%;text-align:center;font-size:11px;color:var(--mu);font-weight:500;padding:0;margin-top:-3px}
+html.th-d .gsr,html.th-d .gch button{background:#2a2466;box-shadow:0 0 0 1.5px #3d3590}
+html.th-d .gch button.on{background:#17a597;color:#fff;box-shadow:none}
+html.th-d .gsr input{color:#fff}
 html .mdpl.tight{gap:6px}
 html .mdpl.tight .mdtm{padding:5px 8px 5px 10px;box-shadow:0 0 0 2px var(--line),0 3px 0 var(--line)}
 html .mdpl.tight .mdsl{height:52px;flex-direction:row;gap:6px;justify-content:flex-start;padding:4px 8px}
@@ -4945,7 +4981,7 @@ html .mdcd{line-height:1.45}
   </div>
   <div class="drw-f"><button type="button" class="drw-out" data-dr="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>ออกจากระบบ</span></button><div class="drw-v" id="drV"></div></div>
 </nav></div>
-<div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gall" id="gAll"></div></div></div>
+<div id="gmPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="gmBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">เลือกเกม</h2></div><div class="gfl"><label class="gsr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gSq" type="search" placeholder="ค้นหาเกม" autocomplete="off" enterkeyhint="search" aria-label="ค้นหาเกม"><button type="button" id="gSx" hidden aria-label="ล้างคำค้นหา">✕</button></label><div class="gch" id="gNf" role="group" aria-label="จำนวนผู้เล่น"></div><div class="gch" id="gCf" role="group" aria-label="ประเภทเกม"></div></div><div class="gall" id="gAll"></div><p class="gem" id="gEm" hidden></p></div></div>
 <div id="setPg" class="setpg" hidden><div class="setin"><div class="hhead fh"><button type="button" class="bk" id="setBack" aria-label="กลับ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 class="hh">ตั้งค่า</h2></div><button type="button" class="setme" id="setMe" hidden><span class="av" id="setAv"></span><span class="setmt"><b id="setNm"></b><small>แก้ไขชื่อและรูปโปรไฟล์</small></span><i class="chev"></i></button><div class="setl">เสียงและการสั่น</div><div class="setc"><button type="button" class="mi" data-s="snd"><span>เสียง</span></button><button type="button" class="mi" data-s="vib"><span>สั่น</span></button></div><div class="setl">ความเป็นส่วนตัว</div><div class="setc"><button type="button" class="mi" data-s="inv"><span>รับคำชวนเข้าห้อง</span></button><button type="button" class="mi" data-s="hide"><span>ซ่อนตัวจากคนออนไลน์</span></button></div><div class="setl">ช่วยเหลือ</div><div class="setc"><button type="button" class="mi" data-s="install" id="setInst"><span>ติดตั้งแอปลงหน้าจอ</span><i class="chev"></i></button><button type="button" class="mi" data-s="onb"><span>วิธีใช้แอป</span><i class="chev"></i></button><button type="button" class="mi" data-s="rules"><span>กติกาเกม</span><i class="chev"></i></button><button type="button" class="mi" data-s="fb"><span>แจ้งปัญหา / เสนอแนะ</span><i class="chev"></i></button></div><div id="setAdm" hidden><div class="setl">ผู้ดูแล</div><div class="setc"><button type="button" class="mi" data-s="wm"><span>จัดการคำ</span><i class="chev"></i></button><button type="button" class="mi" data-s="st"><span>สถิติ</span><i class="chev"></i></button><button type="button" class="mi" data-s="fbl"><span>ข้อความจากผู้ใช้</span><i class="chev"></i></button><button type="button" class="mi" data-s="wpe"><span>บทพื้นฐานหมาป่า</span><i class="chev"></i></button><button type="button" class="mi" data-s="push" id="setPush" aria-pressed="false"><span>แจ้งเตือนข้อความใหม่</span><i class="sw"></i></button></div></div><div class="setl">เกี่ยวกับ</div><div class="setc"><button type="button" class="mi" data-s="priv"><span>นโยบายความเป็นส่วนตัว</span><i class="chev"></i></button><button type="button" class="mi" data-s="terms"><span>ข้อตกลงการใช้งาน</span><i class="chev"></i></button><button type="button" class="mi setv" id="setVer"><span>เวอร์ชัน</span><em>v263</em></button></div><div class="setc setend"><button type="button" class="mi" data-s="out" hidden><span>ออกจากระบบ</span></button><button type="button" class="mi setdel" data-s="del"><span>ลบข้อมูลของฉัน</span></button></div></div></div>
 <div class="gfbd" id="gfBd"></div><div class="gfx" id="gFx" aria-hidden="true"></div>
 <div id="wwOv" class="wwov" hidden>
@@ -4998,7 +5034,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 354; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 355; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5316,7 +5352,23 @@ document.addEventListener('click', e => { const pc = $('profCard'); if (pc && !p
 function drwOpen(on){ const d = $('drw'); if (on){ try { $('drTh').classList.remove('open'); $('drThT').setAttribute('aria-expanded', 'false'); } catch (e) {} d.hidden = false; $('drV').textContent = 'เวอร์ชัน ' + (document.querySelector('.brand .ver') || {}).textContent; requestAnimationFrame(() => d.classList.add('on')); } else { d.classList.remove('on'); setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; }, 260); } }
 $('drThT').onclick = () => { const o = $('drTh').classList.toggle('open'); $('drThT').setAttribute('aria-expanded', String(o)); };
 $('hamb').onclick = () => { if (!$('drLg').innerHTML) $('drLg').innerHTML = APP_ART; drwOpen(true); };
-$('goGames').onclick = () => { $('gAll').innerHTML = gOrd().map(g => `<button type="button" class="gcard" data-ga="${g.k}" style="--gbg:${g.bg}"><span class="gimg">${GIMG[g.k] || ''}${gLock(g.k) ? '<em class="gsoon">เร็วๆ นี้</em>' : ''}</span><b>${esc(g.n)}</b></button>`).join(''); $('gmPg').hidden = false; document.documentElement.classList.add('noscr'); };
+const G_CAT = { guess: 'ทายคำ', taboo: 'ทายคำ', md: 'ทายคำ', sf: 'หาตัวร้าย', wolf: 'หาตัวร้าย', ins: 'หาตัวร้าย', uc: 'หาตัวร้าย', ch: 'หาตัวร้าย' };
+const gRng = g => { const m = String(g.pl).match(/\d+/g) || ['2']; return [+m[0], /ขึ้นไป/.test(g.pl) ? 99 : +(m[1] || m[0])]; };
+let gF = { q: '', n: 0, c: '' };
+function gDraw(){
+  const q = gF.q.trim().toLowerCase(), gs = gOrd().filter(g => (!q || (g.n + ' ' + g.d).toLowerCase().includes(q)) && (!gF.n || (gRng(g)[0] <= gF.n && gF.n <= gRng(g)[1])) && (!gF.c || G_CAT[g.k] === gF.c));
+  $('gAll').innerHTML = gs.map(g => `<button type="button" class="gcard" data-ga="${g.k}" style="--gbg:${g.bg}"><span class="gimg">${GIMG[g.k] || ''}${gLock(g.k) ? '<em class="gsoon">เร็วๆ นี้</em>' : ''}</span><b>${esc(g.n)}</b><small>${esc(g.pl)}</small></button>`).join('');
+  $('gEm').hidden = !!gs.length; $('gEm').textContent = 'ไม่เจอเกมที่ตรงกับที่เลือก';
+  $('gNf').innerHTML = '<span>คนเล่น</span>' + [0, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" class="${gF.n === n ? 'on' : ''}" data-gn="${n}">${n ? n : 'ทั้งหมด'}</button>`).join('');
+  $('gCf').innerHTML = '<span>ประเภท</span>' + ['', 'ทายคำ', 'หาตัวร้าย'].map(c => `<button type="button" class="${gF.c === c ? 'on' : ''}" data-gc="${c}">${c || 'ทั้งหมด'}</button>`).join('');
+  $('gSx').hidden = !gF.q;
+}
+$('goGames').onclick = () => { gF = { q: '', n: 0, c: '' }; $('gSq').value = ''; gDraw(); $('gmPg').hidden = false; document.documentElement.classList.add('noscr'); };
+$('gSq').addEventListener('input', () => { gF.q = $('gSq').value; gDraw(); });
+$('gSq').addEventListener('keydown', e => { if (e.key === 'Enter') $('gSq').blur(); });
+$('gSx').onclick = () => { gF.q = ''; $('gSq').value = ''; gDraw(); $('gSq').focus(); };
+$('gNf').addEventListener('click', e => { const b = e.target.closest('[data-gn]'); if (b){ gF.n = +b.dataset.gn; gDraw(); } });
+$('gCf').addEventListener('click', e => { const b = e.target.closest('[data-gc]'); if (b){ gF.c = b.dataset.gc; gDraw(); } });
 $('gmBack').onclick = () => { $('gmPg').hidden = true; document.documentElement.classList.remove('noscr'); };
 $('gAll').addEventListener('click', e => { const b = e.target.closest('[data-ga]'); if (b) openGm(b.dataset.ga); });
 $('drw').addEventListener('click', e => {
@@ -7317,7 +7369,7 @@ async function defCfg(k){
 const gameName = k => (GAMES.find(g => g.k === k) || {}).n || '';
 /* เกมที่ยังพัฒนาอยู่: มาสเตอร์เลือก/เปิดห้องได้คนเดียว (คนอื่นเข้ามาเล่นในห้องของมาสเตอร์ได้) */
 const isSysCat = c => c === '__insider' || c === '__undercover' || c === '__medium' || String(c || '').startsWith('__sf:');
-const G_SOON = ['md'];
+const G_SOON = [];
 const gLock = k => G_SOON.includes(k) && !wmGet();
 const gSoonT = k => gameName(k) + ' เปิดให้เล่นเร็วๆ นี้';
 const gOrd = () => HORD.map(k => GAMES.find(g => g.k === k)).filter(Boolean).concat(GAMES.filter(g => !HORD.includes(g.k)));
