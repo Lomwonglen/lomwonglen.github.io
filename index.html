@@ -4735,6 +4735,11 @@ html body .mdnow{flex-direction:row;align-items:center;justify-content:center;ga
 .mdar.off{animation:none}
 @keyframes mdarb{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.mdar{animation:none}}
+/* v358 แถวผลถูก/ผิดมีกรอบขนาดเท่าแถวประวัติ */
+html body .mdrw.ro{background:#fff;box-shadow:0 0 0 2px #22b36b}
+html body .mdrw.rx{background:#fff;box-shadow:0 0 0 2px #e5484d}
+html.th-d body .mdrw.ro{background:#3b3396;box-shadow:0 0 0 2px #22b36b}
+html.th-d body .mdrw.rx{background:#3b3396;box-shadow:0 0 0 2px #e5484d}
 html .mdpl.tight{gap:6px}
 html .mdpl.tight .mdtm{padding:5px 8px 5px 10px;box-shadow:0 0 0 2px var(--line),0 3px 0 var(--line)}
 html .mdpl.tight .mdsl{height:52px;flex-direction:row;gap:6px;justify-content:flex-start;padding:4px 8px}
@@ -4763,11 +4768,11 @@ html .mdrw>i{font-style:normal;font-weight:700;color:var(--mu);text-align:center
 html .mdrw .mdcd{width:100%;box-sizing:border-box;padding:5px 4px 3px;min-height:30px;line-height:1.45;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html .mdrw.now{background:none;box-shadow:none;padding-top:0;padding-bottom:4px}
 html .mdrw.now .mdcd{font-size:17px;min-height:40px;padding:6px 4px 4px}
-html .mdrw.x .mdcd{background:#fde8e9!important;color:#9e2a33!important;box-shadow:0 0 0 1.5px #e5484d!important}
-html .mdrw.o .mdcd{background:#e3f7ec!important;color:#13633f!important;box-shadow:0 0 0 1.5px #22b36b!important}
-html .mdrw.x,html .mdrw.o{background:none;box-shadow:none}
+html .mdrw.rx .mdcd{background:#fde8e9!important;color:#9e2a33!important;box-shadow:0 0 0 1.5px #e5484d!important}
+html .mdrw.ro .mdcd{background:#e3f7ec!important;color:#13633f!important;box-shadow:0 0 0 1.5px #22b36b!important}
+html .mdrw.rx,html .mdrw.ro{background:none;box-shadow:none}
 html.th-d .mdrw{background:#3b3396;box-shadow:0 0 0 2px #7266e6}
-html.th-d .mdrw.now,html.th-d .mdrw.x,html.th-d .mdrw.o{background:none;box-shadow:none}
+html.th-d .mdrw.now,html.th-d .mdrw.rx,html.th-d .mdrw.ro{background:none;box-shadow:none}
 html .mdnow{gap:2px}
 html .mdms .mdrws{margin-top:4px}
 html .mdmid .mdtp input{line-height:1.6;padding:9px 6px}
@@ -5059,7 +5064,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 357; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 359; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11776,7 +11781,7 @@ function mdStage(M, my, mid){
   const arw = d => st === 'think' ? `<svg class="mdar ${d}${bl ? ' off' : ''}" viewBox="0 0 16 24" width="16" height="24" aria-hidden="true"><path d="${d === 'l' ? 'M2 2L14 12L2 22Z' : 'M14 2L2 12L14 22Z'}" fill="#22b36b"/></svg>` : '';
   const now = `<div class="mdnow">${arw('l')}<div class="mdrw now"><small></small>${mdCard(M.cl ? M.cl[0] : '', 'n')}<i>:</i>${mdCard(M.cl ? M.cl[1] : '', 'n')}</div>${arw('r')}</div>`;
   const cl = !sh ? `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`
-    : wrong ? mdRws([...hs, M.cl], [M.wa, M.wb], 'x')
+    : wrong ? mdRws([...hs, M.cl], [M.wa, M.wb], 'rx')
     : (hs.length ? mdRws(hs) : '') + now;
   const c = ok ? 'g' : 'r';
   const ctr = res ? (st === 'ask' ? '' : `<span class="mdbg ${ok ? 'ok' : 'no'}">${ok ? MD_OKI : MD_NOI}</span>`) : mid || '';
@@ -11933,7 +11938,7 @@ function mdDraw2(){
       nar = [mdHowT[M.how] || (ok ? 'ผ่าน!' : 'จบตา'), ok ? (M.h ? wwNm(M.a) + ' +' + M.pts + ' คะแนน (คู่ช่วยไม่ได้คะแนน)' : 'ได้คนละ +' + M.pts + ' คะแนน') : 'ตานี้ 0 คะแนน'];
       if (!['skip', 'drop'].includes(M.how)){
         const at = (M.at || []).filter(x => x && (x[0] || x[1])), nx = mdTurn(M).st, ps = [M.c0 || [], ...at.slice(0, -1)];
-        field = `<div class="mdms">${ok ? `<div class="mdms-p">+${M.pts} คะแนน</div>` : ''}${M.duo ? '' : mdWho(M)}${mdRws(ps, at[at.length - 1] || ['', ''], ok ? 'o' : 'x')}</div>` + aud;
+        field = `<div class="mdms">${ok ? `<div class="mdms-p">+${M.pts} คะแนน</div>` : ''}${M.duo ? '' : mdWho(M)}${mdRws(ps, at[at.length - 1] || ['', ''], ok ? 'ro' : 'rx')}</div>` + aud;
         if (own) bt = `<button type="button" class="pri" data-md="nx">${nx === 'over' ? 'ดูสรุปผล' : M.duo ? 'รอบถัดไป' : nx === 'rend' ? 'ดูคะแนนรอบนี้' : M.pm === 'f' ? 'ทีมถัดไป' : 'คู่ถัดไป'}</button>`;
         else pr = 'รอกัปตันกดไปต่อ…';
       } else field = stage + aud;
