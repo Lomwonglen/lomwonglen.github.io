@@ -4623,6 +4623,25 @@ html .mkr.mkn button{height:66px!important;padding-top:4px!important}
 html .mkr.mkn b{font-size:15px!important;font-weight:600!important}
 html .mkr.mkn .mkill{height:57px!important;bottom:-8px!important}
 html .mkr.mkn .mka .mkill{width:64px!important}html .mkr.mkn .mkb .mkill{width:68px!important}
+/* v347: แถวประวัติกรอบชิป คำตรงแนวตั้ง · ตัวอักษรบนไม่โดนตัด · คำยาวไม่ตกบรรทัด */
+html .mdrws{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+html .mdrw{display:grid;grid-template-columns:58px 100px 12px 100px;align-items:center;column-gap:4px;padding:4px 8px 4px 10px;border-radius:16px;background:var(--c2,#eef1f6);box-shadow:0 0 0 1.5px var(--line)}
+html .mdrw>small{font-size:11.5px;font-weight:700;color:var(--mu);white-space:nowrap}
+html .mdrw>i{font-style:normal;font-weight:700;color:var(--mu);text-align:center}
+html .mdrw .mdcd{width:100%;box-sizing:border-box;padding:5px 4px 3px;min-height:30px;line-height:1.45;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .mdrw.now{background:none;box-shadow:none;padding-top:0;padding-bottom:4px}
+html .mdrw.now .mdcd{font-size:17px;min-height:40px;padding:6px 4px 4px}
+html .mdrw.x .mdcd{background:#fde8e9!important;color:#9e2a33!important;box-shadow:0 0 0 1.5px #e5484d!important}
+html .mdrw.o .mdcd{background:#e3f7ec!important;color:#13633f!important;box-shadow:0 0 0 1.5px #22b36b!important}
+html .mdrw.x,html .mdrw.o{background:none;box-shadow:none}
+html.th-d .mdrw{background:#2a2466;box-shadow:0 0 0 1.5px #3d3590}
+html.th-d .mdrw.now,html.th-d .mdrw.x,html.th-d .mdrw.o{background:none;box-shadow:none}
+html .mdnow{gap:2px}
+html .mdms .mdrws{margin-top:4px}
+html .mdmid .mdtp input{line-height:1.6;padding:9px 6px}
+html .mdan{white-space:nowrap;line-height:1.5;padding:5px 12px 3px}
+html .mdan.s1{font-size:14.5px;padding:5px 8px 3px}html .mdan.s2{font-size:13px;padding:5px 7px 3px}
+html .mdcd{line-height:1.45}
 </style>
 </head>
 <body>
@@ -4908,7 +4927,7 @@ html .mkr.mkn .mka .mkill{width:64px!important}html .mkr.mkn .mkb .mkill{width:6
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 346; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 347; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11543,7 +11562,7 @@ function mdAct(a){
   if (a === 'lock') return mdLock();
   if (a === 'unlock' && M.st === 'think'){ const o = mdSub(M, M.a === my ? M.b : M.a); if (o && o.lk) return toast('คู่ของคุณล็อกแล้ว แก้ไม่ได้'); return mdVoteSet({ k: M.pk }); }
   if (a === 'yc' && M.st === 'rev' && mdOnSt(M, my) && (mdSub(M, my) || {}).d === 'y'){ const o = mdSub(M, M.a === my ? M.b : M.a); if (o && o.d === 'y') return; return mdVoteSet({ k: M.pk }); }
-  if ((a === 'y' || a === 'n') && M.st === 'rev' && mdOnSt(M, my)){ beep(a === 'y' ? 660 : 440, .1); return mdVoteSet({ k: M.pk, d: a }); }
+  if ((a === 'y' || a === 'n') && M.st === 'rev' && mdOnSt(M, my)){ beep(a === 'y' ? 660 : 440, .1); const r = mdVoteSet({ k: M.pk, d: a }); if (own) setTimeout(mdTick, 0); return r; }
   if ((a === 'v1' || a === 'v0') && M.st === 'ask' && !mdOnSt(M, my) && mdLive(M).includes(my)){ beep(a === 'v1' ? 660 : 440, .1); return mdVoteSet({ k: M.pk, v: a === 'v1' ? 1 : 0 }); }
   if (!own) { if (a === 'lobby' && M.st === 'over'){ soloLob = roomId; return fetchRoom(); } if (a === 'sc'){ mdPeek = !mdPeek; mdDraw2(); } return; }
   if (a === 'pmr' && M.st === 'mode') return mdPut(J => { const L = shuffle(mdLive(J)), fp = []; for (let i = 0; i + 1 < L.length; i += 2) fp.push([L[i], L[i + 1]]); const K = { ...J, pm: 'f', fp, fpd: [], tn: 0 }; return mdNext(K, mdTurn(K)); }, J => J.st === 'mode' && same(J));
@@ -11575,7 +11594,7 @@ function mdAskPop(M, my, on){
   $('cfMsg').dataset.inv = '';
   $('cfMsg').innerHTML = '<b>' + esc(wwNm(other)) + ' บอกว่าคำนี้ตรงกัน</b><span>"' + esc(M.wa) + '" กับ "' + esc(M.wb) + '" ตรงกันไหม?</span>';
   $('cfYes').textContent = 'ตรงกัน ✓'; $('cfNo').textContent = 'ไม่ตรง'; $('cfYes').classList.remove('danger');
-  $('cfYes').onclick = () => { d.close(); mdAct('y'); }; $('cfNo').onclick = () => { d.close(); mdAct('n'); };
+  $('cfYes').onclick = () => { d.close(); mdAct('y'); }; $('cfNo').onclick = () => { d.close(); const b = document.querySelector('#wwoBt [data-md="n"]'); if (b) mdHit(b); mdAct('n'); };
   if (d.open) d.close();
   d.dataset.md = M.pk; d.addEventListener('close', () => { d.dataset.md = ''; }, { once: true });
   d.showModal(); beep(660, .12);
@@ -11593,15 +11612,22 @@ function mdSeat(M, id, my, st, an){
 /* v342: คำที่ตอบเป็นชิปแนวนอนใต้ชื่อ · ตราตรงกลางบอกผล (ติ๊กเขียว = ตรง, กากบาทแดง = ไม่ตรง) */
 const MD_OKI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const MD_NOI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-const mdLn = w => { const n = String(w || '').replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length; return n > 13 ? ' s2' : n > 9 ? ' s1' : ''; };
+const mdLn = w => { const n = String(w || '').replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length; return n > 11 ? ' s2' : n > 7 ? ' s1' : ''; };
 const mdAn = (w, c) => `<span class="mdan ${c}${mdLn(w)}">${w ? esc(w) : '(ไม่ได้ตอบ)'}</span>`;
+/* v347: แถวประวัติ = กรอบชิปครอบ "ครั้งที่ n" + กรอบคำ 2 คำ (คั่นด้วย :) กรอบคำกว้างเท่ากันทุกแถว คำเลยตรงกันเป็นแนวตั้ง */
+const mdRw = (lb, x, cls) => `<div class="mdrw${cls ? ' ' + cls : ''}"><small>${lb}</small>${mdCard(x[0] || '(ไม่ได้ตอบ)', 'p')}<i>:</i>${mdCard(x[1] || '(ไม่ได้ตอบ)', 'p')}</div>`;
+const mdRws = (ps, last, lc) => `<div class="mdrws">${ps.map((x, i) => mdRw('ครั้งที่ ' + (i + 1), x)).join('')}${last ? mdRw('', last, lc) : ''}</div>`;
 function mdStage(M, my, mid){
   const st = M.st, sh = M.cl && ['think', 'rev', 'ask', 'done'].includes(st), hs = sh ? (M.ch || []).filter(c => c && c[0]) : [];
-  const cl = sh ? (hs.length ? `<div class="mdhs">${hs.map((c, i) => `<div class="mdhs-r"><small>ครั้งที่ ${i + 1}</small>${mdCard(c[0], 'p')}<i>+</i>${mdCard(c[1], 'p')}</div>`).join('')}</div><div class="mdnow"><small>หาคำตรงกลางคู่นี้ ▾</small><div class="mdcl">${mdCard(M.cl[0], 'n')}<i>+</i>${mdCard(M.cl[1], 'n')}</div></div>` : `<div class="mdcl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div>`) : `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`;
   const res = (st === 'rev' && mdAge(M) >= MD_REV - 300) || st === 'ask' || (st === 'done' && M.pts > 0), ok = st === 'done' || (st === 'rev' && M.ok);
+  const wrong = res && !ok;
+  const now = `<div class="mdnow"><small>หาคำตรงกลางคู่นี้ ▾</small><div class="mdrw now"><small></small>${mdCard(M.cl ? M.cl[0] : '', 'n')}<i>:</i>${mdCard(M.cl ? M.cl[1] : '', 'n')}</div></div>`;
+  const cl = !sh ? `<div class="mdcl wait"><span>${st === 'draw' ? 'กำลังสุ่มคู่…' : 'รอเลือกการ์ด…'}</span></div>`
+    : wrong ? mdRws([...hs, M.cl], [M.wa, M.wb], 'x')
+    : (hs.length ? mdRws(hs) : '') + now;
   const c = ok ? 'g' : 'r';
   const ctr = res ? (st === 'ask' ? '' : `<span class="mdbg ${ok ? 'ok' : 'no'}">${ok ? MD_OKI : MD_NOI}</span>`) : mid || '';
-  const pr = res ? `${mdSeat(M, M.a, my, st, mdAn(M.wa, c))}<div class="mdmid">${ctr}</div>${mdSeat(M, M.b, my, st, mdAn(M.wb, c))}` : `${mdSeat(M, M.a, my, st)}<div class="mdmid">${ctr}</div>${mdSeat(M, M.b, my, st)}`;
+  const pr = res && ok ? `${mdSeat(M, M.a, my, st, mdAn(M.wa, c))}<div class="mdmid">${ctr}</div>${mdSeat(M, M.b, my, st, mdAn(M.wb, c))}` : `${mdSeat(M, M.a, my, st)}<div class="mdmid">${ctr}</div>${mdSeat(M, M.b, my, st)}`;
   return `<div class="mdst">${cl}<div class="mdpr">${pr}</div></div>`;
 }
 function mdAud(M, my){
@@ -11610,13 +11636,13 @@ function mdAud(M, my){
   const vt = M.st === 'ask';
   return `<div class="mdau"><small>${vt ? 'คนดูโหวต' : 'คนดู'}</small><div>${ids.map(id => { const s = vt && mdSub(M, id); return `<span class="${id === my ? 'me' : ''}">${wwAv(id)}${s && s.v != null ? '<i class="wck">✓</i>' : ''}<em>${esc(wwNm(id))}</em></span>`; }).join('')}</div></div>`;
 }
-const mdHowT = { hit: 'ใจตรงกัน!', both: 'ผ่าน ✓ ทั้งคู่กดว่าตรง', vote: 'ผ่าน ✓ วงโหวตว่าตรง', miss: 'ใจไม่ตรงกันเลย 555', drop: 'มีคนหลุด · ข้ามคู่นี้', skip: 'ข้ามคู่นี้' };
+const mdHowT = { hit: 'ใจตรงกัน!', both: 'ผ่าน ✓ ทั้งคู่กดว่าตรง', vote: 'ผ่าน ✓ วงโหวตว่าตรง', miss: 'ยังหาคำตรงกลางไม่เจอ สู้⁠ต่อ⁠ไป', drop: 'มีคนหลุด · ข้ามคู่นี้', skip: 'ข้ามคู่นี้' };
 function mdRevFx(M, my){
   const k = 'r' + M.pk; if (mdFxSeen.has(k) || mdAge(M) > 4000) return; mdFxSeen.add(k);
   const card = (w, n, s) => `<div class="mdx-c ${s}"><div class="mdx-in"><div class="mdx-b">🔒</div><div class="mdx-f"><i>${esc(n)}</i><b class="${mdLn(w || '(ไม่ได้ตอบ)').trim()}">${w ? esc(w) : '(ไม่ได้ตอบ)'}</b></div></div></div>`;
   const conf = M.ok ? Array.from({ length: 34 }, (_, i) => `<i style="--x:${Math.round(Math.cos(i * 2.4) * (80 + (i * 37) % 120))}px;--y:${Math.round(-60 - (i * 53) % 200)}px;--r:${(i * 47) % 360}deg;background:${['#3ddc84', '#22b36b', '#b6ffd6', '#fff', '#ffd34d'][i % 5]}"></i>`).join('') : '';
   const msg = M.ok ? '<b class="g">ใจตรงกัน!</b><span>+' + mdPt(M.tr) + ' คะแนน</span>' : !M.wa || !M.wb ? '<b class="r">ไม่ได้ตอบ!</b><span>' + (M.tr >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ลองใหม่') + '</span>' : '<b class="r">ยังไม่ตรง…</b><span>' + (M.duo ? 'คิดว่าตรงกันไหม?' : 'คู่นี้ขอให้นับได้') + '</span>';
-  wwFxShow(`<div class="mdx ${M.ok ? 'mok' : 'mno'}"><div class="mdx-cl">${mdCard(M.cl[0])}<i>+</i>${mdCard(M.cl[1])}</div><div class="mdx-cd"><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="mdx-row">${card(M.wa, wwNm(M.a), 'l')}${card(M.wb, wwNm(M.b), 'r')}<div class="mdx-hit"></div><div class="mdx-ring"></div><div class="mdx-cf">${conf}</div></div><div class="mdx-m">${msg}</div></div>`, MD_REV - 200, 'mdfx');
+  wwFxShow(`<div class="mdx ${M.ok ? 'mok' : 'mno'}"><div class="mdx-cl">${mdCard(M.cl[0])}<i>:</i>${mdCard(M.cl[1])}</div><div class="mdx-cd"><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="mdx-row">${card(M.wa, wwNm(M.a), 'l')}${card(M.wb, wwNm(M.b), 'r')}<div class="mdx-hit"></div><div class="mdx-ring"></div><div class="mdx-cf">${conf}</div></div><div class="mdx-m">${msg}</div></div>`, MD_REV - 200, 'mdfx');
   [0, 700, 1400, 2100].forEach((t, i) => setTimeout(() => beep(520 + i * 40, .14), t));
   setTimeout(() => beep(330, .08), 2850);
   setTimeout(() => beep(140, .14), M.ok ? 3950 : 3750);
@@ -11630,7 +11656,7 @@ function mdFx(M, my){
     wwFxShow(`<div class="mdrl"><small>${M.duo ? 'เริ่มเลย!' : M.pm === 'f' ? 'ทีมต่อไปบนเวที…' : 'คู่ต่อไปบนเวที…'}</small><div class="mdrl-g"><div class="mdrl-s">${ids.map((id, i) => `<span style="--i:${i}" class="${mdOnSt(M, id) ? 'hit' : ''}">${wwAv(id)}</span>`).join('')}</div><div class="mdrl-p">${wwAv(M.a)}<i>+</i>${wwAv(M.b)}</div></div><b>${esc(wwNm(M.a))} กับ ${esc(wwNm(M.b))}</b>${M.h ? '<span>' + esc(wwNm(M.h)) + ' มาเป็นคู่ช่วย (ไม่ได้คะแนน)</span>' : ''}</div>`, MD_DRAW - 200, 'mdfx');
     beep(620, .12); setTimeout(() => beep(880, .2), 1800);
   }
-  if (M.st === 'think' && (M.tr || 1) > 1) wwFxShow(`<div class="infx"><small>ครั้งที่ ${M.tr}/3</small><b>โจทย์ใหม่!</b><span>${esc(M.cl[0])} + ${esc(M.cl[1])}</span></div>`, 2000, 'inx');
+  if (M.st === 'think' && (M.tr || 1) > 1) wwFxShow(`<div class="infx"><small>ครั้งที่ ${M.tr}/3</small><b>โจทย์ใหม่!</b><span>${esc(M.cl[0])} : ${esc(M.cl[1])}</span></div>`, 2000, 'inx');
   if (M.st === 'done' && ['both', 'vote'].includes(M.how)) wwFxShow(`<div class="infx"><b class="iok">${mdHowT[M.how]}</b><span>+${M.pts} คะแนน</span></div>`, 2400, 'inx');
 }
 function mdHand(M, my){
@@ -11745,8 +11771,8 @@ function mdDraw2(){
       const ok = M.pts > 0;
       nar = [mdHowT[M.how] || (ok ? 'ผ่าน!' : 'จบตา'), ok ? (M.h ? wwNm(M.a) + ' +' + M.pts + ' คะแนน (คู่ช่วยไม่ได้คะแนน)' : 'ได้คนละ +' + M.pts + ' คะแนน') : 'ตานี้ 0 คะแนน'];
       if (!['skip', 'drop'].includes(M.how)){
-        const at = (M.at || []).filter(x => x && (x[0] || x[1])), nx = mdTurn(M).st;
-        field = `<div class="mdms">${ok ? `<div class="mdms-p">+${M.pts} คะแนน</div>` : ''}<div class="mdms-g">${at.map((x, i) => { const c = ok && i === at.length - 1 ? 'g' : 'r'; return `<div class="mdms-r"><small>ครั้งที่ ${i + 1}</small><span>${mdAn(x[0], c)}</span><i>+</i><span>${mdAn(x[1], c)}</span></div>`; }).join('')}</div></div>` + aud;
+        const at = (M.at || []).filter(x => x && (x[0] || x[1])), nx = mdTurn(M).st, ps = [M.c0 || [], ...at.slice(0, -1)];
+        field = `<div class="mdms">${ok ? `<div class="mdms-p">+${M.pts} คะแนน</div>` : ''}${mdRws(ps, at[at.length - 1] || ['', ''], ok ? 'o' : 'x')}</div>` + aud;
         if (own) bt = `<button type="button" class="pri" data-md="nx">${nx === 'over' ? 'ดูสรุปผล' : M.duo ? 'รอบถัดไป' : nx === 'rend' ? 'ดูคะแนนรอบนี้' : M.pm === 'f' ? 'ทีมถัดไป' : 'คู่ถัดไป'}</button>`;
         else pr = 'รอหัวห้องกดไปต่อ…';
       } else field = stage + aud;
@@ -11763,7 +11789,7 @@ function mdDraw2(){
     const head = M.duo ? `<div class="wwinb wv inwin mdovc"><small>${B && B.nw ? 'สถิติใหม่!' : 'คะแนนทีม'}</small><b>${B ? B.t : 0} คะแนน${G ? ` <em class="mdpc" style="color:${MD_GC[G.i]}">(${G.p}%)</em>` : ''}</b>${G ? mdThermo(G) : ''}<span class="mdbest">เต็ม ${full} · สถิติดีสุดของคู่นี้ ${B ? Math.max(B.b, B.t) : 0}</span></div>`
       : tm ? `<div class="wwinb wv inwin"><small>${tWin.some(t => t.p.includes(my)) ? 'ทีมคุณชนะ!' : 'จบเกม'}</small><b>${tTop ? 'ทีมชนะ ' + tTop + ' คะแนน' : 'ไม่มีทีมไหนได้คะแนน'}</b><div class="wwr">${(tTop ? tWin : []).map(t => t.p.map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')).join('')}</div></div>`
       : `<div class="wwinb wv inwin"><small>${win.includes(my) ? 'คุณชนะ!' : 'จบเกม'}</small><b>${top ? 'ผู้ชนะ ' + top + ' คะแนน' : 'ไม่มีใครได้คะแนน'}</b><div class="wwr">${(top ? win : []).map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')}</div></div>`;
-    field = `<canvas class="wcfc" id="wcfC"></canvas>${head}${M.duo ? '' : mdBoard(M, my)}${hit.length ? `<div class="mdtl"><b>คำที่ใจตรงกัน</b>${hit.map(x => `<div><span>${esc(x.c0[0] || '')} + ${esc(x.c0[1] || '')}</span><u>${esc(x.w)}</u><small>${esc(wwNm(x.a))} · ${esc(wwNm(x.b))} · +${x.pts}</small></div>`).join('')}</div>` : ''}`;
+    field = `<canvas class="wcfc" id="wcfC"></canvas>${head}${M.duo ? '' : mdBoard(M, my)}${hit.length ? `<div class="mdtl"><b>คำที่ใจตรงกัน</b>${hit.map(x => `<div><span>${esc(x.c0[0] || '')} : ${esc(x.c0[1] || '')}</span><u>${esc(x.w)}</u><small>${esc(wwNm(x.a))} · ${esc(wwNm(x.b))} · +${x.pts}</small></div>`).join('')}</div>` : ''}`;
     setTimeout(() => wwConfetti(M.pk), 60);
     if (G) setTimeout(() => mdThRun('th' + M.pk), 80);
     bt = own ? '<div class="row"><button type="button" class="pri" data-md="again">เล่นอีกครั้ง</button><button type="button" data-md="lobby">กลับห้องรอ</button></div>' : '<button type="button" data-md="lobby">กลับห้องรอ</button>';
