@@ -4768,6 +4768,8 @@ html body .mdtg.n1 .mdgp{flex:0 1 210px}
 html body .mdtg.n2 .mdgp{flex:1 1 0;max-width:165px}
 html body .mdtg.n1 .mdgp>div{gap:26px}
 html body .mdtg.n2 .mdgp>div{gap:18px}
+/* v362 */
+html body .mdtn{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--tc);padding:1px 6px 0;border-radius:7px;margin-right:6px;white-space:nowrap;vertical-align:1px}
 html .mdpl.tight{gap:6px}
 html .mdpl.tight .mdtm{padding:5px 8px 5px 10px;box-shadow:0 0 0 2px var(--line),0 3px 0 var(--line)}
 html .mdpl.tight .mdsl{height:52px;flex-direction:row;gap:6px;justify-content:flex-start;padding:4px 8px}
@@ -5092,7 +5094,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 361; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 364; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11864,7 +11866,7 @@ function mdBoard(M, my){
   let rk = 0, prev = null;
   return `<div class="inbd scsec2"><div class="sc-h"><b>คะแนนทีม</b></div><div class="sc-g sc-hd" style="${g}"><span></span><span>รอบที่</span>${Array.from({ length: R }, (_, k) => `<em class="${k === cur ? 'cur' : ''}">${k + 1}</em>`).join('')}<em>รวม</em></div>`
     + tm.slice().sort((a, b) => b.sc - a.sc).map((t, i) => { if (t.sc !== prev){ rk = i + 1; prev = t.sc; } const mine = t.p.includes(my);
-      return `<div class="sc-g sc-r${rk === 1 && t.sc > 0 ? ' top' : ''}${mine ? ' me' : ''}" style="${g}"><span class="sc-av mdtav">${t.p.map(id => { const x = wwPx(id) || {}; return `<span class="av"${rs(x.ring)}>${avc(x.avatar)}</span>`; }).join('')}<b class="rkb k${rk}">${rk}</b></span><span class="sc-n">${t.p.map(id => esc(wwNm(id))).join(' + ')}</span>${Array.from({ length: R }, (_, k) => { const h = hist.find(x => x.rd === k + 1), v = h ? ((h.pts || {})[t.p[0]] || 0) : '·';
+      return `<div class="sc-g sc-r${rk === 1 && t.sc > 0 ? ' top' : ''}${mine ? ' me' : ''}" style="${g}"><span class="sc-av mdtav">${t.p.map(id => { const x = wwPx(id) || {}; return `<span class="av"${rs(x.ring)}>${avc(x.avatar)}</span>`; }).join('')}<b class="rkb k${rk}">${rk}</b></span><span class="sc-n"><i class="mdtn" style="--tc:${MD_TC[t.i % 4]}">ทีม ${t.i + 1}</i>${t.p.map(id => esc(wwNm(id))).join(' + ')}</span>${Array.from({ length: R }, (_, k) => { const h = hist.find(x => x.rd === k + 1), v = h ? ((h.pts || {})[t.p[0]] || 0) : '·';
         return `<u class="${k === cur ? 'cur' : ''}${v === '·' ? ' dim' : ''}">${v}</u>`; }).join('')}<b class="sc-t">${t.sc}</b></div>`; }).join('') + '</div>';
 }
 /* v342: เล่น 2 คน จบเกมบอกว่ารู้ใจกันแค่ไหน (เทียบคะแนนเต็ม) */
@@ -11992,7 +11994,7 @@ function mdDraw2(){
     const tm = mdTeams(M), tTop = tm ? Math.max(0, ...tm.map(t => t.sc)) : 0, tWin = tm ? tm.filter(t => t.sc === tTop) : [];
     const full = M.fin ? M.rds * mdDT(M) * 3 : (M.tl || []).length * 3, G = M.duo && full ? mdGrade(B ? B.t : 0, full) : null;
     const head = M.duo ? `<div class="wwinb wv inwin mdovc"><small>${B && B.nw ? 'สถิติใหม่!' : 'คะแนนทีม'}</small><b>${B ? B.t : 0}${full ? '/' + full : ''} คะแนน${G ? ` <em class="mdpc" style="color:${MD_GC[G.i]}">(${G.p}%)</em>` : ''}</b>${G ? mdThermo(G) : ''}<span class="mdbest">สถิติดีสุดของคู่นี้ ${B ? Math.max(B.b, B.t) : 0}</span></div>`
-      : tm ? `<div class="wwinb wv inwin"><small>${tWin.some(t => t.p.includes(my)) ? 'ทีมคุณชนะ!' : 'จบเกม'}</small><b>${tTop ? 'ทีมชนะ ' + tTop + ' คะแนน' : 'ไม่มีทีมไหนได้คะแนน'}</b><div class="wwr">${(tTop ? tWin : []).map(t => t.p.map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')).join('')}</div></div>`
+      : tm ? `<div class="wwinb wv inwin"><small>${tWin.some(t => t.p.includes(my)) ? 'ทีมคุณชนะ!' : 'จบเกม'}</small><b>${tTop ? tWin.map(t => 'ทีม ' + (t.i + 1)).join(' และ ') + ' ชนะ' : 'ไม่มีทีมไหนได้คะแนน'}</b><div class="wwr">${(tTop ? tWin : []).map(t => t.p.map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')).join('')}</div></div>`
       : `<div class="wwinb wv inwin"><small>${win.includes(my) ? 'คุณชนะ!' : 'จบเกม'}</small><b>${top ? 'ผู้ชนะ ' + top + ' คะแนน' : 'ไม่มีใครได้คะแนน'}</b><div class="wwr">${(top ? win : []).map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')}</div></div>`;
     field = `<canvas class="wcfc" id="wcfC"></canvas>${head}${M.duo ? '' : mdBoard(M, my)}`;
     setTimeout(() => wwConfetti(M.pk), 60);
@@ -12444,7 +12446,7 @@ function chFrame(C, my, t){
     F.at = 2.2; F.msg = ['คุณตื่นมาคนเดียว', (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่') + extra];
     if (chLone(C, my)){
       const pk = chSeen(C);
-      if (pk){ F.open = pk; F.sel = pk; F.big = true; F.msg = [inNm(pk) + ' ตื่น ' + chHr(C.die[pk][0]), 'จำไว้ให้ดี']; }
+      if (pk){ F.open = pk; F.sel = pk; F.big = true; F.msg = [inNm(pk) + ' ตื่น ' + chHr(C.die[pk][0]), (gone ? 'ชีสไม่อยู่แล้ว' : 'ชีสยังอยู่') + '<br>จำให้ดี']; }
       else if (!chSub(C, my)){ F.ask = t >= 2.2; F.msg = ['คุณตื่นคนเดียว', 'แตะดูเต๋า 1 คน<br>' + (gone ? 'ชีสหายไปแล้ว' : 'ชีสยังอยู่')]; }
     }
   }
@@ -12612,7 +12614,7 @@ ${day ? '' : '<rect class="chr-dim" width="360" height="750" fill="#070a1c"/>'}<
 function chFx(C){
   const k = C.pk + C.st; if (chFxSeen.has(k) || Date.now() - new Date(C.t0) > 8000) return; chFxSeen.add(k);
   if (C.st === 'talk' || C.st === 'dusk'){ const kk = ((lastRoom.state || {}).gid || '') + ':' + C.rd + ':' + C.st; if (chFxSeen.has(kk)) return; chFxSeen.add(kk); }   // กันฉากเช้า/ไก่ขันเล่นซ้ำในรอบเดียวกัน
-  if (C.st === 'dusk'){ vib([80, 60, 80]); wwSnd('night'); wwFxShow(chHouse(0, 'ปิดไฟนอน', 'ทุกคนหลับตา...'), CH_DUSK, 'sun'); }
+  if (C.st === 'dusk'){ vib([80, 60, 80]); wwSnd('night'); wwFxShow(chHouse(0, 'ปิดไฟนอน', 'ทุกคนหลับกันหมดแล้ว'), CH_DUSK, 'sun'); }
   if (C.st === 'talk'){ vib([90, 60, 90]); if (Date.now() - chRoosterAt > 6000){ chRoosterAt = Date.now(); wwSnd('rooster'); }
     wwFxShow(chHouse(1, 'เช้าแล้ว ชีสหาย!', 'ใครขโมยไปตอนดึก?'), 4800, 'sun');
     const my0 = pid(roomId);   // ลูกสมุน (รวมยาจกที่ถูกเลือก): การ์ดเตือนกลางจอ ขึ้นสั้นๆ หลังฉากเช้า ก่อนเริ่มถก
@@ -12651,7 +12653,7 @@ function chDraw(){
     if (w >= 0 && own) bt = `<button type="button" class="pri" data-ch="tonight"${w ? ' disabled' : ''}>ถัดไป${w ? ' (' + Math.ceil(w / 1000) + ')' : ''}</button>`;
     pr = 'พร้อมแล้ว ' + cnt();
   } else if (C.st === 'dusk'){
-    nar = ['กลางคืนแล้ว', 'ทุกคนหลับตา...'];
+    nar = ['กลางคืนแล้ว', 'ทุกคนหลับกันหมดแล้ว'];
     field = '';
   } else if (C.st === 'rev'){
     nar = ['กลางคืน', ''];
