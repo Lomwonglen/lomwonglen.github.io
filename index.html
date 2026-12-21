@@ -4752,6 +4752,22 @@ html body .mdau>small{white-space:nowrap}
 html body .mdsl.full{position:relative}
 html body .mdsl.full:after{content:"✕";position:absolute;top:-7px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--tc);color:#fff;font-size:10px;line-height:18px;text-align:center;font-style:normal}
 html body .mdtip{margin:6px 0 0;text-align:center;font-size:12.5px;color:var(--mu)}
+/* v361 */
+html body .mdrw{grid-template-columns:114px 8px 114px;column-gap:3px}
+html body .mdwho{grid-template-columns:114px 8px 114px;column-gap:3px}
+html body .mdrw.mg{grid-template-columns:160px}
+html body .mdrw.mg .mdcd{width:160px}
+html body .mdrw .mdcd,html body .mdrw .mdcd.n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:clip;justify-content:center}
+html body .mdrw.mg .mdcd{font-weight:600}
+html body .mdrws{gap:7px}
+html body .mdrws>.mdrw.ro,html body .mdrws>.mdrw.rx{margin-top:9px}
+html body .mdnow{margin-top:13px}
+html body .mdrw:not(.ro):not(.rx):not(.now) .mdcd.p{background:#e8e4f4;color:#47436a;box-shadow:none}
+html.th-d body .mdrw:not(.ro):not(.rx):not(.now) .mdcd.p{background:#3a3290!important;color:#e4e0ff!important;box-shadow:none!important}
+html body .mdtg.n1 .mdgp{flex:0 1 210px}
+html body .mdtg.n2 .mdgp{flex:1 1 0;max-width:165px}
+html body .mdtg.n1 .mdgp>div{gap:26px}
+html body .mdtg.n2 .mdgp>div{gap:18px}
 html .mdpl.tight{gap:6px}
 html .mdpl.tight .mdtm{padding:5px 8px 5px 10px;box-shadow:0 0 0 2px var(--line),0 3px 0 var(--line)}
 html .mdpl.tight .mdsl{height:52px;flex-direction:row;gap:6px;justify-content:flex-start;padding:4px 8px}
@@ -5076,7 +5092,7 @@ html .mdcd{line-height:1.45}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 360; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 361; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -11809,7 +11825,7 @@ function mdAud(M, my){
   const vt = M.st === 'ask', one = id => { const s = vt && mdSub(M, id); return `<span class="${id === my ? 'me' : ''}">${wwAv(id)}${s && s.v != null ? '<i class="wck">✓</i>' : ''}<em>${esc(wwNm(id))}</em></span>`; };
   if (M.pm === 'f' && (M.fp || []).length){
     const cur = mdTi(M, M.a), gs = M.fp.map((q, i) => ({ i, ids: q.filter(id => ids.includes(id)) })).filter(g => g.i !== cur && g.ids.length);
-    if (gs.length) return `<div class="mdau"><small>${vt ? 'ผู้ชมโหวต' : 'ผู้ชม'}</small><div class="mdtg">${gs.map(g => { const pl = (M.fpd || []).includes(g.i); return `<div class="mdgp${pl ? ' dn' : ''}" style="--tc:${MD_TC[g.i % 4]}"><b>ทีม ${g.i + 1}${pl ? ' · ' + ((M.sc || {})[M.fp[g.i][0]] || 0) + ' คะแนน ✓' : ''}</b><div>${g.ids.map(one).join('')}</div></div>`; }).join('')}</div></div>`;
+    if (gs.length) return `<div class="mdau"><small>${vt ? 'ผู้ชมโหวต' : 'ผู้ชม'}</small><div class="mdtg n${gs.length}">${gs.map(g => { const pl = (M.fpd || []).includes(g.i); return `<div class="mdgp${pl ? ' dn' : ''}" style="--tc:${MD_TC[g.i % 4]}"><b>ทีม ${g.i + 1}${pl ? ' · ' + ((M.sc || {})[M.fp[g.i][0]] || 0) + ' คะแนน ✓' : ''}</b><div>${g.ids.map(one).join('')}</div></div>`; }).join('')}</div></div>`;
   }
   return `<div class="mdau"><small>${vt ? 'ผู้ชมโหวต' : 'ผู้ชม'}</small><div>${ids.map(id => { const s = vt && mdSub(M, id); return `<span class="${id === my ? 'me' : ''}">${wwAv(id)}${s && s.v != null ? '<i class="wck">✓</i>' : ''}<em>${esc(wwNm(id))}</em></span>`; }).join('')}</div></div>`;
 }
@@ -11886,6 +11902,13 @@ function mdBest(M){
   const t = (M.sc || {})[M.order[0]] || 0;
   if (M.st === 'over' && M.fin && t > b){ try { localStorage.setItem(key, String(t)); } catch (e) {} return (mdBestMemo[M.pk] = { b, t, nw: true }); }
   return M.st === 'over' && M.fin ? (mdBestMemo[M.pk] = { b, t, nw: false }) : { b, t, nw: false };
+}
+function mdFit(){
+  document.querySelectorAll('.mdov .mdrws .mdcd, .mdov .mdnow .mdcd, .mdov .mdwr .mdcd').forEach(el => {
+    el.style.fontSize = ''; if (el.scrollWidth <= el.clientWidth + 1) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 9 && g++ < 30){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
+  });
 }
 function mdDraw2(){
   const M = mdW(); if (!M) return;
@@ -11971,7 +11994,7 @@ function mdDraw2(){
     const head = M.duo ? `<div class="wwinb wv inwin mdovc"><small>${B && B.nw ? 'สถิติใหม่!' : 'คะแนนทีม'}</small><b>${B ? B.t : 0}${full ? '/' + full : ''} คะแนน${G ? ` <em class="mdpc" style="color:${MD_GC[G.i]}">(${G.p}%)</em>` : ''}</b>${G ? mdThermo(G) : ''}<span class="mdbest">สถิติดีสุดของคู่นี้ ${B ? Math.max(B.b, B.t) : 0}</span></div>`
       : tm ? `<div class="wwinb wv inwin"><small>${tWin.some(t => t.p.includes(my)) ? 'ทีมคุณชนะ!' : 'จบเกม'}</small><b>${tTop ? 'ทีมชนะ ' + tTop + ' คะแนน' : 'ไม่มีทีมไหนได้คะแนน'}</b><div class="wwr">${(tTop ? tWin : []).map(t => t.p.map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')).join('')}</div></div>`
       : `<div class="wwinb wv inwin"><small>${win.includes(my) ? 'คุณชนะ!' : 'จบเกม'}</small><b>${top ? 'ผู้ชนะ ' + top + ' คะแนน' : 'ไม่มีใครได้คะแนน'}</b><div class="wwr">${(top ? win : []).map(id => `<span>${wwAv(id)}<em>${inNm(id)}</em></span>`).join('')}</div></div>`;
-    field = `<canvas class="wcfc" id="wcfC"></canvas>${head}${M.duo ? '' : mdBoard(M, my)}${hit.length ? `<div class="mdtl"><b>คำที่ใจตรงกัน</b>${hit.map(x => `<div><span>${esc(x.c0[0] || '')} : ${esc(x.c0[1] || '')}</span><u><i>คำตรงกลาง</i>${esc(x.w)}</u><small>${esc(wwNm(x.a))} · ${esc(wwNm(x.b))} · +${x.pts}</small></div>`).join('')}</div>` : ''}`;
+    field = `<canvas class="wcfc" id="wcfC"></canvas>${head}${M.duo ? '' : mdBoard(M, my)}`;
     setTimeout(() => wwConfetti(M.pk), 60);
     if (G) setTimeout(() => mdThRun('th' + M.pk), 80);
     bt = own ? '<div class="row"><button type="button" class="pri" data-md="again">เล่นอีกครั้ง</button><button type="button" data-md="lobby">กลับห้องรอ</button></div>' : '<button type="button" data-md="lobby">กลับห้องรอ</button>';
@@ -11980,7 +12003,7 @@ function mdDraw2(){
   if (inp0 && mdTxt.pk === M.pk) mdTxt.v = inp0.value;
   wwSet('wwoN', nar[0] ? `<b>${esc(nar[0])}</b>${nar[1] || narX ? `<span>${esc(nar[1])}${narX}</span>` : ''}` : '');
   wwSet('wwoT', ''); wwSet('wwoT2', '');
-  wwSet('wwoF', field);
+  wwSet('wwoF', field); mdFit();
   { const inp = $('mdIn'); if (inp && inp !== inp0){ inp.value = mdTxt.v; if (foc){ inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} } } }
   wwSet('wwoBt', bt);
   wwSet('wwoDn', pr ? `<span>${esc(pr)}</span>` : '');
