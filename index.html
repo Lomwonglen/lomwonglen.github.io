@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<script>try{var _l=localStorage.getItem('pg_th')==='l';document.documentElement.classList.add('th-'+(_l?'l':'d'));if(_l)document.documentElement.classList.add('tn-white')}catch(e){document.documentElement.classList.add('th-d')}</script>
+<script>document.documentElement.classList.add('th-l','tn-white')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#18143a">
@@ -5029,6 +5029,25 @@ html body .fsr8 .clr{width:22px;height:22px;border-radius:50%}
 .flw8:has(.empty){padding-top:50px}
 html body .ltv8>span{max-width:172px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.6;top:34px}
 html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html body .lbt8 button{height:28px;padding:0 11px;border:0;border-radius:99px;background:var(--n-in)!important;color:var(--n-mu)!important;box-shadow:none!important;font:inherit;font-size:12px;font-weight:600}
+/* ===== v381: ชั้นสีธีม (v308) ทับสีเฉพาะฉาก/เฉพาะความหมายในเกม คืนของเดิม ===== */
+#drTh[hidden]{display:none!important}
+html.th-l .wwov.nt{background:radial-gradient(120% 70% at 70% 0%,#2b3768 0%,#161d38 60%,#10152a 100%);color:#eef1ff}
+html.th-l .wwov.chov.nt{background:radial-gradient(120% 70% at 70% 0%,#35437c 0%,#222b50 60%,#1a2140 100%)}
+/* คู่โหวต/ไม่โหวต · เผา/ไม่เผา: ฝั่งตรงข้ามปุ่มแดง = น้ำเงิน ทุกเกม */
+html.th-l .wwov .row:has(>.pri.danger)>button.pri:not(.danger){background-color:#2f7de1!important;box-shadow:0 2px 6px -3px rgba(47,125,225,.5),inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff!important}
+html.th-l .wwov .row:has(>.pri.danger)>button.pri.danger{background-color:#e5404a!important}
+/* ป้ายบท / สถานะ */
+html.th-l .wwin.wt{background:#f5effb}html.th-l .wwin.ww{background:#fdeeee}
+html.th-l .wwov:not(.nt) .wrt.tt{background:#f3ecfb}html.th-l .wwov:not(.nt) .wrt.tw,html.th-l .wwov:not(.nt) .wrt.wbad{background:#fdeaea}html.th-l .wwov:not(.nt) .wrt.wuse{background:#fff3c4}
+html.th-l .wdeck.bad{background:#fdeeee}html.th-l .wmi.bad{color:var(--bad)}
+html.th-l .wwov:not(.nt) .wweye.off{background:#2b3245;color:#fff}
+html.th-l .gfx.bad{background:rgba(253,238,238,.9)}html.th-l .pseat.me.miss{background:#fff6f6}
+html.th-l .ansb:disabled{box-shadow:none}
+html.th-l .wwov:not(.nt) .wwo-rc button.tw{background:#fde8e8}html.th-l .wwov:not(.nt) .wwo-rc button.tt{background:#f1eafb}.wwov.nt .wwo-rc span.tw b{color:#ffb3b3}
+html.th-l .wsum span.tw{background:#fde8e8}html.th-l .wsum span.tt{background:#f1eafb}
+html.th-l .inct i.y{background:#e2f6ec}html.th-l .inct i.n{background:#fde8ec}html.th-l .inct i.u{background:#fff3c4}
+html.th-l .spr em.hot{background:#fde2e2}html.th-l #rkDlg li.nx{background:#fdf1f2}html.th-l .wpe-n button.on{background:var(--acc,#3b82f6)}html.th-l .fbf button.on{background:#1b2333}
+html.th-l .gfcf s:nth-child(3n){background:#f9b200}html.th-l .gfcf s:nth-child(3n+1){background:#1fa97a}html.th-l .gfcf s:nth-child(4n){background:#e5484d}
 </style>
 </head>
 <body>
@@ -5236,7 +5255,7 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <div class="drw" id="drw" hidden><div class="drw-bd" data-dr="x"></div><nav class="drw-p" aria-label="เมนู">
   <div class="drw-h"><span class="drw-lg" id="drLg"></span><button type="button" class="drw-x" data-dr="x" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="drw-l">
-    <div class="drt8" id="drTh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span>ธีม</span><span class="thseg" id="thSeg"><button type="button" data-th="d">มืด</button><button type="button" data-th="l">สว่าง</button></span></div>
+    <div class="drt8" id="drTh" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span>ธีม</span><span class="thseg" id="thSeg"><button type="button" data-th="d">มืด</button><button type="button" data-th="l">สว่าง</button></span></div>
     <button type="button" data-dr="set"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>ตั้งค่า</span></button>
     <button type="button" data-dr="rules"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>กติกาเกม</span></button>
     <button type="button" data-dr="onb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>วิธีใช้แอป</span></button>
@@ -5298,7 +5317,7 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 380; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 381; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9067,7 +9086,7 @@ function tnPaint(){
   const h = document.documentElement, l = h.classList.contains('th-l'); h.classList.toggle('tn-white', l);
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = l ? '#fcf8ef' : '#18143a';
 }
-function thSet(t){ t = t === 'l' ? 'l' : 'd'; try { localStorage.setItem('pg_th', t); } catch (e) {} const h = document.documentElement; h.classList.remove('th-d', 'th-l'); h.classList.add('th-' + t); tnPaint(); document.querySelectorAll('#thSeg [data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === t))); }
+function thSet(t){ t = 'l'; /* v381 เลิกธีมมืด */ try { localStorage.setItem('pg_th', t); } catch (e) {} const h = document.documentElement; h.classList.remove('th-d', 'th-l'); h.classList.add('th-' + t); tnPaint(); document.querySelectorAll('#thSeg [data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === t))); }
 thSet((() => { try { return localStorage.getItem('pg_th'); } catch (e) { return 'd'; } })());
 $('thSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) thSet(b.dataset.th); });
 function openSet(){ $('profCard').hidden = true; setPaint(); $('setPg').hidden = false; $('setPg').scrollTop = 0; document.documentElement.classList.add('noscr'); }
