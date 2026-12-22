@@ -4960,6 +4960,13 @@ html body .wwov.mdov.s-pick #wwoMod{margin-top:8px;gap:5px;flex-wrap:nowrap;just
 html.th-l body .s8.inv>b{box-shadow:none!important}
 html.th-l body dialog{box-shadow:0 4px 10px rgba(0,0,0,.14),0 14px 40px rgba(0,0,0,.22)}
 html.th-l body .inchat .chat,html.th-l body.gfs #playArea>.chatslot .chat{border-color:transparent!important;box-shadow:0 -1px 3px rgba(0,0,0,.1),0 -2px 12px rgba(0,0,0,.12)!important}
+/* ===== v384: กล่องปุ่มที่ต้องกด ลอยเหนือแชท (ทายคำบนหัว / คำต้องห้าม) ===== */
+body.gfs #playArea>.gfdk.dk{position:fixed;left:10px;right:10px;bottom:var(--dkb,66px);z-index:43;max-width:460px;margin:0 auto;padding:10px;border-radius:14px;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.16),0 6px 22px rgba(0,0,0,.24)}
+body.gfs #playArea:has(>.gfdk.dk){padding-bottom:var(--dkp,170px)}
+.gfdk.dk .modbar{margin:0}.gfdk.dk.jg .modbar{display:none}
+html.th-l body .gfdk.dk .jcard{margin:0;padding:0;background:none;box-shadow:none!important;border-radius:0!important}
+.gfdk.dk .jbar .jb{height:44px;font-size:15.5px}
+body.spv #playArea>.gfdk.dk{display:none}
 </style>
 </head>
 <body>
@@ -5094,8 +5101,8 @@ html.th-l body .inchat .chat,html.th-l body.gfs #playArea>.chatslot .chat{border
         <button type="button" class="gfscs" id="gfSc" data-gf="sc" aria-label="คะแนน"></button>
         <div class="gfbar" id="gfBar"><span id="gfRd"></span></div>
         <div class="pseats" id="table"></div>
-        <div class="modbar" id="modBar" hidden></div>
-        <div id="myPanel"></div>
+        <div class="gfdk" id="gfDk"><div class="modbar" id="modBar" hidden></div>
+        <div id="myPanel"></div></div>
         <div id="ownerPanel"></div>
 <i id="gfDot" hidden></i>        <div class="chatslot"></div>
         <div class="sec scsec" style="margin-top:18px"><div class="score" id="scoreBar"></div></div>
@@ -5229,7 +5236,7 @@ html.th-l body .inchat .chat,html.th-l body.gfs #playArea>.chatslot .chat{border
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 383; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 384; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -7047,7 +7054,23 @@ function renderPlay(room, ps, mine, isOwner){
     }
     const mb = $('modBar'); mb.hidden = !t && !chip; mb.innerHTML = '<span class="mbt">' + esc(t) + '</span>' + chip; mb.classList.toggle('act', act); mb.classList.toggle('wc', !!chip); }
   $('ownerPanel').innerHTML = o;
+  gfDock(!!(ap || myTurn || chip || (ended && isOwner && !lastRd)), !!ap, ended && isOwner && !lastRd);
 }
+/* v384: มีอะไรให้กด (ถูก/ผิด · ตอบ · ถัดไป) = กล่องลอยเหนือแชท ไม่จมอยู่ข้างล่าง */
+function gfDock(on, judge, ended){
+  const w = $('gfDk'), op = $('ownerPanel');
+  if (ended){ if (op.parentElement !== w) w.appendChild(op); } else if (op.parentElement === w) w.after(op);
+  const was = w.classList.contains('dk'); w.classList.toggle('dk', on); w.classList.toggle('jg', judge);
+  if (on && !was) w.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  gfDockPos();
+}
+function gfDockPos(){
+  const w = $('gfDk'), pa = $('playArea'); if (!w.classList.contains('dk') || pa.hidden){ pa.style.removeProperty('--dkp'); return; }
+  const c = pa.querySelector('.chatslot .chat'), r = c && c.getBoundingClientRect(), b = r && r.height && !c.hidden ? Math.max(8, innerHeight - r.top + 8) : 10;
+  w.style.setProperty('--dkb', b + 'px'); pa.style.setProperty('--dkp', (w.offsetHeight + 80) + 'px');
+}
+addEventListener('resize', gfDockPos);
+try { const ro = new ResizeObserver(gfDockPos); document.querySelectorAll('#playArea .chatslot').forEach(e => ro.observe(e)); ro.observe($('gfDk')); } catch (e) {}
 let gfPh = '', gfT = 0, gfQ = [];
 const gfAv = p => `<div class="av"${rs(p.ring)}>${avc(p.avatar)}</div>`;
 function gfShow(html, ms, cls){ gfQ.push([html, ms, cls]); if (gfQ.length === 1) gfRun(); }
