@@ -2121,9 +2121,8 @@ body.gfs #playArea .chl{height:25svh!important}
 .splash.go{transition:opacity .45s cubic-bezier(.4,0,.2,1)}
 .splash.go svg{display:block;opacity:0;transform:scale(1.574);transition:opacity .2s ease} /* ขนาดตัว ล เท่ากับที่หน้าเปิดของ Android ขยายจากไอคอน */
 .splash.go.play svg{opacity:1}
-.splash.app svg{display:block;opacity:1;transform:scale(1.574);transition:none;margin-top:-8px} /* แอปที่ติดตั้งบน Android: รับช่วงต่อจากหน้าเปิดของเครื่อง โชว์ครบเลยไม่วาดซ้ำ */
+.splash.app svg{margin-top:-8px} /* v374: แอปที่ติดตั้งวาดตัว ล เหมือนในเว็บ · หน้าเปิดของเครื่องเป็นเหลืองเปล่าเพราะไอคอนเจาะช่องตัว ล ไว้ (icon-maskable-512-v3.png) */
 .splash .sp-a,.splash .sp-b{stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:round;opacity:0}
-.splash.app .sp-a,.splash.app .sp-b{stroke-dashoffset:0;opacity:1}
 .onb-ic{width:150px!important;height:150px!important}
 .olrow{margin:0 0 10px!important}
 /* ===== v111 ===== */
@@ -5285,7 +5284,7 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 373; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 374; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -13103,7 +13102,7 @@ function chBots(bots, now){
 PL.draw();
 /* เริ่มวาดหลังสคริปต์หลักโหลดเสร็จ เครื่องว่างแล้วภาพไม่กระตุก */
 function splashPlay(done){
-  const sp = $('splash'); if (!sp || sp.classList.contains('app')) return done();
+  const sp = $('splash'); if (!sp) return done();
   const a = sp.querySelector('.sp-a'), b = sp.querySelector('.sp-b'), LA = 866, LB = 590;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, WAIT = still ? 0 : 250, DUR = still ? 1 : 900;
   sp.classList.add('play');
