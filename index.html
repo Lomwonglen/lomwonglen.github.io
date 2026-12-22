@@ -2119,8 +2119,10 @@ body.gfs #playArea .chl{height:25svh!important}
 .splash svg{display:none;overflow:visible}
 .splash.go{transition:opacity .45s cubic-bezier(.4,0,.2,1)}
 .splash.go svg{display:block;opacity:0;transform:scale(.82);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .35s ease}
-.splash.go.app svg,.splash.go.app.play svg{opacity:1;transform:scale(1.7143);transition:none} /* แอปที่ติดตั้ง: วงเท่าหน้าเปิดของ Android (240px) ไม่หด */
+.splash.go.app svg{opacity:1;transform:scale(1.7143);transition:none} /* แอปที่ติดตั้ง: เริ่มวงเท่าหน้าเปิดของ Android (240px) แล้วหดลง */
 .splash.go.play svg{opacity:1;transform:scale(1)}
+.splash.go.app.play svg{transform:scale(.8571);transition:transform .6s cubic-bezier(.22,1,.36,1)} /* v370: โลโก้เล็กลง 120px */
+.splash.go:not(.app).play svg{transform:scale(.8571)}
 .splash .sp-a,.splash .sp-b{stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:round;opacity:0}
 .onb-ic{width:150px!important;height:150px!important}
 .olrow{margin:0 0 10px!important}
@@ -3809,7 +3811,6 @@ html.th-d .drw-out:active{background:#53324c}
 html.th-d .gall b{color:#a8b6d1}
 html.th-d .room .go.rq{background:#221d52!important;color:#f2a788!important}
 html.th-d body.gfs #playArea>.chatslot .chat{background:#221d52!important}
-html.th-d .splash{background:#4e3f51!important}
 html.th-d .wsum{background:var(--line2,#2c2563)}
 html.th-d .wsum span{background:#24367c;color:#8fbaea}
 html.th-d .wsum span.tw{background:#53244c;color:#e99094}
@@ -4165,7 +4166,6 @@ html.th-l .stbar .pri{box-shadow:0 6px 16px -8px rgba(224,72,58,0.55)}
 html.th-l .drw-l button:active{background:#f4f1ec}
 html.th-l .rli{background:#f5f2ed}
 html.th-l .drw-out:active{background:#f6f1ea}
-html.th-l .splash{background:#f5f1e9!important}
 html.th-l .wsum{background:var(--line2,#f5f2ec)}
 html.th-l .wsum span{background:#f3f1ed}
 html.th-l .drw-x:active{background:#f4f1ec}
@@ -5285,7 +5285,7 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 369; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 370; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -6377,6 +6377,7 @@ async function createRoom(md, pw, gk){
   /* v339: เปลี่ยนไปหน้าห้องทันทีที่กด ไม่รอเซิร์ฟเวอร์ · สร้างไม่สำเร็จ = กลับหน้าเดิม */
   const pv = showCur, pIn = $('inRoom').hidden, pWt = $('waiting').hidden; let went = false;
   if ($('gmDlg').open) $('gmDlg').close(); if ($('mkDlg').open) $('mkDlg').close();
+  if (!$('gmPg').hidden){ $('gFs').hidden = true; $('gmBack').click(); } // v370: ปิดหน้าเลือกเกม ไม่งั้นบังหน้าห้อง
   $('inRoom').hidden = true; $('waiting').hidden = true; show('room');
   try {
     const c0 = String(1000 + Math.floor(Math.random() * 9000));
