@@ -2116,11 +2116,12 @@ body.gfs #playArea .chl{height:25svh!important}
 .pcx.lite #pcNm{font-size:17px}
 .pcx.lite #pcEdit{width:100%;height:42px;border-radius:999px;border:0;background:var(--ac);color:#fff;font-weight:600;font-size:15px;margin-top:4px}
 .splash{background:#f8f1e3!important}
+.splash.go,.splash.app{background:#f9b200!important} /* v373: พื้นเหลืองทั้งจอ ต้องตรงกับ background_color ใน manifest */
 .splash svg{display:none;overflow:visible}
 .splash.go{transition:opacity .45s cubic-bezier(.4,0,.2,1)}
-.splash.go svg{display:block;opacity:0;transform:scale(1.0286);transition:opacity .2s ease} /* v372: โลโก้ 144px ขนาดเดียวตลอด · ขนาดเดียวกับ icon-splash-1024-v1.png ใน manifest แก้ต้องแก้คู่กัน */
+.splash.go svg{display:block;opacity:0;transform:scale(1.574);transition:opacity .2s ease} /* ขนาดตัว ล เท่ากับที่หน้าเปิดของ Android ขยายจากไอคอน */
 .splash.go.play svg{opacity:1}
-.splash.go.app svg{opacity:1;transition:none;margin-top:-8px} /* แอปที่ติดตั้งบน Android: รับช่วงต่อจากหน้าเปิดของเครื่อง โชว์ครบเลยไม่วาดซ้ำ */
+.splash.app svg{display:block;opacity:1;transform:scale(1.574);transition:none;margin-top:-8px} /* แอปที่ติดตั้งบน Android: รับช่วงต่อจากหน้าเปิดของเครื่อง โชว์ครบเลยไม่วาดซ้ำ */
 .splash .sp-a,.splash .sp-b{stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:round;opacity:0}
 .splash.app .sp-a,.splash.app .sp-b{stroke-dashoffset:0;opacity:1}
 .onb-ic{width:150px!important;height:150px!important}
@@ -5023,10 +5024,10 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script>
 (() => { /* โลโก้ตอนเปิด: ทุกครั้งที่โหลดใหม่ ยกเว้นยังคาห้องอยู่ (หายเกิน 2 ชม. = หลุดแล้ว) */
   try {
+    if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches) document.getElementById('splash').classList.add('app');
     const away = Date.now() - (+localStorage.getItem('pg_seen') || 0);
     if (!localStorage.getItem('pg_room') || away > 2*60*60*1000){
       const sp = document.getElementById('splash'); window.SPLASH_GO = 1; sp.classList.add('go');
-      if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches) sp.classList.add('app');
     }
     const mark = () => { try { localStorage.setItem('pg_seen', Date.now()); } catch (e) {} };
     mark(); document.addEventListener('visibilitychange', mark);
@@ -5284,7 +5285,7 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 372; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 373; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
