@@ -2116,12 +2116,11 @@ body.gfs #playArea .chl{height:25svh!important}
 .pcx.lite #pcNm{font-size:17px}
 .pcx.lite #pcEdit{width:100%;height:42px;border-radius:999px;border:0;background:var(--ac);color:#fff;font-weight:600;font-size:15px;margin-top:4px}
 .splash{background:#f8f1e3!important}
-.splash.go,.splash.app{background:#f9b200!important} /* v373: พื้นเหลืองทั้งจอ ต้องตรงกับ background_color ใน manifest */
 .splash svg{display:none;overflow:visible}
 .splash.go{transition:opacity .45s cubic-bezier(.4,0,.2,1)}
-.splash.go svg{display:block;opacity:0;transform:scale(1.574);transition:opacity .2s ease} /* ขนาดตัว ล เท่ากับที่หน้าเปิดของ Android ขยายจากไอคอน */
-.splash.go.play svg{opacity:1}
-.splash.app svg{margin-top:-8px} /* v374: แอปที่ติดตั้งวาดตัว ล เหมือนในเว็บ · ห้ามเจาะไอคอนให้โปร่ง เครื่องรองพื้นดำ ล จะดำตอนเปิด */
+.splash.go svg{display:block;opacity:0;transform:scale(.82);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.splash.go.app svg,.splash.go.app.play svg{opacity:1;transform:scale(1.7143);transition:none} /* แอปที่ติดตั้ง: วงเท่าหน้าเปิดของ Android (240px) ไม่หด */
+.splash.go.play svg{opacity:1;transform:scale(1)}
 .splash .sp-a,.splash .sp-b{stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:round;opacity:0}
 .onb-ic{width:150px!important;height:150px!important}
 .olrow{margin:0 0 10px!important}
@@ -3810,6 +3809,7 @@ html.th-d .drw-out:active{background:#53324c}
 html.th-d .gall b{color:#a8b6d1}
 html.th-d .room .go.rq{background:#221d52!important;color:#f2a788!important}
 html.th-d body.gfs #playArea>.chatslot .chat{background:#221d52!important}
+html.th-d .splash{background:#4e3f51!important}
 html.th-d .wsum{background:var(--line2,#2c2563)}
 html.th-d .wsum span{background:#24367c;color:#8fbaea}
 html.th-d .wsum span.tw{background:#53244c;color:#e99094}
@@ -4165,6 +4165,7 @@ html.th-l .stbar .pri{box-shadow:0 6px 16px -8px rgba(224,72,58,0.55)}
 html.th-l .drw-l button:active{background:#f4f1ec}
 html.th-l .rli{background:#f5f2ed}
 html.th-l .drw-out:active{background:#f6f1ea}
+html.th-l .splash{background:#f5f1e9!important}
 html.th-l .wsum{background:var(--line2,#f5f2ec)}
 html.th-l .wsum span{background:#f3f1ed}
 html.th-l .drw-x:active{background:#f4f1ec}
@@ -5023,10 +5024,11 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script>
 (() => { /* โลโก้ตอนเปิด: ทุกครั้งที่โหลดใหม่ ยกเว้นยังคาห้องอยู่ (หายเกิน 2 ชม. = หลุดแล้ว) */
   try {
-    if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches) document.getElementById('splash').classList.add('app');
     const away = Date.now() - (+localStorage.getItem('pg_seen') || 0);
     if (!localStorage.getItem('pg_room') || away > 2*60*60*1000){
       const sp = document.getElementById('splash'); window.SPLASH_GO = 1; sp.classList.add('go');
+      /* แอปที่ติดตั้ง: Android โชว์โลโก้ใหญ่ของมันก่อน เริ่มวงกลมขนาดเท่ากันแล้วค่อยหด จะต่อกันเนียน */
+      if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) sp.classList.add('app');
     }
     const mark = () => { try { localStorage.setItem('pg_seen', Date.now()); } catch (e) {} };
     mark(); document.addEventListener('visibilitychange', mark);
@@ -5284,7 +5286,7 @@ html body .lbt8{position:absolute;left:92px;bottom:3px;display:flex;gap:6px}html
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 376; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 377; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -13118,7 +13120,8 @@ function splashPlay(done){
 }
 const splashDone = new Promise(done => {
   if (!window.SPLASH_GO) return setTimeout(done, Math.max(0, 250 - performance.now()));
-  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => splashPlay(done), 80)));
+  const app = $('splash') && $('splash').classList.contains('app');
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => splashPlay(done), app ? 250 : 80)));
 });
 boot().finally(() => splashDone.then(splashOff)).then(() => { if (/[?&]fb=1/.test(location.search)){ history.replaceState(null, '', location.pathname); if (wmGet() && !roomId) fbSeen(); } });
 setTimeout(splashOff, 6000);
