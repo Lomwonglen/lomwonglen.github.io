@@ -5063,11 +5063,15 @@ html body .wwov.chov.s-talk .chring.c3,html body .wwov.chov.s-vote .chring.c3{ma
 .nb8 [data-k=avl] .t{top:54px}.nb8 [data-k=avl] .t b{line-height:1.25}.nb8 [data-k=avl] .t p{line-height:1.4}
 .nb8 [data-k=avl] .a{scale:1.3;transform-origin:100% 100%}
 /* โต๊ะกลม */
-.avtb{position:relative;align-self:center;width:100%;max-width:348px;height:clamp(356px,calc(100dvh - 385px),424px);flex:none;margin-top:2px}
-.avwd{position:absolute;left:30px;right:30px;top:42px;bottom:42px;border-radius:50%;background:#8a5f3c;border:7px solid #5d3d25;box-sizing:border-box}
+.avtb{position:relative;align-self:center;width:calc(100% + 16px);max-width:360px;margin:2px -8px 0;height:clamp(364px,calc(100dvh - 385px),440px);flex:none}
+.avwd{position:absolute;left:50px;right:50px;top:56px;bottom:78px;border-radius:50%;background:#8a5f3c;border:7px solid #5d3d25;box-sizing:border-box}
 .avwd::after{content:'';position:absolute;inset:5px;border-radius:50%;border:2px solid #b98a5c}
 .avmid{display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff}
-.avtb>.avmid{position:absolute;left:50%;top:50%;translate:-50% -50%;width:196px;z-index:1}
+.avtb>.avmid{position:absolute;left:50%;top:calc(50% - 31px);translate:-50% 0;width:196px;z-index:1}
+.avtb>.avmid{gap:4px}
+.avtb .avvt>div{gap:3px}.avtb .avvt i{width:22px;height:22px;font-size:11.5px}
+.avabv{position:absolute;left:50%;bottom:calc(100% + 9px);translate:-50% 0}
+.avtc{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.avabv .avtc{width:112px}.avtc svg{width:19px;height:19px;flex:none}.avll>.avtc{justify-content:flex-start;align-items:center;min-height:26px;gap:4px}
 .avtk{display:flex;gap:4px}
 html body .wwov .avq{position:relative;flex:none;width:36px;height:36px;min-height:0;padding:0;margin:0;border:2px solid #d9b48a;border-radius:50%;background:#5d3d25;color:#fff;font:inherit;line-height:1;box-shadow:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 html body .wwov .avq b{font-size:18px;font-weight:700;line-height:1}
@@ -5082,23 +5086,21 @@ html body .wwov .avq.done{border:0;background:none}
 .avrs.mini{margin:0;gap:4px}.avrs.mini i{width:26px;height:33px;border-radius:7px;border:1.500px solid #fff}.avrs.mini svg{width:17px;height:17px}
 .avwp{align-self:center;background:#8a5f3c;border:5px solid #5d3d25;border-radius:22px;padding:10px 12px;margin:4px 0}
 /* ที่นั่ง */
-html body .wwov .avst{position:absolute;z-index:2;left:calc(50% + var(--x) * (50% - 36px));top:calc(50% + var(--y) * (50% - 45px));translate:-50% -50%;width:72px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
+html body .wwov .avst{position:absolute;z-index:2;left:calc(50% + var(--x) * (50% - 32px));top:calc(50% - 11px + var(--y) * (50% - 49px));translate:-50% -23px;width:64px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
 html body .wwov button.avst{cursor:pointer}
 html body .wwov .avst.off{opacity:.4}
 .avst .wwav{position:relative;display:block;line-height:0}
 html body .wwov .avst .av{width:46px;height:46px;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
-html body .wwov .avst>b{background:#fff;color:#1c2233;max-width:72px;font-size:12px;font-weight:600;line-height:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:99px;padding:0 5px;box-sizing:border-box}
+html body .wwov .avst>b{background:#fff;color:#1c2233;max-width:66px;font-size:12px;font-weight:600;line-height:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:99px;padding:0 5px;box-sizing:border-box}
 html body .wwov .avst.me>b{text-decoration:underline}
 html body .wwov .avst.tm>b{background:#2e9df0;color:#fff;text-decoration:none}
 .avst i,.avst em{font-style:normal}
 .avst .avcr{position:absolute;left:50%;top:-15px;translate:-50% 0;width:31px;height:23px;z-index:4}
 .avst .avsw{position:absolute;left:-10px;top:4px;width:15px;height:38px;rotate:-14deg;z-index:3}
-.avcr svg,.avsw svg{width:100%;height:100%;display:block}
-.avst .avck{position:absolute;left:-4px;top:-3px;width:17px;height:17px;border-radius:50%;background:#2fa45c;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;z-index:5}
-.avtg{position:absolute;left:50%;bottom:-3px;translate:-50% 0;font-size:10.5px;font-weight:700;line-height:15px;padding:0 6px;border-radius:99px;color:#fff;white-space:nowrap;z-index:5}
+.avcr svg,.avsw svg,.avck svg{width:100%;height:100%;display:block}
+.avst .avck{position:absolute;right:-5px;top:-4px;width:19px;height:19px;z-index:5}
+.avtg{font-size:10.5px;font-weight:700;line-height:15px;padding:0 6px;border-radius:99px;color:#fff;white-space:nowrap}
 .avtg.tv{background:#1f6fc2}.avtg.tw{background:#c2303a}
-.avvo{font-size:10.5px;font-weight:700;line-height:16px;padding:0 6px;border-radius:99px;color:#fff;white-space:nowrap}
-.avvo.y{background:#1f6fc2}.avvo.n{background:#c2303a}
 html body .wwov.avov .avgd .wwcl{padding-top:13px}
 html body .wwov.avov .avgd .wwcl.off{opacity:.4}
 html body .wwov.avov:not(.ov) .wwo-f{gap:12px}
@@ -5148,7 +5150,6 @@ html body #wwOv.avov .wwinb.ww b{color:#c2232b!important}
 .avlh em{font-style:normal;font-size:12.5px;font-weight:700;line-height:1.5;padding:2px 10px;border-radius:99px;white-space:nowrap;background:#e8ebf1;color:#4d5670}
 .avlh em.gd{background:#2fa45c;color:#fff}.avlh em.bd{background:#e5484d;color:#fff}.avlh em.go{background:#d3e7fd;color:#1f5fa8}
 .avll{display:flex;align-items:flex-start;gap:8px;padding:3px 0}.avll>i{flex:0 0 58px;font-style:normal;font-size:13px;line-height:26px;color:#6b7385;white-space:nowrap}
-.avll.y>i{color:#1f5fa8;font-weight:700}.avll.n>i{color:#b4232a;font-weight:700}
 .avll>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:3px 10px}.avll span:not(.av){display:flex;align-items:center;gap:4px;max-width:98px;font-size:13px;line-height:26px;min-width:0}.avll .nn{color:#8a91a3}
 .avll .av.xs{width:22px;height:22px;font-size:12px;flex:none}
 /* ตั้งค่า */
@@ -5169,7 +5170,10 @@ html body .wwov.avov .wwo-rc .avct{display:contents}
 html body .wwov.avov:not(.ov) .wwo-f{padding:2px 0 0!important;gap:8px;justify-content:flex-start}
 .avct>b{font-size:11.5px!important;line-height:1.75;border-radius:99px;padding:0 8px;color:#fff;margin:0!important}.avct>b.g{background:#2e9df0}.avct>b.r{background:#dc3f45}
 .avti{width:44px;height:55px;border-radius:8px;flex:none}
-html body .wwov.avov:is(.s-vres,.s-qres) .avtb{height:clamp(356px,calc(100dvh - 330px),424px)}
+/* ล็อกโต๊ะ: ช่องข้อความสูงคงที่ แถบบทเว้นที่ไว้แม้ตอนโชว์ผล */
+html body .wwov.avov:not(.s-see):not(.ov) #wwoN{height:82px;min-height:82px;box-sizing:border-box;margin:0;padding-top:0;padding-bottom:0;flex:none}
+html body .wwov.avov:not(.s-see):not(.ov) #wwoN b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html body .wwov.avov:is(.s-vres,.s-qres) #wwoRc{display:flex!important;visibility:hidden}
 </style>
 </head>
 <body>
@@ -5439,7 +5443,7 @@ html body .wwov.avov:is(.s-vres,.s-qres) .avtb{height:clamp(356px,calc(100dvh - 
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 402; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 403; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -7651,7 +7655,7 @@ const eart = (k, cls) => `<span class="${cls || 'eic'}">${k === 'ins' ? GIMG.ins
 const wwThumb = (r, cls, src) => `<span class="${cls} rth"><img src="${src || (WART[r] || WART.vill)[0]}" alt=""></span>`;
 const WARN_IC = '<svg class="wic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.900Q12 1.200 13.700 3.900L22.3 18.300Q23.6 21.2 20.5 21.2H3.500Q.4 21.2 1.700 18.300Z" fill="#f2a93b"/><path d="M12 9v5.500M12 17.6v.2" stroke="#3a2a00" stroke-width="2.600" stroke-linecap="round"/></svg>';
 const GAMES = [
-  { k: 'avl', n: 'Avalon', d: 'เลือกให้ดี ภารกิจนี้อาจมีโจร', pl: '5–10 คน', bg: '#d6ecf9', how: ['ทุกคนได้บทลับ เป็นคนดีหรือโจร โจรรู้จักกันเอง ส่วนคนดีไม่รู้ว่าใครเป็นใคร มีแค่เมอร์ลินที่เห็นโจร', 'หัวหน้าเลือกทีมไปทำภารกิจ แล้วทุกคนโหวตว่าเห็นด้วยหรือไม่ เกินครึ่งถึงผ่าน ไม่ผ่านเปลี่ยนหัวหน้า ไม่ผ่านติดกัน 5 ครั้ง โจรชนะ', 'คนในทีมกดลับ สำเร็จ หรือ ล่ม คนดีกดได้แค่สำเร็จ มีใบล่ม 1 ใบ ภารกิจก็ล่ม (7 คนขึ้นไป ภารกิจที่ 4 ต้อง 2 ใบ) เปิดแค่จำนวนใบล่ม ไม่บอกว่าใคร', 'ล่มครบ 3 ครั้ง โจรชนะ · สำเร็จครบ 3 ครั้ง นักฆ่าได้ชี้ตัวเมอร์ลิน 1 ครั้ง ถูก โจรชนะ ผิด คนดีชนะ', 'ฝั่งที่ชนะได้คนละ 1 คะแนน'] },
+  { k: 'avl', n: 'Avalon', d: 'เลือกให้ดี ภารกิจนี้อาจมีโจร', pl: '5–10 คน', bg: '#d6ecf9', how: ['ทุกคนได้บทลับ เป็นคนดีหรือโจร โจรรู้จักกันเอง ส่วนคนดีไม่รู้ว่าใครเป็นใคร มีแค่เมอร์ลินที่เห็นโจร', 'หัวหน้าเลือกทีมไปทำภารกิจ แล้วทุกคนโหวตลับว่าเห็นด้วยหรือไม่ เกินครึ่งถึงผ่าน ไม่ผ่านเปลี่ยนหัวหน้า ไม่ผ่านติดกัน 5 ครั้ง โจรชนะ', 'คนในทีมกดลับ สำเร็จ หรือ ล่ม คนดีกดได้แค่สำเร็จ มีใบล่ม 1 ใบ ภารกิจก็ล่ม (7 คนขึ้นไป ภารกิจที่ 4 ต้อง 2 ใบ) เปิดแค่จำนวนใบล่ม ไม่บอกว่าใคร', 'ล่มครบ 3 ครั้ง โจรชนะ · สำเร็จครบ 3 ครั้ง นักฆ่าได้ชี้ตัวเมอร์ลิน 1 ครั้ง ถูก โจรชนะ ผิด คนดีชนะ', 'ฝั่งที่ชนะได้คนละ 1 คะแนน'] },
   { k: 'sf', n: 'Spyfall', d: 'ใครกันแน่คือสายลับ?', pl: '4–8 คน', bg: '#e6ebf2', how: ['ทุกคนได้การ์ดสถานที่และบทบาท ยกเว้นสปาย 1 คนที่ไม่รู้ว่าที่นี่คือที่ไหน · แตะค้างที่การ์ดเพื่อดู', 'แอปสุ่มคนถามคนแรก แล้วผลัดกันถามใครก็ได้ในวงแบบปากเปล่า คนที่ถูกถามห้ามถามกลับคนที่เพิ่งถามตัวเอง', 'สปายกดปุ่ม ฉันคือสปาย ได้ทุกเมื่อ แล้วทายสถานที่ ถูกได้ 2 คะแนน ผิด คนอื่นได้คนละ 1', 'หมดเวลาทุกคนโหวตหาสปาย จับได้ คนอื่นได้คนละ 1 · จับไม่ได้หรือเสียงเสมอ สปายได้ 1', 'หลังโหวตสปายได้ทายสถานที่อีกครั้ง ถูกได้เพิ่มอีก 1'] },
   { k: 'guess', n: 'ทายคำบนหัว', d: 'ถามเพื่อน แล้วทายคำตัวเอง', pl: '2–10 คน', bg: '#fdebb0', how: ['ทุกคนได้คำบนหัว เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ถึงตาเรา ถามเพื่อนได้ 1 ข้อ หรือจะกดตอบเลยก็ได้', 'ทายถูกเร็วกว่าเพื่อน ได้คะแนนมากกว่า'] },
   { k: 'wolf', n: 'ล่าหมาป่า', d: 'หาตัวหมาป่าในหมู่บ้าน', pl: '4 คนขึ้นไป', bg: '#eef0fb', how: ['ทุกคนได้บทลับ ดูบทของตัวเองเงียบๆ หมาป่าซ่อนตัวอยู่ในหมู่บ้าน', 'กลางวันคุยกันในวง แล้วโหวตในแอปว่าใครน่าสงสัย คนที่ได้เสียงมากสุดขึ้นแท่น', 'คนบนแท่นมีเวลาแก้ตัว จากนั้นทุกคนกด เผา หรือ ไม่เผา เสียงเท่ากันถือว่ารอด', 'กลางคืนทุกคนจิ้มในจอ จะได้ไม่มีใครรู้ว่าใครมีพลัง หมาป่าเลือกเหยื่อ บทพิเศษใช้พลังของตัวเอง', 'เช้ามาแอปประกาศว่าใครตาย คนตายห้ามพูดในวง แชทได้เฉพาะกับคนตายด้วยกัน', 'ชาวบ้านชนะเมื่อหมาป่าตายหมด หมาป่าชนะเมื่อมีจำนวนเท่ากับคนที่เหลือ', 'จิ้มที่ชื่อบทในแถบด้านบนระหว่างเล่น เพื่อดูความสามารถของแต่ละบท'] },
@@ -12093,8 +12097,13 @@ const avArt = k => APIC[k] || avSvgU(k);
 document.addEventListener('error', e => { const i = e.target, m = i && i.tagName === 'IMG' && /^p-av-(\w+)-/.exec(i.getAttribute('src') || ''); if (m && AVR[m[1]]) i.src = avSvgU(m[1]); }, true);
 const AV_CROWN = '<svg viewBox="0 0 40 30" aria-hidden="true"><g stroke="#4a2a00" stroke-width="2.4" stroke-linejoin="round"><path d="M7 24L4.500 9L13 15L20 5L27 15L35.500 9L33 24Z" fill="#ffc52e"/><rect x="6.500" y="22" width="27" height="6" rx="2.500" fill="#f09a17"/><circle cx="4.500" cy="8" r="3" fill="#ffe27a"/><circle cx="20" cy="4.500" r="3" fill="#ffe27a"/><circle cx="35.500" cy="8" r="3" fill="#ffe27a"/></g><circle cx="20" cy="18.500" r="2.800" fill="#e5484d"/></svg>';
 const AV_SWD = '<svg viewBox="0 0 16 40" aria-hidden="true"><g stroke="#14243a" stroke-width="2" stroke-linejoin="round"><path d="M8 1.500L11.500 7V25H4.500V7Z" fill="#e8edf5"/><rect x="1.500" y="24" width="13" height="4.500" rx="2" fill="#ffc52e"/><rect x="5.500" y="28.500" width="5" height="7" fill="#8a5a2b"/><circle cx="8" cy="36.500" r="2.800" fill="#ffc52e"/></g></svg>';
-/* ตราภารกิจ: ดาว 8 แฉกบนเหรียญ เขียว = สำเร็จ แดง = ล่ม */
-const avSeal = ok => `<svg class="avsl" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.500" fill="${ok ? '#2fa45c' : '#dc3f45'}" stroke="#fff" stroke-width="2"/><path d="M20 3.500L23 13L31.700 8.300L27 17L36.500 20L27 23L31.700 31.700L23 27L20 36.500L17 27L8.300 31.700L13 23L3.500 20L13 17L8.300 8.300L17 13Z" fill="#ffd34d" stroke="#5a3600" stroke-width="1.400" stroke-linejoin="round"/><circle cx="20" cy="20" r="9" fill="${ok ? '#1f7a42' : '#a82a30'}" stroke="#fff" stroke-width="1.600"/><path d="${ok ? 'M15.500 20.500l3.200 3.200 6-6.400' : 'M16.500 16.500l7 7M23.500 16.500l-7 7'}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* ตราภารกิจ: ดาวเข็มทิศ 8 แฉกบนเหรียญ · ทองกลางน้ำเงินมงกุฎ = สำเร็จ · เงินกลางแดงมีดสั้น = ล่ม */
+const avSeal = ok => { const m = ok ? '#ffc52e' : '#efe3d2', d = ok ? '#c47f0c' : '#a8937c', k = ok ? '#4a2a00' : '#3a1a1c', sp = (a, l, w) => `<path d="M${24 - w} 13L24 ${l}L${24 + w} 13Z" transform="rotate(${a} 24 24)" fill="${m}"/>`;
+  return `<svg class="avsl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.800" fill="${ok ? '#15204f' : '#5c1220'}" stroke="${ok ? '#8fb4ff' : '#ff9a9a'}" stroke-width="1.800"/><g stroke="${k}" stroke-width="1.200" stroke-linejoin="round">${[45, 135, 225, 315].map(a => sp(a, 6.5, 2.6)).join('')}${[0, 90, 180, 270].map(a => sp(a, 2.8, 3.2)).join('')}<circle cx="24" cy="24" r="12.800" fill="${m}"/></g><circle cx="24" cy="24" r="11" fill="none" stroke="${d}" stroke-width="1.800" stroke-dasharray="2.300 2.020"/><circle cx="24" cy="24" r="9" fill="${ok ? '#2e7fe0' : '#d92b36'}" stroke="${k}" stroke-width="1.200"/>${ok ? '<path d="M18.800 27.800L17.800 20.800L21.300 23.300L24 19L26.700 23.300L30.200 20.800L29.200 27.800Z" fill="#ffe27a" stroke="#4a2a00" stroke-width="1" stroke-linejoin="round"/>' : '<path d="M24 31.500L21.900 28.500V21.800H26.100V28.500Z" fill="#fff" stroke="#3a1a1c" stroke-width="1" stroke-linejoin="round"/><path d="M19.800 21.300H28.200M24 20.500V17.500" stroke="#3a1a1c" stroke-width="3.200" stroke-linecap="round"/><path d="M19.800 21.300H28.200M24 20.500V17.500" stroke="#efe3d2" stroke-width="1.500" stroke-linecap="round"/>'}</svg>`; };
+/* โหวตลับ: โชว์แค่จำนวน เขียวก่อนแดง ไม่บอกว่าใคร */
+const AV_TK = ok => `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.600" fill="#14181f" stroke="${ok ? '#4fd16a' : '#ff5a5f'}" stroke-width="2.200"/><path d="${ok ? 'M7 12.400l3.500 3.500L17 8.900' : 'M8.300 8.300l7.400 7.400M15.700 8.300l-7.400 7.400'}" fill="none" stroke="${ok ? '#4fd16a' : '#ff5a5f'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const avTicks = y => { const n = [...y].filter(x => x === '1').length; return `<div class="avtc" role="img" aria-label="เห็นด้วย ${n} ไม่เห็นด้วย ${y.length - n}">${[...y].map((_, i) => AV_TK(i < n)).join('')}</div>`; };
+const AV_ENV = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#33405c" stroke="#fff" stroke-width="1.600"/><path d="M5.500 7H14.500V13.500H5.500ZM5.500 7L10 10.800L14.500 7" fill="none" stroke="#fff" stroke-width="1.400" stroke-linejoin="round"/></svg>';
 const AV_BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 8Q3 13 4.500 18Q6 22 12 22T19.500 18Q21 13 15.500 8Z" fill="#8a5cd1" stroke="#22143a" stroke-width="1.700" stroke-linejoin="round"/><path d="M8.500 8L7 3Q9.500 4.500 12 2.500Q14.500 4.500 17 3L15.500 8Z" fill="#a47ae6" stroke="#22143a" stroke-width="1.700" stroke-linejoin="round"/><path d="M7.500 8.500H16.500" stroke="#ffc52e" stroke-width="2.400" stroke-linecap="round"/></svg>';
 const AV_EYE = h => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${h ? '<path d="M4 20L20 4"/>' : ''}</svg>`;
 const AV_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.800 4.800L19 7.500"/></svg>';
@@ -12162,10 +12171,10 @@ async function avStart(restart, next){
   } finally { avStarting = false; }
 }
 /* ---- เดินเกม (เครื่องกัปตัน) ---- */
-/* ประวัติเก็บเป็นเลขที่นั่ง: q ภารกิจ · l หัวหน้า · t ทีม · y โหวตรายคน · f ใบล่ม (หลังทำภารกิจ) */
+/* ประวัติเก็บเป็นเลขที่นั่ง: q ภารกิจ · l หัวหน้า · t ทีม · y ผลโหวตเรียงเห็นด้วยก่อน (ไม่ผูกกับคน) · f ใบล่ม (หลังทำภารกิจ) */
 const avTeamGo = (S, o) => avNext(S, { st: 'team', tm: [], skip: null, ...o });
 function avTally(S){
-  const y = S.order.map(id => (avSub(S, id) || {}).a || []).map(a => a[0] === 'y' ? '1' : '0').join(''), n = [...y].filter(x => x === '1').length, ok = n * 2 > S.order.length;
+  const y = S.order.map(id => (avSub(S, id) || {}).a || []).map(a => a[0] === 'y' ? '1' : '0').sort().reverse().join(''), n = [...y].filter(x => x === '1').length, ok = n * 2 > S.order.length;
   return avNext(S, { st: 'vres', vok: ok, rej: ok ? S.rej : S.rej + 1, log: [...S.log, { q: S.q, l: S.li % S.order.length, t: S.tm.map(id => S.order.indexOf(id)), y, ok: ok ? 1 : 0 }] });
 }
 function avQuest(S){
@@ -12250,15 +12259,15 @@ function avAct(a){
 }
 /* ---- หน้าจอ ---- */
 /* กลางโต๊ะ: ภารกิจ 5 ตรา (แตะดูว่าใครไป) · รอบโหวต 1–5 · คนดี/โจร */
-function avTrack(S, extra){
+function avTrack(S, up){
   const n = S.order.length, sz = AV_TAB[n][2], live = !['res', 'over', 'asn'].includes(S.st);
   const q = sz.map((z, i) => { const r = S.qr[i], cur = !r && live && i === S.q;
     return `<button type="button" class="avq${r ? ' done' : cur ? ' cur' : ''}" data-avq="${i}" aria-label="ภารกิจ ${i + 1} ${r ? r.ok ? 'สำเร็จ' : 'ล่ม' : z + ' คน'}">${r ? avSeal(r.ok) + (r.f ? `<em>${r.f}</em>` : '') : `<b>${z}</b>`}</button>`; }).join('');
   const two = n >= 7 && live && !S.qr[3] ? `<div class="avfr${live && S.q === 3 ? ' hot' : ''}">ภารกิจ 4 ต้องล่ม 2 ใบ</div>` : '';
   /* ผลโหวตรอบที่เพิ่งเปิด: ถ้าไม่ผ่าน rej นับแล้ว ถุงอยู่ช่องที่เพิ่งโหวต */
   const at = Math.min(AV_REJ, S.st === 'vres' && !S.vok ? S.rej : S.rej + 1);
-  const v = extra != null ? extra : live && S.st !== 'quest' ? `<div class="avvt"><small>${S.st === 'vres' && !S.vok && S.rej >= AV_REJ ? 'ไม่ผ่านครบ 5 ครั้ง' : S.rej >= 4 ? 'ไม่ผ่านอีก โจรชนะ!' : 'โหวตทีมครั้งที่'}</small><div>${Array.from({ length: AV_REJ }, (_, i) => `<i class="${i === 4 ? 'last' : ''}${i + 1 === at ? ' at' : i + 1 < at ? ' past' : ''}">${i + 1 === at ? AV_BAG : i + 1}</i>`).join('')}</div></div>` : '';
-  return `<div class="avmid"><div class="avtk">${q}</div>${two}${v}</div>`;
+  const v = live && !['quest', 'qres'].includes(S.st) ? `<div class="avvt"><small>${S.st === 'vres' && !S.vok && S.rej >= AV_REJ ? 'ไม่ผ่านครบ 5 ครั้ง' : S.rej >= 4 ? 'ไม่ผ่านอีก โจรชนะ!' : 'โหวตทีมครั้งที่'}</small><div>${Array.from({ length: AV_REJ }, (_, i) => `<i class="${i === 4 ? 'last' : ''}${i + 1 === at ? ' at' : i + 1 < at ? ' past' : ''}">${i + 1 === at ? AV_BAG : i + 1}</i>`).join('')}</div></div>` : '';
+  return `<div class="avmid">${up ? `<div class="avabv">${up}</div>` : ''}<div class="avtk">${q}</div>${two}${v}</div>`;
 }
 /* ใครที่เรารู้ว่าเป็นอะไร (ป้ายบนที่นั่ง) */
 function avTags(S, my){
@@ -12270,20 +12279,19 @@ function avTags(S, my){
 }
 /* โต๊ะกลม: เราอยู่ล่างสุด คนอื่นเรียงตามที่นั่งวนตามเข็ม */
 function avTable(S, my, o){
-  const { pick, tm = S.tm || [], votes, done, ld = true, mid } = o || {}, n = S.order.length, me0 = Math.max(0, S.order.indexOf(my)), acts = done ? avActs(S) : [], tags = avTags(S, my);
+  const { pick, tm = S.tm || [], done, ld = true, up } = o || {}, n = S.order.length, me0 = Math.max(0, S.order.indexOf(my)), acts = done ? avActs(S) : [], tags = avTags(S, my);
   const seats = S.order.map((id, i) => {
     const a = (90 + ((i - me0 + n) % n) * 360 / n) * Math.PI / 180, x = Math.cos(a).toFixed(3), y = Math.sin(a).toFixed(3);
     const can = pick && pick.includes(id), on = can && avSel.pk === S.pk && avSel.a.includes(id), team = on || (!can && tm.includes(id));
     const dn = acts.includes(id) && !!avSub(S, id), t = avHid ? null : tags[id], tg = can ? 'button' : 'div';
     return `<${tg}${can ? ` type="button" data-avp="${esc(id)}"` : ''} data-cid="${esc(id)}" class="avst${team ? ' tm' : ''}${on ? ' on' : ''}${pick && !can ? ' off' : ''}${id === my ? ' me' : ''}" style="--x:${x};--y:${y}"><span class="wwav">${wwAv(id)}`
       + `${ld && id === avLd(S) ? `<i class="avcr" title="หัวหน้า">${AV_CROWN}</i>` : ''}${team ? `<i class="avsw">${AV_SWD}</i>` : ''}`
-      + `${dn ? '<i class="avck">✓</i>' : ''}`
-      + `${t ? `<em class="avtg t${t[1]}">${t[0]}</em>` : ''}</span><b>${esc(wwNm(id))}</b>`
-      + `${votes ? `<i class="avvo ${votes[i] === '1' ? 'y' : 'n'}">${votes[i] === '1' ? 'เห็นด้วย' : 'ไม่เห็นด้วย'}</i>` : ''}</${tg}>`;
+      + `${dn ? `<i class="avck">${AV_ENV}</i>` : ''}`
+      + `</span><b>${esc(wwNm(id))}</b>${t ? `<em class="avtg t${t[1]}">${t[0]}</em>` : ''}</${tg}>`;
   }).join('');
   const eye = S.ro[my] ? `<button type="button" class="aveye" data-av="hide">${AV_EYE(avHid)}<span>${avHid ? 'แสดง' : 'ซ่อน'}</span></button>` : '';
   const logB = (S.log || []).length ? '<button type="button" class="avlb" data-av="log">ประวัติ</button>' : '';
-  return `<div class="avtb n${n}"><div class="avwd"></div>${avTrack(S, mid)}${seats}${logB}${eye}</div>`;
+  return `<div class="avtb n${n}"><div class="avwd"></div>${avTrack(S, up)}${seats}${logB}${eye}</div>`;
 }
 function avGrid(S, my, o){
   const { pick, ids = S.order, tm = S.tm || [], cls = '', done, ld = true } = o || {}, acts = done ? avActs(S) : [];
@@ -12313,9 +12321,9 @@ function avLogOpen(S, only){
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-avx]')) d.close(); }); }
   const id = i => S.order[i], av = a => a.length ? a.map(i => `<span>${wwAv(id(i), 'xs')}<u>${esc(wwNm(id(i)))}</u></span>`).join('') : '<span class="nn">ไม่มี</span>';
   const cnt = {}, rows = (S.log || []).map(L => { cnt[L.q] = (cnt[L.q] || 0) + 1;
-    const y = [...L.y].map((x, i) => x === '1' ? i : -1).filter(i => i >= 0), n = [...L.y].map((x, i) => x === '1' ? -1 : i).filter(i => i >= 0), done = L.f != null;
+    const done = L.f != null;
     return `<div class="avlr"><div class="avlh"><b>ภารกิจ ${L.q + 1}<small>ทีมที่ ${cnt[L.q]}</small></b><em class="${done ? L.r ? 'gd' : 'bd' : L.ok ? 'go' : 'rj'}">${done ? (L.r ? 'สำเร็จ' : 'ล่ม') + (L.f ? ' · ใบล่ม ' + L.f : '') : L.ok ? 'ทีมผ่าน' : 'ทีมไม่ผ่าน'}</em></div>`
-      + `<div class="avll"><i>หัวหน้า</i><div>${av([L.l])}</div></div><div class="avll"><i>ทีม</i><div>${av(L.t)}</div></div><div class="avll y"><i>เห็นด้วย ${y.length}</i><div>${av(y)}</div></div><div class="avll n"><i>ไม่เห็นด้วย ${n.length}</i><div>${av(n)}</div></div></div>`; }).filter((_, i) => only == null || S.log[i].q === only).reverse();
+      + `<div class="avll"><i>หัวหน้า</i><div>${av([L.l])}</div></div><div class="avll"><i>ทีม</i><div>${av(L.t)}</div></div><div class="avll"><i>ผลโหวต</i>${avTicks(L.y)}</div></div>`; }).filter((_, i) => only == null || S.log[i].q === only).reverse();
   const R = only == null ? null : S.qr[only], went = R ? S.log.find(L => L.q === only && L.r != null) : null;
   const top = !went ? '' : `<div class="avwt ${R.ok ? 'gd' : 'bd'}">${avSeal(R.ok)}<b>${R.ok ? 'สำเร็จ' : 'ล่ม'}${R.f ? ' · ใบล่ม ' + R.f : ''}</b><small>คนที่ไป</small><div class="avll"><div>${av(went.t)}</div></div></div>`;
   d.innerHTML = `<div class="dlgh"><h3>${only == null ? 'ประวัติ' : 'ภารกิจ ' + (only + 1)}</h3><button class="x" data-avx="1" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${top}${rows.join('') || '<div class="empty">' + (only == null ? 'ยังไม่มีการโหวต' : 'ยังไม่มีการเสนอทีมของภารกิจนี้') + '</div>'}`;
@@ -12336,9 +12344,10 @@ function avFx(S, my){
 }
 /* ข้อความรายงานข้างบน: ใครทำอะไร */
 const avJoin = a => a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + ' กับ ' + a[a.length - 1];
-const avWho = (id, my) => id === my ? 'คุณ' : wwNm(id).replace(/ /g, '\u00a0');
+const avCut = s => { const g = s.match(/[\s\S][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u200d\ufe0f]*/gu) || []; return g.length > 9 ? g.slice(0, 8).join('').trim() + '…' : s; };
+const avWho = (id, my) => id === my ? 'คุณ' : avCut(wwNm(id)).replace(/ /g, '\u00a0');
 const avSubj = (id, my) => id === my ? 'คุณ' : avWho(id, my) + ' ';
-const avNames = (ids, my, ld) => avJoin(ids.map(id => id === ld ? (id === my ? 'ตัวคุณเอง' : 'ตัวเอง') : avWho(id, my)));
+const avNames = (ids, my, ld) => avJoin([...ids.filter(x => x === ld), ...ids.filter(x => x !== ld)].map(id => id === ld ? (id === my ? 'ตัวคุณเอง' : 'ตัวเอง') : avWho(id, my)));
 /* แถบบนแบบหมาป่า: คนดี/โจรกี่คน มีบทอะไรบ้าง แตะชื่อบทดูความสามารถ */
 function avRoleBar(S){
   const E = S.order.filter(id => avBad(S, id)).length, all = S.order.map(id => S.ro[id]);
@@ -12364,7 +12373,7 @@ function avDraw(){
   $('wwoTm').textContent = ''; $('wwoBar').style.width = '0%';
   { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb) pb.textContent = 'บทของฉัน'; }
   $('wwScB').hidden = !(S.rds > 1 && S.st !== 'over'); $('wwDcB').hidden = true; $('wwDc').hidden = true;
-  wwSet('wwoRc', ['vres', 'qres', 'res', 'over'].includes(S.st) ? '' : avRoleBar(S)); wwSet('wwoSel', '');
+  wwSet('wwoRc', ['res', 'over'].includes(S.st) ? '' : avRoleBar(S)); wwSet('wwoSel', '');
   { const tp = $('wwoTip'); if (tp && tp.dataset.pk !== S.pk){ tp.hidden = true; tp.dataset.pk = S.pk; } }
   if (avSel.pk !== S.pk){ const v = (wwP(my) || {}).votes; avSel = { pk: S.pk, a: S.st === 'team' && v && v.dk === S.pk ? (v.d || []).slice() : [] }; }
   const fxMs = avFx(S, my), dn = A.filter(id => avSub(S, id) || (id === my && avSent === S.pk)).length, cnt = dn + '/' + A.length, ld = avLd(S);
@@ -12391,10 +12400,10 @@ function avDraw(){
     if (act) bt = sent ? wait() : '<div class="row"><button type="button" class="pri" data-av="y">เห็นด้วย</button><button type="button" class="pri danger" data-av="n">ไม่เห็นด้วย</button></div>';
     { const v = A.filter(id => id !== my && avSub(S, id)); pr = 'โหวตแล้ว ' + cnt + (v.length ? ': ' + v.slice(0, 3).map(wwNm).join(', ') + (v.length > 3 ? ' และอีก ' + (v.length - 3) + ' คน' : '') : ''); }
   } else if (S.st === 'vres'){
-    const L = S.log[S.log.length - 1], g = v => S.order.filter((_, i) => L.y[i] === v), Y = g('1'), N = g('0'), end = !S.vok && S.rej >= AV_REJ;
+    const L = S.log[S.log.length - 1], end = !S.vok && S.rej >= AV_REJ;
     const nx = S.order[(S.li + 1) % S.order.length];
-    nar = ['ทีมของ ' + avWho(ld, my) + (S.vok ? ' ผ่าน!' : ' ไม่ผ่าน!'), 'เห็นด้วย ' + Y.length + ' · ไม่เห็นด้วย ' + N.length + ' · ' + (S.vok ? avNames(S.tm, my, ld) + ' ออกไปทำภารกิจ' : end ? 'ไม่ผ่านครบ 5 ครั้งติด โจรชนะ' : nx === my ? 'คุณเป็นหัวหน้าคนต่อไป' : 'หัวหน้าคนต่อไป ' + wwNm(nx)) + capW('ไปต่อ')];
-    field = avTable(S, my, { votes: L.y });
+    nar = ['ทีมของ ' + avWho(ld, my) + (S.vok ? ' ผ่าน!' : ' ไม่ผ่าน!'), (S.vok ? 'ออกไปทำภารกิจ ' + (S.q + 1) + ' ได้' : end ? 'ไม่ผ่านครบ 5 ครั้งติด โจรชนะ' : nx === my ? 'คุณเป็นหัวหน้าคนต่อไป' : 'หัวหน้าคนต่อไป ' + wwNm(nx)) + capW('ไปต่อ')];
+    field = avTable(S, my, { up: avTicks(L.y) });
     if (own) bt = `<button type="button" class="pri" data-av="go">${S.vok ? 'ไปทำภารกิจ' : end ? 'ดูผล' : 'หัวหน้าคนต่อไป'}</button>`;
   } else if (S.st === 'quest'){
     if (act && !sent){
@@ -12409,8 +12418,8 @@ function avDraw(){
     }
   } else if (S.st === 'qres'){
     const R = S.qr[S.qr.length - 1], two = avNeedF(S.order.length, S.q) > 1, ok = S.qr.filter(x => x.ok).length, no = S.qr.length - ok;
-    nar = ['ภารกิจ ' + (S.q + 1) + (R.ok ? ' สำเร็จ!' : ' ล่ม!'), 'ทีม ' + avNames(S.tm, my) + ' · ' + (R.f ? 'มีใบล่ม ' + R.f + ' ใบ' + (two && R.ok ? ' แต่ภารกิจนี้ต้อง 2 ใบถึงจะล่ม' : '') : 'ไม่มีใบล่มเลย') + capW('ไปต่อ')];
-    field = avTable(S, my, { mid: `<div class="avrs mini">${Array.from({ length: R.n }, (_, i) => i < R.n - R.f ? `<i class="gd">${AV_OK}</i>` : `<i class="bd">${AV_NO}</i>`).join('')}</div>` });
+    nar = ['ภารกิจ ' + (S.q + 1) + (R.ok ? ' สำเร็จ!' : ' ล่ม!'), (R.f ? 'มีใบล่ม ' + R.f + ' ใบ' + (two && R.ok ? ' แต่ภารกิจนี้ต้อง 2 ใบถึงจะล่ม' : '') : 'ไม่มีใบล่มเลย') + capW('ไปต่อ')];
+    field = avTable(S, my, { up: `<div class="avrs mini">${Array.from({ length: R.n }, (_, i) => i < R.n - R.f ? `<i class="gd">${AV_OK}</i>` : `<i class="bd">${AV_NO}</i>`).join('')}</div>` });
     if (own) bt = `<button type="button" class="pri" data-av="go">${no >= 3 ? 'ดูผล' : ok >= 3 ? (avHas(S, 'mer') && avHas(S, 'asn') ? 'ให้นักฆ่าชี้ตัว' : 'ดูผล') : 'ภารกิจต่อไป'}</button>`;
   } else if (S.st === 'asn'){
     const a = A[0], pick = act && !sent, pal = act ? avSee(S, my).ids : [];
@@ -12425,6 +12434,8 @@ function avDraw(){
     else bt = own ? '<div class="row"><button type="button" class="pri" data-av="again">เล่นอีกครั้ง</button><button type="button" data-av="lobby">กลับห้องรอ</button></div>' : '<button type="button" data-av="lobby">กลับห้องรอ</button>';
   }
   wwSet('wwoN', nar[0] ? `<b>${esc(nar[0])}</b>${nar[1] ? `<span>${esc(nar[1])}</span>` : ''}` : '');
+  /* ช่องข้อความสูงคงที่ โต๊ะเลยไม่ขยับ · ยาวเกิน = ย่อตัวอักษรลงให้พอดี */
+  { const N = $('wwoN'), b = N.querySelector('b'); if (b && !['see', 'res', 'over'].includes(S.st)) for (const f of ['', '17px', '15.5px', '14px']){ b.style.setProperty('font-size', f, 'important'); if (N.scrollHeight <= N.clientHeight + 1 && b.scrollHeight <= b.clientHeight + 4) break; } }
   wwSet('wwoT', ''); wwSet('wwoT2', '');
   wwSet('wwoF', field); wwSet('wwoBt', bt);
   wwSet('wwoDn', pr ? `<span>${esc(pr)}</span>` : '');
