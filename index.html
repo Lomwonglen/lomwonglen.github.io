@@ -1673,7 +1673,7 @@ body.wwov-on{overflow:hidden}
 .wpb{display:flex;width:64px;height:8px;border-radius:4px;overflow:hidden;background:rgba(127,140,180,.28);flex:none}.wpb>i{display:block;height:100%}
 .wpbr{display:flex;align-items:center;justify-content:center;gap:4px;flex:none}.wpbr .wpb{width:48px}.wpbr>em{font-style:normal;font-size:12px;font-weight:700;line-height:1.2;min-width:32px;text-align:left}
 .wwcl.dead .av{filter:grayscale(1);opacity:.4}.wwcl.dead b{opacity:.5;text-decoration:line-through}
-.wwcl.off{opacity:.35}.wwcl.on>.wwav>.av{transform:scale(1.07);--ring:linear-gradient(#59a8ee,#59a8ee)!important}.wwov.nt .wwcl.on>.wwav>.av{--ring:linear-gradient(#ffd34d,#ffd34d)!important}
+.wwcl.off{opacity:.35}
 .wwcl.hot>.wwav>.av{--ring:linear-gradient(#f06b73,#f06b73)!important;animation:wwHot 1.2s ease-in-out 2}
 .wwcl .invs .av{width:100%!important;height:100%!important;margin:0!important;font-size:17px!important;line-height:1!important;box-shadow:0 0 0 1.5px #fff!important;animation:none!important;transform:none!important;filter:none!important;opacity:1!important}
 .wwcl .invs{flex-wrap:wrap;align-content:flex-end;gap:3px 2px;width:100%;max-width:calc(var(--per,4)*25px - 2px);min-height:0;margin:0 auto 8px;padding:0}
@@ -2793,10 +2793,10 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .chat.pv .cm.me .cb{background:#fff8dc;color:#3d2f00}
 
 /* วงสีชั่วคราวของระบบ: แทนวงเดิม หนากว่าเพื่อน และเรืองสีนิดหน่อย */
-.wfa.on .av,.wwcl.on>.wwav>.av,.wwcl.hot>.wwav>.av,.wwcl.now>.wwav>.av,.ingd .wwcl.indg-on>.wwav>.av,.seat.turn .av,.pseat.turn .av{border-width:4.5px!important}
+.wfa.on .av,.wwcl.hot>.wwav>.av,.wwcl.now>.wwav>.av,.ingd .wwcl.indg-on>.wwav>.av,.seat.turn .av,.pseat.turn .av{border-width:4.5px!important}
 .ucoi.now .av{border-width:3.5px!important}
-.wfa.on .av,.wwcl.on>.wwav>.av,.ingd .wwcl.indg-on>.wwav>.av{box-shadow:0 0 10px 2px #59a8ee88!important}
-.wwov.nt .wfa.on .av,.wwov.nt .wwcl.on>.wwav>.av{box-shadow:0 0 10px 2px #ffd34d88!important}
+.wfa.on .av,.ingd .wwcl.indg-on>.wwav>.av{box-shadow:0 0 10px 2px #59a8ee88!important}
+.wwov.nt .wfa.on .av{box-shadow:0 0 10px 2px #ffd34d88!important}
 .wwcl.hot>.wwav>.av{box-shadow:0 0 12px 3px #f06b7399!important}
 .wwcl.now>.wwav>.av,.ucoi.now .av{box-shadow:0 0 10px 2px #7048d888!important}
 .seat.turn .av,.pseat.turn .av{--ring:linear-gradient(#5aaef2,#5aaef2)!important}
@@ -2818,7 +2818,6 @@ body:has(#s-start:not([hidden])) .bnav [data-bn="home"]{color:#1b2333!important;
 .chring.many .chseat .wwav .av{width:44px;height:44px;font-size:24px}
 .chseat>b{font-size:12px;max-width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .chseat.me>b{text-decoration:underline}
-.chseat.on .wwav .av{outline:4px solid #3f97e8;outline-offset:1px}
 .chcl{position:absolute;top:100%;margin-top:1px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;background:#ffc53d;color:#4a3200;border-radius:99px;padding:0 7px;line-height:1.5;box-shadow:0 0 0 1.5px #fff}
 .chbite{display:block;width:84px;border:0;background:none;padding:6px 4px;border-radius:18px}
 .chbite svg{display:block;width:100%}button.chbite.on{background:#fff;outline:4px solid #3f97e8}
@@ -3970,7 +3969,6 @@ html.th-d .chat.pv .chpv{color:#f2d788}
 html.th-d .chpvh{color:#f2d888}
 html.th-d .chpvh button{background:#574948;color:#f2d888}
 html.th-d .chat.pv .cm.me .cb{background:#574948;color:#f2d988}
-html.th-d .chseat.on .wwav .av{outline:4px solid #f25363}
 html.th-d .chcl{box-shadow:0 0 0 1.5px #342c78}
 html.th-d button.chbite.on{background:#221d52;outline:4px solid #f25363}
 html.th-d .chroll{color:#ebc58e}
@@ -4103,7 +4101,6 @@ html.th-l .nban .nb-y{background:#ff5b6b}
 html.th-l .fbi.nw{box-shadow:inset 3px 0 0 var(--hl),0 0 0 1.5px #d6e6f8}
 html.th-l .fbnw{background:var(--hl)}
 html.th-l .fabi i.c1{background:#ff5b6b}
-html.th-l .chseat.on .wwav .av{outline:4px solid #f25363}
 html.th-l button.chbite.on{outline:4px solid #f25363}
 html.th-l .chdpk button.on{outline:4px solid #f25363}
 html.th-l .chov .chring .chtc.on{outline:3px solid #f25363}
@@ -5025,6 +5022,40 @@ html body .chmsg .chw.k{font-weight:700}
 html body .chmsg .chw.die{font-size:19px}
 html body .chmsg.pre>b{font-size:18px;font-weight:600}
 </style>
+<style id="v397">
+/* เลือกคน: ป้ายชื่อเต็มสี + รูปลอย (ทุกเกม) */
+.wwov{--pk:#2e9df0;--pkt:#fff}.wwov.nt{--pk:#ffd34d;--pkt:#1c2233}
+html body .wwov .wwcl.on>b{box-sizing:border-box;background:var(--pk)!important;color:var(--pkt)!important;border-radius:99px;padding:0 9px;text-decoration:none}
+html body .wwov.chov .chring.c3 .chseat.on:not(.chm)>b{background:var(--pk)!important;color:var(--pkt)!important;box-shadow:0 0 0 1.5px var(--pk);text-decoration:none}
+.pkm svg{vertical-align:-2px}
+.pkm{font-style:normal;font-weight:800;margin-right:4px}
+.wwcl.on>.wwav,.chseat.on:not(.chm)>.wwav{--lf:8px}
+.chseat.on:not(.chm)>.wwav{--lf:6px}
+.wwcl.on,.chring.c3 .chseat.on{z-index:6}
+html body .wwov .wwcl.on>.wwav,html body .wwov .chring .chseat.on:not(.chm)>.wwav{position:relative;translate:0 calc(var(--lf)*-1);animation:pkFl 1.7s ease-in-out infinite!important}
+html body .wwov .wwcl.on>.wwav::after,html body .wwov .chring .chseat.on:not(.chm)>.wwav::after{content:'';position:absolute;z-index:-1;left:22%;right:22%;bottom:-4px;height:7px;border-radius:50%;background:rgba(20,24,45,.22);translate:0 var(--lf);animation:pkSh 1.7s ease-in-out infinite}
+html body .wwov .wwcl.pkn>.wwav,html body .wwov .chring .chseat.pkn:not(.chm)>.wwav{animation:pkUp .36s ease-out,pkFl 1.7s .36s ease-in-out infinite!important}
+html body .wwov .wwcl.pkn>b,html body .wwov .chring .chseat.pkn:not(.chm)>b{animation:pkPop .3s ease-out}
+@keyframes pkFl{0%,100%{translate:0 calc(var(--lf)*-1)}50%{translate:0 calc(var(--lf)*-1.5)}}
+@keyframes pkSh{0%,100%{translate:0 var(--lf);scale:1}50%{translate:0 calc(var(--lf)*1.5);scale:.86}}
+@keyframes pkUp{0%{translate:0 0}55%{translate:0 calc(var(--lf)*-2)}100%{translate:0 calc(var(--lf)*-1)}}
+@keyframes pkPop{0%{scale:.8}60%{scale:1.1}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){html body .wwov .wwcl>.wwav,html body .wwov .chring .chseat>.wwav,.wwcl>.wwav::after,.chseat>.wwav::after{animation:none!important}}
+/* เกมหนู: ป้ายชื่อรวมบท/เวลาตื่น ความสูงคงที่ */
+html body .wwov.chov .chring.c3 .chseat:not(.chm)>b.chnm{display:flex;align-items:center;justify-content:center;width:max-content;max-width:76px}
+html body .wwov.chov .chring.c3 .chseat:not(.chm)>b.chnm:has(.chrm){max-width:108px}
+html body .wwov.chov .chring.c3 .chseat.chL:not(.chm)>b.chnm:has(.chrm,.pkm){align-self:flex-start;margin-left:9px}
+html body .wwov.chov .chring.c3 .chseat.chR:not(.chm)>b.chnm:has(.chrm,.pkm){align-self:flex-end;margin-right:9px}
+html body .wwov.chov .chring.c3 .chseat:is(.chL,.chR):not(.chm)>b.chnm:not(:has(.chrm)){max-width:68px}
+html body .wwov.chov .chring.c3 .chseat.me:not(.chm)>b.chnm{max-width:190px}
+.chnm>u{text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chseat.me>.chnm>u{text-decoration:underline}
+.chnm>.chrm{flex:none;margin:0 -5px 0 5px;padding:0 6px;line-height:1.5}
+.chnm>.chrm.wk{background:#f25363;color:#fff;border-color:#f25363}
+html body .wwov.chov.s-pick .chring.c3{margin-top:10px!important}
+.chseat.chtop.on:not(.chm)>.wwav{--lf:4px}
+html body .wwov.chov.s-talk .chring.c3,html body .wwov.chov.s-vote .chring.c3{margin-top:16px!important}
+</style>
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true"><svg viewBox="0 0 100 100" width="140" height="140"><circle cx="50" cy="50" r="50" fill="#f9b200"/><mask id="spm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><g transform="translate(50 50) scale(0.09962 -0.09962) translate(-300.0 -155.0)" fill="none" stroke="#fff" stroke-width="112"><path class="sp-a" pathLength="1" d="M111.6 230.5A195 195 0 0 0 495 180L495 -125"/><path class="sp-b" pathLength="1" d="M495 75L105 75L105 -125"/></g></mask><g mask="url(#spm)"><path d="M540.0 -110.0L540.0 180.0L540.0 180.0L539.6 193.9L538.4 207.7L536.4 221.5L533.6 235.1L530.0 248.5L525.7 261.7L520.6 274.6L514.7 287.2L508.1 299.5L500.9 311.3L492.9 322.7L484.3 333.7L475.1 344.1L465.4 353.9L455.0 363.2L444.1 371.9L432.8 379.9L421.0 387.3L408.8 393.9L396.2 399.9L383.4 405.1L370.2 409.5L356.8 413.2L343.2 416.1L329.5 418.2L315.6 419.5L301.7 420.0L287.9 419.7L274.0 418.6L260.2 416.7L246.6 414.0L233.2 410.5L219.9 406.2L207.0 401.2L194.3 395.5L182.0 389.0L170.1 381.8L158.7 374.0L147.7 365.5L137.2 356.3L127.3 346.6L117.9 336.3L109.2 325.5L101.1 314.3L93.6 302.5L86.9 290.4L80.9 277.8L75.6 265.0L176.4 265.0L181.1 271.4L186.1 277.6L191.4 283.5L197.0 289.1L202.9 294.4L209.1 299.3L215.5 304.0L222.2 308.3L229.1 312.2L236.2 315.8L243.5 318.9L250.9 321.7L258.5 324.1L266.1 326.1L273.9 327.7L281.8 328.9L289.6 329.6L297.6 330.0L305.5 329.9L313.4 329.4L321.3 328.5L329.1 327.1L336.9 325.4L344.5 323.2L352.0 320.7L359.4 317.7L366.6 314.4L373.6 310.7L380.4 306.6L387.0 302.2L393.3 297.4L399.4 292.3L405.2 286.9L410.7 281.2L415.9 275.2L420.8 269.0L425.3 262.4L429.5 255.7L433.3 248.7L436.8 241.6L439.8 234.3L442.5 226.8L444.8 219.2L446.7 211.5L448.1 203.7L449.2 195.8L449.8 187.9L450.0 180.0L450.0 120.0L60.0 120.0L60.0 -110.0L150.0 -110.0L150.0 30.0L450.0 30.0L450.0 -110.0Z" transform="translate(50 50) scale(0.09962 -0.09962) translate(-300.0 -155.0)" fill="#fff"/></g></svg></div>
@@ -5293,7 +5324,7 @@ html body .chmsg.pre>b{font-size:18px;font-weight:600}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 396; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 397; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9871,6 +9902,11 @@ function wwBars(W, my){
   const pts = (p, id) => { const i = p.indexOf(id); return i < 0 || !cand.includes(id) ? 0 : (WW_PTS[i] || WW_PTS[2]) / rows.length; };
   return { me, dim, pct: id => Math.round(rows.reduce((t, [, p]) => t + pts(p, id), 0)), of: id => rows.map(([col, p]) => { const v = pts(p, id); return v ? `<i style="width:${v}%;background:${col}"></i>` : ''; }).join('') };
 }
+/* v397: เลือกคน = รูปลอยขึ้น + ป้ายชื่อเต็มสี ใช้ทุกเกม ไม่ทับวงสีเดิม · pkn = เพิ่งแตะ เด้งครั้งเดียว */
+let pkNew = { id: '', at: 0 };
+document.addEventListener('click', e => { const b = e.target.closest('#wwoF button[data-cid]'); if (b) pkNew = { id: b.dataset.cid, at: Date.now() }; }, true);
+const pkC = (on, id) => on ? ' on' + (pkNew.id === id && Date.now() - pkNew.at < 450 ? ' pkn' : '') : '';
+const pkM = (on, x) => on ? `<i class="pkm">${x || '✓'}</i>` : '';
 function wwGrid(W, my, mode, only, cls){
   const pick = mode === 'pick', F = pick ? wwField(W, my) : null, ids = only || (pick ? F.ids : W.order.filter(id => wwP(id)));
   const act = wwActors(W), vby = {};
@@ -9887,7 +9923,7 @@ function wwGrid(W, my, mode, only, cls){
     const tag = (see && (!hid || id === W.prId) ? `<em class="wrt t${wwRT(W.roles[id])}">${esc(wwRN(W.roles[id]))}</em>` : see && id === my && hid ? '<em class="wrt whid">ซ่อนบทอยู่</em>' : '') + eye + useT + (dayS && W.muted === id ? '<em class="wrt wbad">ห้ามพูด</em>' : '') + (dayS && W.banned === id ? '<em class="wrt wbad">ออกจากหมู่บ้าน</em>' : '');
     const twr = W.tower === id && W.st !== 'over' && !(W.log || []).length ? '<i class="wtw" title="หอคอยงาช้าง">' + WW_TOWER + '</i>' : '';
     const shV = ((W.st === 'vres' && !(W.res || {}).cv) || W.st === 'sus') && W.res && W.res.v, vb = shV ? inVs(vby[id], wvRowH(ids, idx, vby, cls === 'rest' ? 4 : 0), 3) : '', bdg = shV && (vby[id] || []).length ? `<i class="wvbd">${vby[id].length}</i>` : '';
-    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${dead ? ' dead' : ''}${k >= 0 ? ' on' : ''}${dis || (wwBarNow && wwBarNow.dim && wwBarNow.dim.includes(id) && k < 0) ? ' off' : ''}${pick && !dis && (W.st === 'vote' || W.st === 'hunt' || W.st === 'conf') && !wwSel.a.length ? ' wig' : ''}${id === my ? ' me' : ''}${id === hot ? ' hot' : ''}"${pick && !dis ? ` data-wp="${esc(id)}"` : ''}>${vb}<span class="wwav">${wwAv(id)}${twr}${bdg}${k >= 0 ? `<i class="wrk"${wwBarNow ? ` style="background:${wwBarNow.me};color:#1c2233"` : ''}>${wwNeed(W, my) > 1 ? k + 1 : '✓'}</i>` : ''}${dn ? '<i class="wck">✓</i>' : ''}</span><b>${lv}${esc(p.name)}${id === my ? ' (คุณ)' : ''}</b>${wwBarNow ? `<span class="wpbr"><span class="wpb">${wwBarNow.of(id)}</span><em>${wwBarNow.pct(id) ? wwBarNow.pct(id) + '%' : ''}</em></span>` : ''}${tag}</${pick ? 'button' : 'div'}>`;
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${dead ? ' dead' : ''}${pkC(k >= 0, id)}${dis || (wwBarNow && wwBarNow.dim && wwBarNow.dim.includes(id) && k < 0) ? ' off' : ''}${pick && !dis && (W.st === 'vote' || W.st === 'hunt' || W.st === 'conf') && !wwSel.a.length ? ' wig' : ''}${id === my ? ' me' : ''}${id === hot ? ' hot' : ''}"${pick && !dis ? ` data-wp="${esc(id)}"` : ''}${k >= 0 && wwBarNow ? ` style="--pk:${wwBarNow.me};--pkt:#1c2233"` : ''}>${vb}<span class="wwav">${wwAv(id)}${twr}${bdg}${dn ? '<i class="wck">✓</i>' : ''}</span><b>${pkM(k >= 0, wwNeed(W, my) > 1 ? k + 1 : '')}${lv}${esc(p.name)}${id === my ? ' (คุณ)' : ''}</b>${wwBarNow ? `<span class="wpbr"><span class="wpb">${wwBarNow.of(id)}</span><em>${wwBarNow.pct(id) ? wwBarNow.pct(id) + '%' : ''}</em></span>` : ''}${tag}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
 function wwOverHtml(W, my){
@@ -10807,8 +10843,8 @@ function inGrid(I, my, mode){
     const tag = '', gotB = (I.st === 'talk' || I.st === 'vote') && I.got === id && !on ? '<i class="ingot" title="ทายถูก"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="#ffd34d"/><path d="M9.6 18.6h4.8M10.6 21h2.8"/></svg></i>' : '', eye = reveal && id === I.ins ? IN_IC.ins.replace('class="inic ins"', 'class="inic ins ineye"') : '';
     const cnt = !showCnt ? '' : `<span class="inct"><i class="y">${o.y || 0}</i><i class="n">${o.n || 0}</i><i class="u">${o.u || 0}</i></span>`;
     const pts = reveal && I.res && I.res.pts && I.res.pts[id] ? '<i class="inpt">+' + I.res.pts[id] + '</i>' : '';
-    if (gp) return `<button type="button" data-cid="${esc(id)}" data-igt="${esc(id)}" class="wwcl${gon ? ' on' : ''}${inGot.id ? '' : ' wig'}${id === my ? ' me' : ''}"><span class="wwav">${wwAv(id)}${gon ? '<i class="wrk">✓</i>' : ''}</span><b>${inNm(id)}</b>${cnt}</button>`;
-    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${pick && !(inSel.pk === I.pk && inSel.id) ? ' wig' : ''}${mode === 'pick' && id === my ? ' off' : ''}${id === my ? ' me' : ''}${reveal && id === I.ins ? ' hot' : ''}"${pick ? ` data-ipk="${esc(id)}"` : ''}>${mode === 'res' ? inVs(vby[id], wvRowH(ids, idx, vby, 0), 3) : ''}<span class="wwav">${wwAv(id)}${eye}${gotB}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${inNm(id)}</b>${cnt}</${pick ? 'button' : 'div'}>`;
+    if (gp) return `<button type="button" data-cid="${esc(id)}" data-igt="${esc(id)}" class="wwcl${pkC(gon, id)}${inGot.id ? '' : ' wig'}${id === my ? ' me' : ''}"><span class="wwav">${wwAv(id)}</span><b>${pkM(gon)}${inNm(id)}</b>${cnt}</button>`;
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${pkC(on, id)}${pick && !(inSel.pk === I.pk && inSel.id) ? ' wig' : ''}${mode === 'pick' && id === my ? ' off' : ''}${id === my ? ' me' : ''}${reveal && id === I.ins ? ' hot' : ''}"${pick ? ` data-ipk="${esc(id)}"` : ''}>${mode === 'res' ? inVs(vby[id], wvRowH(ids, idx, vby, 0), 3) : ''}<span class="wwav">${wwAv(id)}${eye}${gotB}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${pkM(on)}${inNm(id)}</b>${cnt}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
 const IN_IC = { ins: '<i class="inic ins" title="จอมบงการ"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></i>', mod: '<i class="inic mod" title="คนดำเนินเกม"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg></i>' };
@@ -10881,7 +10917,7 @@ function insDraw(){
     nar = mfix ? ['รอบที่ ' + I.rd, 'คนดำเนินเกมคนเดิมจนจบเกม · ' + (own ? 'กดเริ่มรอบได้เลย' : 'รอกัปตันเริ่มรอบ')] : [I.rd > 1 ? 'รอบที่ ' + I.rd : 'เลือกคนดำเนินเกม', own ? 'แตะเลือกคนที่จะดำเนินเกมตลอดทั้งเกม แล้วกดเริ่มรอบ' : 'รอกัปตันเลือกคนดำเนินเกม'];
     const ids = I.order.filter(id => wwP(id) && inIn(id) && !isBot(id)), cm = (() => { if (inModLoc && !inModPend && I.mod === inModLoc) inModLoc = null; return inModLoc || I.mod; })();
     field = `<div class="wwgd inmq n${Math.min(ids.length, 9)}">${ids.map(id => { const on = id === cm;
-      return `<${pick ? 'button type="button"' : 'div'} class="wwcl${on ? ' on' : ''}${id === my ? ' me' : ''}"${pick ? ` data-imod="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk inmk2"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg></i>' : ''}</span><b>${inNm(id)}</b>${on ? '<em class="wrt inmt">ดำเนินเกม</em>' : ''}${I.last && I.last.mod === id ? '<em class="wrt inlast">ดำเนินเกมรอบที่แล้ว</em>' : ''}</${own ? 'button' : 'div'}>`; }).join('')}</div>` + (I.rd > 1 ? inBoard(I, my) : '');
+      return `<${pick ? 'button type="button"' : 'div'} class="wwcl${pkC(on, id)}${id === my ? ' me' : ''}"${pick ? ` data-imod="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}</span><b>${on ? '<i class="pkm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg></i>' : ''}${inNm(id)}</b>${on ? '<em class="wrt inmt">ดำเนินเกม</em>' : ''}${I.last && I.last.mod === id ? '<em class="wrt inlast">ดำเนินเกมรอบที่แล้ว</em>' : ''}</${own ? 'button' : 'div'}>`; }).join('')}</div>` + (I.rd > 1 ? inBoard(I, my) : '');
     if (mfix){ field = `<div class="wwo-card inwait"><span class="wwo-e">${HG}</span><b>กำลังเตรียมรอบที่ ${I.rd}</b><p>คนดำเนินเกม ${inNm(I.mod)} กำลังสุ่มคำใหม่</p></div>`; nar = ['รอบที่ ' + I.rd, 'อีกเดี๋ยวจะได้รู้บทของตัวเอง']; }
     if (own || (mfix && isMod)) bt = mfix ? `<button type="button" class="ghost" data-in="round">เริ่มรอบ ${I.rd}</button>` : `<button type="button" class="pri" data-in="round">เริ่มรอบ ${I.rd}</button>`;
   } else if (I.st === 'see'){
@@ -11333,7 +11369,7 @@ function ucGrid(U, my, mode, vt){
     const cnt = vt && vt.cnt[id] ? `<em class="uccnt">${vt.cnt[id]} เสียง</em>` : '';
     const pts = reveal && U.res && U.res.pts && U.res.pts[id] ? '<i class="inpt">+' + U.res.pts[id] + '</i>' : '';
     const tg2 = U.st === 'vote' && U.cand && U.cand.includes(id) ? '<i class="ucst2">ขึ้นแท่น</i>' : '';
-    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${dead ? ' dead' : ''}${mode === 'pick' && !pick && !dead ? ' off' : ''}${id === my ? ' me' : ''}${id === cur ? ' now' : ''}"${pick ? ` data-upk="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${inNm(id)}</b>${tag}${cnt}${tg2}</${pick ? 'button' : 'div'}>`;
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${pkC(on, id)}${dead ? ' dead' : ''}${mode === 'pick' && !pick && !dead ? ' off' : ''}${id === my ? ' me' : ''}${id === cur ? ' now' : ''}"${pick ? ` data-upk="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${pkM(on)}${inNm(id)}</b>${tag}${cnt}${tg2}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
 /* v386: เฉลยแยกกรอบทีมแบบหมาป่า */
@@ -11723,7 +11759,7 @@ function sfGrid(S, my, mode, vt){
     const cnt = vt && vt.cnt[id] ? `<em class="uccnt">${vt.cnt[id]} เสียง</em>` : '';
     const pts = reveal && S.res && S.res.pts && S.res.pts[id] ? '<i class="inpt">+' + S.res.pts[id] + '</i>' : '';
     const q = S.st === 'play' && id === S.q ? '<i class="sfqt">ถามก่อน</i>' : '';
-    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${mode === 'pick' && !pick ? ' off' : ''}${id === my ? ' me' : ''}${q ? ' now' : ''}"${pick ? ` data-sfv="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}${q}</span><b>${inNm(id)}</b>${tag}${cnt}</${pick ? 'button' : 'div'}>`;
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${pkC(on, id)}${mode === 'pick' && !pick ? ' off' : ''}${id === my ? ' me' : ''}${q ? ' now' : ''}"${pick ? ` data-sfv="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${dn ? '<i class="wck">✓</i>' : ''}${pts}${q}</span><b>${pkM(on)}${inNm(id)}</b>${tag}${cnt}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
 function sfResTxt(R){
@@ -12640,7 +12676,7 @@ function chGrid(C, my, mode, o){
     const pick = mode === 'pick' && (o.can || []).includes(id), on = pick && (o.sel || []).includes(id), dn = o.done && !!chSub(C, id);
     const tag = reveal ? `<em class="chrt r-${C.ro[id]}">${CH_RL[C.ro[id]]}</em><em class="chwk">${chWake(C, id).map(chHr).join(' · ')}</em>` : '';
     const pts = reveal && C.res && C.res.pts[id] ? '<i class="inpt">+' + C.res.pts[id] + '</i>' : '';
-    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${on ? ' on' : ''}${mode === 'pick' && !pick ? ' off' : ''}${id === my ? ' me' : ''}"${pick ? ` data-chpick="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${inNm(id)}</b>${tag}</${pick ? 'button' : 'div'}>`;
+    return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${pkC(on, id)}${mode === 'pick' && !pick ? ' off' : ''}${id === my ? ' me' : ''}"${pick ? ` data-chpick="${esc(id)}"` : ''}><span class="wwav">${wwAv(id)}${dn ? '<i class="wck">✓</i>' : ''}${pts}</span><b>${pkM(on)}${inNm(id)}</b>${tag}</${pick ? 'button' : 'div'}>`;
   }).join('')}</div>`;
 }
 function chTeams(C, my){
@@ -12659,7 +12695,7 @@ function chRing(C, my, o){
     const a = (90 + (i - at) * 360 / n) * Math.PI / 180, x = (50 + 40.5 * Math.cos(a)).toFixed(2), y = (49 + 38 * Math.sin(a)).toFixed(2);
     const pick = !!o.pick && (id !== my || !!o.self) && (o.can || []).includes(id), on = pick && (o.sel || []).includes(id), c = o.claim ? chClaim(C, id) : null, w = o.tag ? o.tag(id) : '', tg = pick ? 'button' : 'div';
     const go = pick && o.blink && !on;
-    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? ' on' + (chJump === id ? ' jmp' : '') : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' chtop' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${on ? '<i class="wrk">✓</i>' : ''}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b>${inNm(id)}</b>${spOn ? chSpTag(C, id) : mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<em class="chcl wk">${w}</em>` : ''}</${tg}>`;
+    return `<${tg}${pick ? ` type="button" data-chpick="${esc(id)}"` : ''} data-cid="${esc(id)}" class="chseat${on ? pkC(on, id) : pick && !(o.sel || []).length ? ' wig' : ''}${go ? ' chgos' : ''}${id === my ? ' me' : ''}${y < 20 ? ' chtop' : ''}${x < 16 ? ' chL' : x > 84 ? ' chR' : ''}" style="${Y.seat(a)};--cc:${chCol(C, id)[0]}"><span class="wwav">${wwAv(id)}${o.done && chSub(C, id) ? '<i class="wck">✓</i>' : ''}${c && !w ? `<i class="chcn" aria-label="${chHr(c)}">${c}</i>` : ''}</span><b class="chnm">${pkM(on)}<u>${inNm(id)}</u>${spOn ? chSpTag(C, id) : mk[id] ? `<i class="chrm ${mk[id][1]}">${mk[id][0]}</i>` : ''}${w ? `<i class="chrm wk">${w.replace('ตื่น ', '')}</i>` : ''}</b></${tg}>`;
   }).join('')}</div>`;
 }
 const chSpTag = (C, id) => { const k = C.ro[id], f = (C.fl || []).includes(id); return k === 't' ? '<i class="chrm t">หนูตัวจี๊ด</i>' : k === 'p' ? '<i class="chrm f">ยาจก' + (f ? '·สมุน' : '') + '</i>' : f || k === 'f' ? '<i class="chrm f">สมุน</i>' : ''; };
