@@ -5273,7 +5273,7 @@ button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 391; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 392; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5815,6 +5815,7 @@ function subHome(){
 }
 let homeLoaded = false;
 const roomLabel = r => r ? (/^\d+$/.test(r.id) ? r.id : r.name) : '';
+const PADLK = '<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="vertical-align:-.2em;flex:none"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#8a8f9c" stroke-width="2.8"/><rect x="4" y="10" width="16" height="12" rx="3.5" fill="#f0b429"/><circle cx="12" cy="15" r="2" fill="#5a3d00"/><path d="M12 15.5v3" stroke="#5a3d00" stroke-width="2" stroke-linecap="round"/></svg>'; /* v392: แม่กุญแจวาดเอง แทนอีโมจิ */
 const LOCK = '<svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 const ICO_ROOM = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.3.2 4 1.7 4.5 4.4"/></svg>';
 let roomQv = '';
@@ -6122,7 +6123,7 @@ function drawRooms(){
     const { room, n, host } = x, mx = roomSeats(room, n), bz = isBusy(room), full = n >= mx, gk = gameOf(cfgOf(room));
     if (host) x.ps = [host].concat(x.ps.filter(p => p.id !== host.id && p.status === 'in'));
     const lb = roomLabel(room), who = (x.ps || []).filter(p => p.status === 'in').slice(0, 2).map(p => `<i>${avc(p.avatar)}</i>`).join('');
-    const go = roomAway && room.id === roomId ? '<span class="g">กลับห้อง</span>' : spCan(room) ? '<span class="g">ดูเกม</span>' : bz ? '' : full ? '<span class="g q">ห้องเต็ม</span>' : isLocked(room) ? '<span class="g q">🔒 ล็อก</span>' : (() => { const rq = hReq && hReq.id === room.id, cd = rqLeft(room.id); return `<span class="g${rq || cd ? ' q' : ''}">${rq ? 'ยกเลิก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(room) ? 'เข้าร่วม' : 'ขอเข้าร่วม'}</span>`; })();
+    const go = roomAway && room.id === roomId ? '<span class="g">กลับห้อง</span>' : spCan(room) ? '<span class="g">ดูเกม</span>' : bz ? '' : full ? '<span class="g q">ห้องเต็ม</span>' : isLocked(room) ? '<span class="g q">' + PADLK + ' ล็อก</span>' : (() => { const rq = hReq && hReq.id === room.id, cd = rqLeft(room.id); return `<span class="g${rq || cd ? ' q' : ''}">${rq ? 'ยกเลิก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(room) ? 'เข้าร่วม' : 'ขอเข้าร่วม'}</span>`; })();
     return `<button type="button" class="tk8${gk && gdark(gk) ? ' dk' : ''}${bz && !spCan(room) ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}" style="--gc:${gk ? gcol(gk) : '#e6dcc8'}"><span class="in"><span class="l"><b class="${String(lb).length > 6 ? 'lg' : ''}">${modeIco(room)}${esc(lb)}</b><span class="a${gk ? '' : ' no'}">${gk ? gart(gk) : ICO_ROOM}</span></span><span class="ln"></span><span class="n"><b>${gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม'}</b><small>${host ? 'กัปตัน ' + esc(host.name) : '&nbsp;'}</small></span><span class="b"><span class="w">${who}<small>${n}/${mx}</small></span>${go}</span></span></button>`;
   };
   const wt = list.filter(x => !isBusy(x.room)), pl = list.filter(x => isBusy(x.room)), hd = (c, t, n) => `<div class="fg8${c}"><i></i>${t}<small>${n} ห้อง</small></div>`;
@@ -7621,7 +7622,7 @@ function drawHomeRooms(){
   const live = homeRooms.filter(x => x.room.mode !== 'private' && roomShown(x)).sort(roomSort).slice(0, 8);
   const row = x => {
     const r = x.room, gk = gameOf(cfgOf(r)), mx = roomSeats(r, x.n), bz = isBusy(r), full = x.n >= mx;
-    const bt = (() => { if (roomAway && r.id === roomId) return `<button type="button" data-hr="${esc(r.id)}">กลับห้อง</button>`; if (spCan(r)) return `<button type="button" data-hsp="${esc(r.id)}">ดูเกม</button>`; const rq = hReq && hReq.id === r.id, cd = rqLeft(r.id), lk = isLocked(r); return `<button type="button" data-hr="${esc(r.id)}" class="${rq ? 'rq' : ''}"${full || (lk && !rq) || (cd && !rq) ? ' disabled' : ''}>${rq ? 'ยกเลิก' : bz ? 'กำลังเล่น' : full ? 'เต็มแล้ว' : lk ? '🔒 ล็อก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(r) ? 'เข้าห้อง' : 'ขอเข้าร่วม'}</button>`; })();
+    const bt = (() => { if (roomAway && r.id === roomId) return `<button type="button" data-hr="${esc(r.id)}">กลับห้อง</button>`; if (spCan(r)) return `<button type="button" data-hsp="${esc(r.id)}">ดูเกม</button>`; const rq = hReq && hReq.id === r.id, cd = rqLeft(r.id), lk = isLocked(r); return `<button type="button" data-hr="${esc(r.id)}" class="${rq ? 'rq' : ''}"${full || (lk && !rq) || (cd && !rq) ? ' disabled' : ''}>${rq ? 'ยกเลิก' : bz ? 'กำลังเล่น' : full ? 'เต็มแล้ว' : lk ? PADLK + ' ล็อก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(r) ? 'เข้าห้อง' : 'ขอเข้าร่วม'}</button>`; })();
     return `<div class="r"><span class="gimg">${gk ? GIMG[gk] || '' : ''}</span><div class="tx"><b>${gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม'}</b><small>${modeIco(r)}ห้อง ${esc(roomLabel(r))} · ${x.n}/${mx} คน</small></div>${bt}</div>`;
   };
   let h = '';
@@ -8082,7 +8083,7 @@ function ask(msg, yes, no, fn){
   $('cfMsg').dataset.inv = '';
   $('cfMsg').innerHTML = '<b>' + esc(h) + '</b>' + (rest.length ? '<span>' + esc(rest.join('\n')) + '</span>' : '');
   $('cfYes').textContent = yes; $('cfNo').textContent = no;
-  $('cfYes').classList.toggle('danger', /ออก|ลบ/.test(yes));
+  $('cfYes').classList.toggle('danger', /ออก|ลบ|จบ|ล้าง/.test(yes));
   $('cfYes').onclick = () => { $('cfDlg').close(); fn(); }; $('cfNo').onclick = () => $('cfDlg').close();
   $('cfDlg').showModal();
 }
@@ -12103,7 +12104,7 @@ function mdSeat(M, id, my, st, an){
   let s = mdSub(M, id), tag = '';
   if (st === 'rev' && s && s.d === 'y' && !mdYes(M, s)) s = null;
   if (st === 'pick') tag = s && s.c != null ? '<em class="mdok">เลือกแล้ว ✓</em>' : '<em>กำลังเลือกการ์ด…</em>';
-  else if (st === 'think') tag = s && s.lk ? '<em class="mdok">🔒 ล็อกแล้ว</em>' : '<em>กำลังคิด…</em>';
+  else if (st === 'think') tag = s && s.lk ? '<em class="mdok">' + PADLK + ' ล็อกแล้ว</em>' : '<em>กำลังคิด…</em>';
   else if (st === 'rev' && !M.ok && M.wa && M.wb) tag = s && s.d ? `<em class="${s.d === 'y' ? 'mdok' : ''}">${s.d === 'y' ? 'คำนี้ตรงกัน' : (M.tr || 1) >= 3 ? mdNxL(M) : 'ไปต่อ'}</em>` : '<em>…</em>';
   const ti = mdTi(M, id); return `<div class="mdse${id === my ? ' me' : ''}${ti >= 0 ? ' tm' : ''}"${ti >= 0 ? ` style="--tc:${MD_TC[ti % 4]}"` : ''} data-mdst="${esc(id)}"><span class="wwav">${wwAv(id)}</span><b>${inNm(id)}</b>${an || ''}${M.h === id ? '<small class="mdhp">คู่ช่วย · ไม่ได้คะแนน</small>' : ''}${tag}</div>`;
 }
@@ -12144,7 +12145,7 @@ function mdAud(M, my){
 const mdHowT = { hit: 'ใจตรงกัน!', both: 'ผ่าน ✓ ทั้งคู่กดว่าตรง', vote: 'ผ่าน ✓ วงโหวตว่าตรง', miss: 'ยังหาคำตรงกลางไม่เจอ สู้⁠ต่อ⁠ไป', drop: 'มีคนหลุด · ข้ามคู่นี้', skip: 'ข้ามคู่นี้' };
 function mdRevFx(M, my){
   const k = 'r' + M.pk; if (mdFxSeen.has(k) || mdAge(M) > 4000) return; mdFxSeen.add(k);
-  const card = (w, n, s) => `<div class="mdx-c ${s}"><div class="mdx-in"><div class="mdx-b">🔒</div><div class="mdx-f"><i>${esc(n)}</i><b class="${mdLn(w || '(ไม่ได้ตอบ)').trim()}">${w ? esc(w) : '(ไม่ได้ตอบ)'}</b></div></div></div>`;
+  const card = (w, n, s) => `<div class="mdx-c ${s}"><div class="mdx-in"><div class="mdx-b">${PADLK}</div><div class="mdx-f"><i>${esc(n)}</i><b class="${mdLn(w || '(ไม่ได้ตอบ)').trim()}">${w ? esc(w) : '(ไม่ได้ตอบ)'}</b></div></div></div>`;
   const conf = M.ok ? Array.from({ length: 34 }, (_, i) => `<i style="--x:${Math.round(Math.cos(i * 2.4) * (80 + (i * 37) % 120))}px;--y:${Math.round(-60 - (i * 53) % 200)}px;--r:${(i * 47) % 360}deg;background:${['#3ddc84', '#22b36b', '#b6ffd6', '#fff', '#ffd34d'][i % 5]}"></i>`).join('') : '';
   const msg = M.ok ? '<b class="g">ใจตรงกัน!</b><span>+' + mdPt(M.tr) + ' คะแนน</span>' : !M.wa || !M.wb ? '<b class="r">ไม่ได้ตอบ!</b><span>' + (M.tr >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ลองใหม่') + '</span>' : '<b class="r">ยังไม่ตรง…</b><span>' + (M.duo ? 'คุณคิดว่ายังไง?' : 'คู่นี้ขอให้นับได้') + '</span>';
   wwFxShow(`<div class="mdx ${M.ok ? 'mok' : 'mno'}"><div class="mdx-cl">${mdCard(M.cl[0])}<i>:</i>${mdCard(M.cl[1])}</div><div class="mdx-cd"><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="mdx-row">${card(M.wa, wwNm(M.a), 'l')}${card(M.wb, wwNm(M.b), 'r')}<div class="mdx-hit"></div><div class="mdx-ring"></div><div class="mdx-cf">${conf}</div></div><div class="mdx-m">${msg}</div></div>`, MD_REV - 200, 'mdfx');
@@ -12262,13 +12263,12 @@ function mdDraw2(){
       let mid = '', hint = '';
       if (onS){
         if (mdTxt.pk !== M.pk) mdTxt = { pk: M.pk, v: '' };
-        mid = lk ? `<div class="mdlk"><b>🔒 ล็อกแล้ว</b><u>${esc(mdMine(M.pk))}</u>${o && o.lk ? '' : '<button type="button" data-md="unlock">ปลดล็อกแก้คำ</button>'}</div>`
+        mid = lk ? `<div class="mdlk"><b>${PADLK} ล็อกแล้ว</b><u>${esc(mdMine(M.pk))}</u>${o && o.lk ? '' : '<button type="button" data-md="unlock">ปลดล็อกแก้คำ</button>'}</div>`
           : `<div class="mdtp"><input id="mdIn" type="text" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="พิมพ์คำตรงกลาง" value="${esc(mdTxt.v)}"></div>`;
         hint = `<p class="mdhint">${lk ? 'ยังไม่มีใครเห็นคำนี้ · รอคู่ของคุณ…' : 'ล็อกแล้วคำจะบันทึกไว้ ยังไม่มีใครเห็น · ล็อกครบสองคนค่อยเฉลยพร้อมกัน'}</p>`;
         if (!lk) bt = '<button type="button" class="pri" data-md="lock">ล็อกคำ</button>';
       }
       field = mdStage(M, my, mid) + hint + aud;
-      pr = (o && o.lk && onS) ? 'คู่ของคุณล็อกคำแล้ว' : '';
     } else if (M.st === 'rev'){
       const fx = mdAge(M) < MD_REV - 300; let s = mdSub(M, my); if (s && s.d === 'y' && !mdYes(M, s)) s = null;
       nar = fx ? ['เปิดคำตอบ', 'ลุ้นกันว่าจะตรงไหม'] : M.ok ? ['ใจตรงกัน!', '+' + mdPt(M.tr) + ' คะแนน'] : !M.wa || !M.wb ? ['ไม่ได้ตอบ', (M.tr || 1) >= 3 ? 'ครบ 3 ครั้งแล้ว' : 'ไปครั้งต่อไป'] : ['ยังไม่ตรง', M.duo ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้อีกคนยืนยัน' : onS ? 'คิดว่าความหมายเดียวกัน กด คำนี้ตรงกัน ให้วงโหวต' : 'รอคู่บนเวทีตัดสินใจ'];
