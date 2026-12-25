@@ -4812,10 +4812,13 @@ html body .rcd .x{flex:none;display:grid;place-items:center;width:40px;height:40
 html body .rcg button{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;font:inherit;color:var(--tx)}
 .rcg img{display:block;width:100%;height:min(calc((100dvh - 66px - var(--g) * 26px) / var(--r) - 23px),calc((min(100vw,460px) - 48px) / 4 * 1.25));object-fit:cover;object-position:50% 22%;border-radius:12px;border:2.5px solid #59a8ee;box-sizing:border-box;background:#1f1610}.rcg .tw img{border-color:#e5565b}.rcg .tt img{border-color:#8a5cc4}
 .rcg b{font-size:11.5px;font-weight:700;line-height:19px;white-space:nowrap;letter-spacing:-.2px}
-.rcf{position:relative;flex:1;min-height:0;background:#1f1610}.rcf>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-html body .rcd .rcf .x{position:absolute;top:12px;right:12px;width:44px;height:44px;background:#fff}html body .rcd .rcf .x.al,html body .rcd .rcf .x.ar{top:50%;translate:0 -50%}html body .rcd .rcf .x.al{right:auto;left:12px}
-.rct{flex:none;min-height:172px;box-sizing:border-box;padding:14px 22px 22px;text-align:center;border-top:5px solid #59a8ee}.rct.tw{border-color:#e5565b}.rct.tt{border-color:#8a5cc4}
-.rct b{display:block;font-size:24px;line-height:1.4}.rct small{display:inline-block;margin:2px 0 8px;padding:2px 14px;border-radius:99px;font-size:13.5px;font-weight:600;background:#e6f1fd;color:#1f5fa8}.rct.tw small{background:#fde9ea;color:#b4232a}.rct.tt small{background:#efe6f8;color:#6b3fa0}.rct p{margin:0 auto;max-width:420px;font-size:15.5px;line-height:1.6}
+.rcv{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(20,24,45,.55)}.rcv[hidden]{display:none}
+.rcc{box-sizing:border-box;width:min(360px,100%);min-height:462px;padding:8px 14px 22px;border-radius:20px;background:var(--card);text-align:center}.rcc .rch{padding:0 0 0 40px;margin-bottom:10px}.rcc .rch h3{font-size:20px;text-align:center}
+.rcp{display:flex;align-items:center;justify-content:center;gap:10px}.rcp img{display:block;width:min(216px,54vw);aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:3px solid #1c2233;box-shadow:6px 6px 0 #59a8ee;box-sizing:border-box;background:#1f1610}.rcc.tw .rcp img{box-shadow:6px 6px 0 #e5565b}.rcc.tt .rcp img{box-shadow:6px 6px 0 #8a5cc4}
+.rcc small{display:inline-block;margin:18px 0 8px;padding:2px 14px;border-radius:99px;font-size:13.5px;font-weight:600;background:#e6f1fd;color:#1f5fa8}.rcc.tw small{background:#fde9ea;color:#b4232a}.rcc.tt small{background:#efe6f8;color:#6b3fa0}.rcc p{margin:0;font-size:15px;line-height:1.6}
+.wzn{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;width:100%;box-sizing:border-box;margin-top:12px;padding:6px 4px 8px;border-radius:16px;background:rgba(120,130,150,.13)}.wwov.nt .wzn{background:rgba(255,255,255,.08)}.wzb{min-width:0;max-width:100%}.wzh{text-align:center;font-size:12.5px;font-weight:700;line-height:1.5;color:#5b6478;white-space:nowrap}.wwov.nt .wzh{color:#c3cbe6}
+html body .wwov .wzn .wwgd.wzg{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 2px}html body .wwov .wzn .wzg .wwcl{width:72px;padding-top:4px;gap:2px}html body .wwov .wzn .wzg .wwcl .av{width:42px;height:42px;font-size:23px}.wzg .wwcl b{font-size:12px}
+.wwov .wwgd.w4z:has(+.wzn):has(>:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.wwov .wwgd.w4z:has(+.wzn):has(>:nth-child(5)) .wwcl{padding-top:8px;gap:3px}.wwov .wwgd.w4z:has(+.wzn):has(>:nth-child(5)) .wwcl .av{width:52px;height:52px;font-size:28px}
 html body .lchg8[hidden],html body #gamePick.lset8[hidden]{display:none}
 html body #gamePick.lset8{position:absolute;right:9px;top:9px;z-index:2;width:32px!important;height:32px!important;min-width:0;flex:none;padding:0;margin:0;border:0;border-radius:50%!important;background:#fff!important;color:#2a2130!important;box-shadow:none!important;display:grid;place-items:center}#gamePick.lset8 svg{width:18px;height:18px}
 .lhd8{position:absolute;left:0;right:0;top:0;height:62px;padding:0 16px;display:flex;align-items:center;gap:10px}
@@ -5482,7 +5485,7 @@ html body .wwov.avov:is(.s-vres,.s-qres,.s-rev) #wwoRc{display:flex!important;vi
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 411; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 412; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9531,7 +9534,7 @@ function artPre(k){
 /* ---------- แคตตาล็อกบท (หมาป่า / Avalon) ---------- */
 const RC_SET = { wolf: () => ({ t: 'บทในเกมล่าหมาป่า', g: ['v', 'w', 't'].map(t => [WTEAM[t], t, WORD.filter(k => WR[k].t === t)]), r: k => WR[k], im: k => WART[k] }),
   avl: () => ({ t: 'บทในเกม Avalon', g: ['v', 'w'].map(t => [AVT[t], t, AV_ORD.filter(k => AVR[k].t === t)]), r: k => AVR[k], im: k => [].concat(APIC[k]) }) };
-/* หน้ารวม: เห็นครบทุกรูปในจอเดียว แบ่งฝั่ง · จิ้มรูป = ดูเต็มจอ */
+/* หน้ารวม: เห็นครบทุกรูปในจอเดียว แบ่งฝั่ง · จิ้มรูป = การ์ดลอยขึ้นมา ปิดแล้วกลับหน้ารวม */
 let rcG = '', rcI = -1;
 const rcAll = () => { const C = RC_SET[rcG](); return C.g.flatMap(([n, t, ks]) => ks.flatMap(k => C.im(k).map(u => ({ k, u, n, t })))); };
 function rcOpen(g){
@@ -9540,7 +9543,7 @@ function rcOpen(g){
   if (!d){ d = document.createElement('dialog'); d.id = 'rcDlg'; d.className = 'rcd'; document.body.appendChild(d);
     const go = n => { const l = rcAll().length; rcI = (rcI + n + l) % l; vib(8); rcDraw(); };
     d.addEventListener('click', e => {
-      if (e.target.closest('[data-rcx]')){ if (rcI < 0) return d.close(); rcI = -1; vib(8); return rcDraw(); }
+      if (e.target.closest('[data-rcx]') || e.target.classList.contains('rcv')){ if (rcI < 0) return d.close(); rcI = -1; vib(8); return rcDraw(); }
       const c = e.target.closest('[data-rck]'), n = e.target.closest('[data-rcn]');
       if (c){ rcI = +c.dataset.rck; vib(8); rcDraw(); } else if (n) go(+n.dataset.rcn);
     });
@@ -9552,13 +9555,11 @@ function rcOpen(g){
 }
 function rcDraw(){
   const d = $('rcDlg'), C = RC_SET[rcG](), X = '<button type="button" class="x" data-rcx="1" aria-label="ปิด"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>', ar = (n, l, p) => `<button type="button" class="x a${n > 0 ? 'r' : 'l'}" data-rcn="${n}" aria-label="${l}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg></button>`, A = rcAll();
-  if (rcI < 0){
-    let i = 0; const rows = C.g.reduce((a, [, t]) => a + Math.ceil(A.filter(x => x.t === t).length / 4), 0);
-    d.innerHTML = `<div class="rch"><h3>${C.t}</h3>${X}</div><div class="rcb" style="--r:${rows};--g:${C.g.length}">${C.g.map(([n, t]) => `<h4 class="t${t}">${n}</h4><div class="rcg">${A.filter(x => x.t === t).map(x => `<button type="button" data-rck="${i++}" class="t${t}"><img src="${x.u}" alt=""><b>${esc(C.r(x.k).n)}</b></button>`).join('')}</div>`).join('')}</div>`;
-    return;
-  }
-  const x = A[rcI], R = C.r(x.k);
-  d.innerHTML = `<div class="rcf t${x.t}"><img src="${x.u}" alt="">${X}${ar(-1, 'บทก่อนหน้า', 'M15 18l-6-6 6-6')}${ar(1, 'บทถัดไป', 'M9 18l6-6-6-6')}</div><div class="rct t${x.t}"><b>${esc(R.n)}</b><small>${x.n}</small><p>${esc(R.d)}</p></div>`;
+  let i = 0; const rows = C.g.reduce((a, [, t]) => a + Math.ceil(A.filter(x => x.t === t).length / 4), 0), x = A[rcI], R = x && C.r(x.k);
+  if (!d.querySelector('.rcb') || d.dataset.g !== rcG){ d.dataset.g = rcG;
+    d.innerHTML = `<div class="rch"><h3>${C.t}</h3>${X}</div><div class="rcb" style="--r:${rows};--g:${C.g.length}">${C.g.map(([n, t]) => `<h4 class="t${t}">${n}</h4><div class="rcg">${A.filter(x => x.t === t).map(x => `<button type="button" data-rck="${i++}" class="t${t}"><img src="${x.u}" alt=""><b>${esc(C.r(x.k).n)}</b></button>`).join('')}</div>`).join('')}</div><div class="rcv" hidden></div>`; }
+  const v = d.querySelector('.rcv'); v.hidden = !x; if (!x){ v.innerHTML = ''; return; }
+  v.innerHTML = `<div class="rcc t${x.t}"><div class="rch"><h3>${esc(R.n)}</h3>${X}</div><div class="rcp">${ar(-1, 'บทก่อนหน้า', 'M15 18l-6-6 6-6')}<img src="${x.u}" alt="">${ar(1, 'บทถัดไป', 'M9 18l6-6-6-6')}</div><small>${x.n}</small><p>${esc(R.d)}</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rco]'); if (b) rcOpen(b.dataset.rco); });
 /* ---------- เกมล่าหมาป่า ---------- */
@@ -10086,13 +10087,13 @@ function wwPrompt(W, my){
 }
 /* ผลโหวต: คนที่โดนมากสุดอยู่บน เท่ากันขึ้นด้วยกัน โดนเท่ากันหมดบอกว่าน่าสงสัยพอกัน */
 function wwTally(W, my, mode){
-  const ids = W.order.filter(id => wwP(id)), n = {}; Object.values(W.res.v).forEach(t => { n[t] = (n[t] || 0) + 1; });
+  const ids = W.order.filter(id => wwP(id) && (!wzOut(W, id) || W.res.out === id)), zn = wwZone(W, my, W.res.out), n = {}; Object.values(W.res.v).forEach(t => { n[t] = (n[t] || 0) + 1; });
   const al = ids.filter(id => W.alive[id] || W.res.out === id), mx = Math.max(0, ...ids.map(id => n[id] || 0)), same = mx > 0 && al.every(id => (n[id] || 0) === mx);
   const sorted = ids.slice().sort((a, b) => (n[b] || 0) - (n[a] || 0));
-  if (!mx) return `<div class="wvh">ยังไม่มีใครโหวต</div>${wwGrid(W, my, mode, ids)}`;
-  if (same) return `<div class="wvh">ทุกคนน่าสงสัยพอกัน<small>โดนคนละ ${mx} เสียง</small></div>${wwGrid(W, my, mode, ids)}`;
+  if (!mx) return `<div class="wvh">ยังไม่มีใครโหวต</div>${wwGrid(W, my, mode, ids)}${zn}`;
+  if (same) return `<div class="wvh">ทุกคนน่าสงสัยพอกัน<small>โดนคนละ ${mx} เสียง</small></div>${wwGrid(W, my, mode, ids)}${zn}`;
   const top = sorted.filter(id => (n[id] || 0) === mx), rest = sorted.filter(id => (n[id] || 0) < mx);
-  return `<div class="wvh">น่าสงสัยที่สุด</div>${wwGrid(W, my, mode, top, 'vtp')}${rest.length ? '<div class="wvh sub">คนอื่นๆ</div>' + wwGrid(W, my, mode, rest, 'rest') : ''}`;
+  return `<div class="wvh">น่าสงสัยที่สุด</div>${wwGrid(W, my, mode, top, 'vtp')}${rest.length ? '<div class="wvh sub">คนอื่นๆ</div>' + wwGrid(W, my, mode, rest, 'rest') : ''}${zn}`;
 }
 /* แบ่งกลุ่มบน/ล่างบนหน้าเดิม ไม่มีกรอบ */
 function wwSplit(W, my, map, groups){
@@ -10130,7 +10131,16 @@ let pkNew = { id: '', at: 0 };
 document.addEventListener('click', e => { const b = e.target.closest('#wwoF button[data-cid]'); if (b) pkNew = { id: b.dataset.cid, at: Date.now() }; }, true);
 const pkC = (on, id) => on ? ' on' + (pkNew.id === id && Date.now() - pkNew.at < 450 ? ' pkn' : '') : '';
 const pkM = (on, x) => on ? `<i class="pkm">${x || '✓'}</i>` : '';
+/* v412: คนตาย / คนที่ออกจากหมู่บ้าน แยกโซนไว้ล่าง ไม่ปนกับคนที่ยังอยู่ */
+const wzOut = (W, id) => !W.alive[id] || (id === W.banned && W.st !== 'over');
+function wwZone(W, my, skip, noDead){
+  const ids = W.order.filter(id => wwP(id) && id !== skip && wzOut(W, id)), z = (t, a) => a.length ? `<div class="wzb"><div class="wzh">${t}</div>${wwGrid(W, my, 'all', a, 'wzg')}</div>` : '';
+  const h = z('ออกจากหมู่บ้าน', ids.filter(id => W.alive[id])) + (noDead ? '' : z('ตายแล้ว', ids.filter(id => !W.alive[id])));
+  return h ? `<div class="wzn">${h}</div>` : '';
+}
 function wwGrid(W, my, mode, only, cls){
+  if (!only && mode === 'all') return wwGrid(W, my, mode, W.order.filter(id => wwP(id) && !wzOut(W, id)), 'w4z') + wwZone(W, my);
+  if (!only && mode === 'pick' && W.st === 'vote' && W.banned && W.alive[W.banned]) return wwGrid(W, my, mode, wwAlive(W).filter(id => id !== W.banned), 'w4z') + wwZone(W, my, null, 1);
   const pick = mode === 'pick', F = pick ? wwField(W, my) : null, ids = only || (pick ? F.ids : W.order.filter(id => wwP(id)));
   const act = wwActors(W), vby = {};
   if ((W.st === 'vres' || W.st === 'sus') && W.res && W.res.v) Object.entries(W.res.v).forEach(([a, b]) => { (vby[b] = vby[b] || []).push(a); });
@@ -10143,7 +10153,7 @@ function wwGrid(W, my, mode, only, cls){
     const lv = !hid && W.st !== 'over' && W.lovers && W.lovers.includes(my) && W.lovers.includes(id) ? '<i class="wlv">♥</i>' : '';
     const eye = id === my && see && W.alive[my] && W.st !== 'over' ? `<i class="wweye${hid ? ' off' : ''}" data-ww="hide" role="button" aria-label="${hid ? 'แสดงบท' : 'ซ่อนบท'}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${hid ? '<path d="M3 3l18 18"/>' : ''}</svg></i>` : '';
     const nb = !hid && wwNbNow(W, my), useT = nb && nb.ids.includes(id) ? '<em class="wrt wnb">ข้างคุณ</em>' : '';
-    const tag = (see && (!hid || id === W.prId) ? `<em class="wrt t${wwRT(W.roles[id])}">${esc(wwRN(W.roles[id]))}</em>` : see && id === my && hid ? '<em class="wrt whid">ซ่อนบทอยู่</em>' : '') + eye + useT + (dayS && W.muted === id ? '<em class="wrt wbad">ห้ามพูด</em>' : '') + (dayS && W.banned === id ? '<em class="wrt wbad">ออกจากหมู่บ้าน</em>' : '');
+    const tag = (see && (!hid || id === W.prId) ? `<em class="wrt t${wwRT(W.roles[id])}">${esc(wwRN(W.roles[id]))}</em>` : see && id === my && hid ? '<em class="wrt whid">ซ่อนบทอยู่</em>' : '') + eye + useT + (dayS && W.muted === id ? '<em class="wrt wbad">ห้ามพูด</em>' : '') + (dayS && W.banned === id && !/wzg/.test(cls || '') ? '<em class="wrt wbad">ออกจากหมู่บ้าน</em>' : '');
     const twr = W.tower === id && W.st !== 'over' && !(W.log || []).length ? '<i class="wtw" title="หอคอยงาช้าง">' + WW_TOWER + '</i>' : '';
     const shV = ((W.st === 'vres' && !(W.res || {}).cv) || W.st === 'sus') && W.res && W.res.v, vb = shV ? inVs(vby[id], wvRowH(ids, idx, vby, cls === 'rest' ? 4 : 0), 3) : '', bdg = shV && (vby[id] || []).length ? `<i class="wvbd">${vby[id].length}</i>` : '';
     return `<${pick ? 'button type="button"' : 'div'} data-cid="${esc(id)}" class="wwcl${dead ? ' dead' : ''}${pkC(k >= 0, id)}${dis || (wwBarNow && wwBarNow.dim && wwBarNow.dim.includes(id) && k < 0) ? ' off' : ''}${pick && !dis && (W.st === 'vote' || W.st === 'hunt' || W.st === 'conf') && !wwSel.a.length ? ' wig' : ''}${id === my ? ' me' : ''}${id === hot ? ' hot' : ''}"${pick && !dis ? ` data-wp="${esc(id)}"` : ''}${k >= 0 && wwBarNow ? ` style="--pk:${wwBarNow.me};--pkt:#1c2233"` : ''}>${vb}<span class="wwav">${wwAv(id)}${twr}${bdg}${dn ? '<i class="wck">✓</i>' : ''}</span><b>${pkM(k >= 0, wwNeed(W, my) > 1 ? k + 1 : '')}${lv}${esc(p.name)}${id === my ? ' (คุณ)' : ''}</b>${wwBarNow ? `<span class="wpbr"><span class="wpb">${wwBarNow.of(id)}</span><em>${wwBarNow.pct(id) ? wwBarNow.pct(id) + '%' : ''}</em></span>` : ''}${tag}</${pick ? 'button' : 'div'}>`;
@@ -10342,7 +10352,7 @@ let wwFxDone = {}, wwFxT = 0;
 function wwScene(W, id, burn){
   const vs = wwAlive(W).filter(x => x !== id).slice(0, 14), n = vs.length;
   const rws = Math.max(1, Math.ceil(n / 7)), per = Math.ceil(n / rws);
-  const pos = vs.map((v, i) => { const r = Math.floor(i / per), c = i % per, cnt = Math.min(per, n - r * per), st = Math.min(44, 290 / Math.max(1, cnt)), m = (cnt - 1) / 2, d = Math.abs(c - m) / Math.max(1, cnt / 2); return { v, i, r, o: ((c - m) * st + (rws > 1 && r % 2 ? st / 2 : 0)).toFixed(0), y: (r * 27 + (1 - d * d) * 7).toFixed(0) }; }).sort((a, b) => b.r - a.r || a.i - b.i);
+  const pos = vs.map((v, i) => { const r = Math.floor(i / per), c = i % per, cnt = Math.min(per, n - r * per), st = Math.min(44, 290 / Math.max(1, cnt)), m = (cnt - 1) / 2, d = Math.abs(c - m) / Math.max(1, cnt / 2); return { v, i, r, o: ((c - m) * st).toFixed(0), y: (r * 44 + (1 - d * d) * 7).toFixed(0) }; }).sort((a, b) => b.r - a.r || a.i - b.i);
   const fire = '<svg class="wscn-bf" viewBox="0 0 80 90" aria-hidden="true"><path d="M8 82l64-14M10 70l62 16" stroke="#6b3e1f" stroke-width="7" stroke-linecap="round"/><path class="f1" d="M40 74c-16 0-24-10-21-22 2-9 9-13 10-23 7 6 8 12 7 17 3-2 6-7 6-12 10 8 18 18 17 28-1 8-7 12-19 12z" fill="#ff8a3d"/><path class="f2" d="M40 74c-8 0-12-6-10-12 1-5 5-7 5-12 4 3 5 7 4 10 2-1 4-4 4-7 5 4 9 9 8 14 0 4-4 7-11 7z" fill="#ffd34d"/></svg>';
   return `<div class="wscn${burn ? ' burn' : ''}"><div class="wscn-sky"></div>
     <div class="wscn-st"><svg class="wscn-pole" viewBox="0 0 40 160" aria-hidden="true"><rect x="16" y="0" width="8" height="160" rx="3" fill="#7a4a24"/><rect x="2" y="26" width="36" height="7" rx="3" fill="#7a4a24"/></svg>
