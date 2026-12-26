@@ -4733,7 +4733,7 @@ body.away .hsh8{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 html body .hbt8 button{height:46px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;white-space:nowrap}
 .hbt8 svg{width:20px;height:20px;flex:none}
 html body .hbt8 .m{background:var(--n-ac)!important;color:#fff!important;box-shadow:0 2px 6px -3px rgba(46,157,240,.45),inset 0 1px 0 rgba(255,255,255,.3)!important}
-html body .hbt8 .f{background:#ffdf8f!important;color:#2a2130!important;box-shadow:0 2px 6px -3px rgba(190,140,40,.55),inset 0 1px 0 rgba(255,255,255,.6)!important}
+html body .hbt8 .f{background:#ffd34d!important;color:#2a2130!important;box-shadow:0 2px 6px -3px rgba(190,140,40,.55),inset 0 1px 0 rgba(255,255,255,.6)!important}
 .hbt8 .bzoff{opacity:.5}
 .hst8{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 9px;line-height:1.5}
 .hst8 b{font-size:16px;font-weight:700}.hst8 small{margin-left:6px;font-size:12.5px;color:var(--n-mu)}
@@ -5277,6 +5277,11 @@ html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm{flex-direction:row;flex-wrap:wra
 .wd2-ph,.wd2-em{border:2px solid #d9b45f;box-shadow:0 0 0 4px #0b0e14}.wd2-pa:after{inset:0;border-radius:20px}
 .wg-ph{border:2px solid #d9b45f;box-shadow:0 0 0 4px #0b0e14}
 </style>
+<style id="v415">
+/* วงกลมเลือกเกม ขอบขาวหนา ไม่กลืนพื้น (หน้าแรก + หน้าทั้งหมด) */
+html.th-l body #gCards .gcard .gimg,html.th-l body #gAll .gcard .gimg{box-shadow:0 0 0 3px #fff,0 2px 6px 3px rgba(0,0,0,.3)!important}
+html body #gCards{padding-top:10px;margin-top:-8px}html body #gCards .gcard{gap:8px}
+</style>
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true"><svg viewBox="0 0 100 100" width="140" height="140"><circle cx="50" cy="50" r="50" fill="#f9b200"/><mask id="spm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><g transform="translate(50 50) scale(0.09962 -0.09962) translate(-300.0 -155.0)" fill="none" stroke="#fff" stroke-width="112"><path class="sp-a" pathLength="1" d="M111.6 230.5A195 195 0 0 0 495 180L495 -125"/><path class="sp-b" pathLength="1" d="M495 75L105 75L105 -125"/></g></mask><g mask="url(#spm)"><path d="M540.0 -110.0L540.0 180.0L540.0 180.0L539.6 193.9L538.4 207.7L536.4 221.5L533.6 235.1L530.0 248.5L525.7 261.7L520.6 274.6L514.7 287.2L508.1 299.5L500.9 311.3L492.9 322.7L484.3 333.7L475.1 344.1L465.4 353.9L455.0 363.2L444.1 371.9L432.8 379.9L421.0 387.3L408.8 393.9L396.2 399.9L383.4 405.1L370.2 409.5L356.8 413.2L343.2 416.1L329.5 418.2L315.6 419.5L301.7 420.0L287.9 419.7L274.0 418.6L260.2 416.7L246.6 414.0L233.2 410.5L219.9 406.2L207.0 401.2L194.3 395.5L182.0 389.0L170.1 381.8L158.7 374.0L147.7 365.5L137.2 356.3L127.3 346.6L117.9 336.3L109.2 325.5L101.1 314.3L93.6 302.5L86.9 290.4L80.9 277.8L75.6 265.0L176.4 265.0L181.1 271.4L186.1 277.6L191.4 283.5L197.0 289.1L202.9 294.4L209.1 299.3L215.5 304.0L222.2 308.3L229.1 312.2L236.2 315.8L243.5 318.9L250.9 321.7L258.5 324.1L266.1 326.1L273.9 327.7L281.8 328.9L289.6 329.6L297.6 330.0L305.5 329.9L313.4 329.4L321.3 328.5L329.1 327.1L336.9 325.4L344.5 323.2L352.0 320.7L359.4 317.7L366.6 314.4L373.6 310.7L380.4 306.6L387.0 302.2L393.3 297.4L399.4 292.3L405.2 286.9L410.7 281.2L415.9 275.2L420.8 269.0L425.3 262.4L429.5 255.7L433.3 248.7L436.8 241.6L439.8 234.3L442.5 226.8L444.8 219.2L446.7 211.5L448.1 203.7L449.2 195.8L449.8 187.9L450.0 180.0L450.0 120.0L60.0 120.0L60.0 -110.0L150.0 -110.0L150.0 30.0L450.0 30.0L450.0 -110.0Z" transform="translate(50 50) scale(0.09962 -0.09962) translate(-300.0 -155.0)" fill="#fff"/></g></svg></div>
@@ -5545,7 +5550,7 @@ html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm{flex-direction:row;flex-wrap:wra
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 414; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 415; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
