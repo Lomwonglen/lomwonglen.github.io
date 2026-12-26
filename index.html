@@ -5571,7 +5571,7 @@ html body .wwov .wv9 .av{width:44px;height:44px;font-size:25px;flex:none}.wv9 .w
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 417; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 418; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -7111,7 +7111,7 @@ $('sndBtn').onclick = () => { sndOn = !sndOn; try { localStorage.setItem('pg_snd
 $('invBtn').onclick = () => { try { localStorage.setItem('pg_noinv', pzNoInv() ? '0' : '1'); } catch (e) {} paintSnd(); };
 $('vibBtn').onclick = () => { vibOn = !vibOn; try { localStorage.setItem('pg_vib', vibOn ? '1' : '0'); } catch (e) {} paintSnd(); vib(80); };
 paintSnd();
-const CD_LEN = 7400, CD_SEC = CD_LEN + 5000, secSeen = new Set();
+const CD_LEN = 7400, CD_SEC = CD_LEN + 5000, WW_SEC = 5600, cdNoSec = s => s.phase === 'ww' && !!s.ww && s.ww.st === 'deal', secSeen = new Set();
 let secN = 0, secIv = 0;
 function secShow(n, what){ const el = $('secw'); $('secwS').textContent = what + 'จะมาใน'; if (el.hidden) el.hidden = false; if (n !== secN){ secN = n; $('secwN').textContent = n; const e = $('secwN'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); beep(n === 1 ? 880 : 660, .1); vib(20); } }
 function secHide(){ $('secw').hidden = true; secN = 0; clearInterval(secIv); secIv = 0; }
@@ -7151,7 +7151,7 @@ function cdFill(s){
 function cdAnim(){
   cdRaf = 0;
   const s = lastRoom && lastRoom.state, end = ovEnd(s); if (!end || $('cd').hidden) return;
-  const sh = s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'avl') ? 5000 : 0, x = Math.min(1, Math.max(0, 1 - (end - sh - Date.now()) / cdTotal));
+  const sh = s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'avl') && !cdNoSec(s) ? 5000 : 0, x = Math.min(1, Math.max(0, 1 - (end - sh - Date.now()) / cdTotal));
   let sum = 0;
   cdPlan.forEach(c => {
     const v = planAt(c.k, x); sum += v;
@@ -7172,13 +7172,14 @@ function cdTick(s){
   const end = ovEnd(s), left = end ? end - Date.now() : 0;
   if (left > 0){
     clearTimeout(cdHide); cdHide = 0;
+    if (s.cdKind === 'sec'){ cdN = 1; cdPreOn = false; clearTimeout(cdPreT); $('cd').hidden = true; secShow(Math.min(5, Math.ceil(left / 1000)), 'บท'); if (s.ww) secSeen.add(s.ww.pk); return; }
     if (cdN === null){ cdN = 1; cdPreOn = false; clearTimeout(cdPreT); cdFill(s); $('cd').hidden = false; beep(440, .12); }
     if (!cdRaf) cdRaf = requestAnimationFrame(cdAnim);
-    if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'avl')){ if (left <= 5000){ secShow(Math.ceil(left / 1000), s.phase === 'uc' ? 'คำ' : 'บท'); const G = s.ww || s.uc; if (G) secSeen.add(G.pk); } else secHide(); }
+    if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'avl') && !cdNoSec(s)){ if (left <= 5000){ secShow(Math.ceil(left / 1000), s.phase === 'uc' ? 'คำ' : 'บท'); const G = s.ww || s.uc; if (G) secSeen.add(G.pk); } else secHide(); }
   } else if (cdN !== null){
     cdN = null;
     if (!s || (s.phase !== 'play' && s.phase !== 'custom' && s.phase !== 'ww' && s.phase !== 'ins' && s.phase !== 'uc' && s.phase !== 'cheese' && s.phase !== 'sf' && s.phase !== 'md' && s.phase !== 'avl')){ $('cd').hidden = true; secHide(); return; }
-    if (s.cdKind === 'intro' && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'cheese' || s.phase === 'sf' || s.phase === 'md' || s.phase === 'avl')){ try { if (s.phase === 'avl') avRender(); else if (s.phase === 'md') mdRender(); else if (s.phase === 'sf') sfRender(); else if (s.phase === 'uc') ucRender(); else if (s.phase === 'cheese') chRender(); else wwRender(); } catch (e) {}
+    if ((s.cdKind === 'intro' || s.cdKind === 'sec') && (s.phase === 'ww' || s.phase === 'uc' || s.phase === 'cheese' || s.phase === 'sf' || s.phase === 'md' || s.phase === 'avl')){ try { if (s.phase === 'avl') avRender(); else if (s.phase === 'md') mdRender(); else if (s.phase === 'sf') sfRender(); else if (s.phase === 'uc') ucRender(); else if (s.phase === 'cheese') chRender(); else wwRender(); } catch (e) {}
       secHide(); $('cd').hidden = true; $('cd').classList.remove('done'); beep(988, .2); vib([60, 40, 60]); fetchRoom(); return; }
     cdPlan.forEach(c => { c.pc.textContent = 'พร้อม'; c.u.style.width = '100%'; c.el.classList.add('ok'); });
     $('cdPc').textContent = '100%'; $('cdBar').style.width = '100%'; $('cd').classList.add('done');
@@ -9746,30 +9747,46 @@ async function wwStart(restart, next, fresh1){
   if (r.error) return showErr('เตรียมเกมไม่ได้', r.error);
   const W = { roles, alive, order, deck: wwDeckTxt(deck), cfg: c, day: 1, st: 'role', pk: rid(6), gk: rid(6), t0: wwIso(CD_SEC), to: c.flow === 'mod' ? null : wwIso(30000 + CD_SEC), gLast: null, witch: { s: 1, p: 1 }, ann: [], log: [], shot: [], dpId: order.find(id => roles[id] === 'dopp') || null, tower: c.tower && order.includes(kc.first) ? kc.first : null };
   { const P0 = next && wwW(); Object.assign(W, P0 && P0.st === 'over' && (P0.rd || 1) < (P0.rds || 1) ? { rd: (P0.rd || 1) + 1, rds: P0.rds, hist: wwHist(P0) } : { rd: 1, rds: Math.min(5, Math.max(1, +c.rounds || 1)), hist: [] }); }
-  const gid = rid(8), dl = !restart || !!fresh1;   // เกมใหม่ = หน้าตกลงกันก่อน (ยังไม่เห็นบท ไม่จับเวลา) แล้วค่อยนับถอยหลังดูบท
+  const gid = rid(8), dl = !restart || !!fresh1;   // เกมใหม่: หน้าโหลดเกม → หน้าตกลงกัน (ไม่จับเวลา) → นับ 5 วิ → ดูบท
   if (dl) Object.assign(W, { st: 'deal', to: null, t0: wwIso(0) });
-  r = await db.from('rooms').update({ state: { ...kc, game: 'wolf', phase: 'ww', gid, g0: (next && lastRoom.state && lastRoom.state.g0) || Date.now(), rs: rid(5), ...(dl ? {} : { cdTo: new Date(Date.now() + CD_SEC).toISOString(), cdKind: 'intro' }), ww: W } }).eq('id', roomId);
+  r = await db.from('rooms').update({ state: { ...kc, game: 'wolf', phase: 'ww', gid, g0: (next && lastRoom.state && lastRoom.state.g0) || Date.now(), rs: rid(5), cdTo: new Date(Date.now() + (dl ? CD_LEN : CD_SEC)).toISOString(), cdKind: 'intro', ww: W } }).eq('id', roomId);
   if (r.error) return showErr('เริ่มไม่ได้', r.error);
   statEv('game', 'g' + gid, { g: 'wolf', n });
 }
 /* หน้าตกลงกันก่อนเริ่ม: ทุกคนเห็นจอเดียวกัน กัปตันกดคนเดียว */
-let wwDlQ = Promise.resolve();
-const wwDealCfg = (st, c) => st.cfg ? { cfg: { ...st.cfg, ww: { ...(st.cfg.ww || {}), reveal: !!c.reveal, sim: !!c.sim } } } : {};
+/* v418: ค่าที่กัปตันกดเก็บในเครื่องก่อน (wwDl) จอกัปตันยึดค่านี้จนกดเริ่ม ค่าเก่าที่เซิร์ฟเวอร์ตอบมาช้าทับไม่ได้
+   ส่งขึ้นเซิร์ฟเวอร์ทีละครั้ง เฉพาะค่าล่าสุด ไม่ไล่ส่งทุกครั้งที่กด */
+let wwDl = { pk: '', c: null, sent: '', go: 0 }, wwDlT = 0, wwDlP = null;
+const wwDlOf = W => ({ reveal: !!W.cfg.reveal, sim: !!W.cfg.sim });
+const wwDlCfg = (W, own) => own && wwDl.pk === W.pk && wwDl.c ? { ...W.cfg, ...wwDl.c } : W.cfg;
+const wwDealCfg = (st, c) => st.cfg ? { cfg: { ...st.cfg, ww: { ...(st.cfg.ww || {}), ...c } } } : {};
+const wwDealMine = () => { const W = wwW(); return W && W.st === 'deal' && lastRoom.owner_id === me.id ? W : null; };
 function wwDealSet(k, v){
-  const W = wwW(); if (!W || W.st !== 'deal' || lastRoom.owner_id !== me.id || !!W.cfg[k] === v) return;
-  W.cfg = { ...W.cfg, [k]: v }; vib(8); wwDraw();
-  const c = W.cfg; pickWW = { ...pickWW, reveal: !!c.reveal, sim: !!c.sim };
-  try { const o = wwSaved(); localStorage.setItem('pg_wwcfg', JSON.stringify({ ...o, reveal: !!c.reveal, sim: !!c.sim })); } catch (e) {}
-  wwDlQ = wwDlQ.then(() => setState(cur => ({ ww: { ...cur.ww, cfg: { ...cur.ww.cfg, reveal: !!c.reveal, sim: !!c.sim } }, ...wwDealCfg(cur, c) }), cur => cur.ww && cur.ww.pk === W.pk && cur.ww.st === 'deal')).catch(() => {});
+  const W = wwDealMine(); if (!W || (wwDl.pk === W.pk && wwDl.go)) return;
+  if (wwDl.pk !== W.pk) wwDl = { pk: W.pk, c: wwDlOf(W), sent: JSON.stringify(wwDlOf(W)), go: 0 };
+  if (wwDl.c[k] === v) return;
+  wwDl.c = { ...wwDl.c, [k]: v }; vib(8); wwDraw();
+  pickWW = { ...pickWW, ...wwDl.c }; try { localStorage.setItem('pg_wwcfg', JSON.stringify({ ...wwSaved(), ...wwDl.c })); } catch (e) {}
+  clearTimeout(wwDlT); wwDlT = setTimeout(wwDealPush, 220);
+}
+function wwDealPush(){
+  const W = wwDealMine(); if (wwDlP || !W || wwDl.pk !== W.pk || wwDl.go) return;
+  const c = wwDl.c, key = JSON.stringify(c), pk = W.pk; if (key === wwDl.sent) return;
+  wwDlP = setState(cur => ({ ww: { ...cur.ww, cfg: { ...cur.ww.cfg, ...c } }, ...wwDealCfg(cur, c) }), cur => cur.ww && cur.ww.pk === pk && cur.ww.st === 'deal')
+    .then(() => { if (wwDl.pk === pk) wwDl.sent = key; }, () => {}).then(() => { wwDlP = null; wwDealPush();
+      setTimeout(() => { const X = wwDealMine(); if (X && X.pk === wwDl.pk && !wwDlP && JSON.stringify(wwDlOf(X)) !== JSON.stringify(wwDl.c)){ wwDl.sent = ''; wwDealPush(); } }, 1800); });   // บันทึกไม่ติด = ส่งซ้ำเอง
 }
 async function wwDealGo(){
-  const W = wwW(); if (!W || W.st !== 'deal' || lastRoom.owner_id !== me.id || wwBusy) return;
-  wwBusy = true; vib(15); const c = W.cfg;
-  try { await wwDlQ; await setState(cur => ({ ww: { ...cur.ww, cfg: { ...cur.ww.cfg, reveal: !!c.reveal, sim: !!c.sim }, st: 'role', t0: wwIso(CD_SEC), to: cur.ww.cfg.flow === 'mod' ? null : wwIso(30000 + CD_SEC) }, ...wwDealCfg(cur, c), cdTo: new Date(Date.now() + CD_SEC).toISOString(), cdKind: 'intro' }), cur => cur.phase === 'ww' && cur.ww && cur.ww.pk === W.pk && cur.ww.st === 'deal'); } finally { wwBusy = false; }
+  const W = wwDealMine(); if (!W || (wwDl.pk === W.pk && wwDl.go)) return;
+  if (wwDl.pk !== W.pk) wwDl = { pk: W.pk, c: wwDlOf(W), sent: '', go: 0 };
+  clearTimeout(wwDlT); const c = wwDl.c, pk = W.pk; wwDl.go = 1; vib(15); wwDraw();
+  try { if (wwDlP) await wwDlP;
+    await setState(cur => ({ ww: { ...cur.ww, cfg: { ...cur.ww.cfg, ...c }, st: 'role', t0: wwIso(WW_SEC), to: cur.ww.cfg.flow === 'mod' ? null : wwIso(30000 + WW_SEC) }, ...wwDealCfg(cur, c), cdTo: wwIso(WW_SEC), cdKind: 'sec' }), cur => cur.phase === 'ww' && cur.ww && cur.ww.pk === pk && cur.ww.st === 'deal');
+  } catch (e) {} setTimeout(() => { if (wwDl.pk === pk){ wwDl.go = 0; const X = wwDealMine(); if (X && X.pk === pk) wwDraw(); } }, 4000);   // ส่งไม่ผ่าน = กดใหม่ได้
 }
 function wwDealHtml(W, own){
   const ic = { a: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', b: '<path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.500 3.300M6.500 6.500A17 17 0 0 0 2 12s3.500 7 10 7a9.800 9.800 0 0 0 5-1.400M3 3l18 18"/>', c: '<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="3.200"/><circle cx="12" cy="12" r="1.900" opacity=".55"/><circle cx="19" cy="12" r="1.900" opacity=".55"/></g>', d: '<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="3.200"/><circle cx="12" cy="12" r="3.200"/><circle cx="19" cy="12" r="3.200"/></g>' };
-  const o = (k, v, i, n, d) => { const on = !!W.cfg[k] === v; return `<div class="dlc${on ? ' on' : ''}"${own ? ` data-ww="dl" data-k="${k}" data-v="${v ? 1 : 0}" role="button" tabindex="0" aria-pressed="${on}"` : ''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><b>${n}</b><span>${d}</span></div>`; };
+  const cf = wwDlCfg(W, own), o = (k, v, i, n, d) => { const on = !!cf[k] === v; return `<div class="dlc${on ? ' on' : ''}"${own ? ` data-ww="dl" data-k="${k}" data-v="${v ? 1 : 0}" role="button" tabindex="0" aria-pressed="${on}"` : ''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><b>${n}</b><span>${d}</span></div>`; };
   return `<div class="dlq"><h4>ตายแล้วเปิดบทไหม</h4><div class="dlg">${o('reveal', true, 'a', 'เปิด', 'รู้เลยว่าคนตายเป็นใคร เดาง่ายขึ้น')}${o('reveal', false, 'b', 'ไม่เปิด', 'ต้องเดากันต่อ ยากขึ้น')}</div></div><div class="dlq"><h4>กลางคืนใช้พลังแบบไหน</h4><div class="dlg">${o('sim', false, 'c', 'ทีละบท', 'สมจริงกว่า เหมาะกับนั่งวงเดียวกัน')}${o('sim', true, 'd', 'พร้อมกัน', 'เร็วกว่า เหมาะกับอยู่คนละที่')}</div></div>`;
 }
 /* ใช้พลังพร้อมกัน: ในฐานข้อมูลเป็นช่วงเดียว step 'all' · แต่ละจอมองเป็นช่วงของบทตัวเอง คนไม่มีพลัง = ทายหมาป่า */
@@ -10349,7 +10366,7 @@ function wwDraw(){
   const pickable = act && !sent && !W.hold && (['vote', 'night', 'hunt'].includes(W.st) || !!duel);
   if (W.st === 'over'){ field = wwOverHtml(W, my); if (W.win !== 'x') setTimeout(() => wwConfetti(W.pk), WW_END[W.win === 'w' ? 'w' : W.win === 't' ? 't' : 'v'].dur * 1000); }
   else if (W.st === 'nwarn') field = '';
-  else if (W.st === 'deal'){ field = wwDealHtml(W, own); bt = own ? '<button type="button" class="pri" data-ww="dgo">เริ่มดูบท</button>' : ''; }
+  else if (W.st === 'deal'){ field = wwDealHtml(W, own); { const g = wwDl.pk === W.pk && wwDl.go; bt = own ? `<button type="button" class="pri" data-ww="dgo"${g ? ' disabled' : ''}>${g ? 'กำลังเริ่ม…' : 'เริ่มดูบท'}</button>` : ''; } }
   else if (W.st === 'role' && act && (!sent || keepCd)){
     const r = W.roles[my], tm = wwIsW(r) || r === 'minion' ? W.order.filter(id => id !== my && wwIsW(W.roles[id])) : r === 'mason' ? W.order.filter(id => id !== my && W.roles[id] === 'mason') : [];
     const ar = wwArt(W, my, r);
