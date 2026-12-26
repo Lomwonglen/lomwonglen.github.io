@@ -5250,7 +5250,6 @@ html body .wscn-crowd,html body .wstand .wscn-crowd{left:50%;top:calc(var(--S) -
 html body .wwov .wzn:has(.wwcl:nth-child(4)) .wzg .wwcl,html body .wwov .wzn:has(.wzb+.wzb) .wzg .wwcl{width:55px;padding-top:2px;gap:0}html body .wwov .wzn:has(.wwcl:nth-child(4)) .wzg .wwcl .av,html body .wwov .wzn:has(.wzb+.wzb) .wzg .wwcl .av{width:34px;height:34px;font-size:19px}.wzn:has(.wwcl:nth-child(4)) .wrt,.wzn:has(.wzb+.wzb) .wrt{font-size:9.5px;padding:0 4px}
 .wzn:has(.wzb+.wzb){gap:4px;padding:4px 2px 5px}.wzn:has(.wzb+.wzb) .wzh{font-size:11.5px}
 html body .wwov .wwgd.w4z:has(+.wzn .wwcl:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px}html body .wwov .wwgd.w4z:has(+.wzn .wwcl:nth-child(4)) .wwcl{padding-top:6px;gap:2px}html body .wwov .wwgd.w4z:has(+.wzn .wwcl:nth-child(4)) .wwcl .av{width:52px;height:52px;font-size:28px}
-@media (max-height:700px){html body .wwov .wwo-card.rl:not(.avrl)>p{font-size:13.5px;line-height:1.4}html body .wwov .wwo-card.rl:not(.avrl)>b{font-size:29px}html body .wwov .wwo-card.rl:not(.avrl) .wwo-you{line-height:1.2}}
 /* Avalon: วงเลขรอบโหวต · ที่นั่งฝั่งขวากลับด้านดาบโล่ */
 .avvt i.at{background:#fff;color:#3d2614}
 .avst.mr .avsw{left:auto;right:-17px;rotate:16deg}.avst.mr .avsh{right:auto;left:-12px;top:15px}
@@ -5258,18 +5257,18 @@ html body .wwov .wwgd.w4z:has(+.wzn .wwcl:nth-child(4)){grid-template-columns:re
 .avk3 .av{width:104px;height:104px;font-size:56px}.avk3 .k1{font-size:20px;opacity:0;animation:wdFi .5s 1.7s forwards}
 .infx.avk3>b.k2{font-size:46px;line-height:1.3;opacity:0;animation:avK .55s 3.6s cubic-bezier(.2,1.4,.4,1) forwards}.avk3 .k3{opacity:0;font-size:22px;animation:wdFi .5s 4.7s forwards}
 @keyframes avK{from{opacity:0;transform:scale(1.9)}to{opacity:1;transform:none}}
-/* การ์ดบท: ไพ่ใบใหญ่ ขอบทอง */
-html body .wwov .wwo-card.rl{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:296px!important;min-height:405px;padding:0 14px 16px!important;gap:3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff!important;background:#0b0e14!important;border:2px solid #d9b45f!important;border-radius:22px!important;outline:5px solid #0b0e14;box-shadow:none!important}
-html body .wwov .wwo-card.rl .wwo-pw{flex:1 0 226px;align-self:stretch;position:relative;margin:0 -14px -48px!important;z-index:-1;min-height:0}
-html body .wwov .wwo-card.rl .wwo-ph{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
-html body .wwov .wwo-card.rl>b,html body .wwov .wwo-card.rl .wwo-tm,html body .wwov .wwo-card.rl .wwo-tm *,html body .wwov .wwo-card.rl .avnt{color:#fff!important}
-html body .wwov .wwo-card.rl .wwo-you{color:#d6dae6!important}
-html body .wwov .wwo-card.rl>p{color:#e6e9f2!important;border-top:0!important;margin-top:2px!important;padding-top:4px!important}
+/* การ์ดบท v416: รูปเต็มไม่ครอป ขอบทอง · ป้ายชื่อคาบขอบล่าง · คำอยู่นอกกรอบ (ความสูงรูป --ph คิดใน rlFit) */
+html body .wwov .wwo-card.rl,html body .wwov .wwo-card.rl.avrl{position:relative;width:100%!important;max-width:350px!important;box-sizing:border-box;min-height:0!important;margin:0 auto;padding:6px 0 2px!important;gap:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;color:#fff!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+html body .wwov .wwo-card.rl .wwo-pw{position:relative;flex:none;align-self:center;box-sizing:border-box;height:var(--ph,330px);aspect-ratio:4/5;margin:0!important;border:2px solid #d9b45f;border-radius:22px;outline:5px solid #0b0e14;overflow:hidden;background:#0b0e14}
+html body .wwov .wwo-card.rl .wwo-ph{display:block;width:100%!important;height:100%!important;margin:0;border:0;border-radius:0;box-shadow:none;object-fit:cover}
+html body .wwov .wwo-card.rl .wwo-you{display:none}
+html body .wwov .wwo-card.rl>b{position:relative;z-index:2;max-width:100%;box-sizing:border-box;margin:-30px 0 4px!important;padding:4px 24px 6px;font-size:26px!important;line-height:1.3!important;white-space:nowrap;border-radius:14px;color:#fff!important;background:#0b0e14;border:2px solid #d9b45f}
+html body .wwov .wwo-card.rl .wwo-tm,html body .wwov .wwo-card.rl .wwo-tm *,html body .wwov .wwo-card.rl .avnt{color:#fff!important}
+html body .wwov .wwo-card.rl>p{color:#e6e9f2!important;border-top:0!important;margin:2px 0 0!important;padding:0 6px!important}
 html body .wwov .wwo-card.rl>small{background:var(--c)!important;color:#fff!important}
-html body .wwov .wwo-card.rl *{text-shadow:0 1px 3px rgba(0,0,0,.8)}html body .wwov .wwo-card.rl .av,html body .wwov .wwo-card.rl .av *{text-shadow:none}
-html body .wwov .wwo-card.rl.off{background:#0b0e14!important}html body .wwov .wwo-card.rl.off::after{color:#d6dae6}
-html body .wwov .wwo-card.avrl.f1,html body .wwov .wwo-card.avrl.f2,html body .wwov .wwo-card.avrl.f3,html body .wwov .wwo-card.avrl.f4{padding:0 14px 12px!important;min-height:0}
-html body .wwov .wwo-card.avrl.f1 .wwo-pw{flex-basis:226px}html body .wwov .wwo-card.avrl.f2 .wwo-pw{flex-basis:210px}html body .wwov .wwo-card.avrl.f3 .wwo-pw{flex-basis:200px}html body .wwov .wwo-card.avrl.f4 .wwo-pw{flex-basis:165px}
+html body .wwov .wwo-card.rl>p,html body .wwov .wwo-card.rl .avnt,html body .wwov .wwo-card.rl .wwo-tm{text-shadow:0 1px 3px rgba(0,0,0,.8)}html body .wwov .wwo-card.rl .av{text-shadow:none}
+html body .wwov .wwo-card.rl.rs>p{font-size:13.5px!important;line-height:1.42!important}html body .wwov .wwo-card.rl.rs{gap:2px}html body .wwov .wwo-card.rl.rs>b{font-size:23px!important;margin-top:-28px!important}html body .wwov .wwo-card.rl.rs .wwo-tm{margin-top:3px!important;gap:3px 12px!important}
+html body .wwov .wwo-card.rl.off{background:none!important}html body .wwov .wwo-card.rl.off .wwo-pw{visibility:visible;display:flex;align-items:center;justify-content:center}html body .wwov .wwo-card.rl.off .wwo-ph{visibility:hidden;position:absolute}html body .wwov .wwo-card.rl.off .wwo-pw::after{content:'ซ่อนบทไว้แล้ว';font-size:17px;font-weight:700;color:#d6dae6}html body .wwov .wwo-card.rl.rl.off::after{content:none!important}
 html body .wwov.avov.s-see{background:#0b1220!important;color:#fff}
 html body .wwov.avov.s-see #wwoN b,html body .wwov.avov.s-see #wwoN span,html body .wwov.avov.s-see #wwoS,html body .wwov.avov.s-see #wwoDn,html body .wwov.avov.s-see #wwoDn span,html body .wwov.avov.s-see [data-av="endq"]{color:#d6dae6!important}html body .wwov.avov.s-see #wwoN b{color:#fff!important}
 html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin-top:6px;width:100%}.wwo-card.rl:not(.avrl) .wwo-tm small{flex:0 0 100%;text-align:center}html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm span{display:block;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm .av{display:inline-flex;vertical-align:middle;margin-right:6px}
@@ -5281,6 +5280,14 @@ html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm{flex-direction:row;flex-wrap:wra
 /* วงกลมเลือกเกม ขอบขาวหนา ไม่กลืนพื้น (หน้าแรก + หน้าทั้งหมด) */
 html.th-l body #gCards .gcard .gimg,html.th-l body #gAll .gcard .gimg{box-shadow:0 0 0 3px #fff,0 2px 6px 3px rgba(0,0,0,.3)!important}
 html body #gCards{padding-top:10px;margin-top:-8px}html body #gCards .gcard{gap:8px}
+/* หน้าดูบท จิ้มบท = รูปเต็มใบใหญ่ แบบเดียวกับการ์ดบท */
+.rcv{padding:0 14px;background:#0b1220}
+.rcc,.rcc.tw,.rcc.tt{--c:#59a8ee;width:100%;max-width:360px;min-height:0;padding:0;border-radius:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center}.rcc.tw{--c:#e5565b}.rcc.tt{--c:#8a5cc4}
+.rcc .rch{align-self:stretch;justify-content:flex-end;height:46px;padding:0;margin:0 0 4px}html.th-l body #rcDlg .rcc .x,html body #rcDlg .rcc .x{background:#1d2638!important;color:#fff!important}
+.rcc .rcp{display:block}.rcc .rcp img{width:auto;height:min(414px,calc((100vw - 32px)*1.25),calc(100dvh - 300px));aspect-ratio:4/5;object-fit:cover;border:2px solid #d9b45f!important;border-radius:22px;box-shadow:0 0 0 5px #0b0e14!important}
+.rcc h3{position:relative;z-index:2;margin:-28px 0 0;padding:4px 26px 6px;font-size:26px;line-height:1.3;white-space:nowrap;border:2px solid #d9b45f;border-radius:14px;background:#0b0e14}
+.rcn{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 6px}.rcc .rcn small{margin:0;min-width:104px;background:var(--c);color:#fff}
+.rcc p{min-height:96px;padding:0 6px;color:#e6e9f2}
 </style>
 </head>
 <body>
@@ -5550,7 +5557,7 @@ html body #gCards{padding-top:10px;margin-top:-8px}html body #gCards .gcard{gap:
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 415; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 416; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9625,7 +9632,7 @@ function rcDraw(){
   if (!d.querySelector('.rcb') || d.dataset.g !== rcG){ d.dataset.g = rcG;
     d.innerHTML = `<div class="rch"><h3>${C.t}</h3>${X}</div><div class="rcb" style="--r:${rows};--g:${C.g.length}">${C.g.map(([n, t]) => `<h4 class="t${t}">${n}</h4><div class="rcg">${A.filter(x => x.t === t).map(x => `<button type="button" data-rck="${i++}" class="t${t}"><img src="${x.u}" alt=""><b>${esc(C.r(x.k).n)}</b></button>`).join('')}</div>`).join('')}</div><div class="rcv" hidden></div>`; }
   const v = d.querySelector('.rcv'); v.hidden = !x; if (!x){ v.innerHTML = ''; return; }
-  v.innerHTML = `<div class="rcc t${x.t}"><div class="rch"><h3>${esc(R.n)}</h3>${X}</div><div class="rcp">${ar(-1, 'บทก่อนหน้า', 'M15 18l-6-6 6-6')}<img src="${x.u}" alt="">${ar(1, 'บทถัดไป', 'M9 18l6-6-6-6')}</div><small>${x.n}</small><p>${esc(R.d)}</p></div>`;
+  v.innerHTML = `<div class="rcc t${x.t}"><div class="rch">${X}</div><div class="rcp"><img src="${x.u}" alt=""></div><h3>${esc(R.n)}</h3><div class="rcn">${ar(-1, 'บทก่อนหน้า', 'M15 18l-6-6 6-6')}<small>${x.n}</small>${ar(1, 'บทถัดไป', 'M9 18l6-6-6-6')}</div><p>${esc(R.d)}</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rco]'); if (b) rcOpen(b.dataset.rco); });
 /* ---------- เกมล่าหมาป่า ---------- */
@@ -10248,12 +10255,14 @@ let wwPreK = null, wwSfxK = '';
 let wwCdOff = '';
 const wwKeepCd = W => W.st === 'role' && !W.dpId && !W.order.some(id => W.roles[id] === 'cupid');
 document.addEventListener('click', e => { const c = e.target.closest('#wwoF .wwo-card.rl'), W = c && wwW(); if (!W || !wwKeepCd(W) || !(wwSent === W.pk || wwSub(W, pid(roomId)))) return; wwCdOff = wwCdOff === W.pk ? '' : W.pk; vib(8); wwDraw(); });
-/* การ์ดบทต้องพอดีจอ ไม่ต้องเลื่อน: ล้นเท่าไหร่หดความสูงรูปเท่านั้น (ไม่ต่ำกว่า 160) */
+/* การ์ดบทต้องพอดีจอ ไม่ต้องเลื่อน: รูปไม่ครอป ย่อทั้งใบให้พอดี · รูปเล็กไปค่อยย่อตัวหนังสือ (หมาป่า + Avalon) */
 function rlFit(){
-  const c = $('wwoF').querySelector('.wwo-card.rl'), ov = $('wwOv'), pw = c && c.querySelector('.wwo-pw'); if (!pw) return;
-  const k = innerHeight + 'x' + ov.clientHeight; if (c.dataset.rf === k) return; c.dataset.rf = k;
-  c.style.minHeight = pw.style.flex = '';
-  for (let i = 0; i < 3; i++){ const o = ov.scrollHeight - ov.clientHeight, h = pw.offsetHeight; if (o <= 1) return; c.style.setProperty('min-height', '0', 'important'); pw.style.flex = '0 0 ' + Math.max(160, h - o) + 'px'; }
+  const F = $('wwoF'), c = F.querySelector('.wwo-card.rl'), ov = $('wwOv'); if (!c) return;
+  const k = innerWidth + 'x' + ov.clientHeight; if (c.dataset.rf === k) return; c.dataset.rf = k;
+  const top = Math.min(370, (Math.min(350, F.clientWidth) - 10) * 1.25), ok = () => ov.scrollHeight <= ov.clientHeight + 1 && F.scrollHeight <= F.clientHeight + 1;
+  for (const z of [0, 1]){ let h = top; c.classList.toggle('rs', !!z); c.style.setProperty('--ph', h + 'px');
+    while (h > 170 && !ok()) c.style.setProperty('--ph', (h -= 6) + 'px');
+    if (h >= 230) return; }
 }
 function wwDraw(){
   { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb && wwW()) pb.textContent = 'บทของฉัน'; }
@@ -12577,12 +12586,6 @@ function avAnim(S, fx){
   const a = [...T.querySelectorAll('.avst.tm')], ids = a.map(e => e.dataset.cid), old = avTmP.pk === S.pk ? avTmP.a : S.st === 'team' ? [] : ids;
   a.forEach(e => { if (!old.includes(e.dataset.cid)) e.classList.add('nw'); }); avTmP = { pk: S.pk, a: ids };
 }
-/* รูปบทเท่าเกมหมาป่าเสมอ · จอไม่พอให้ข้อความกับช่องว่างบีบทีละขั้น (รูปย่อเป็นทางสุดท้าย) */
-function avFit(){
-  const c = $('wwoF').querySelector('.avrl'), ov = $('wwOv'); if (!c || c.dataset.ft) return; c.dataset.ft = 1;
-  const ok = () => ov.scrollHeight <= ov.clientHeight + 1 && $('wwoF').scrollHeight <= $('wwoF').clientHeight + 1;
-  for (const k of ['', 'f1', 'f2', 'f3', 'f4']){ if (k) c.classList.add(k); if (ok()) return; }
-}
 function avDraw(){
   const S = avW(); if (!S) return;
   if (ovEnd(lastRoom.state) > Date.now()) return;
@@ -12672,7 +12675,7 @@ function avDraw(){
     if (S.st === 'team') mb.push('<button type="button" data-av="skip">ข้าม King</button>');
     mb.push('<button type="button" data-av="redoq">เริ่มใหม่</button>', '<button type="button" data-av="endq" class="inend">จบเกม</button>');
   }
-  wwSet('wwoMod', mb.join('')); avFit();
+  wwSet('wwoMod', mb.join('')); rlFit();
   if (S.st === 'over') avSc = false;
   if (avPeek) wwSet('wwoPk', avPeekHtml(S, my)); else if (avSc) wwSet('wwoPk', ucBoard(S, my));
   $('wwoPk').hidden = !avPeek && !avSc;
