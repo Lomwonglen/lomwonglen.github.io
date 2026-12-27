@@ -5037,6 +5037,17 @@ html body .chmsg .chw{display:flex;justify-content:center;gap:5px;font-style:nor
 html body .chmsg .chw u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;min-width:0}
 html body .chmsg .chw.k{font-weight:700}
 html body .chmsg .chw.die{font-size:19px}
+html body .chmsg>b .chw,html body .chmsg>b .chws{font-style:normal}
+html body .chmsg>b:has(.chw),html body .chmsg>b:has(.chws){font-size:25px;padding:6px 18px}
+html body .chmsg .chws{display:block}
+html body .chmsg>b:has(.chws.m){padding:2px 10px}
+html body .chmsg .chws.m{font-size:17px}
+html body .chmsg>b:has(.chws.m)+span{margin-top:3px;line-height:1.35}
+html body .chmsg .chws em{display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;font-style:normal}
+html body .chmsg .chws em+em::before{content:'· ';padding-left:.25em}
+html body .chmsg .chws{font-size:21px;line-height:1.4}
+html body .chmsg .chws u,html body .chmsg .chws s{display:inline;text-decoration:none}
+html body .chmsg .chws em{max-width:46%}
 html body .chmsg.pre>b{font-size:18px;font-weight:600}
 </style>
 <style id="v397">
@@ -5605,7 +5616,7 @@ html body .wwov.wv .inbd{color:#1b2333;--ink:#1b2333;--tx:#1b2333;--mu:#5b6475;-
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 421; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 422; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -13459,7 +13470,7 @@ const CH_HOLD = 1.9 + (2.9 - 1.9) * CH_SLOW_T;   // เวลาที่หน�
 const CH_KEY = { see: 's', night: 'n', pick: 'a', vote: 'a' };
 const CH_RL = { t: 'หนูตัวจี๊ด', s: 'หนูขี้เซา', f: 'ลูกสมุน', p: 'หนูรับเคราะห์' };
 /* v419: รูปบท (หนูขี้เซา 7 ตัว สุ่มแจกไม่ซ้ำกัน คงเดิมทั้งรอบ) + ฉากครัว ชื่อไฟล์ฉากต้องตรงกับใน <style id="v419"> */
-const CHPIC = {"s": ["p-ch-s1-3849163a.webp", "p-ch-s2-034c5524.webp", "p-ch-s3-3e2ca19a.webp", "p-ch-s4-1b22c4d3.webp", "p-ch-s5-f5679033.webp", "p-ch-s6-43fa6fb7.webp", "p-ch-s7-9e014dd8.webp"], "t": "p-ch-t-4c96ab84.webp", "p": "p-ch-p-98aacf49.webp"};
+const CHPIC = {"s": ["p-ch-s1-3849163a.webp", "p-ch-s2-034c5524.webp", "p-ch-s3-3e2ca19a.webp", "p-ch-s4-1b22c4d3.webp", "p-ch-s5-f5679033.webp", "p-ch-s6-86d4391f.webp", "p-ch-s7-9e014dd8.webp"], "t": "p-ch-t-4c96ab84.webp", "p": "p-ch-p-98aacf49.webp"};
 const CHBG = ["p-bg-che-724c3e38.webp", "p-bg-chn-04413c0a.webp", "p-bg-chd-9094fdd4.webp"];
 const CHR = { s: { n: CH_RL.s, t: 'v', d: 'ตื่นมาชีสหาย หาหนูตัวจี๊ดให้เจอ แล้วโหวตให้ถูก' }, t: { n: CH_RL.t, t: 'w', d: 'ขโมยชีสตอนกลางคืน แล้วเอาตัวรอดจากการโหวต ตั้งแต่ 5 คนขึ้นไป เลือกลูกสมุนมาช่วยได้' }, p: { n: CH_RL.p, t: 't', d: 'ทำให้คนอื่นโหวตคุณ ถ้าได้เสียงมากสุด คุณชนะคนเดียว' } };
 const CHT = { v: 'ทีมหนูขี้เซา', w: 'ทีมจอมโจรตัวจี๊ด', t: 'ทีมหนูรับเคราะห์' }, chTm = r => r === 't' || r === 'f' ? 'w' : r === 'p' ? 't' : 'v';
@@ -13785,6 +13796,8 @@ function chFrame(C, my, t){
   const pl = ids => ids.map(x => inNm(x)).join(' และ ');
   const ln = (a, b, c) => `<i class="chw${c ? ' ' + c : ''}"><u>${a}</u>${b}</i>`, wh = ids => ln(pl(ids), 'ตื่นพร้อมคุณ');   // บรรทัดเดียวเสมอ ชื่อยาวตัดท้าย
   const cz = (g, s) => { F.cz = g ? 'out' : 'in'; return [g ? 'ชีสหายไปแล้ว!' : 'ชีสยังอยู่', s]; };   // v396: สถานะชีสเป็นข้อความหลัก ใครตื่นเป็นข้อความรอง
+  const hd = ids => ids.length > 1 ? `<i class="chws${ids.map(x => wwNm(x)).join('').length > 16 ? ' m' : ''}"><u>${ids.map(x => `<em>${inNm(x)}</em>`).join('')}</u> <s>ตื่นพร้อมคุณ</s></i>` : wh(ids);   // v422: เรื่องที่เพิ่งรู้ = ป้ายใหญ่ สถานะชีสลงไปข้างล่าง
+  const nw = (g, head, sub) => { const c = cz(g, ''); return [head, c[0] + (sub || '')]; };
   wake(my, .6);
   if (here){
     const th = t0, wit = awake.filter(id => id !== th && S[id]), SL = thiefMe ? CH_SLOW_T : CH_SLOW, ts = t <= 1.9 ? t : 1.9 + (t - 1.9) / SL;   // ช่วงหยิบชีสเล่นช้าลง ให้คนที่ตื่นมาด้วยดูทัน
@@ -13799,14 +13812,14 @@ function chFrame(C, my, t){
     if (ts > 3.8){ S[th].smile = 1; S[th].y += chHop(ts, 4.2, .42, 28) + chHop(ts, 4.65, .42, 28); }
     F.at = 1.9 + (3.0 - 1.9) * SL; F.big = true;
     const also = wit.filter(id => id !== my);
-    F.msg = thiefMe ? ['คุณตื่นมาหยิบชีส', (also.length ? wh(also) : 'ไม่มีใครเห็นคุณ') + extra]
-      : ['ชีสถูกขโมย!', ln(inNm(th), 'คือหนูตัวจี๊ด จำไว้ให้ดี', 'k')];
+    F.msg = thiefMe ? [also.length ? hd(also) : 'ไม่มีใครเห็นคุณ', 'คุณตื่นมาหยิบชีส' + extra]
+      : [ln(inNm(th), 'คือหนูตัวจี๊ด'), 'ชีสถูกขโมย! จำไว้ให้ดี'];
     if (!thiefMe) F.cz = 'out';
   } else if (others.length){
     others.forEach(id => wake(id, .9));
     if (t > 1.4){ const k = chEz(chCl(t, 1.4, 1.8)); [my, ...others].forEach(id => { const o = id === my ? others[0] : my; S[id].lx = side(id, o) * k; S[id].rot = S[id].lx * 13; S[id].smile = 1; }); }
     [2, 2.5, 4.6, 5.1].forEach(a => { S[my].y += chHop(t, a, .4, 10); others.forEach(id => { S[id].y += chHop(t, a + .15, .4, 10); }); });
-    F.at = 2.2; F.msg = cz(gone, wh(others) + extra);
+    F.at = 2.2; F.msg = nw(gone, hd(others), extra);
   } else {
     const turn = chEz(chCl(t, 1.1, 1.35)) - 2 * chEz(chCl(t, 1.8, 2.1)) + chEz(chCl(t, 2.6, 2.85));
     S[my].lx = turn; S[my].rot = turn * 14;
@@ -13814,7 +13827,7 @@ function chFrame(C, my, t){
     F.at = 2.2; F.msg = cz(gone, 'คุณตื่นมาคนเดียว' + extra);
     if (chLone(C, my)){
       const pk = chSeen(C);
-      if (pk){ F.open = pk; F.sel = pk; F.msg = cz(gone, ln(inNm(pk), 'ตื่น ' + chHr(C.die[pk][0]), 'k die') + 'จำให้ดี'); }
+      if (pk){ F.open = pk; F.sel = pk; F.msg = nw(gone, ln(inNm(pk), 'ตื่น ' + chHr(C.die[pk][0])), ' · จำให้ดี'); }
       else if (!chSub(C, my)){ F.ask = t >= 2.2; F.msg = cz(gone, 'คุณตื่นคนเดียว<br><b>แตะใครสักคน เพื่อดูลูกเต๋าในแก้วของเขา</b>'); }
     }
   }
