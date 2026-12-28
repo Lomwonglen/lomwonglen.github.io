@@ -5290,15 +5290,11 @@ html body .wwov .wwo-card.rl:not(.avrl) .wwo-tm{flex-direction:row;flex-wrap:wra
 /* วงกลมเลือกเกม ขอบขาวหนา ไม่กลืนพื้น (หน้าแรก + หน้าทั้งหมด) */
 html.th-l body #gCards .gcard .gimg,html.th-l body #gAll .gcard .gimg{box-shadow:0 0 0 3px #fff,0 2px 6px 3px rgba(0,0,0,.3)!important}
 html body #gCards{padding-top:10px;margin-top:-8px}html body #gCards .gcard{gap:8px}
-/* v425 หน้าดูบท: การ์ดลอย พื้นไม่มืด */
-.rcv{padding:0 32px;background:rgba(255,255,255,.82)}
-.rcc{position:relative;width:100%;max-width:340px;min-height:0;padding:0 18px 18px;border-radius:24px;border:1px solid #cfd3de;background:#fff;color:#2a2130;text-align:left;overflow:hidden}
-.rcc .rch{position:absolute;right:12px;top:12px;height:40px;padding:0;margin:0;z-index:3}html.th-l body #rcDlg .rcc .x,html body #rcDlg .rcc .x{background:#fff!important;color:#2a2130!important}
-.rcc .rcp{display:block;margin:0 -18px}.rcc .rcp img{width:100%;height:min(322px,calc(100dvh - 330px));aspect-ratio:auto;object-fit:cover;object-position:50% 22%;border:0!important;border-radius:0;box-shadow:none!important}
-.rct{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}.rct h3{margin:0;font-size:22px;line-height:34px;font-weight:700;white-space:nowrap}.rct.lg h3{font-size:18.5px}
-.rcc .rct small{flex:none;margin:0;padding:0 12px;font-size:13.5px;line-height:26px;font-weight:600;background:#e6f1fd;color:#1f5fa8}.rcc.tw .rct small{background:#fde9ea;color:#b4232a}.rcc.tt .rct small{background:#efe6f8;color:#6b3fa0}
-.rcc p{min-height:50px;padding:0;font-size:15px;line-height:25px;color:#3b3346}#rcDlg[data-g="wolf"] .rcc p{min-height:100px}
-.rcn{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0}.rcn span{font-size:14px;color:#6b6478}html.th-l body #rcDlg .rcn .x,html body #rcDlg .rcn .x{background:#e9ebef!important}
+/* v428 หน้าดูบท: กล่องขาว รูปเต็มไม่ตัด ลูกศรซ้ายขวา */
+.rcv{padding:0 26px;background:rgba(255,255,255,.82)}
+.rcc{max-width:340px;width:100%;min-height:0;padding:14px 10px 20px;border-radius:24px;border:1px solid #cfd3de;background:#fff;color:#2a2130}
+.rcc .rch{height:40px;padding:0 0 0 44px;margin:0 2px 12px}.rcc .rch h3{font-size:21px;white-space:nowrap}
+.rcc .rcp{gap:8px}.rcc small{white-space:nowrap}.rcc p{margin:0 10px}
 </style>
 <style id="v417">
 /* หน้าตกลงกันก่อนเริ่ม */
@@ -5363,6 +5359,17 @@ html body .ltv8{border-radius:5px;box-shadow:none}
 /* v426 แผ่นล่างหน้ารอเริ่มเกม: สีน้ำ */
 html body .lsh8{background:#f4f4f4 url(p-bg-lob-f20dd439.webp) 50% 100%/cover no-repeat}html body #lobbyArea .s8.inv b{color:#4d4758;opacity:1}
 html.rm-n body .ltt8{color:#fff}html.rm-n body .ltt8 span{opacity:.85}
+</style>
+<style id="v428">
+/* เกมหนู: ทอยเต๋า/กลางคืน เลื่อนฉากขึ้นให้โต๊ะอยู่บนพื้นไม้ */
+@media(max-aspect-ratio:66/100){html body .wwov.wv.chov.nt:is(.s-see,.s-night,.s-rev,.s-pick,.s-dusk){background-size:100% 100%,auto 121%!important;background-position:0 0,50% 100%!important}}
+/* เกมหนู: ฉากเปิดกลางคืน/เช้า ภาพ 3D */
+.chroom{background:#0a1226}.chroom.day{background:#27406b}
+.chsc9{position:absolute;inset:0;background:62% 50%/cover no-repeat}.chsc9.xon{background-image:url(p-bg-hon-ddd7305b.webp)}.chsc9.xof{background-image:url(p-bg-hof-ed34d95c.webp);opacity:0;animation:chPeek .3s 1.9s forwards}
+.chsc9.xmo{background-image:url(p-bg-hmo-39817345.webp);animation:chMo 2s .1s cubic-bezier(.25,.7,.3,1) both}@keyframes chMo{from{filter:brightness(.3) saturate(.7)}to{filter:none}}
+.chsc9.xey{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1780'%3E%3Cg fill='%23fff6c9'%3E%3Cellipse cx='190' cy='1216' rx='9' ry='11'/%3E%3Cellipse cx='228' cy='1216' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E");opacity:0;animation:chPeek .4s 2.6s forwards}
+.chroom.day>b,.chroom.day>em{color:#fff}.chroom>b,.chroom>em{text-shadow:0 1px 4px rgba(4,8,24,.6)}
+@media(prefers-reduced-motion:reduce){.chsc9.xmo{animation:none}}
 </style>
 <style id="v423">
 .chtsv{overflow:visible}.chtsv .sh{fill:rgba(35,14,4,.5);stroke:none;filter:blur(6px)}
@@ -5645,7 +5652,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 427; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 428; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -9741,7 +9748,7 @@ function rcDraw(){
   if (!d.querySelector('.rcb') || d.dataset.g !== rcG){ d.dataset.g = rcG;
     d.innerHTML = `<div class="rch"><h3>${C.t}</h3>${X}</div><div class="rcb" style="--r:${rows};--g:${C.g.length}">${C.g.map(([n, t]) => `<h4 class="t${t}">${n}</h4><div class="rcg">${A.filter(x => x.t === t).map(x => `<button type="button" data-rck="${i++}" class="t${t}"><img src="${x.u}" alt=""><b>${esc(C.r(x.k).n)}</b></button>`).join('')}</div>`).join('')}</div><div class="rcv" hidden></div>`; }
   const v = d.querySelector('.rcv'); v.hidden = !x; if (!x){ v.innerHTML = ''; return; }
-  v.innerHTML = `<div class="rcc t${x.t}"><div class="rch">${X}</div><div class="rcp"><img src="${x.u}" alt=""></div><div class="rct${R.n.length > 10 ? ' lg' : ''}"><h3>${esc(R.n)}</h3><small>${x.n}</small></div><p>${esc(R.d)}</p><div class="rcn">${ar(-1, 'บทก่อนหน้า', 'M15 18l-6-6 6-6')}<span>${rcI + 1} / ${A.length}</span>${ar(1, 'บทถัดไป', 'M9 18l6-6-6-6')}</div></div>`;
+  v.innerHTML = `<div class="rcc t${x.t}"><div class="rch"><h3>${esc(R.n)}</h3>${X}</div><div class="rcp">${ar(-1, 'บทก่อนหน้า', 'M15 18l-6-6 6-6')}<img src="${x.u}" alt="">${ar(1, 'บทถัดไป', 'M9 18l6-6-6-6')}</div><small>${x.n}</small><p>${esc(R.d)}</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rco]'); if (b) rcOpen(b.dataset.rco); });
 /* ---------- เกมล่าหมาป่า ---------- */
@@ -13523,7 +13530,7 @@ const CH_KEY = { see: 's', night: 'n', pick: 'a', vote: 'a' };
 const CH_RL = { t: 'หนูตัวจี๊ด', s: 'หนูขี้เซา', f: 'ลูกสมุน', p: 'หนูรับเคราะห์' };
 /* v419: รูปบท (หนูขี้เซา 7 ตัว สุ่มแจกไม่ซ้ำกัน คงเดิมทั้งรอบ) + ฉากครัว ชื่อไฟล์ฉากต้องตรงกับใน <style id="v419"> */
 const CHPIC = {"s": ["p-ch-s1-3849163a.webp", "p-ch-s2-034c5524.webp", "p-ch-s3-3e2ca19a.webp", "p-ch-s4-1b22c4d3.webp", "p-ch-s5-f5679033.webp", "p-ch-s6-86d4391f.webp", "p-ch-s7-9e014dd8.webp"], "t": "p-ch-t-4c96ab84.webp", "p": "p-ch-p-98aacf49.webp"};
-const CHBG = ["p-bg-che-e5559d8c.webp", "p-bg-chn-5f6bc8c8.webp", "p-bg-chd-29015c21.webp"];
+const CHBG = ["p-bg-hon-ddd7305b.webp", "p-bg-hof-ed34d95c.webp", "p-bg-hmo-39817345.webp", "p-bg-che-e5559d8c.webp", "p-bg-chn-5f6bc8c8.webp", "p-bg-chd-29015c21.webp"];
 const CHR = { s: { n: CH_RL.s, t: 'v', d: 'ตื่นมาชีสหาย หาหนูตัวจี๊ดให้เจอ แล้วโหวตให้ถูก' }, t: { n: CH_RL.t, t: 'w', d: 'ขโมยชีสตอนกลางคืน แล้วเอาตัวรอดจากการโหวต ตั้งแต่ 5 คนขึ้นไป เลือกลูกสมุนมาช่วยได้' }, p: { n: CH_RL.p, t: 't', d: 'ทำให้คนอื่นโหวตคุณ ถ้าได้เสียงมากสุด คุณชนะคนเดียว' } };
 const CHT = { v: 'ทีมหนูขี้เซา', w: 'ทีมจอมโจรตัวจี๊ด', t: 'ทีมหนูรับเคราะห์' }, chTm = r => r === 't' || r === 'f' ? 'w' : r === 'p' ? 't' : 'v';
 function chArt(C, id){
@@ -14024,23 +14031,8 @@ function chInfo(C, my){
 const chWin = w => w === 's' ? 'หนูขี้เซาชนะ' : w === 't' ? 'หนูตัวจี๊ดรอด' : w === 'p' ? 'หนูรับเคราะห์ชนะ' : 'รอบนี้ไม่นับ';
 /* ห้องเดียวกันทั้งตอนปิดไฟนอนและตอนเช้า */
 function chHouse(day, title, sub){
-  const star = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6c9"/>`;
-  const sky = day ? `<rect x="42" y="232" width="136" height="160" fill="url(#chrSky)"/><circle class="chr-sun" cx="110" cy="392" r="36" fill="#ffd34d"/>`
-    : `<rect x="42" y="232" width="136" height="160" fill="#10183a"/>${star(68, 262, 2.6)}${star(140, 254, 2)}${star(100, 300, 1.8)}${star(158, 330, 2.6)}${star(64, 352, 1.8)}${star(122, 364, 2.2)}`;
-  const c = day ? { wall: '#f6e3bd', line: '#ecd3a2', floor: '#c98f55', plank: '#b57d47', frame: '#a96f37', hole: '#5a3a1e' }
-    : { wall: '#283260', line: '#2f3a6c', floor: '#3a2c44', plank: '#2f2338', frame: '#5b4468', hole: '#0e0c1c' };
-  const crumbs = [[190, 562], [168, 588], [143, 604], [118, 625], [96, 632]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${4 - i * .4}" fill="#ffc53d"/>`).join('');
-  return `<div class="chroom ${day ? 'day' : 'night'}"><svg viewBox="0 0 360 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="chrW"><rect x="42" y="232" width="136" height="160" rx="10"/></clipPath><linearGradient id="chrSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4ea"/><stop offset="1" stop-color="#ffdca0"/></linearGradient></defs>
-<rect width="360" height="750" fill="${c.wall}"/>${[30, 90, 150, 210, 270, 330].map(x => `<rect x="${x - 6}" y="0" width="12" height="540" fill="${c.line}"/>`).join('')}
-<rect y="540" width="360" height="210" fill="${c.floor}"/>${[590, 648, 712].map(y => `<rect y="${y}" width="360" height="3" fill="${c.plank}"/>`).join('')}<rect y="534" width="360" height="12" fill="${c.frame}"/>
-<g clip-path="url(#chrW)">${sky}</g><g fill="none" stroke="${c.frame}" stroke-width="10"><rect x="42" y="232" width="136" height="160" rx="10"/></g><path d="M110 232V392M42 312H178" stroke="${c.frame}" stroke-width="6"/><rect x="32" y="390" width="156" height="12" rx="5" fill="${c.frame}"/>
-${day ? '<path class="chr-beam" d="M50 384L170 244L322 556L170 590Z" fill="#fff3bd"/>' : ''}
-<path d="M28 540v-26a30 30 0 0 1 60 0v26z" fill="${c.hole}"/>${day ? crumbs : '<g class="chr-eyes" fill="#fff6c9"><ellipse cx="50" cy="519" rx="4.5" ry="5.5"/><ellipse cx="66" cy="519" rx="4.5" ry="5.5"/></g>'}
-${day ? '' : '<path class="chr-cone" d="M232 424h60l52 148H180z" fill="#ffe9a0"/>'}
-<path d="M262 0V394" stroke="${c.frame}" stroke-width="3"/><path d="M228 424q4-32 34-32t34 32z" fill="${day ? '#e2874a' : '#d9a441'}"/>${day ? '' : '<circle class="chr-bulb" cx="262" cy="426" r="9" fill="#fff6c9"/>'}
-<rect x="196" y="578" width="12" height="96" fill="${c.plank}"/><rect x="316" y="578" width="12" height="96" fill="${c.plank}"/><ellipse cx="262" cy="576" rx="92" ry="26" fill="${day ? '#a96f37' : '#6d4a52'}"/><ellipse cx="262" cy="568" rx="92" ry="26" fill="${day ? '#e9c795' : '#a9846a'}"/><ellipse cx="262" cy="567" rx="44" ry="12" fill="${day ? '#fff' : '#d8d3e6'}"/>
-${day ? '<circle cx="248" cy="567" r="3.5" fill="#ffc53d"/><circle cx="268" cy="563" r="2.5" fill="#ffc53d"/><circle cx="280" cy="570" r="3" fill="#ffc53d"/>' : '<g transform="translate(233 532) scale(.3)">' + CH_CHEESE.replace('<svg ', '<svg width="200" height="200" ') + '</g>'}
-${day ? '' : '<rect class="chr-dim" width="360" height="750" fill="#070a1c"/>'}</svg><b>${title}</b><em>${sub}</em></div>`;
+  return `<div class="chroom ${day ? 'day' : 'night'}">${day ? '<div class="chsc9 xmo"></div>'
+    : '<div class="chsc9 xon"></div><div class="chsc9 xof"></div><div class="chsc9 xey"></div>'}<b>${title}</b><em>${sub}</em></div>`;
 }
 function chFx(C){
   const k = C.pk + C.st; if (chFxSeen.has(k) || Date.now() - new Date(C.t0) > 8000) return; chFxSeen.add(k);
