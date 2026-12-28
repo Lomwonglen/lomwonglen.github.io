@@ -5645,7 +5645,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 426; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 427; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -7523,11 +7523,11 @@ document.addEventListener('click', e => {
   B.classList.remove('gfch', 'gfsc'); if (on) B.classList.add(c);
   if (c === 'gfch' && on){ $('gfDot').hidden = true; setTimeout(() => renderChat(true), 30); }
 });
-/* ---- บอทเทส (เฉพาะมาสเตอร์ เครื่องกัปตันขับ) ---- */
+/* ---- บอท (กัปตันทุกคนเพิ่มได้ เครื่องกัปตันขับ) ---- */
 const BOT_AV = ['🤖', '👾', '🦾', '🛸', '🧩', '🎲', '🕹️', '📟'];
 let botNext = {}, botSeen = 0, botRdy = {};
 async function botAdd(){
-  if (!roomId || !wmGet()) return;
+  if (!roomId || !lastRoom || lastRoom.owner_id !== me.id) return;
   const used = lastPS.filter(x => isBot(x.id)).map(x => +x.id.split('_bot')[1]);
   let k = 1; while (used.includes(k)) k++;
   const now = new Date().toISOString();
@@ -7609,7 +7609,7 @@ async function botWord(bots, now){
   } finally { botBusy = false; }
 }
 function botTick(){
-  if (!roomId || spOn || !lastRoom || lastRoom.owner_id !== me.id || !wmGet()) return;
+  if (!roomId || spOn || !lastRoom || lastRoom.owner_id !== me.id) return;
   const bots = lastPS.filter(p => isBot(p.id) && p.status === 'in'); if (!bots.length) return;
   const now = Date.now();
   if (now - botSeen > 15000){ botSeen = now; const t = new Date().toISOString(); bots.forEach(b => db.from('players').update({ last_seen: t }).eq('id', b.id)); }
@@ -7803,6 +7803,10 @@ const GPIC = {
   guess: ['p-gb-gu-9793c5a2.webp', 'p-gt-gu-7eef84ff.webp', '#16352c'],
   taboo: ['p-gb-tb-4f4f2130.webp', 'p-gt-tb-4987d0d7.webp', '#3a0f28'] };
 const gbgd = (k, i) => GPIC[k] ? `${GPIC[k][2]} url(${GPIC[k][i || 0]}) right bottom/cover no-repeat` : gcol(k);
+/* ภาพจอทีวีห้องรอ โหลดรอไว้ตั้งแต่เปิดแอป สร้างห้องแล้วภาพขึ้นทันที */
+const tvKeep = [];
+const tvPre = () => setTimeout(() => Object.values(GPIC).forEach(a => { const i = new Image(); i.src = a[1]; if (i.decode) i.decode().catch(() => {}); tvKeep.push(i); }), 300);
+if (document.readyState === 'complete') tvPre(); else addEventListener('load', tvPre);
 const GIMG = new Proxy(GIMG0, { get: (t, k) => gimgU(t[k]) });
 /* v368: ภาพเกมแบบไม่มีพื้น (แบนเนอร์ ตั๋ว จอทีวี แถวยาว) + สีพื้นประจำเกม · เกมใหม่ที่ยังไม่มีในตาราง ใช้รูป GIMG เดิมแทน */
 const GCOL = { avl: '#7fc3ef', md: '#a6ebdc', sf: '#9db6da', ch: '#ffd98a', uc: '#b199f2', wolf: '#34437c', ins: '#8fb0d9', guess: '#fbcf4a', taboo: '#f9a3ae' };
@@ -8842,7 +8846,7 @@ function lvDraw(room, inn, gs, isOwner, cfg){
     $('lvChg').textContent = isOwner ? (g ? 'เปลี่ยนเกม' : 'เลือกเกม') : 'อ่านกติกา'; $('lvChg').hidden = !isOwner && !g; $('lvRc').hidden = !['wolf', 'avl', 'ch'].includes(k); $('lvRc').dataset.rco = k || ''; }
   artPre(k);
   $('lvSm').textContent = !g ? '' : $('cfgSum').textContent.split(' · ').filter(t => !/^เล่น /.test(t)).slice(0, 2).sort((a, b) => /รอบ$/.test(b) - /รอบ$/.test(a)).join(' · ');
-  const n = inn.length, mx = roomSeats(room, n), lk = isLocked(room), total = Math.max(8, mx, n), me8 = isOwner && wmGet() && k;
+  const n = inn.length, mx = roomSeats(room, n), lk = isLocked(room), total = Math.max(8, mx, n), me8 = isOwner && k;
   let h = gs.join('');
   const free = Math.max(0, total - n);
   $('lvBt').innerHTML = me8 ? (n < Math.max(8, mx) ? '<button type="button" id="botAdd">+ บอท</button>' : '') + (inn.some(x => isBot(x.id)) ? '<button type="button" id="botDel">− บอท</button>' : '') : '';
