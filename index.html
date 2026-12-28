@@ -5292,6 +5292,7 @@ html.th-l body #gCards .gcard .gimg,html.th-l body #gAll .gcard .gimg{box-shadow
 html body #gCards{padding-top:10px;margin-top:-8px}html body #gCards .gcard{gap:8px}
 /* v428 หน้าดูบท: กล่องขาว รูปเต็มไม่ตัด ลูกศรซ้ายขวา */
 .rcv{padding:0 26px;background:transparent}
+.tk8 .a:not(.no),.tk8.dk .a:not(.no){left:33px;width:62px;height:62px;bottom:7px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2.5px #fff}
 .gc3{display:block;width:100%;height:100%;object-fit:cover}
 .avbar{display:block;width:100%;height:4px;margin:8px 0 0;border-radius:5px;background:rgba(127,140,170,.35);overflow:hidden}.avbar u{display:block;height:100%;width:100%;border-radius:5px;background:#ffd34d;transition:width .25s linear}
 .rcc{max-width:340px;width:100%;min-height:0;padding:14px 10px 20px;border-radius:24px;border:1px solid #cfd3de;background:#fff;color:#2a2130}
@@ -5654,7 +5655,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 429; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 430; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 const SB_URL = 'https://ofejgbowwyxnxniclmuz.supabase.co';
 const SB_KEY = 'sb_publishable_9KbuQS2gi-2nF15fgPD4Rg_bZfeNg70';
@@ -5981,7 +5982,7 @@ function gDraw(){
   const q = gF.q.trim().toLowerCase(), gs = gOrd().filter(g => (!q || (g.n + ' ' + g.d).toLowerCase().includes(q)) && (!gF.n || (gRng(g)[0] <= gF.n && gF.n <= gRng(g)[1])) && (!gF.c || G_CAT[g.k] === gF.c));
   const el = $('gAll'); el.className = gView === 'l' ? 'grw8' : 'gall';
   el.innerHTML = gView === 'l'
-    ? gs.map(g => `<button type="button" class="gr8${gdark(g.k) ? ' dk' : ''}" data-ga="${g.k}" style="--gc:${gcol(g.k)}"><span class="a">${gart(g.k)}</span><span class="t"><b>${esc(g.n)}</b><em>${esc(g.d)}</em><i>${G_PPL}${esc(g.pl)}${G_CAT[g.k] ? ' · ' + G_CAT[g.k] : ''}${gLock(g.k) ? ' · เร็วๆ นี้' : ''}</i></span></button>`).join('')
+    ? gs.map(g => `<button type="button" class="gr8${gdark(g.k) ? ' dk' : ''}" data-ga="${g.k}" style="--gc:${gcol(g.k)}"><span class="a">${GIMG[g.k] || ""}</span><span class="t"><b>${esc(g.n)}</b><em>${esc(g.d)}</em><i>${G_PPL}${esc(g.pl)}${G_CAT[g.k] ? ' · ' + G_CAT[g.k] : ''}${gLock(g.k) ? ' · เร็วๆ นี้' : ''}</i></span></button>`).join('')
     : gs.map(g => `<button type="button" class="gcard" data-ga="${g.k}" style="--gbg:${g.bg}"><span class="gimg">${GIMG[g.k] || ''}${gLock(g.k) ? '<em class="gsoon">เร็วๆ นี้</em>' : ''}</span><b>${esc(g.n)}</b><small>${esc(g.pl)}</small></button>`).join('');
   $('gEm').hidden = !!gs.length; $('gEm').textContent = 'ไม่เจอเกมที่ตรงกับที่เลือก';
   const on = (gF.n ? 1 : 0) + (gF.c ? 1 : 0); $('gFb').classList.toggle('on', !!on); $('gFn').hidden = !on; $('gFn').textContent = on;
@@ -6512,7 +6513,7 @@ function drawRooms(){
     if (host) x.ps = [host].concat(x.ps.filter(p => p.id !== host.id && p.status === 'in'));
     const lb = roomLabel(room), who = (x.ps || []).filter(p => p.status === 'in').slice(0, 2).map(p => `<i>${avc(p.avatar)}</i>`).join('');
     const go = roomAway && room.id === roomId ? '<span class="g">กลับห้อง</span>' : spCan(room) ? '<span class="g">ดูเกม</span>' : bz ? '' : full ? '<span class="g q">ห้องเต็ม</span>' : isLocked(room) ? '<span class="g q">' + PADLK + ' ล็อก</span>' : (() => { const rq = hReq && hReq.id === room.id, cd = rqLeft(room.id); return `<span class="g${rq || cd ? ' q' : ''}">${rq ? 'ยกเลิก' : cd ? 'รอ ' + (cd >= 60 ? Math.ceil(cd / 60) + ' นาที' : cd + ' วิ') : rPw(room) ? 'เข้าร่วม' : 'ขอเข้าร่วม'}</span>`; })();
-    return `<button type="button" class="tk8${gk && gdark(gk) ? ' dk' : ''}${bz && !spCan(room) ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}" style="--gc:${gk ? gcol(gk) : '#e6dcc8'}"><span class="in"><span class="l"><b class="${String(lb).length > 6 ? 'lg' : ''}">${modeIco(room)}${esc(lb)}</b><span class="a${gk ? '' : ' no'}">${gk ? gart(gk) : ICO_ROOM}</span></span><span class="ln"></span><span class="n"><b>${gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม'}</b><small>${host ? 'กัปตัน ' + esc(host.name) : '&nbsp;'}</small></span><span class="b"><span class="w">${who}<small>${n}/${mx}</small></span>${go}</span></span></button>`;
+    return `<button type="button" class="tk8${gk && gdark(gk) ? ' dk' : ''}${bz && !spCan(room) ? ' busy' : ''}${full ? ' full' : ''}" data-id="${esc(room.id)}" style="--gc:${gk ? gcol(gk) : '#e6dcc8'}"><span class="in"><span class="l"><b class="${String(lb).length > 6 ? 'lg' : ''}">${modeIco(room)}${esc(lb)}</b><span class="a${gk ? '' : ' no'}">${gk ? GIMG[gk] || '' : ICO_ROOM}</span></span><span class="ln"></span><span class="n"><b>${gk ? esc(gameName(gk)) : 'ยังไม่เลือกเกม'}</b><small>${host ? 'กัปตัน ' + esc(host.name) : '&nbsp;'}</small></span><span class="b"><span class="w">${who}<small>${n}/${mx}</small></span>${go}</span></span></button>`;
   };
   const wt = list.filter(x => !isBusy(x.room)), pl = list.filter(x => isBusy(x.room)), hd = (c, t, n) => `<div class="fg8${c}"><i></i>${t}<small>${n} ห้อง</small></div>`;
   box.innerHTML = (wt.length ? hd('', 'กำลังรอเพื่อน', wt.length) + wt.map(one).join('') : '') + (pl.length ? hd(' p', 'กำลังเล่นอยู่', pl.length) + pl.map(one).join('') : '');
