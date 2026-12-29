@@ -5725,7 +5725,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 434; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 435; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -13720,7 +13720,7 @@ function mdBots(bots, now){
    แบบพิมพ์: แอปรวมคำที่เขียนเหมือนกัน แล้วกัปตันรวมคำที่ความหมายเดียวกัน · ไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต เสมอ = กัปตันผ่าน
    กัปตันคนเดียวที่เขียนสถานะห้อง คนอื่นเขียนแค่ votes ของตัวเอง (กันข้อมูลชนกัน) */
 const HD_DEF = { goal: 8, tSec: 45, own: 0 };
-const HD_MIN = 4, HD_MAX = 15, HD_CAT = '__herd', HD_RES = 16500, HD_RESC = 11000, HD_VT = 25000, HD_GR = 2500, HD_WR = 120000, HD_WAIT = 5500, HD_COWJS = 'p-hdcow-3d8057a9.js', HD_COW = 'p-hd-cow-c8057f2a.webp';
+const HD_MIN = 4, HD_MAX = 15, HD_CAT = '__herd', HD_RES = 16500, HD_RESC = 11000, HD_VT = 25000, HD_GR = 2500, HD_WR = 120000, HD_WAIT = 5500, HD_COWJS = 'p-hdcow-443b1cd0.js', HD_COW = 'p-hd-cow-c8057f2a.webp';
 /* คำถาม=คำตอบที่บอทใช้ (คั่น ,) · คำถาม|ตัวเลือก (คั่น /) */
 const HD_Q = `ผักที่คุณไม่ชอบที่สุด=มะระ,ต้นหอม,ผักชี,คะน้า,แครอท
 ของที่ต้องสั่งทุกครั้งเวลากินชาบู=หมูสามชั้น,เนื้อ,กุ้ง,วุ้นเส้น
@@ -14090,7 +14090,7 @@ function hdCowSync(M, cards, cw, age, my){
     hdCow.put(s, id, c, ['res', 'jd'].includes(M.st) && age < 9000 && (M.st === 'jd' || (M.cb || [])[s] !== id));
     const once = (k, n) => { k = M.pk + s + k; if (!hdRx.has(k)){ hdRx.add(k); hdCow.react(s, n); } };
     let m = 'wait';
-    if (M.st === 'q'){ m = M.pz == null && left < 10000 ? 'watch' : age > 28000 ? 'bored' : 'wait'; if ((hdSub(M, id) || {}).w) once('a', 'wiggle'); }
+    if (M.st === 'q'){ m = M.pz == null && left < 10000 ? 'watch' : age > 28000 ? 'bored' : 'wait'; }
     else if (M.st === 'rv' || M.st === 'vt') m = 'watch';
     else if (M.st === 'jd') m = age > 14000 ? 'bored' : 'watch';
     else if (M.st === 'res' && age >= hdT(M).pt && (M.cb || []).includes(id)){ if (maj.includes(id)){ m = 'glad'; once('w', 'happy'); } else m = 'blue'; }
