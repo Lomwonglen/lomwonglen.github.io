@@ -5760,7 +5760,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 440; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 441; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -8116,7 +8116,7 @@ const GAMES = [
   { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามเผลอพูดคำตัวเอง', pl: '2–10 คน', bg: '#fff0f3', how: ['ทุกคนได้คำต้องห้าม เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ชวนคุยล่อให้เพื่อนเผลอพูดคำของเขาออกมา', 'ใครเผลอพูดคำตัวเองตุย คนที่หลอกให้พูดได้ 1 คะแนน', 'รอดจนหมดเวลาได้ 1 คะแนน ถ้าเหลือรอดคนเดียวเพราะคนอื่นตุยหมด ไม่ได้คะแนนรอด', 'จบรอบทุกคนทายคำตัวเอง ถูกได้ 1 คะแนน'] },
   { k: 'uc', n: 'Undercover', d: 'ใครได้คำไม่เหมือนเพื่อน?', pl: '3–12 คน', bg: '#e6dcff', how: ['ทุกคนได้คำลับ คนส่วนใหญ่ได้คำเดียวกัน Undercover ได้คำที่คล้ายกัน ส่วน Mr white ไม่ได้คำเลย', 'ผลัดกันพิมพ์คำใบ้คนละ 1 คำ พิมพ์ได้ทุกคำ แต่ถ้าหลุดคำลับก็เท่ากับเฉลยเอง แล้วคุยกันหาคนที่คำไม่ตรงกับชาวบ้าน', 'โหวตไล่ทีละคน คนธรรมดาชนะเมื่อไล่ Undercover ออกหมด Undercover ชนะเมื่อเหลือเท่าคนธรรมดา', 'โหวตเสมอ คนที่เสมอกันขึ้นแท่นใบ้เพิ่มคนละ 1 คำ แล้วโหวตใหม่ ถ้ายังเสมอ ไม่มีใครออก เริ่มใบ้รอบใหม่ แต่ถ้ารอบถัดไปเสมอซ้ำแบบนี้อีก Undercover ชนะ', 'Mr white ถ้าถูกโหวตออก มีสิทธิ์ทายคำของคนธรรมดา ถ้าถูกชนะคนเดียว ถ้ารอดจนจบได้คะแนนเลยไม่ต้องทาย', 'คะแนน: คนธรรมดา 1 · Undercover 1 · Mr white 2']},
   { k: 'md', n: 'คำตรงกลาง', d: 'คุณใจตรงกันแค่ไหน?', pl: '2–8 คน', bg: '#e6fbf7', how: ['ทุกคนมีการ์ดคำในมือ 5 ใบ · 2 คนเล่นเป็นทีมเดียวกัน เก็บแต้มท้าทายตัวเอง · 3 คนขึ้นไปผลัดกันขึ้นเวทีทีละคู่', 'คู่บนเวทีลงการ์ดคนละใบ ได้โจทย์ 2 คำ แล้วต่างคนต่างพิมพ์คำที่อยู่ตรงกลางระหว่างสองคำนั้น ห้ามตอบคำในโจทย์', 'พิมพ์แล้วกดล็อกคำ คำยังไม่ถูกส่งให้ใครเห็น ทั้งคู่ล็อกครบ แอปนับ 3-2-1 แล้วเปิดพร้อมกัน', 'ตรงกันครั้งที่ 1 ได้ 3 แต้ม ครั้งที่ 2 ได้ 2 ครั้งที่ 3 ได้ 1 · ไม่ตรง เอาสองคำที่เพิ่งพิมพ์มาเป็นโจทย์ใหม่ พลาดครบ 3 ครั้งได้ 0', 'คำไม่ตรงเป๊ะแต่ความหมายเดียวกัน กด คำนี้ตรงกัน · เล่น 2 คนต้องกดทั้งคู่ · หลายคนให้คนดูโหวต เสียงเสมอถือว่าไม่ผ่าน', 'คนเป็นเลขคี่ คนที่เหลือคนสุดท้ายของรอบได้คู่ช่วยแบบสุ่ม คู่ช่วยไม่ได้แต้ม · คนเป็นเลขคู่ หัวห้องเลือกได้ว่าจะสุ่มคู่หรือจัดคู่เอง'] },
-  { k: 'herd', n: 'Herd Mentality', d: 'ใครกันนะ ไม่เข้าพวก?', pl: '4–15 คน', bg: '#8ccd6a', how: ['ทุกคนได้คำถามเดียวกัน แอบพิมพ์หรือกดเลือกคำตอบ พยายามตอบให้เหมือนคนส่วนใหญ่', 'ใครอยู่กลุ่มที่ใหญ่ที่สุดได้ 1 แต้ม · กลุ่มใหญ่เสมอกัน ข้อนั้นไม่มีใครได้แต้ม', 'ใครตอบแปลกอยู่คนเดียว วัวชมพูจะวิ่งไปอยู่ด้วย มีวัวอยู่ต่อให้แต้มถึงก็ยังไม่ชนะ จนกว่าวัวจะไปหาคนอื่น · 8 คนขึ้นไปมีวัว 2 ตัว', 'คำที่เขียนไม่เหมือนแต่ความหมายเดียวกัน กัปตันกดรวมคำได้ คนอื่นกดขอรวมคำได้ · กัปตันเปลี่ยนข้อหรือตั้งคำถามเองได้ตลอด คนอื่นกดขอได้ กัปตันเป็นคนยืนยัน · ใครไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต ถ้าเสมอกัปตันผ่าน', 'เล่น 10, 15 หรือ 20 ข้อ ครบแล้วแต้มเยอะสุดชนะ คนที่วัวอยู่ด้วยชนะไม่ได้ · แต้มเท่ากันเล่นต่ออีกไม่เกิน 3 ข้อ ยังเท่าก็ชนะร่วมกัน', 'เฮาส์รูล เปิดในตั้งค่าได้ ให้ทุกคนตั้งคำถามเองคนละ 1 ข้อก่อนเริ่ม'] },
+  { k: 'herd', n: 'Herd Mentality', d: 'ใครกันนะ ไม่เข้าพวก?', pl: '4–15 คน', bg: '#8ccd6a', how: ['ทุกคนได้คำถามเดียวกัน แอบพิมพ์หรือกดเลือกคำตอบ พยายามตอบให้เหมือนคนส่วนใหญ่', 'ใครอยู่กลุ่มที่ใหญ่ที่สุดได้ 1 แต้ม · กลุ่มใหญ่เสมอกัน ข้อนั้นไม่มีใครได้แต้ม', 'ใครตอบแปลกอยู่คนเดียว วัวชมพูจะวิ่งไปอยู่ด้วย มีวัวอยู่ต่อให้แต้มถึงก็ยังไม่ชนะ จนกว่าวัวจะไปหาคนอื่น · 7 คนขึ้นไปมีวัว 2 ตัว', 'ระบบคิดแต้มให้เอง · คำที่เขียนไม่เหมือนแต่ความหมายเดียวกัน กัปตันกดรวมคำทีหลังได้ แต้มคิดใหม่ให้ คนอื่นกดขอรวมคำได้ · กัปตันเปลี่ยนข้อหรือคิดคำถามเองได้ตลอด คนอื่นกดขอได้ กัปตันเป็นคนยืนยัน · ใครไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต ถ้าเสมอกัปตันผ่าน', 'เล่น 10, 15 หรือ 20 ข้อ ครบแล้วแต้มเยอะสุดชนะ คนที่วัวอยู่ด้วยชนะไม่ได้ · แต้มเท่ากันเล่นต่ออีกไม่เกิน 3 ข้อ ยังเท่าก็ชนะร่วมกัน', 'เฮาส์รูล เปิดในตั้งค่าได้ ให้ทุกคนคิดคำถามเองคนละ 1 ข้อก่อนเริ่ม'] },
   { k: 'ch', n: 'ชีสหนูอยู่ไหน', d: 'ใครแอบขโมยชีสตอนดึก?', pl: '4–8 คน', bg: '#fde3c2', how: ['ทุกคนแตะแก้วทอยลูกเต๋าเอง เลขที่ได้คือเวลาตื่น ตี 1 ถึง 6 โมง', 'กลางคืนทุกคนกดพร้อมกันครั้งเดียว ใครตื่นเวลาเดียวกันจะเจอกัน คนที่ตื่นพร้อมหนูตัวจี๊ดจะเห็นว่าใครขโมยชีส', 'ตั้งแต่ 5 คน มีลูกสมุน และหนูขี้เซาที่ตื่นคนเดียวแอบดูลูกเต๋าเพื่อนได้ 1 คน · 4 คน ได้ลูกเต๋าคนละ 2 ลูก', 'เช้ามาคุยกัน กดบอกเวลาตื่นของตัวเองได้ (จะโกหกก็ได้) แล้วโหวตพร้อมกัน หนูตัวจี๊ดได้เสียงมากสุด (เสมอก็นับ) หนูขี้เซาชนะ ถ้าไม่ หนูตัวจี๊ดกับลูกสมุนชนะ', 'หนูรับเคราะห์ (เปิดได้ตั้งแต่ 6 คน) ถ้าโดนโหวตมากสุด (เสมอก็นับ) ชนะคนเดียว'] },
 ];
 let gmK = null, mkGk = 'guess', soloLob = null, outSeen = { k: '', a: [] }, endSolo = false;
@@ -13795,13 +13795,13 @@ function mdBots(bots, now){
   });
 }
 /* ===== Herd Mentality (game 10) ===== */
-/* ทุกคนตอบคำถามเดียวกันพร้อมกัน · ตรงกับกลุ่มใหญ่สุด +1 แต้ม (เสมอกันหลายกลุ่ม = ไม่มีใครได้) · แปลกอยู่คนเดียว รับวัวชมพู ถือไว้ชนะไม่ได้ (8 คนขึ้นไปมีวัว 2 ตัว)
+/* ทุกคนตอบคำถามเดียวกันพร้อมกัน · ตรงกับกลุ่มใหญ่สุด +1 แต้ม (เสมอกันหลายกลุ่ม = ไม่มีใครได้) · แปลกอยู่คนเดียว รับวัวชมพู ถือไว้ชนะไม่ได้ (7 คนขึ้นไปมีวัว 2 ตัว)
    แบบพิมพ์: แอปรวมคำที่เขียนเหมือนกัน แล้วกัปตันรวมคำที่ความหมายเดียวกัน · ไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต เสมอ = กัปตันผ่าน
    กัปตันคนเดียวที่เขียนสถานะห้อง คนอื่นเขียนแค่ votes ของตัวเอง (กันข้อมูลชนกัน) */
 const HD_DEF = { n: 10, tSec: 45, own: 0 };
-const HD_MIN = 4, HD_MAX = 15, HD_CAT = '__herd', HD_RES = 16500, HD_RESC = 11000, HD_VT = 25000, HD_GR = 2500, HD_WR = 120000, HD_WAIT = 5500, HD_COWJS = 'p-hdcow-b8e96e58.js', HD_COW = 'p-hd-cow-9a143cdd.webp';
+const HD_MIN = 4, HD_MAX = 15, HD_CAT = '__herd', HD_RES = 20000, HD_RESC = 11000, HD_VT = 25000, HD_GR = 2500, HD_WR = 120000, HD_WAIT = 5500, HD_COWJS = 'p-hdcow-b8e96e58.js', HD_COW = 'p-hd-cow-9a143cdd.webp';
 /* คำถาม=คำตอบที่บอทใช้ (คั่น ,) · คำถาม|ตัวเลือก (คั่น /) */
-const HD_Q1 = 101, HD_Q2 = 118, HD_Q = `ผักที่คุณไม่ชอบที่สุด=มะระ,ต้นหอม,ผักชี,คะน้า,แครอท
+const HD_Q1 = 101, HD_Q2 = 118, HD_Q3 = 138, HD_Q = `ผักที่คุณไม่ชอบที่สุด=มะระ,ต้นหอม,ผักชี,คะน้า,แครอท
 ของที่ต้องสั่งทุกครั้งเวลากินชาบู=หมูสามชั้น,เนื้อ,กุ้ง,วุ้นเส้น
 ของกินที่ซื้อจากเซเว่นบ่อยสุด=ขนมจีบ,ไส้กรอก,แซนด์วิช,น้ำเปล่า
 มาม่ารสไหนอร่อยสุด=ต้มยำกุ้ง,หมูสับ,ต้มยำกุ้งน้ำข้น,เย็นตาโฟ
@@ -13938,7 +13938,22 @@ const HD_Q1 = 101, HD_Q2 = 118, HD_Q = `ผักที่คุณไม่ช�
 อยู่กับใครเงินหมดเร็วสุด|แฟน/เพื่อน/ครอบครัว/ตัวเอง
 ส้มตำใส่พริกกี่เม็ด|0/3/5/10 ขึ้นไป
 เจอแฟนเพื่อนไปกับคนอื่น|บอกเพื่อน/ถ่ายรูปไว้/ทักแฟนเพื่อน/เงียบ
-รหัสมือถือแฟน|ควรรู้/ไม่ควรรู้/รู้แต่ไม่เปิด/แลกกันดู`.split('\n').map(l => { const c = l.indexOf('|'); if (c > 0) return { t: l.slice(0, c), o: l.slice(c + 1).split('/') }; const [t, a] = l.split('='); return { t, a: (a || '').split(',') }; });
+รหัสมือถือแฟน|ควรรู้/ไม่ควรรู้/รู้แต่ไม่เปิด/แลกกันดู
+เติมน้ำมันปั๊มไหน=ปตท,บางจาก,เชลล์,พีที
+พิธีกรไทยที่ดังที่สุด=ปัญญา,วิลลี่,กันต์,ดู๋ สัญญา
+นักฟุตบอลที่ดังที่สุดในโลก=โรนัลโด้,เมสซี่,เบ็คแฮม,เอ็มบัปเป้
+วงเกาหลีที่ดังที่สุด=BLACKPINK,BTS,BIGBANG,EXO
+ยูทูบเบอร์ไทยที่ดังที่สุด=พี่เอก,บี้ เดอะสกา,เสือร้องไห้,มาร์ค
+ไก่ทอดเจ้าไหน|KFC/McDonald's/Bonchon/ไก่ทอดหาดใหญ่
+ไอติมร้านไหน|Dairy Queen/Swensen's/Mixue/ไอติมกะทิรถเข็น
+พิซซ่าเจ้าไหน|The Pizza Company/Pizza Hut/Domino's
+หิวมาก ไปร้านไหน|สุกี้ตี๋น้อย/MK/Bar B Q Plaza/ชาบูชิ
+รองเท้าผ้าใบยี่ห้อไหน|Nike/Adidas/Converse/New Balance
+ซื้อของที่ไหน|Shopee/Lazada/TikTok Shop/ไปที่ร้าน
+บะหมี่ซองยี่ห้อไหน|มาม่า/ไวไว/ยำยำ/ควิก
+โดนัทเจ้าไหน|Mister Donut/Dunkin'/Krispy Kreme
+ซื้อของเข้าบ้านที่ไหน|โลตัส/บิ๊กซี/แม็คโคร/ท็อปส์
+สั่งข้าวแอปไหน|Grab/LINE MAN/ShopeeFood`.split('\n').map(l => { const c = l.indexOf('|'); if (c > 0) return { t: l.slice(0, c), o: l.slice(c + 1).split('/') }; const [t, a] = l.split('='); return { t, a: (a || '').split(',') }; });
 function hdSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_hdcfg') || 'null'); if (v) return { ...HD_DEF, ...v }; } catch (e) {} return { ...HD_DEF }; }
 let pickHD = hdSaved(), hdExtra = null, hdOnly = false, hdBusy = false, hdQ = Promise.resolve(), hdVQ = Promise.resolve(), hdTxt = { pk: '', v: '' }, hdSel = { pk: '', a: [] }, hdPeek = false, hdPrev = '', hdAuto = '', hdFxSeen = new Set(), hdEdit = '', hdLateT = 0;
 const hdSeenAt = {}, hdAge = M => { if (!hdSeenAt[M.pk]) hdSeenAt[M.pk] = Date.now(); return Date.now() - hdSeenAt[M.pk]; };
@@ -13968,7 +13983,7 @@ async function hdLoad(){
     hdOnly = hdExtra.some(q => hdKeyQ.has(hdNrm(q.t)));
   } catch (e) { hdExtra = hdExtra || []; }
 }
-const HD_B = [{ f: 'pg_hdseed', q: HD_Q.slice(0, HD_Q1) }, { f: 'pg_hdseed2', q: HD_Q.slice(HD_Q1, HD_Q2) }, { f: 'pg_hdseed3', q: HD_Q.slice(HD_Q2) }];   // ชุดที่ย้ายเข้าคลังทีละรอบ
+const HD_B = [{ f: 'pg_hdseed', q: HD_Q.slice(0, HD_Q1) }, { f: 'pg_hdseed2', q: HD_Q.slice(HD_Q1, HD_Q2) }, { f: 'pg_hdseed3', q: HD_Q.slice(HD_Q2, HD_Q3) }, { f: 'pg_hdseed4', q: HD_Q.slice(HD_Q3) }];   // ชุดที่ย้ายเข้าคลังทีละรอบ
 const hdHasB = (has, b) => b.q.some(q => has.has(hdNrm(q.t)));
 /* คลังมีชุดแรกแล้วแต่ยังไม่มีชุดเพิ่มเลย (มาสเตอร์ยังไม่ได้เปิดหน้าจัดการคำ) = ใช้ชุดเพิ่มในแอปไปก่อน */
 const hdBank = () => hdOnly && hdExtra ? (() => { const has = new Set(hdExtra.map(q => hdNrm(q.t))); return hdExtra.concat(...HD_B.slice(1).filter(b => !hdHasB(has, b)).map(b => b.q)); })() : HD_Q.concat((hdExtra || []).filter(q => !hdKeyQ.has(hdNrm(q.t))));
@@ -14013,8 +14028,8 @@ function hdPick(M){
   return { q: { t: q.t, o: q.o || null }, lk: q.o ? 'c' : 't', uo: M.uo || [], ...step(!!q.o) };
 }
 const hdSec = (M, q) => (q.o ? Math.min(25, M.cfg.tSec) : M.cfg.tSec) * 1000;
-const hdNew = M => ({ sb: M.sc, cb: M.cw || [], ctb: M.ct || [], gr: [], na: [], maj: -1, ln: [], al: 0, cd: 0, cx: null, vt: null, ov: 0, og: '', rx: [], ro: [], rj: [] });
-/* mm = กัปตันตั้งคำถามเอง: ขั้น wq รอกัปตันพิมพ์ ไม่จับเวลา */
+const hdNew = M => ({ sb: M.sc, cb: M.cw || [], ctb: M.ct || [], gr: [], na: [], maj: -1, ln: [], al: 0, cd: 0, cx: null, vt: null, ov: 0, og: '', rx: [], ro: [], rj: [], ed: 0, cp: null });
+/* mm = กัปตันคิดคำถามเอง: ขั้น wq รอกัปตันพิมพ์ ไม่จับเวลา */
 function hdAsk(M, wait){
   if (M.nq) return hdUse({ ...M, nq: null }, M.nq);
   if (M.mm) return hdNext(M, { st: 'wq', rd: (M.rd || 0) + 1, q: { t: '', o: null }, ...hdNew(M), to: null });
@@ -14032,7 +14047,7 @@ async function hdStart(restart){
   await Promise.race([hdLoad(), new Promise(ok => setTimeout(ok, 2500))]);
   let r = await db.from('players').update({ votes: {}, word: null, proposal: null, score: 0 }).eq('room_id', roomId);
   if (r.error) return showErr('เตรียมเกมไม่ได้', r.error);
-  const M0 = { cfg: c, order, rd: 0, sc: Object.fromEntries(order.map(id => [id, 0])), cw: [], ct: [], mc: n >= 8 ? 2 : 1, ex: 0, own: [], uo: [], uq: [], nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
+  const M0 = { cfg: c, order, rd: 0, sc: Object.fromEntries(order.map(id => [id, 0])), cw: [], ct: [], mc: n >= 7 ? 2 : 1, ex: 0, own: [], uo: [], uq: [], nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
   const S = !hdTuSeen() ? hdNext(M0, { st: 'tu', q: { t: '', o: null }, to: null }) : c.own ? hdNext(M0, { st: 'wr', to: wwIso(CD_SEC + HD_WR) }) : hdAsk(M0, CD_SEC), gid = rid(8);
   r = await db.from('rooms').update({ state: { ...keepCfg(), ...(S.st === 'q' && !S.q.by ? { wu: wuNext(lastRoom.state, 'herd', [S.q.t]) } : {}), game: 'herd', phase: 'herd', gid, g0: Date.now(), rs: rid(5), cdTo: new Date(Date.now() + CD_SEC).toISOString(), cdKind: 'intro', herd: S } }).eq('id', roomId);
   if (r.error) return showErr('เริ่มไม่ได้', r.error);
@@ -14049,7 +14064,7 @@ function hdRes(M, gr, o){
   const G = hdSort(gr), n = G.map(g => hdIds(g).length), top = n[0] || 0, maj = top >= 2 && n[1] !== top ? 0 : -1, one = G.filter(g => hdIds(g).length === 1);
   const sc = { ...(M.sb || {}) }; if (maj === 0) hdIds(G[0]).forEach(id => { sc[id] = (sc[id] || 0) + 1; });
   const mc = M.mc || 1, ln = G.length >= 2 && one.length && one.length <= mc ? one.map(g => hdIds(g)[0]) : [];
-  return hdNext(M, { st: 'res', gr: G, maj, ln, sc, ...hdCowGo(M, ln), to: wwIso(M.q.o || G.length < 2 ? HD_RESC : HD_RES), ...(o || {}) });
+  return hdNext(M, { st: 'res', ed: 0, cp: null, gr: G, maj, ln, sc, ...hdCowGo(M, ln), to: wwIso(M.q.o || G.length < 2 ? HD_RESC : HD_RES), ...(o || {}) });
 }
 /* วัวไปหาคนที่แปลก: ตัวที่ยังว่างก่อน ไม่มีก็ตัวที่อยู่กับคนเดิมนานสุด */
 function hdCowGo(M, ln){
@@ -14063,8 +14078,12 @@ function hdTop(M){ const L = hdLive(M), f = L.filter(id => !hdHas(M, id)), c = f
 function hdWin(M){ if (M.rd < hdN(M)) return null; const w = hdTop(M); return w.length < 2 || (M.ex || 0) >= 3 ? w : null; }
 const hdTie = M => M.rd >= hdN(M) && hdTop(M).length > 1;
 function hdGo(M){ const w = hdWin(M); return w ? hdNext(M, { st: 'over', fin: 1, win: w[0] || null, wins: w, to: null }) : hdAsk({ ...M, ex: hdTie(M) ? (M.ex || 0) + 1 : 0, cw: (M.cw || []).map(id => id && hdIn(id) ? id : null) }); }
-const hdCanCx = M => M.st === 'res' && !M.q.o && !M.cd && (M.gr || []).length >= 1 && (M.gr.length > 1 || M.gr[0].p.length > 1);
-const hdGap = M => M.order.length > 8 ? 620 : 950, hdRvN = M => hdIds({ p: (M.gr || []).flatMap(g => g.p) }).length + (M.na || []).length;
+/* ชาเลนจ์ได้เมื่อกัปตันรวมคำ หรือไม่รับคำขอรวม (แต้มที่ระบบคิดเองไม่มีอะไรให้เถียง) */
+const hdCanCx = M => M.st === 'res' && !M.q.o && !M.cd && ((M.gr || []).some(g => g.p.length > 1) || !!(M.rx || []).length);
+/* หน้าผล: ยังรวม/แยกคำได้ไหม · รวมแล้วคิดแต้มกับวัวใหม่จากก่อนข้อนี้ */
+const hdMgOk = M => M.st === 'res' && !M.q.o && !M.cd && ((M.gr || []).length > 1 || (M.gr || []).some(g => g.p.length > 1));
+const hdRe2 = (M, gr) => hdRes({ ...M, jb: hdCap() }, gr, { cp: M.cw || [] });
+const hdGap = M => M.order.length > 8 ? 820 : 1300, hdRvN = M => hdIds({ p: (M.gr || []).flatMap(g => g.p) }).length + (M.na || []).length;
 const hdVoters = M => hdLive(M).filter(id => id !== (M.jb || hdCap()));
 function hdTally(M){ let y = 0, n = 0; const V = hdVoters(M); V.forEach(id => { const s = hdSub(M, id), v = s && s.v != null ? s.v : id === M.cx ? 0 : null; if (v === 1) y++; else if (v === 0) n++; }); return { y, n, all: V.length }; }
 /* กัปตันกดแก้กลุ่มแล้วรอบันทึกเสร็จก่อนกดอันต่อไป กันแตะรัวตอนเน็ตช้า */
@@ -14082,16 +14101,19 @@ const hdTuSeen = () => { try { return !!localStorage.getItem('pg_tut_hd'); } cat
 const hdTuNx = M => M.cfg.own ? hdNext(M, { st: 'wr', to: wwIso(HD_WR) }) : hdAsk(M);
 const HD_TU = [
   { m: 'q', t: '[data-hrd="skip"]', b: 'เปลี่ยนข้อ', p: 'เคยเล่นข้อนี้แล้ว หรือไม่ชอบ กดเปลี่ยนได้เลย ไม่จำกัดครั้ง' },
-  { m: 'q', t: '[data-hrd="own"]', b: 'ตั้งคำถามเอง', p: 'อยากถามอะไรพิมพ์เองได้ มีช้อยส์หรือไม่มีก็ได้ สลับกลับมาสุ่มได้ตลอด เพื่อนกดขอได้ แต่รอคุณยืนยัน' },
-  { m: 'jd', t: '[data-hrd="mm"]', b: 'รวมคำ', p: 'โดราเอม่อน โดเรม่อน โดเรมอน คือคำเดียวกัน กดปุ่มนี้เพื่อรวม' },
-  { m: 'jd', s: 1, t: '#hrB', b: 'แตะป้ายที่เหมือนกัน', p: 'เลือกกี่ป้ายก็ได้ แล้วกดยืนยันรวมคำด้านล่าง' },
-  { m: 'jd', t: '[data-hrd="ok"]', b: 'คิดแต้ม', p: 'รวมครบแล้ว หรือไม่มีคำให้รวม กดตรงนี้ กลุ่มใหญ่สุดได้แต้ม' }];
+  { m: 'q', t: '[data-hrd="own"]', b: 'คิดคำถามเอง', p: 'อยากถามอะไรพิมพ์เองได้ มีช้อยส์หรือไม่มีก็ได้ สลับกลับมาสุ่มได้ตลอด เพื่อนกดขอได้ แต่รอคุณยืนยัน' },
+  { m: 'res', t: '[data-hrd="mm"]', b: 'รวมคำ', p: 'ระบบคิดแต้มให้เอง แต่โดราเอม่อน โดเรม่อน โดเรมอน คือคำเดียวกัน กดปุ่มนี้เพื่อรวม' },
+  { m: 'jd', s: 1, t: '#hrB', b: 'แตะป้ายที่เหมือนกัน', p: 'เลือกกี่ป้ายก็ได้ แล้วกดยืนยันรวมคำด้านล่าง แต้มจะคิดใหม่ให้เลย' },
+  { m: 'res', d: 1, t: '[data-hrd="nx"]', b: 'ข้อต่อไป', p: 'รวมครบแล้ว หรือไม่มีคำให้รวม กดไปต่อได้เลย' }];
 let hdTuI = 0, hdTuPk = '', hdTuOff = false;
 /* หน้าเล่นตัวอย่าง เห็นเฉพาะเครื่องกัปตัน ไม่เขียนลงห้อง */
 function hdTuM(M){
   const S = HD_TU[hdTuI] || HD_TU[0], L = hdLive(M), W = ['โดราเอม่อน', 'โดเรม่อน', 'วันพีซ', 'โดเรมอน'], g = {}; L.forEach((id, i) => { const w = W[i < 4 ? i : i % 2 ? 0 : 2]; (g[w] = g[w] || []).push(id); });
-  const pk = 'tu' + S.m; hdSel = { pk, a: S.s ? ['โดราเอม่อน', 'โดเรม่อน', 'โดเรมอน'].filter(w => g[w]).map(hdNrm) : [] }; hdMm = S.s ? pk : '';
-  return { ...M, st: S.m, pk, rd: 1, cw: [], cb: [], q: { t: 'การ์ตูนที่ดังที่สุดตลอดกาล', o: null }, gr: S.m === 'jd' ? hdSort(Object.keys(g).map(w => ({ p: [{ w, ids: g[w] }] }))) : [], na: [], rx: [], al: 1, t0: wwIso(-60000), to: S.m === 'q' ? wwIso(45000) : null };
+  const pk = 'tu' + S.m + (S.d || ''); hdSel = { pk, a: S.s ? ['โดราเอม่อน', 'โดเรม่อน', 'โดเรมอน'].filter(w => g[w]).map(hdNrm) : [] }; hdMm = S.s ? pk : '';
+  let G = hdSort(Object.keys(g).map(w => ({ p: [{ w, ids: g[w] }] })));
+  if (S.m === 'res'){ hdSeenAt[pk] = 1; if (S.d){ const h = G.filter(x => /^โด/.test(x.p[0].w)); G = hdSort([{ p: h.flatMap(x => x.p) }, ...G.filter(x => !h.includes(x))]); }
+    return { ...hdRes({ ...M, rd: 1, sb: {}, cb: [], ctb: [], cw: [], q: { t: 'การ์ตูนที่ดังที่สุดตลอดกาล', o: null }, na: [], rx: [], cd: 0, vt: null, ov: 0 }, G), ln: [], cw: [], pk, t0: wwIso(-60000), to: null }; }
+  return { ...M, st: S.m, pk, rd: 1, cw: [], cb: [], q: { t: 'การ์ตูนที่ดังที่สุดตลอดกาล', o: null }, ed: S.m === 'jd' ? 1 : 0, gr: S.m === 'jd' ? G : [], na: [], rx: [], al: 1, t0: wwIso(-60000), to: S.m === 'q' ? wwIso(45000) : null };
 }
 const hdTuEnd = () => { const e = $('hdTu'); if (e) e.remove(); };
 function hdTuDone(){ hdTuOff = true; try { localStorage.setItem('pg_tut_hd', '1'); } catch (e) {} hdTuEnd(); hdSel = { pk: '', a: [] }; hdMm = ''; const M = hdW(); if (M && M.st === 'tu' && lastRoom.owner_id === me.id) return hdSave(M, hdTuNx(M)); }
@@ -14132,26 +14154,26 @@ let hdMyRq = {}, hdRqBp = '', hdRqI = '';
 function hdRqTell(M){ ['c', 't'].forEach(k => { const i = hdMyRq[k]; if (!i) return; const z = hdRzd(M, i); if (z){ hdMyRq[k] = ''; if (z === 'n'){ toast(k === 'c' ? 'กัปตันไม่เปลี่ยนข้อ' : 'กัปตันไม่ใช้คำถามนี้'); beep(420, .1); } else if (k === 't') toast('กัปตันใช้คำถามของคุณ'); } }); }
 /* การ์ดคำขอบนเครื่องกัปตัน ลอยเหนือแถบแชท */
 function hdRqCard(M, own){
-  let e = $('hdRqc'); const f = document.activeElement, ty = f && ['hdIn', 'hdQt', 'hdQo'].includes(f.id), x = own && M && M.st !== 'over' && !String(M.pk).startsWith('tu') ? hdWantN(M) : null;
+  let e = $('hdRqc'); const f = document.activeElement, ty = f && ['hdIn', 'hdQt', 'hdQo'].includes(f.id), x = own && M && M.st !== 'over' && !(M.st === 'res' && hdMgOk(M) && hdRqN(M)) && !String(M.pk).startsWith('tu') ? hdWantN(M) : null;
   if (!x || !x.i || $('wwOv').hidden || ovEnd(lastRoom.state) > Date.now()){ if (e) e.remove(); if (!x) hdRqBp = ''; return; }
-  if (hdRqBp !== x.i){ hdRqBp = x.i; beep(700, .12); if (ty) toast(wwNm(x.id) + (x.k === 'c' ? ' ขอเปลี่ยนข้อ' : ' ขอตั้งคำถาม')); }
+  if (hdRqBp !== x.i){ hdRqBp = x.i; beep(700, .12); if (ty) toast(wwNm(x.id) + (x.k === 'c' ? ' ขอเปลี่ยนข้อ' : ' ขอคิดคำถาม')); }
   if (ty){ if (e) e.remove(); return; }
   if (!e){ e = document.createElement('div'); e.id = 'hdRqc'; e.className = 'hdrqc'; e.setAttribute('role', 'alertdialog'); e.setAttribute('aria-label', 'คำขอจากเพื่อน'); $('wwOv').appendChild(e); }
-  const an = M.st === 'q' && hdLive(M).some(id => !isBot(id) && (hdSub(M, id) || {}).w), h = `<div class="rqh">${wwAv(x.id)}<b>${esc(wwNm(x.id))}</b><span>${x.k === 'c' ? 'ขอเปลี่ยนข้อ' : 'ขอตั้งคำถาม'}</span></div>${x.k === 't' ? `<p>${esc(x.q.t)}</p>${x.q.o ? `<small>${x.q.o.map(esc).join(' / ')}</small>` : ''}` : ''}${an ? '<small>มีคนตอบแล้ว ถ้าเปลี่ยน ข้อนี้ไม่คิดแต้ม</small>' : ''}<div class="row"><button type="button" data-hrd="qn" data-i="${esc(x.i)}">${x.k === 'c' ? 'ไม่เปลี่ยน' : 'ไม่ใช้'}</button><button type="button" class="pri" data-hrd="qy" data-i="${esc(x.i)}">${x.k === 'c' ? 'เปลี่ยนข้อ' : M.st === 'res' ? 'ใช้ข้อหน้า' : 'ใช้เลย'}</button></div>`;
+  const an = M.st === 'q' && hdLive(M).some(id => !isBot(id) && (hdSub(M, id) || {}).w), h = `<div class="rqh">${wwAv(x.id)}<b>${esc(wwNm(x.id))}</b><span>${x.k === 'c' ? 'ขอเปลี่ยนข้อ' : 'ขอคิดคำถาม'}</span></div>${x.k === 't' ? `<p>${esc(x.q.t)}</p>${x.q.o ? `<small>${x.q.o.map(esc).join(' / ')}</small>` : ''}` : ''}${an ? '<small>มีคนตอบแล้ว ถ้าเปลี่ยน ข้อนี้ไม่คิดแต้ม</small>' : ''}<div class="row"><button type="button" data-hrd="qn" data-i="${esc(x.i)}">${x.k === 'c' ? 'ไม่เปลี่ยน' : 'ไม่ใช้'}</button><button type="button" class="pri" data-hrd="qy" data-i="${esc(x.i)}">${x.k === 'c' ? 'เปลี่ยนข้อ' : M.st === 'res' ? 'ใช้ข้อหน้า' : 'ใช้เลย'}</button></div>`;
   if (e._h !== h){ e._h = h; e.innerHTML = h; }
   const c = $('wwOv').querySelector('.chatslot'), r = c && c.getBoundingClientRect(), b = r && r.height && r.top > innerHeight * .45 ? innerHeight - r.top + 8 : 12; e.style.bottom = b + 'px';
 }
 setInterval(() => { const M = hdW(); if ($('hdRqc') || M) hdRqCard(M, !!M && lastRoom.owner_id === me.id && !spOn); if (M) hdRqTell(M); const d = $('hdAskDlg'); if (d && d.open && (!M || M.st === 'over')) d.close(); }, 500);
 function hdAskOpen(){
   let d = $('hdAskDlg');
-  if (!d){ d = document.createElement('dialog'); d.id = 'hdAskDlg'; d.className = 'cdlg'; d.innerHTML = `<div class="dlgh"><h3>ขอตั้งคำถาม</h3><button type="button" class="x" data-x="1" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><input id="hdAt" type="text" maxlength="60" autocomplete="off" enterkeyhint="next" aria-label="คำถาม" placeholder="พิมพ์คำถาม"><input id="hdAo" type="text" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="ช้อยส์" placeholder="ช้อยส์ ถ้ามี เช่น หมู/ไก่/เนื้อ" style="margin-top:10px"><div class="row" style="margin-top:12px"><button type="button" class="pri full" data-go="1">ส่งให้กัปตัน</button></div>`;
+  if (!d){ d = document.createElement('dialog'); d.id = 'hdAskDlg'; d.className = 'cdlg'; d.innerHTML = `<div class="dlgh"><h3>ขอคิดคำถาม</h3><button type="button" class="x" data-x="1" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><input id="hdAt" type="text" maxlength="60" autocomplete="off" enterkeyhint="next" aria-label="คำถาม" placeholder="พิมพ์คำถาม"><input id="hdAo" type="text" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="ช้อยส์" placeholder="ช้อยส์ ถ้ามี เช่น หมู/ไก่/เนื้อ" style="margin-top:10px"><div class="row" style="margin-top:12px"><button type="button" class="pri full" data-go="1">ส่งให้กัปตัน</button></div>`;
     document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); else if (e.target.closest('[data-go]')) hdAskGo(); });
     d.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; if (e.target.id === 'hdAt'){ e.preventDefault(); $('hdAo').focus(); } else if (e.target.id === 'hdAo'){ e.preventDefault(); hdAskGo(); } }); }
   d.showModal(); $('hdAt').focus();
 }
 function hdAskGo(){
   const M = hdW(); if (!M || M.st === 'over') return $('hdAskDlg').close();
-  if (lastRoom.owner_id === me.id){ $('hdAskDlg').close(); return toast('คุณเป็นกัปตันแล้ว กดตั้งคำถามได้เลย'); }
+  if (lastRoom.owner_id === me.id){ $('hdAskDlg').close(); return toast('คุณเป็นกัปตันแล้ว กดคิดคำถามได้เลย'); }
   const j = hdJoin($('hdAt').value, $('hdAo').value); if (j.er) return toast(j.er);
   const i = 'r' + rid(6); hdMyRq.t = i; $('hdAt').value = ''; $('hdAo').value = ''; $('hdAskDlg').close(); beep(620, .09); toast('ส่งให้กัปตันแล้ว');
   const v = hdRaw(pid(roomId)); return hdVote({ ...(v.k === M.pk ? v : { k: M.pk }), rt: { i, w: j.w, g: lastRoom.state.gid || '' } });
@@ -14169,10 +14191,10 @@ async function hdTick(){
     const all = L.every(id => (hdSub(M, id) || {}).w);
     if (all || left <= -HD_GR){ const { gr, na } = hdGroup(M); const n = L.length; nx = !gr.length ? hdRes({ ...M, na }, gr) : hdNext(M, { st: 'rv', gr, na, al: 0, to: wwIso(700 + n * hdGap(M) + 900) }); }
   }
-  else if (M.st === 'rv'){ if (left <= 0) nx = M.q.o || M.gr.length < 2 ? hdRes(M, M.gr) : hdNext(M, { st: 'jd', jb: hdCap(), to: null }); }
+  else if (M.st === 'rv'){ if (left <= 0) nx = hdRes({ ...M, jb: hdCap() }, M.gr); }
   else if (M.st === 'res'){
     const c = hdCanCx(M) && hdVoters(M).find(id => (hdSub(M, id) || {}).cx);
-    if (c) nx = hdNext(M, { st: 'vt', cx: c, to: wwIso(HD_VT) }); else if (left <= -700) nx = hdGo(M);
+    if (c) nx = hdNext(M, { st: 'vt', cx: c, to: wwIso(HD_VT) }); else if (left <= -700 && !(left > -20000 && hdRqN(M))) nx = hdGo(M);
   }
   else if (M.st === 'vt'){
     const t = hdTally(M);
@@ -14215,9 +14237,11 @@ function hdAct(a){
   }
   if (a === 'lobby' && M.st === 'over' && !own){ soloLob = roomId; return fetchRoom(); }
   const kw = g => hdNrm(hdWords(g)[0]), on = hdMm === M.pk;
-  if (M.st === 'jd' && (own || inG)){
+  if (own && a === 'mm' && hdMgOk(M)){ if (hdWt) return; const N = hdNext(M, { st: 'jd', ed: 1, jb: hdCap(), to: null }); hdMm = N.pk; hdSel = { pk: N.pk, a: [] }; beep(560, .05); return hdSave(M, N); }
+  if ((M.st === 'jd' && (own || inG)) || (hdMgOk(M) && !own && inG)){
     if (own && hdWt) return;
     if (a === 'mm'){ if (!own && hdRxN(M, my) > 1) return; hdMm = M.pk; hdSel = { pk: M.pk, a: [] }; beep(560, .05); return hdDraw(); }
+    if (a === 'mx' && own && M.ed){ hdMm = ''; return hdHold(hdSave(M, hdRe2(M, M.gr))); }
     if (a === 'mx'){ hdMm = ''; hdSel = { pk: M.pk, a: [] }; return hdDraw(); }
     if (a.startsWith('cd:')){ const g = M.gr.find(x => hdIds(x).includes(a.slice(3))); if (!g) return; const k = kw(g), S = hdSel.pk === M.pk ? hdSel.a.filter(x => M.gr.some(y => kw(y) === x)) : []; beep(560, .05);
       if (!on && !own) return;
@@ -14235,18 +14259,18 @@ function hdAct(a){
     const J = { ...hdBack(M), rz: rz(M) }; hdQd = { pk: '', t: '', o: '' }; return hdSave(M, x.k === 'c' ? hdAsk(J) : hdUse(J, x.q));
   }
   if (a === 'wrgo' && M.st === 'wr') return hdSave(M, hdOwn(M));
-  if (a === 'own' && M.st === 'q') return hdChg(M, 'ตั้งคำถามเองแทนข้อนี้?', J => hdAsk({ ...hdBack(J), mm: 1 }));
+  if (a === 'own' && M.st === 'q') return hdChg(M, 'คิดคำถามเองแทนข้อนี้?', J => hdAsk({ ...hdBack(J), mm: 1 }));
   if (a === 'rnd' && ['q', 'wq'].includes(M.st)) return M.st === 'wq' ? hdSave(M, hdAsk({ ...hdBack(M), mm: 0 })) : hdChg(M, 'สลับไปสุ่มคำถาม?', J => hdAsk({ ...hdBack(J), mm: 0 }));
-  if ((a === 'own' || a === 'rnd') && M.st === 'res'){ const v = a === 'own' ? 1 : 0; toast(v ? 'ข้อหน้าคุณตั้งคำถามเอง' : 'ข้อหน้ากลับไปสุ่ม'); return hdPut(() => ({ mm: v }), same); }
+  if ((a === 'own' || a === 'rnd') && M.st === 'res'){ const v = a === 'own' ? 1 : 0; toast(v ? 'ข้อหน้าคุณคิดคำถามเอง' : 'ข้อหน้ากลับไปสุ่ม'); return hdPut(() => ({ mm: v }), same); }
   if (a === 'qq' && M.st === 'wq'){
     const j = hdJoin(($('hdQt') || {}).value, ($('hdQo') || {}).value); if (j.er) return toast(j.er); const [t, o] = j.w.split('|'), q = { t, o: o ? o.split('/') : null, by: my };
     if (document.activeElement) document.activeElement.blur(); beep(700, .1); const N = hdNext(M, { st: 'q', q, lk: 'o', nc: q.o ? 0 : (M.nc || 0) + 1 }); N.to = wwIso(hdSec(M, q)); hdQd = { pk: '', t: '', o: '' }; return hdSave(M, N); }
-  if (M.st === 'jd'){
+  if (M.st === 'jd' || hdMgOk(M)){
     const mrg = (J, T) => { const hit = J.gr.filter(g => g.p.some(x => T.includes(hdNrm(x.w)))), rest = J.gr.filter(g => !hit.includes(g)); return hit.length < 2 ? {} : { gr: hdSort([{ p: hit.flatMap(g => g.p) }, ...rest]) }; };
-    if (a === 'mg'){ const T = on && hdSel.pk === M.pk ? hdSel.a.slice() : []; if (T.length < 2) return; hdMm = ''; hdSel = { pk: M.pk, a: [] }; beep(700, .1); return hdHold(hdPut(J => mrg(J, T), J => J.st === 'jd' && same(J))); }
-    if (a === 'ry' || a === 'rn'){ const q = hdRqN(M); if (!q) return; beep(a === 'ry' ? 700 : 420, .1); return hdHold(hdPut(J => a === 'ry' ? { ...mrg(J, q.a), ro: [...(J.ro || []), hdRqK(q.id, q.a)].slice(-60) } : { rx: [...(J.rx || []), hdRqK(q.id, q.a)].slice(-60) }, J => J.st === 'jd' && same(J))); }
-    if (a === 'sp'){ const k = hdSel.pk === M.pk && hdSel.a.length === 1 && hdSel.a[0]; if (!k) return; hdSel = { pk: M.pk, a: [] }; beep(420, .1); return hdHold(hdPut(J => ({ gr: hdSort(J.gr.flatMap(g => kw(g) === k ? g.p.map(x => ({ p: [x] })) : [g])) }), J => J.st === 'jd' && same(J))); }
-    if (a === 'ok'){ if (on) return; if (M.ov && hdSig(M.gr) === M.og) return toast('วงไม่เห็นด้วย ต้องแก้กลุ่มก่อน'); beep(700, .1); return hdHold(hdQ.then(() => { const J = hdW(); if (J && J.pk === M.pk) return hdSave(J, hdRes(J, J.gr)); })); }
+    if (a === 'mg'){ const T = on && hdSel.pk === M.pk ? hdSel.a.slice() : []; if (T.length < 2) return; hdMm = ''; hdSel = { pk: M.pk, a: [] }; beep(700, .1); if (M.ed) return hdHold(hdSave(M, hdRe2(M, mrg(M, T).gr || M.gr))); return hdHold(hdPut(J => mrg(J, T), J => J.st === 'jd' && same(J))); }
+    if (a === 'ry' || a === 'rn'){ const q = hdRqN(M); if (!q) return; beep(a === 'ry' ? 700 : 420, .1); if (a === 'ry' && M.st === 'res') return hdHold(hdSave(M, hdRe2({ ...M, ro: [...(M.ro || []), hdRqK(q.id, q.a)].slice(-60) }, mrg(M, q.a).gr || M.gr))); return hdHold(hdPut(J => a === 'ry' ? { ...mrg(J, q.a), ro: [...(J.ro || []), hdRqK(q.id, q.a)].slice(-60) } : { rx: [...(J.rx || []), hdRqK(q.id, q.a)].slice(-60), ...(J.st === 'res' && J.pz == null && wwLeft(J) < 9000 ? { to: wwIso(9000) } : {}) }, J => ['jd', 'res'].includes(J.st) && same(J))); }
+    if (a === 'sp'){ const k = hdSel.pk === M.pk && hdSel.a.length === 1 && hdSel.a[0]; if (!k) return; hdSel = { pk: M.pk, a: [] }; beep(420, .1); const un = J => ({ gr: hdSort(J.gr.flatMap(g => kw(g) === k ? g.p.map(x => ({ p: [x] })) : [g])) }); if (M.ed){ hdMm = ''; return hdHold(hdSave(M, hdRe2(M, un(M).gr))); } return hdHold(hdPut(un, J => J.st === 'jd' && same(J))); }
+    if (a === 'ok'){ if (on || M.st !== 'jd') return; if (M.ov && hdSig(M.gr) === M.og) return toast('วงไม่เห็นด้วย ต้องแก้กลุ่มก่อน'); beep(700, .1); return hdHold(hdQ.then(() => { const J = hdW(); if (J && J.pk === M.pk) return hdSave(J, hdRes(J, J.gr)); })); }
   }
   if (a === 'all' && M.st === 'rv'){ if (M.al) return; beep(700, .1); return hdPut(J => ({ al: 1, to: wwIso(1500) }), J => same(J) && J.st === 'rv' && !J.al); }
   if (a === 'nx' && M.st === 'res') return hdSave(M, hdGo(M));
@@ -14288,19 +14312,21 @@ function hdShell(M, my, top){
   if (hdTopH !== top){ hdTopH = top; $('hrTop').innerHTML = top; }
 }
 function hdSync(M, my, own){
-  const B = $('hrB'); if (!B) return; const age = hdAge(M), st = M.st, res = st === 'res' || st === 'vt', t = res ? (st === 'vt' ? { c: 0, g: 0, pt: 0, cow: 0 } : hdT(M)) : null, md = st === 'jd' && hdMm === M.pk, rq = st === 'jd' && own && !md && !hdWt && !String(M.pk).startsWith('tu') ? hdRqN(M) : null, sel = rq ? rq.G.map(g => hdNrm(hdWords(g)[0])) : st === 'jd' && hdSel.pk === M.pk && hdSel.a.length ? hdSel.a : null;
+  const B = $('hrB'); if (!B) return; const age = hdAge(M), st = M.st, res = st === 'res' || st === 'vt', t = res ? (st === 'vt' ? { c: 0, g: 0, pt: 0, cow: 0 } : hdT(M)) : null, md = (st === 'jd' || (!own && hdMgOk(M))) && hdMm === M.pk, rq = (st === 'jd' || hdMgOk(M)) && own && !md && !hdWt && !String(M.pk).startsWith('tu') ? hdRqN(M) : null, sel = rq ? rq.G.map(g => hdNrm(hdWords(g)[0])) : (st === 'jd' || md) && hdSel.pk === M.pk && hdSel.a.length ? hdSel.a : null;
   const cards = [...B.querySelectorAll('.hrc')], n = cards.length, ans = {}, col = {};
   (M.gr || []).forEach(g => g.p.forEach(p => p.ids.forEach(id => { ans[id] = p.w; })));
   let op = st === 'q' || st === 'wq' || st === 'tu' ? 0 : st === 'rv' ? (M.al ? n : Math.max(0, Math.min(n, Math.floor((age - 700) / hdGap(M)) + 1))) : n;
   if (st === 'rv'){ if (hdFlip.pk !== M.pk) hdFlip = { pk: M.pk, n: 0 }; if (op > hdFlip.n){ hdFlip.n = op; beep(430 + Math.min(op, 12) * 22, .06); } }
   if (st === 'jd' || res){ let k = 0; const G = M.gr || [], big = res && M.maj === 0; G.forEach((g, i) => { const ids = hdIds(g); let c = ids.length > 1 ? k++ % 7 : 'x'; if (res && age >= t.g && big && i === 0) c = 'g'; else if (res && age >= t.g && ids.length === 1 && hdLn(M).includes(ids[0])) c = 'p'; if (res && age < t.c) c = null; ids.forEach(id => { col[id] = c; }); }); }
   B.classList.toggle('q', st === 'q'); B.classList.toggle('al', !!M.al || st === 'q' || st === 'wq'); B.classList.toggle('mm', md); B.classList.toggle('c3', !!hdCow);
-  const pt = res && M.maj === 0 && age >= t.pt ? hdIds(M.gr[0]) : [], sc = res && age < t.pt ? M.sb || {} : M.sc || {}, cw = st === 'res' && age < t.cow ? M.cb || [] : M.cw || [];
+  const pt = res && M.maj === 0 && age >= t.pt ? hdIds(M.gr[0]) : [], sc = res && age < t.pt ? M.sb || {} : M.sc || {}, cw = st === 'res' && age < t.cow ? M.cp || M.cb || [] : M.cw || [];
+  const rk = {}; if (st === 'rv') cards.map(c => c.dataset.id).sort((a, b) => { const x = avHash(M.pk + a), y = avHash(M.pk + b); return x < y ? -1 : x > y ? 1 : 0; }).forEach((id, j) => { rk[id] = j; });
   cards.forEach((c, i) => {
-    const id = c.dataset.id, w = ans[id], tap = st === 'jd' && w != null && (own ? !hdWt && !rq : md), k = w != null && col[id] != null ? String(col[id]) : '', g = sel && w != null && M.gr.find(x => hdIds(x).includes(id));
+    const ri = st === 'rv' ? rk[c.dataset.id] : i;
+    const id = c.dataset.id, w = ans[id], tap = (st === 'jd' || md) && w != null && (own ? !hdWt && !rq : md), k = w != null && col[id] != null ? String(col[id]) : '', g = sel && w != null && M.gr.find(x => hdIds(x).includes(id));
     c.style.setProperty('--d', i * 32 + 'ms');
-    if (cw.includes(id) && c.dataset.sy && c.classList.contains('o') !== i < op && hdCow){ const s = cw.indexOf(id); setTimeout(() => { if (hdCow) hdCow.react(s, 'hop'); }, M.al || st === 'q' || st === 'wq' ? i * 32 : 0); }   // ป้ายพลิก วัวกระโดดข้ามแล้วลงยืนที่เดิม
-    c.dataset.sy = 1; c.classList.toggle('o', i < op); c.classList.toggle('up', st === 'rv' && !M.al && i === op && age > 300); c.classList.toggle('hron', st === 'q' ? !!(hdSub(M, id) || {}).w : w != null); c.classList.toggle('pt', pt.includes(id)); c.classList.toggle('off', !hdIn(id)); c.classList.toggle('tap', tap); c.classList.toggle('sel', !!g && sel.includes(hdNrm(hdWords(g)[0]))); c.classList.toggle('k', cw.includes(id));
+    if (cw.includes(id) && c.dataset.sy && c.classList.contains('o') !== ri < op && hdCow){ const s = cw.indexOf(id); setTimeout(() => { if (hdCow) hdCow.react(s, 'hop'); }, M.al || st === 'q' || st === 'wq' ? i * 32 : 0); }   // ป้ายพลิก วัวกระโดดข้ามแล้วลงยืนที่เดิม
+    c.dataset.sy = 1; c.classList.toggle('o', ri < op); c.classList.toggle('up', st === 'rv' && !M.al && ri === op && age > 300); c.classList.toggle('hron', st === 'q' ? !!(hdSub(M, id) || {}).w : w != null); c.classList.toggle('pt', pt.includes(id)); c.classList.toggle('off', !hdIn(id)); c.classList.toggle('tap', tap); c.classList.toggle('sel', !!g && sel.includes(hdNrm(hdWords(g)[0]))); c.classList.toggle('k', cw.includes(id));
     if (tap){ c.dataset.hrd = 'cd:' + id; c.setAttribute('role', 'button'); c.tabIndex = 0; } else if (c.dataset.hrd){ delete c.dataset.hrd; c.removeAttribute('role'); c.removeAttribute('tabindex'); }
     if (c.dataset.c !== k){ c.dataset.c = k; const C = HD_C[k]; c.style.setProperty('--k', C ? C[0] : '#fff'); c.style.setProperty('--w', C ? C[1] : '#fff'); }
     if (!['q', 'wq', 'tu'].includes(st)){ const tx = w != null ? w : 'ไม่ได้ตอบ', s = c.querySelector('strong'); if (s.textContent !== tx) s.textContent = tx; const L = tx.length; s.className = w == null ? 'na' : L > 14 ? 'l3' : L > 8 ? 'l2' : ''; }
@@ -14314,7 +14340,7 @@ function hdFit(M){
   const B = $('hrB'), ov = $('wwOv'); if (!B || !B.offsetHeight) return;
   if (hdVw !== innerWidth){ hdVw = innerWidth; hdVh = 0; } hdVh = Math.max(hdVh, innerHeight);   // แป้นพิมพ์ขึ้นจอเตี้ยลง ไม่นับ ป้ายจะได้ไม่หด
   const m = B.classList.contains('m'), n = B.querySelectorAll('.hrc').length, rows = Math.ceil(n / (m ? 3 : 2)), gap = m ? 7 : 9, own = lastRoom.owner_id === me.id;
-  const top = B.getBoundingClientRect().top + ov.scrollTop, av = hdVh - 56 - (own ? 152 : 104) + (hdVh <= 700 ? 12 : 0) - top;   // 56 = แถบแชท · 152/104 = ปุ่มล่างครบทุกแถว จองไว้เสมอ 
+  const top = B.getBoundingClientRect().top + ov.scrollTop, av = hdVh - 56 - 152 + (hdVh <= 700 ? 12 : 0) - top;   // 56 = แถบแชท · 152/104 = ปุ่มล่างครบทุกแถว จองไว้เสมอ 
   const h = Math.floor(Math.max(m ? 50 : 56, Math.min(m ? 86 : 104, (av - gap * (rows - 1)) / rows)));
   if (B.style.getPropertyValue('--ch') !== h + 'px') B.style.setProperty('--ch', h + 'px'); B.classList.toggle('s', h < (m ? 62 : 80));
 }
@@ -14332,7 +14358,7 @@ function hdCowSync(M, cards, cw, age, my){
   const left = wwLeft(M), maj = M.st === 'res' && M.maj === 0 ? hdIds(M.gr[0]) : [];
   [0, 1].forEach(s => {
     const id = cw[s], c = id && cards.find(x => x.dataset.id === id); if (!c || !hdIn(id)) return hdCow.put(s, null);
-    hdCow.put(s, id, c, ['res', 'jd'].includes(M.st) && age < 9000 && (M.st === 'jd' || (M.cb || [])[s] !== id));
+    hdCow.put(s, id, c, ['res', 'jd'].includes(M.st) && age < 9000 && (M.st === 'jd' || (M.cp || M.cb || [])[s] !== id));
     const once = (k, n) => { k = M.pk + s + k; if (!hdRx.has(k)){ hdRx.add(k); hdCow.react(s, n); } };
     let m = 'wait';
     if (M.st === 'q'){ m = M.pz == null && left < 10000 ? 'watch' : age > 28000 ? 'bored' : 'wait'; }
@@ -14367,14 +14393,14 @@ function hdDraw(){
   const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
   ov.className = 'wwov inov ucov mdov hrdov s-' + M.st + (M.st === 'over' ? ' ov' : '');
-  { const e = $('wwoS'), h = M.st === 'over' ? 'จบเกม' : M.st === 'wr' ? 'ตั้งคำถาม' : M.st === 'tu' ? 'กำลังจะเริ่ม' : M.ex ? 'ต่อเวลา ' + M.ex : 'ข้อ ' + M.rd + '/' + hdN(M); if (e.innerHTML !== h) e.innerHTML = h; }
+  { const e = $('wwoS'), h = M.st === 'over' ? 'จบเกม' : M.st === 'wr' ? 'คิดคำถาม' : M.st === 'tu' ? 'กำลังจะเริ่ม' : M.ex ? 'ต่อเวลา ' + M.ex : 'ข้อ ' + M.rd + '/' + hdN(M); if (e.innerHTML !== h) e.innerHTML = h; }
   { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb){ const h = MD_TROPHY + (M.st !== 'over' && inG ? `<em class="mdsc">${(M.sc || {})[my] || 0}</em>` : ''); if (pb.dataset.mdh !== h){ pb.dataset.mdh = h; pb.innerHTML = h; pb.classList.toggle('mdscb', M.st !== 'over' && inG); } pb.setAttribute('aria-label', 'แต้ม'); } }
   $('wwDcB').hidden = true; $('wwDc').hidden = true; wwSet('wwoRc', ''); wwSet('wwoSel', ''); wwSet('wwoT', ''); wwSet('wwoT2', '');
   let nar = ['', ''], field = '', bt = '', pr = '';
   if (['q', 'wr'].includes(M.st) && hdTxt.pk !== M.pk) hdTxt = { pk: M.pk, v: '' };
   if (M.st === 'wr'){
     const done = s && s.w != null && hdEdit !== M.pk, wait = L.filter(id => !isBot(id) && (hdSub(M, id) || {}).w == null).length;
-    nar = ['ตั้งคำถามให้วง', 'ถามเรื่องคนในวงก็ได้ ระบบจะสุ่มปนกับของแอป'];
+    nar = ['คิดคำถามให้วง', 'ถามเรื่องคนในวงก็ได้ ระบบจะสุ่มปนกับของแอป'];
     field = (!inG ? '' : done ? `<div class="hrme"><small>${s.w ? 'คำถามของคุณ' : 'ข้ามแล้ว'}</small><b>${s.w ? esc(s.w) : 'ใช้คำถามของแอปกับเพื่อน'}</b><button type="button" data-hrd="edit">${s.w ? 'แก้' : 'เปลี่ยนใจ'}</button></div>`
       : `<div class="hrin"><input id="hdIn" type="text" maxlength="60" autocomplete="off" enterkeyhint="send" placeholder="เช่น ใครในวงมาสายบ่อยสุด" value="${esc(hdTxt.v)}"></div>`) + hdStrip(M, my, id => isBot(id) || (hdSub(M, id) || {}).w != null);
     if (inG && !done) bt = '<div class="row"><button type="button" data-hrd="skipw">ข้าม</button><button type="button" class="pri" data-hrd="send">ส่งคำถาม</button></div>';
@@ -14385,7 +14411,7 @@ function hdDraw(){
   } else if (M.st === 'wq'){
     if (hdQd.pk !== M.pk) hdQd = { pk: M.pk, t: hdQd.t, o: hdQd.o };
     if (own){ field = '<div class="hrq hrqi"><input id="hdQt" type="text" maxlength="60" autocomplete="off" enterkeyhint="next" aria-label="คำถาม" placeholder="พิมพ์คำถาม"></div>' + hdSlot(M, '<div class="hrin"><input id="hdQo" type="text" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="ช้อยส์" placeholder="ช้อยส์ ถ้ามี เช่น หมู/ไก่/เนื้อ"></div>'); bt = '<button type="button" class="pri" data-hrd="qq">ถามเลย</button>'; pr = 'ไม่ใส่ช้อยส์ = ให้พิมพ์ตอบเอง'; }
-    else { field = '<div class="hrq"><b>กัปตันกำลังตั้งคำถาม…</b></div>'; nar = ['ข้อนี้กัปตันถามเอง', 'รอแป๊บนึง เตรียมเดาใจเพื่อน']; }
+    else { field = '<div class="hrq"><b>กัปตันกำลังคิดคำถาม…</b></div>'; nar = ['ข้อนี้กัปตันถามเอง', 'รอแป๊บนึง เตรียมเดาใจเพื่อน']; }
   } else if (M.st === 'q'){
     const sent = !!(s && s.w), wait = L.filter(id => !(hdSub(M, id) || {}).w).length, late = M.pz == null && wwLeft(M) <= 0;
     field = hdQc(M, late ? 'หมดเวลา กำลังเปิดคำตอบ…' : hdTag(M));
@@ -14400,21 +14426,29 @@ function hdDraw(){
     if (own) bt = `<button type="button" class="pri" data-hrd="all"${M.al || op >= n ? ' disabled' : ''}>เปิดพร้อมกันเลย</button>`;
   } else if (M.st === 'jd'){
     const w0 = k => hdWords(M.gr.find(g => hdNrm(hdWords(g)[0]) === k))[0], S = hdSel.pk === M.pk ? (hdSel.a = hdSel.a.filter(k => M.gr.some(g => hdNrm(hdWords(g)[0]) === k))) : [], lock = M.ov && hdSig(M.gr) === M.og, md = hdMm === M.pk, sg = !md && S.length === 1 && M.gr.find(g => hdNrm(hdWords(g)[0]) === S[0] && g.p.length > 1), rq = own && !md && !tu ? hdRqN(M) : null, mine = !own && inG ? hdRq(M, my) : null, one = M.gr.length < 2;
-    const pickN = ['แตะป้ายที่เหมือนกัน', S.length ? S.map(w0).join(' + ') : 'เลือกกี่ป้ายก็ได้'];
-    nar = md ? pickN : rq ? [wwNm(rq.id) + ' ขอรวมคำ', rq.G.map(g => hdWords(g)[0]).join(' + ')] : own ? [M.ov ? 'วงไม่เห็นด้วย แก้กลุ่มใหม่' : 'มีคำที่ความหมายเดียวกันไหม?', sg ? hdWords(sg).join(' + ') : M.ov ? 'รวมคำเพิ่ม หรือแตะป้ายที่รวมไว้เพื่อแยก' : 'มีก็กดรวมคำ ไม่มีก็กดคิดแต้ม'] : ['กัปตันกำลังดูคำที่เหมือนกัน', mine ? (mine.ok ? 'กัปตันรวมให้แล้ว' : mine.no ? 'กัปตันไม่รวมคำที่ขอ' : 'ส่งคำขอแล้ว รอกัปตัน') : 'เห็นคำที่ควรรวม กดขอได้'];
+    const sg1 = md && M.ed && S.length === 1 && M.gr.find(g => hdNrm(hdWords(g)[0]) === S[0] && g.p.length > 1);
+    const pickN = [sg1 ? 'แยกคำที่รวมไว้' : 'แตะป้ายที่เหมือนกัน', sg1 ? hdWords(sg1).join(' + ') : S.length ? S.map(w0).join(' + ') : 'เลือกกี่ป้ายก็ได้'];
+    nar = md ? pickN : rq ? [wwNm(rq.id) + ' ขอรวมคำ', rq.G.map(g => hdWords(g)[0]).join(' + ')] : own ? [M.ov ? 'วงไม่เห็นด้วย แก้กลุ่มใหม่' : 'มีคำที่ความหมายเดียวกันไหม?', sg ? hdWords(sg).join(' + ') : M.ov ? 'รวมคำเพิ่ม หรือแตะป้ายที่รวมไว้เพื่อแยก' : 'มีก็กดรวมคำ ไม่มีก็กดคิดแต้ม'] : M.ed ? ['กัปตันกำลังรวมคำ', 'เดี๋ยวคิดแต้มใหม่ให้'] : ['กัปตันกำลังดูคำที่เหมือนกัน', mine ? (mine.ok ? 'กัปตันรวมให้แล้ว' : mine.no ? 'กัปตันไม่รวมคำที่ขอ' : 'ส่งคำขอแล้ว รอกัปตัน') : 'เห็นคำที่ควรรวม กดขอได้'];
     field = hdQc(M, hdTag(M));
     const two = (x, y) => `<div class="row">${x}${y}</div>`, btn = (k, t, c, off) => `<button type="button"${c ? ` class="${c}"` : ''} data-hrd="${k}"${off ? ' disabled' : ''}>${t}</button>`, nn = S.length > 1 ? ' ' + S.length + ' ป้าย' : '';
-    if (own) bt = hdWt ? '<button type="button" class="pri" disabled>กำลังบันทึก…</button>' : md ? two(btn('mx', 'ยกเลิก'), btn('mg', 'ยืนยันรวมคำ', 'pri', S.length < 2)) : rq ? two(btn('rn', 'ไม่รวม'), btn('ry', 'รวมให้', 'pri')) : two(sg ? btn('sp', 'แยกคำ') : btn('mm', 'รวมคำ', '', one), btn('ok', lock ? 'แก้กลุ่มก่อน' : 'คิดแต้ม', 'pri', lock));
-    else if (inG) bt = md ? two(btn('mx', 'ยกเลิก'), btn('mr', 'ส่งคำขอ', 'pri', S.length < 2)) : one || (mine && !mine.ok && !mine.no) || hdRxN(M, my) > 1 ? '' : btn('mm', 'ขอรวมคำ');
-    pr = own ? '' : 'รอกัปตันคิดแต้ม…';
+    if (own) bt = hdWt ? '<button type="button" class="pri" disabled>กำลังบันทึก…</button>' : md ? two(btn('mx', 'ยกเลิก'), sg1 ? btn('sp', 'แยกคำ', 'pri') : btn('mg', 'ยืนยันรวมคำ', 'pri', S.length < 2)) : rq ? two(btn('rn', 'ไม่รวม'), btn('ry', 'รวมให้', 'pri')) : two(sg ? btn('sp', 'แยกคำ') : btn('mm', 'รวมคำ', '', one), btn('ok', lock ? 'แก้กลุ่มก่อน' : 'คิดแต้ม', 'pri', lock));
+    else if (inG && !M.ed) bt = md ? two(btn('mx', 'ยกเลิก'), btn('mr', 'ส่งคำขอ', 'pri', S.length < 2)) : one || (mine && !mine.ok && !mine.no) || hdRxN(M, my) > 1 ? '' : btn('mm', 'ขอรวมคำ');
+    pr = own ? '' : M.ed ? 'รอกัปตันรวมคำ…' : 'รอกัปตันคิดแต้ม…';
   } else if (M.st === 'res'){
     const cxOk = hdCanCx(M) && inG && my !== (M.jb || hdCap()), ws = hdWait(M), age = hdAge(M), t = hdT(M), w = age >= t.pt ? hdWin(M) : null, ln = hdLn(M), one = (M.gr || []).filter(x => hdIds(x).length === 1).length, G0 = (M.gr || [])[0];
     nar = M.maj === 0 ? (age < t.g ? ['กลุ่มไหนเยอะสุด?', ''] : [hdWords(G0)[0] + ' มากที่สุด ' + hdIds(G0).length + ' คน', '']) : G0 ? ['ไม่มีใครได้แต้ม', ''] : ['ไม่มีใครตอบ', 'ไปข้อต่อไปกัน'];
     if (!nar[1] && age >= t.pt) nar[1] = ln.length && age >= t.cow - 300 ? ln.map(wwNm).join(' กับ ') + (ln.every(id => (M.cb || []).includes(id)) ? ' แปลกอีกแล้ว วัวไม่ไปไหน' : ln.length > 1 ? ' ไม่ซ้ำใคร วัวมาแล้ว!' : ' แปลกคนเดียว วัวมาแล้ว!') : w ? (w.length ? 'ครบแล้ว! ' + w.map(wwNm).join(' กับ ') + ' ชนะ' : 'ครบแล้ว!') : hdTie(M) ? 'แต้มนำเท่ากัน ต่ออีกข้อ' : M.maj !== 0 && G0 ? (hdIds(G0).length > 1 ? 'กลุ่มใหญ่เสมอกัน' : 'ตอบไม่ตรงกันเลย') : one > (M.mc || 1) ? 'แปลก ' + one + ' คน วัวไม่ไปหาใคร' : hdIds(G0).includes(my) ? 'คุณได้ +1' : M.rd < hdN(M) ? 'เหลืออีก ' + (hdN(M) - M.rd) + ' ข้อ' : ' ';
     if (!nar[1]) nar[1] = ' ';
     field = hdQc(M, hdTag(M));
-    if (own) bt = `<button type="button" class="pri" data-hrd="nx"${ws || age < t.cow + 600 ? ' disabled' : ''}>${w ? 'ดูผู้ชนะ' : 'ข้อต่อไป'}</button>`;
-    else if (cxOk) bt = `<button type="button" class="hrcx" data-hrd="cx"${s && s.cx ? ' disabled' : ''}>${s && s.cx ? 'กำลังเรียกโหวต…' : 'ชาเลนจ์ ไม่เห็นด้วยกับกัปตัน'}</button>`;
+    const ok2 = hdMgOk(M), md = !own && ok2 && hdMm === M.pk, S = md && hdSel.pk === M.pk ? (hdSel.a = hdSel.a.filter(k => M.gr.some(g => hdNrm(hdWords(g)[0]) === k))) : [], rq = own && ok2 && !tu ? hdRqN(M) : null, mine = !own && inG && ok2 ? hdRq(M, my) : null, wt = mine && !mine.ok && !mine.no;
+    const btn = (k, t, c, off) => `<button type="button"${c ? ` class="${c}"` : ''} data-hrd="${k}"${off ? ' disabled' : ''}>${t}</button>`, row = a => a.filter(Boolean).length > 1 ? `<div class="row">${a.filter(Boolean).join('')}</div>` : a.filter(Boolean).join('');
+    if (md) nar = ['แตะป้ายที่เหมือนกัน', S.length ? S.map(k => hdWords(M.gr.find(g => hdNrm(hdWords(g)[0]) === k))[0]).join(' + ') : 'เลือกกี่ป้ายก็ได้'];
+    else if (rq) nar = [wwNm(rq.id) + ' ขอรวมคำ', rq.G.map(g => hdWords(g)[0]).join(' + ')];
+    if (md || rq) field = hdQc(M, hdTag(M));
+    const nxB = btn('nx', w ? 'ดูผู้ชนะ' : 'ข้อต่อไป', 'pri', ws || age < t.cow + 600);
+    if (own) bt = hdWt ? '<button type="button" class="pri" disabled>กำลังบันทึก…</button>' : rq ? row([btn('rn', 'ไม่รวม'), btn('ry', 'รวมให้', 'pri')]) : row([ok2 ? btn('mm', 'รวมคำ', '', age < t.pt) : '', nxB]);
+    else if (md) bt = row([btn('mx', 'ยกเลิก'), btn('mr', 'ส่งคำขอ', 'pri', S.length < 2)]);
+    else { const a = inG && ok2 && M.gr.length > 1 && (wt || hdRxN(M, my) < 2) ? btn('mm', wt ? 'รอกัปตันรวม…' : 'ขอรวมคำ', '', wt) : ''; bt = row([a, cxOk ? btn('cx', s && s.cx ? 'กำลังเรียกโหวต…' : a ? 'ชาเลนจ์' : 'ชาเลนจ์ ไม่เห็นด้วยกับกัปตัน', 'hrcx', s && s.cx) : '']); }
     if (ws){ clearTimeout(hdLateT); hdLateT = setTimeout(hdDraw, ws + 40); }
     pr = own && hdCanCx(M) && ws ? 'รอดูก่อนว่ามีใครชาเลนจ์ไหม' : '';
   } else if (M.st === 'vt'){
@@ -14441,7 +14475,7 @@ function hdDraw(){
   wwSet('wwoBt', bt); wwSet('wwoDn', pr ? `<span>${esc(pr)}</span>` : '');
   const mb = [];
   if (M.st !== 'over' && own){
-    const b = (k, t) => mb.push(`<button type="button" data-hrd="${k}">${t}</button>`), mode = () => M.mm ? b('rnd', 'สุ่มคำถาม') : b('own', 'ตั้งคำถาม');
+    const b = (k, t) => mb.push(`<button type="button" data-hrd="${k}">${t}</button>`), mode = () => M.mm ? b('rnd', 'สุ่มคำถาม') : b('own', 'คิดคำถาม');
     if (['q', 'jd', 'vt'].includes(M.st)) b('skip', 'เปลี่ยนข้อ');
     if (['q', 'wq', 'res'].includes(M.st)) mode();
     if (M.to && ['q', 'res'].includes(M.st)) M.pz != null ? b('play', 'เล่นต่อ') : b('pause', 'หยุดเวลา');
@@ -14452,7 +14486,7 @@ function hdDraw(){
   if (M.st !== 'over' && !own && inG && ['q', 'res'].includes(M.st)){
     const w = hdWant(M, my), no = hdRjN(M, my) > 1, b = (k, t, off) => mb.push(`<button type="button" data-hrd="${k}"${off ? ' disabled' : ''}>${t}</button>`);
     if (M.st === 'q' && (w.c || !no)) b('rqc', w.c ? 'รอกัปตันเปลี่ยนข้อ…' : 'ขอเปลี่ยนข้อ', w.c);
-    if (w.t || !no) b('rqt', w.t ? 'รอกัปตันดูคำถาม…' : 'ขอตั้งคำถาม', w.t);
+    if (w.t || !no) b('rqt', w.t ? 'รอกัปตันดูคำถาม…' : 'ขอคิดคำถาม', w.t);
   }
   wwSet('wwoMod', mb.join('')); hdRqCard(M, own && !tu); hdRqTell(M);
   if (hdPeek) wwSet('wwoPk', hdBoard(M, my)); $('wwoPk').hidden = !hdPeek;
@@ -14497,7 +14531,7 @@ function hdCfgDraw(){
   $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า Herd Mentality</div>
     <label>เล่นกี่ข้อ</label>${seg('n', [10, 15, 20], v => v + ' ข้อ')}
     <label>เวลาตอบ</label>${seg('tSec', [30, 45, 60, 90], v => v + ' วิ')}
-    <small class="wsn" style="display:block;margin-top:10px">เล่น 4–15 คน · ครบข้อแล้วแต้มเยอะสุดชนะ · ระหว่างเล่นกัปตันเปลี่ยนข้อหรือตั้งคำถามเองได้ · 8 คนขึ้นไปมีวัว 2 ตัว</small>`;
+    <small class="wsn" style="display:block;margin-top:10px">เล่น 4–15 คน · ครบข้อแล้วแต้มเยอะสุดชนะ · ระหว่างเล่นกัปตันเปลี่ยนข้อหรือคิดคำถามเองได้ · 7 คนขึ้นไปมีวัว 2 ตัว</small>`;
 }
 $('wwCfgBox').addEventListener('click', e => {
   if (pickGame !== 'herd') return;
