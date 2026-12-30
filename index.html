@@ -5457,6 +5457,15 @@ html body #hrTop .hrqi{padding:0!important;background:none!important;box-shadow:
 .tua{position:absolute;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:4px}
 .tuf{display:flex;align-items:center;gap:8px}.tuf>span{display:flex;gap:5px;margin-right:auto}.tuf>span i{width:7px;height:7px;border-radius:50%;background:#cdd4df}.tuf>span i.on{background:#2e9df0;width:18px;border-radius:9px}
 html body .tuf button{width:auto;margin:0;min-height:42px;height:42px;padding:0 18px;border-radius:99px;font-size:15.5px;font-weight:700;border:0!important;background:#eceff4!important;color:#1b2333!important;box-shadow:none!important}html body .tuf button.pri{background:#2e9df0!important;color:#fff!important}
+
+/* v440 */
+.hdrqc{position:fixed;left:12px;right:12px;max-width:420px;margin:0 auto;z-index:60;background:#fff;color:#1b2333;border-radius:18px;padding:12px 14px;border:2px solid #2e9df0}
+.hdrqc .rqh{display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.5}.hdrqc .rqh .av{width:28px;height:28px;font-size:15px;flex:none}.hdrqc .rqh b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.hdrqc .rqh span:not(.av):not(.ph){flex:none}
+.hdrqc p{margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}.hdrqc small{display:block;font-size:13.5px;line-height:1.5;color:#5b6578}.hdrqc .row{margin-top:10px}
+html body .wwov.hrdov #wwoMod button:disabled{color:#5b6578!important}
+.hdrqc .rqh>*{margin:0!important}.hdrqc .rqh>:first-child{flex:none}
+#hrTop .hrq.lg b{font-size:16px;line-height:1.35}
+@media (max-height:680px){html body .wwov.hrdov:has(.hrb.m):not(.s-over) #wwoDn{display:none!important}}
 </style>
 <style id="v428">
 /* เกมหนู: ทอยเต๋า/กลางคืน เลื่อนฉากขึ้นให้โต๊ะอยู่บนพื้นไม้ */
@@ -5751,7 +5760,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 439; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 440; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -7205,7 +7214,7 @@ function render(room, ps, mine){
     inn.forEach(x => { const u = x.id.slice(room.id.length + 1); if (invSent.has(u)){ invSent.delete(u); if ($('invDlg').open) invDraw(); } });
     const gk0 = gameOf(cfg);
     $('gamePick').hidden = !isOwner || !gk0;
-    $('cfgSum').innerHTML = cfg && cfg.game === 'avl' ? '<b>' + ((cfg.avl && cfg.avl.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.avl && Array.isArray(cfg.avl.rl) && cfg.avl.n === nIn ? 'เลือกเอง' : 'แนะนำ') + '</b> · ' + (cfg.avl && cfg.avl.open ? 'โหวตเปิดเผย' : 'โหวตลับ') + ' · เล่น 5–10 คน' : cfg && cfg.game === 'herd' ? '<b>' + ((cfg.herd && cfg.herd.n) || 10) + '</b> ข้อ · ตอบ <b>' + ((cfg.herd && cfg.herd.tSec) || 45) + ' วิ</b> · ' + (cfg.herd && cfg.herd.own ? 'ตั้งคำถามเองได้' : 'เล่น 4–15 คน') : cfg && cfg.game === 'md' ? '<b>' + ((cfg.md && cfg.md.rounds) || 3) + '</b> รอบ · คิด <b>' + ((cfg.md && cfg.md.tSec) || 60) + ' วิ</b> · เล่น 2–8 คน' : cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor && nIn >= 6 ? ' · มีหนูรับเคราะห์' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
+    $('cfgSum').innerHTML = cfg && cfg.game === 'avl' ? '<b>' + ((cfg.avl && cfg.avl.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.avl && Array.isArray(cfg.avl.rl) && cfg.avl.n === nIn ? 'เลือกเอง' : 'แนะนำ') + '</b> · ' + (cfg.avl && cfg.avl.open ? 'โหวตเปิดเผย' : 'โหวตลับ') + ' · เล่น 5–10 คน' : cfg && cfg.game === 'herd' ? '<b>' + ((cfg.herd && cfg.herd.n) || 10) + '</b> ข้อ · ตอบ <b>' + ((cfg.herd && cfg.herd.tSec) || 45) + ' วิ</b> · เล่น 4–15 คน' : cfg && cfg.game === 'md' ? '<b>' + ((cfg.md && cfg.md.rounds) || 3) + '</b> รอบ · คิด <b>' + ((cfg.md && cfg.md.tSec) || 60) + ' วิ</b> · เล่น 2–8 คน' : cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor && nIn >= 6 ? ' · มีหนูรับเคราะห์' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
     if (area === 'lobby'){ if (isOwner) lvSeats(room, inn.length, gk0); lvDraw(room, inn, (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs), isOwner, cfg); }
     $('readySum').classList.toggle('warn', !!(cfg && cfg.game) && nIn < minP && minP > 2);
     $('readySum').textContent = cfg && cfg.game && nIn < minP && minP > 2 ? 'เกมนี้ต้องมี ' + minP + ' คนขึ้นไป (ตอนนี้ ' + nIn + ')' : nIn < 2 ? 'รอเพื่อนมาอย่างน้อย 1 คน' : hasR && g.total ? (g.wait.length ? 'พร้อมแล้ว ' + (g.total - g.wait.length) + '/' + g.total + ' · รอ ' + g.wait.map(x => x.name).join(', ') : '') : ''; }
@@ -8107,7 +8116,7 @@ const GAMES = [
   { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามเผลอพูดคำตัวเอง', pl: '2–10 คน', bg: '#fff0f3', how: ['ทุกคนได้คำต้องห้าม เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ชวนคุยล่อให้เพื่อนเผลอพูดคำของเขาออกมา', 'ใครเผลอพูดคำตัวเองตุย คนที่หลอกให้พูดได้ 1 คะแนน', 'รอดจนหมดเวลาได้ 1 คะแนน ถ้าเหลือรอดคนเดียวเพราะคนอื่นตุยหมด ไม่ได้คะแนนรอด', 'จบรอบทุกคนทายคำตัวเอง ถูกได้ 1 คะแนน'] },
   { k: 'uc', n: 'Undercover', d: 'ใครได้คำไม่เหมือนเพื่อน?', pl: '3–12 คน', bg: '#e6dcff', how: ['ทุกคนได้คำลับ คนส่วนใหญ่ได้คำเดียวกัน Undercover ได้คำที่คล้ายกัน ส่วน Mr white ไม่ได้คำเลย', 'ผลัดกันพิมพ์คำใบ้คนละ 1 คำ พิมพ์ได้ทุกคำ แต่ถ้าหลุดคำลับก็เท่ากับเฉลยเอง แล้วคุยกันหาคนที่คำไม่ตรงกับชาวบ้าน', 'โหวตไล่ทีละคน คนธรรมดาชนะเมื่อไล่ Undercover ออกหมด Undercover ชนะเมื่อเหลือเท่าคนธรรมดา', 'โหวตเสมอ คนที่เสมอกันขึ้นแท่นใบ้เพิ่มคนละ 1 คำ แล้วโหวตใหม่ ถ้ายังเสมอ ไม่มีใครออก เริ่มใบ้รอบใหม่ แต่ถ้ารอบถัดไปเสมอซ้ำแบบนี้อีก Undercover ชนะ', 'Mr white ถ้าถูกโหวตออก มีสิทธิ์ทายคำของคนธรรมดา ถ้าถูกชนะคนเดียว ถ้ารอดจนจบได้คะแนนเลยไม่ต้องทาย', 'คะแนน: คนธรรมดา 1 · Undercover 1 · Mr white 2']},
   { k: 'md', n: 'คำตรงกลาง', d: 'คุณใจตรงกันแค่ไหน?', pl: '2–8 คน', bg: '#e6fbf7', how: ['ทุกคนมีการ์ดคำในมือ 5 ใบ · 2 คนเล่นเป็นทีมเดียวกัน เก็บแต้มท้าทายตัวเอง · 3 คนขึ้นไปผลัดกันขึ้นเวทีทีละคู่', 'คู่บนเวทีลงการ์ดคนละใบ ได้โจทย์ 2 คำ แล้วต่างคนต่างพิมพ์คำที่อยู่ตรงกลางระหว่างสองคำนั้น ห้ามตอบคำในโจทย์', 'พิมพ์แล้วกดล็อกคำ คำยังไม่ถูกส่งให้ใครเห็น ทั้งคู่ล็อกครบ แอปนับ 3-2-1 แล้วเปิดพร้อมกัน', 'ตรงกันครั้งที่ 1 ได้ 3 แต้ม ครั้งที่ 2 ได้ 2 ครั้งที่ 3 ได้ 1 · ไม่ตรง เอาสองคำที่เพิ่งพิมพ์มาเป็นโจทย์ใหม่ พลาดครบ 3 ครั้งได้ 0', 'คำไม่ตรงเป๊ะแต่ความหมายเดียวกัน กด คำนี้ตรงกัน · เล่น 2 คนต้องกดทั้งคู่ · หลายคนให้คนดูโหวต เสียงเสมอถือว่าไม่ผ่าน', 'คนเป็นเลขคี่ คนที่เหลือคนสุดท้ายของรอบได้คู่ช่วยแบบสุ่ม คู่ช่วยไม่ได้แต้ม · คนเป็นเลขคู่ หัวห้องเลือกได้ว่าจะสุ่มคู่หรือจัดคู่เอง'] },
-  { k: 'herd', n: 'Herd Mentality', d: 'ใครกันนะ ไม่เข้าพวก?', pl: '4–15 คน', bg: '#8ccd6a', how: ['ทุกคนได้คำถามเดียวกัน แอบพิมพ์หรือกดเลือกคำตอบ พยายามตอบให้เหมือนคนส่วนใหญ่', 'ใครอยู่กลุ่มที่ใหญ่ที่สุดได้ 1 แต้ม · กลุ่มใหญ่เสมอกัน ข้อนั้นไม่มีใครได้แต้ม', 'ใครตอบแปลกอยู่คนเดียว วัวชมพูจะวิ่งไปอยู่ด้วย มีวัวอยู่ต่อให้แต้มถึงก็ยังไม่ชนะ จนกว่าวัวจะไปหาคนอื่น · 8 คนขึ้นไปมีวัว 2 ตัว', 'คำที่เขียนไม่เหมือนแต่ความหมายเดียวกัน กัปตันกดรวมคำได้ คนอื่นกดขอรวมคำได้ · กัปตันเปลี่ยนข้อหรือตั้งคำถามเองได้ตลอด · ใครไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต ถ้าเสมอกัปตันผ่าน', 'เล่น 10, 15 หรือ 20 ข้อ ครบแล้วแต้มเยอะสุดชนะ คนที่วัวอยู่ด้วยชนะไม่ได้ · แต้มเท่ากันเล่นต่ออีกไม่เกิน 3 ข้อ ยังเท่าก็ชนะร่วมกัน', 'เฮาส์รูล เปิดในตั้งค่าได้ ให้ทุกคนตั้งคำถามเองคนละ 1 ข้อก่อนเริ่ม'] },
+  { k: 'herd', n: 'Herd Mentality', d: 'ใครกันนะ ไม่เข้าพวก?', pl: '4–15 คน', bg: '#8ccd6a', how: ['ทุกคนได้คำถามเดียวกัน แอบพิมพ์หรือกดเลือกคำตอบ พยายามตอบให้เหมือนคนส่วนใหญ่', 'ใครอยู่กลุ่มที่ใหญ่ที่สุดได้ 1 แต้ม · กลุ่มใหญ่เสมอกัน ข้อนั้นไม่มีใครได้แต้ม', 'ใครตอบแปลกอยู่คนเดียว วัวชมพูจะวิ่งไปอยู่ด้วย มีวัวอยู่ต่อให้แต้มถึงก็ยังไม่ชนะ จนกว่าวัวจะไปหาคนอื่น · 8 คนขึ้นไปมีวัว 2 ตัว', 'คำที่เขียนไม่เหมือนแต่ความหมายเดียวกัน กัปตันกดรวมคำได้ คนอื่นกดขอรวมคำได้ · กัปตันเปลี่ยนข้อหรือตั้งคำถามเองได้ตลอด คนอื่นกดขอได้ กัปตันเป็นคนยืนยัน · ใครไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต ถ้าเสมอกัปตันผ่าน', 'เล่น 10, 15 หรือ 20 ข้อ ครบแล้วแต้มเยอะสุดชนะ คนที่วัวอยู่ด้วยชนะไม่ได้ · แต้มเท่ากันเล่นต่ออีกไม่เกิน 3 ข้อ ยังเท่าก็ชนะร่วมกัน', 'เฮาส์รูล เปิดในตั้งค่าได้ ให้ทุกคนตั้งคำถามเองคนละ 1 ข้อก่อนเริ่ม'] },
   { k: 'ch', n: 'ชีสหนูอยู่ไหน', d: 'ใครแอบขโมยชีสตอนดึก?', pl: '4–8 คน', bg: '#fde3c2', how: ['ทุกคนแตะแก้วทอยลูกเต๋าเอง เลขที่ได้คือเวลาตื่น ตี 1 ถึง 6 โมง', 'กลางคืนทุกคนกดพร้อมกันครั้งเดียว ใครตื่นเวลาเดียวกันจะเจอกัน คนที่ตื่นพร้อมหนูตัวจี๊ดจะเห็นว่าใครขโมยชีส', 'ตั้งแต่ 5 คน มีลูกสมุน และหนูขี้เซาที่ตื่นคนเดียวแอบดูลูกเต๋าเพื่อนได้ 1 คน · 4 คน ได้ลูกเต๋าคนละ 2 ลูก', 'เช้ามาคุยกัน กดบอกเวลาตื่นของตัวเองได้ (จะโกหกก็ได้) แล้วโหวตพร้อมกัน หนูตัวจี๊ดได้เสียงมากสุด (เสมอก็นับ) หนูขี้เซาชนะ ถ้าไม่ หนูตัวจี๊ดกับลูกสมุนชนะ', 'หนูรับเคราะห์ (เปิดได้ตั้งแต่ 6 คน) ถ้าโดนโหวตมากสุด (เสมอก็นับ) ชนะคนเดียว'] },
 ];
 let gmK = null, mkGk = 'guess', soloLob = null, outSeen = { k: '', a: [] }, endSolo = false;
@@ -14004,20 +14013,22 @@ function hdPick(M){
   return { q: { t: q.t, o: q.o || null }, lk: q.o ? 'c' : 't', uo: M.uo || [], ...step(!!q.o) };
 }
 const hdSec = (M, q) => (q.o ? Math.min(25, M.cfg.tSec) : M.cfg.tSec) * 1000;
-const hdNew = M => ({ sb: M.sc, cb: M.cw || [], ctb: M.ct || [], gr: [], na: [], maj: -1, ln: [], al: 0, cd: 0, cx: null, vt: null, ov: 0, og: '', rx: [], ro: [] });
+const hdNew = M => ({ sb: M.sc, cb: M.cw || [], ctb: M.ct || [], gr: [], na: [], maj: -1, ln: [], al: 0, cd: 0, cx: null, vt: null, ov: 0, og: '', rx: [], ro: [], rj: [] });
 /* mm = กัปตันตั้งคำถามเอง: ขั้น wq รอกัปตันพิมพ์ ไม่จับเวลา */
 function hdAsk(M, wait){
+  if (M.nq) return hdUse({ ...M, nq: null }, M.nq);
   if (M.mm) return hdNext(M, { st: 'wq', rd: (M.rd || 0) + 1, q: { t: '', o: null }, ...hdNew(M), to: null });
   const p = hdPick(M), N = hdNext(M, { st: 'q', rd: (M.rd || 0) + 1, ...p, uq: [...(M.uq || []), p.q.t].slice(-200), ...hdNew(M) });
   N.to = wwIso((wait || 0) + hdSec(M, p.q)); return N;
 }
+const hdUse = (M, q) => { const N = hdNext(M, { st: 'q', rd: (M.rd || 0) + 1, q, lk: 'o', nc: q.o ? 0 : (M.nc || 0) + 1, ...hdNew(M) }); N.to = wwIso(hdSec(M, q)); return N; };
 async function hdStart(restart){
   if (verBlock()) return;
   const ps = lastPS.filter(x => x.status === 'in' && fresh(x)), n = ps.length;
   if (n < HD_MIN) return toast('Herd Mentality ต้องมีอย่างน้อย ' + HD_MIN + ' คน');
   if (n > HD_MAX) return toast('Herd Mentality เล่นได้สูงสุด ' + HD_MAX + ' คน');
   if (!restart && !readyGate().ok) return toast('ยังมีคนไม่พร้อม');
-  const c = { ...HD_DEF, ...((cfgOf(lastRoom) || {}).herd || {}) }, order = ps.map(p => p.id);
+  const c = { ...HD_DEF, ...((cfgOf(lastRoom) || {}).herd || {}), own: 0 }, order = ps.map(p => p.id);
   await Promise.race([hdLoad(), new Promise(ok => setTimeout(ok, 2500))]);
   let r = await db.from('players').update({ votes: {}, word: null, proposal: null, score: 0 }).eq('room_id', roomId);
   if (r.error) return showErr('เตรียมเกมไม่ได้', r.error);
@@ -14071,7 +14082,7 @@ const hdTuSeen = () => { try { return !!localStorage.getItem('pg_tut_hd'); } cat
 const hdTuNx = M => M.cfg.own ? hdNext(M, { st: 'wr', to: wwIso(HD_WR) }) : hdAsk(M);
 const HD_TU = [
   { m: 'q', t: '[data-hrd="skip"]', b: 'เปลี่ยนข้อ', p: 'เคยเล่นข้อนี้แล้ว หรือไม่ชอบ กดเปลี่ยนได้เลย ไม่จำกัดครั้ง' },
-  { m: 'q', t: '[data-hrd="own"]', b: 'ตั้งคำถามเอง', p: 'อยากถามอะไรพิมพ์เองได้ มีช้อยส์หรือไม่มีก็ได้ สลับกลับมาสุ่มได้ตลอด' },
+  { m: 'q', t: '[data-hrd="own"]', b: 'ตั้งคำถามเอง', p: 'อยากถามอะไรพิมพ์เองได้ มีช้อยส์หรือไม่มีก็ได้ สลับกลับมาสุ่มได้ตลอด เพื่อนกดขอได้ แต่รอคุณยืนยัน' },
   { m: 'jd', t: '[data-hrd="mm"]', b: 'รวมคำ', p: 'โดราเอม่อน โดเรม่อน โดเรมอน คือคำเดียวกัน กดปุ่มนี้เพื่อรวม' },
   { m: 'jd', s: 1, t: '#hrB', b: 'แตะป้ายที่เหมือนกัน', p: 'เลือกกี่ป้ายก็ได้ แล้วกดยืนยันรวมคำด้านล่าง' },
   { m: 'jd', t: '[data-hrd="ok"]', b: 'คิดแต้ม', p: 'รวมครบแล้ว หรือไม่มีคำให้รวม กดตรงนี้ กลุ่มใหญ่สุดได้แต้ม' }];
@@ -14106,6 +14117,45 @@ const hdRxN = (M, id) => (M.rx || []).filter(x => x.startsWith(id + ':')).length
 /* มีคนพิมพ์คำตอบแล้วค่อยถามก่อนเปลี่ยน ยังไม่มีใครตอบเปลี่ยนเลย */
 const hdChg = (M, t, f) => { const any = M.st !== 'q' || hdLive(M).some(id => !isBot(id) && id !== pid(roomId) && (hdSub(M, id) || {}).w); const go = () => { const J = hdW(); if (J && J.pk === M.pk) return hdSave(J, f(J)); }; return any ? ask(t + '\nมีคนตอบข้อนี้แล้ว ข้อนี้ไม่คิดแต้ม', 'เปลี่ยน', 'ยกเลิก', go) : go(); };
 const hdBack = J => ({ ...J, rd: J.rd - 1, sc: J.sb, cw: J.cb || [], ct: J.ctb || [] });
+const hdRzd = (M, i) => { const x = (M.rz || []).find(z => z.startsWith(i + ':')); return x ? x.slice(-1) : ''; };
+const hdRaw = id => { const p = wwP(id); return (p && p.votes) || {}; };
+function hdWant(M, id){
+  const v = hdRaw(id), t = v.rt, g = (lastRoom.state || {}).gid || '', o = {};
+  if (t && t.i && t.w && t.g === g && !hdRzd(M, t.i)){ const j = hdJoin(...String(t.w).split('|')); if (!j.er){ const [a, b] = j.w.split('|'); o.t = { id, k: 't', i: t.i, q: { t: a, o: b ? b.split('/') : null, by: id } }; } }
+  if (M.st === 'q' && v.k === M.pk && v.rc && !hdRzd(M, v.rc)) o.c = { id, k: 'c', i: v.rc };
+  return o;
+}
+function hdWantN(M){ if (!['q', 'wq', 'res'].includes(M.st) || (M.st === 'res' && M.nq)) return null; const cap = hdCap(); for (const id of hdLive(M)){ if (id === cap || isBot(id)) continue; const w = hdWant(M, id), x = w.t || w.c; if (x) return x; } return null; }
+const hdRjN = (M, id) => (M.rj || []).filter(x => x === id).length;
+let hdMyRq = {}, hdRqBp = '', hdRqI = '';
+/* เครื่องคนขอ: กัปตันตอบแล้วบอกผล */
+function hdRqTell(M){ ['c', 't'].forEach(k => { const i = hdMyRq[k]; if (!i) return; const z = hdRzd(M, i); if (z){ hdMyRq[k] = ''; if (z === 'n'){ toast(k === 'c' ? 'กัปตันไม่เปลี่ยนข้อ' : 'กัปตันไม่ใช้คำถามนี้'); beep(420, .1); } else if (k === 't') toast('กัปตันใช้คำถามของคุณ'); } }); }
+/* การ์ดคำขอบนเครื่องกัปตัน ลอยเหนือแถบแชท */
+function hdRqCard(M, own){
+  let e = $('hdRqc'); const f = document.activeElement, ty = f && ['hdIn', 'hdQt', 'hdQo'].includes(f.id), x = own && M && M.st !== 'over' && !String(M.pk).startsWith('tu') ? hdWantN(M) : null;
+  if (!x || !x.i || $('wwOv').hidden || ovEnd(lastRoom.state) > Date.now()){ if (e) e.remove(); if (!x) hdRqBp = ''; return; }
+  if (hdRqBp !== x.i){ hdRqBp = x.i; beep(700, .12); if (ty) toast(wwNm(x.id) + (x.k === 'c' ? ' ขอเปลี่ยนข้อ' : ' ขอตั้งคำถาม')); }
+  if (ty){ if (e) e.remove(); return; }
+  if (!e){ e = document.createElement('div'); e.id = 'hdRqc'; e.className = 'hdrqc'; e.setAttribute('role', 'alertdialog'); e.setAttribute('aria-label', 'คำขอจากเพื่อน'); $('wwOv').appendChild(e); }
+  const an = M.st === 'q' && hdLive(M).some(id => !isBot(id) && (hdSub(M, id) || {}).w), h = `<div class="rqh">${wwAv(x.id)}<b>${esc(wwNm(x.id))}</b><span>${x.k === 'c' ? 'ขอเปลี่ยนข้อ' : 'ขอตั้งคำถาม'}</span></div>${x.k === 't' ? `<p>${esc(x.q.t)}</p>${x.q.o ? `<small>${x.q.o.map(esc).join(' / ')}</small>` : ''}` : ''}${an ? '<small>มีคนตอบแล้ว ถ้าเปลี่ยน ข้อนี้ไม่คิดแต้ม</small>' : ''}<div class="row"><button type="button" data-hrd="qn" data-i="${esc(x.i)}">${x.k === 'c' ? 'ไม่เปลี่ยน' : 'ไม่ใช้'}</button><button type="button" class="pri" data-hrd="qy" data-i="${esc(x.i)}">${x.k === 'c' ? 'เปลี่ยนข้อ' : M.st === 'res' ? 'ใช้ข้อหน้า' : 'ใช้เลย'}</button></div>`;
+  if (e._h !== h){ e._h = h; e.innerHTML = h; }
+  const c = $('wwOv').querySelector('.chatslot'), r = c && c.getBoundingClientRect(), b = r && r.height && r.top > innerHeight * .45 ? innerHeight - r.top + 8 : 12; e.style.bottom = b + 'px';
+}
+setInterval(() => { const M = hdW(); if ($('hdRqc') || M) hdRqCard(M, !!M && lastRoom.owner_id === me.id && !spOn); if (M) hdRqTell(M); const d = $('hdAskDlg'); if (d && d.open && (!M || M.st === 'over')) d.close(); }, 500);
+function hdAskOpen(){
+  let d = $('hdAskDlg');
+  if (!d){ d = document.createElement('dialog'); d.id = 'hdAskDlg'; d.className = 'cdlg'; d.innerHTML = `<div class="dlgh"><h3>ขอตั้งคำถาม</h3><button type="button" class="x" data-x="1" aria-label="ปิด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><input id="hdAt" type="text" maxlength="60" autocomplete="off" enterkeyhint="next" aria-label="คำถาม" placeholder="พิมพ์คำถาม"><input id="hdAo" type="text" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="ช้อยส์" placeholder="ช้อยส์ ถ้ามี เช่น หมู/ไก่/เนื้อ" style="margin-top:10px"><div class="row" style="margin-top:12px"><button type="button" class="pri full" data-go="1">ส่งให้กัปตัน</button></div>`;
+    document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); else if (e.target.closest('[data-go]')) hdAskGo(); });
+    d.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; if (e.target.id === 'hdAt'){ e.preventDefault(); $('hdAo').focus(); } else if (e.target.id === 'hdAo'){ e.preventDefault(); hdAskGo(); } }); }
+  d.showModal(); $('hdAt').focus();
+}
+function hdAskGo(){
+  const M = hdW(); if (!M || M.st === 'over') return $('hdAskDlg').close();
+  if (lastRoom.owner_id === me.id){ $('hdAskDlg').close(); return toast('คุณเป็นกัปตันแล้ว กดตั้งคำถามได้เลย'); }
+  const j = hdJoin($('hdAt').value, $('hdAo').value); if (j.er) return toast(j.er);
+  const i = 'r' + rid(6); hdMyRq.t = i; $('hdAt').value = ''; $('hdAo').value = ''; $('hdAskDlg').close(); beep(620, .09); toast('ส่งให้กัปตันแล้ว');
+  const v = hdRaw(pid(roomId)); return hdVote({ ...(v.k === M.pk ? v : { k: M.pk }), rt: { i, w: j.w, g: lastRoom.state.gid || '' } });
+}
 let hdMm = '', hdQd = { pk: '', t: '', o: '' };
 async function hdTick(){
   const M = hdW(); if (!M || !lastRoom || lastRoom.owner_id !== me.id || hdBusy || M.pz != null) return;
@@ -14136,7 +14186,9 @@ function hdOwn(M){
 }
 /* เขียนคำตอบ/โหวตของเราทีละครั้งตามลำดับ (กันอันเก่าทับอันใหม่) */
 function hdVote(v){
-  const my = pid(roomId), mine = wwP(my); if (mine) mine.votes = v;
+  const my = pid(roomId), mine = wwP(my), M = hdW(), o = (mine && mine.votes) || {};
+  if (o.rt && !v.rt && M && !hdRzd(M, o.rt.i)) v = { ...v, rt: o.rt }; if (o.rc && !v.rc && o.k === v.k) v = { ...v, rc: o.rc };
+  if (mine) mine.votes = v;
   hdVQ = hdVQ.then(async () => { const { error } = await db.from('players').update({ votes: v }).eq('id', my); if (error) showErr('ส่งไม่ได้ ลองใหม่', error); }, () => {});
   setTimeout(() => { hdRe(); hdDraw(); }, 0);
   return hdVQ.then(() => fetchRoom()).then(() => { if (lastRoom && lastRoom.owner_id === me.id) hdTick(); });
@@ -14153,6 +14205,8 @@ function hdAct(a){
   if (a === 'sc'){ hdPeek = !hdPeek; return hdDraw(); }
   if (inG){
     if (a === 'send') return hdSend();
+    if (a === 'rqc' && !own && M.st === 'q'){ if (hdWant(M, my).c || hdRjN(M, my) > 1) return; const i = 'r' + rid(6); hdMyRq.c = i; beep(560, .08); toast('ส่งให้กัปตันแล้ว'); return hdVote({ ...(s || { k: M.pk }), rc: i }); }
+    if (a === 'rqt' && !own){ if (hdWant(M, my).t || hdRjN(M, my) > 1) return; return hdAskOpen(); }
     if (a === 'skipw' && M.st === 'wr') return hdVote({ k: M.pk, w: '' });
     if (a === 'edit' && ['q', 'wr'].includes(M.st)){ hdTxt = { pk: M.pk, v: (s && s.w) || '' }; hdEdit = M.pk; hdRe(); hdDraw(); const i = $('hdIn'); if (i) i.focus(); return; }
     if (a.startsWith('c:') && M.st === 'q' && M.q.o){ const w = M.q.o[+a.slice(2)]; if (!w || (s && s.w === w)) return; beep(620, .09); return hdVote({ k: M.pk, w }); }
@@ -14173,6 +14227,13 @@ function hdAct(a){
     if (a === 'mr' && !own){ const T = on && hdSel.pk === M.pk ? hdSel.a.slice() : []; if (T.length < 2) return; hdMm = ''; hdSel = { pk: M.pk, a: [] }; beep(620, .09); return hdVote({ k: M.pk, rq: T }); }
   }
   if (!own) return;
+  if (a === 'qy' || a === 'qn'){
+    const x = hdWantN(M); if (!x || (hdRqI && hdRqI !== x.i)) return; beep(a === 'qy' ? 700 : 420, .1);
+    const rz = J => [...(J.rz || []), x.i + (a === 'qy' ? ':y' : ':n')].slice(-40);
+    if (a === 'qn') return hdPut(J => ({ rz: rz(J), rj: [...(J.rj || []), x.id].slice(-40) }));
+    if (M.st === 'res') return hdPut(J => ({ rz: rz(J), nq: x.q }), same);
+    const J = { ...hdBack(M), rz: rz(M) }; hdQd = { pk: '', t: '', o: '' }; return hdSave(M, x.k === 'c' ? hdAsk(J) : hdUse(J, x.q));
+  }
   if (a === 'wrgo' && M.st === 'wr') return hdSave(M, hdOwn(M));
   if (a === 'own' && M.st === 'q') return hdChg(M, 'ตั้งคำถามเองแทนข้อนี้?', J => hdAsk({ ...hdBack(J), mm: 1 }));
   if (a === 'rnd' && ['q', 'wq'].includes(M.st)) return M.st === 'wq' ? hdSave(M, hdAsk({ ...hdBack(M), mm: 0 })) : hdChg(M, 'สลับไปสุ่มคำถาม?', J => hdAsk({ ...hdBack(J), mm: 0 }));
@@ -14205,7 +14266,7 @@ function hdStrip(M, my, ck){
   const ids = M.order.filter(id => hdIn(id)), n = ids.length, col = n <= 6 ? n : n <= 8 ? 4 : n <= 10 ? 5 : n <= 12 ? 6 : 5;
   return `<div class="hrst${n > 8 ? ' sm' : ''}" style="grid-template-columns:repeat(${col},minmax(0,1fr))">${ids.map(id => `<span class="${id === my ? 'me' : ''}${ck && ck(id) ? ' hron' : ''}${hdHas(M, id) ? ' pk' : ''}"><i class="hrav">${wwAv(id)}${ck && ck(id) ? '<em class="hrck">✓</em>' : ''}${hdHas(M, id) ? HD_PK() : ''}</i><b>${(M.sc || {})[id] || 0}</b><small>${esc(wwNm(id))}</small></span>`).join('')}</div>`;
 }
-const hdQc = (M, tag) => `<div class="hrq${M.q.t.length > 34 ? ' lg' : ''}"><small${tag ? ' class="t"' : ''}>${tag || 'ตอบให้เหมือนคนส่วนใหญ่'}</small><b>${esc(M.q.t)}</b></div>`;
+const hdQc = (M, tag) => `<div class="hrq${M.q.t.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, '').length > 24 ? ' lg' : ''}"><small${tag ? ' class="t"' : ''}>${tag || 'ตอบให้เหมือนคนส่วนใหญ่'}</small><b>${esc(M.q.t)}</b></div>`;
 /* ช่องใต้คำถาม: ตอนตอบ = ช้อยส์/ช่องพิมพ์ · หลังจากนั้น = บอกผล · สูงเท่าเดิมทั้งข้อ ป้ายกับวัวข้างล่างจะได้ไม่ขยับ */
 const hdTwo = M => !!M.q.o && (M.q.o.length > 4 || M.q.o.join('').replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, '').length > 23);
 const hdSlot = (M, h) => `<div class="hrsl${hdTwo(M) ? ' two' : ''}">${h}</div>`;
@@ -14388,7 +14449,12 @@ function hdDraw(){
     if (M.st !== 'q') b('redoq', 'เริ่มใหม่');
     mb.push('<button type="button" data-hrd="endq" class="inend">จบเกม</button>');
   }
-  wwSet('wwoMod', mb.join(''));
+  if (M.st !== 'over' && !own && inG && ['q', 'res'].includes(M.st)){
+    const w = hdWant(M, my), no = hdRjN(M, my) > 1, b = (k, t, off) => mb.push(`<button type="button" data-hrd="${k}"${off ? ' disabled' : ''}>${t}</button>`);
+    if (M.st === 'q' && (w.c || !no)) b('rqc', w.c ? 'รอกัปตันเปลี่ยนข้อ…' : 'ขอเปลี่ยนข้อ', w.c);
+    if (w.t || !no) b('rqt', w.t ? 'รอกัปตันดูคำถาม…' : 'ขอตั้งคำถาม', w.t);
+  }
+  wwSet('wwoMod', mb.join('')); hdRqCard(M, own && !tu); hdRqTell(M);
   if (hdPeek) wwSet('wwoPk', hdBoard(M, my)); $('wwoPk').hidden = !hdPeek;
   if (['q', 'rv', 'jd', 'res', 'vt', 'wq', 'tu'].includes(M.st)) { hdFit(M); hdSync(M, my, own); }
   if (tu) return hdTuDraw();
@@ -14413,11 +14479,11 @@ function hdRender(){
   if (M.pk !== hdPrev){ hdPrev = M.pk; hdPeek = false; hdEdit = ''; try { $('wwOv').scrollTo(0, 0); } catch (e) {} }
   hdDraw(); hdClock(); hdTick();
 }
-const HD_HIT = new Set(['send', 'skipw', 'wrgo', 'sp', 'mg', 'mr', 'ry', 'rn', 'qq', 'ok', 'nx', 'all', 'cx', 'v1', 'v0', 'pause', 'play', 'more', 'again']);
+const HD_HIT = new Set(['send', 'skipw', 'wrgo', 'sp', 'mg', 'mr', 'ry', 'rn', 'qq', 'qy', 'qn', 'rqc', 'ok', 'nx', 'all', 'cx', 'v1', 'v0', 'pause', 'play', 'more', 'again']);
 document.addEventListener('click', e => {
   if (!hdW()) return;
   const b = e.target.closest('[data-hrd],[data-ww]'); if (!b || b.disabled || b.classList.contains('mdhit') || b.classList.contains('mdoff')) return;
-  if (b.dataset.hrd){ const un = HD_HIT.has(b.dataset.hrd) ? mdHit(b) : null, r = hdAct(b.dataset.hrd); if (un){ if (r && typeof r.then === 'function') r.then(un, un); else un(); } return r; }
+  if (b.dataset.hrd){ hdRqI = b.dataset.i || ''; const un = HD_HIT.has(b.dataset.hrd) ? mdHit(b) : null, r = hdAct(b.dataset.hrd); if (un){ if (r && typeof r.then === 'function') r.then(un, un); else un(); } return r; }
   if (b.dataset.ww === 'peek') return hdAct('sc');
   if (b.dataset.ww === 'leave') return $('leave').onclick();
 });
@@ -14431,8 +14497,7 @@ function hdCfgDraw(){
   $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า Herd Mentality</div>
     <label>เล่นกี่ข้อ</label>${seg('n', [10, 15, 20], v => v + ' ข้อ')}
     <label>เวลาตอบ</label>${seg('tSec', [30, 45, 60, 90], v => v + ' วิ')}
-    <label>เฮาส์รูล: ตั้งคำถามเอง</label>${seg('own', [0, 1], v => v ? 'เปิด' : 'ปิด')}
-    <small class="wsn" style="display:block;margin-top:10px">เล่น 4–15 คน · ครบข้อแล้วแต้มเยอะสุดชนะ · เปิดเฮาส์รูลแล้ว ก่อนเริ่มทุกคนพิมพ์คำถามได้คนละ 1 ข้อ สุ่มปนกับของแอป ใช้เฉพาะเกมนั้น · 8 คนขึ้นไปมีวัว 2 ตัว</small>`;
+    <small class="wsn" style="display:block;margin-top:10px">เล่น 4–15 คน · ครบข้อแล้วแต้มเยอะสุดชนะ · ระหว่างเล่นกัปตันเปลี่ยนข้อหรือตั้งคำถามเองได้ · 8 คนขึ้นไปมีวัว 2 ตัว</small>`;
 }
 $('wwCfgBox').addEventListener('click', e => {
   if (pickGame !== 'herd') return;
