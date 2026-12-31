@@ -5807,7 +5807,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
   <button class="ghost full" id="rsNo" style="margin-top:4px">ยกเลิก</button></dialog>
 <dialog id="cfDlg" class="alert"><p id="cfMsg"></p><div class="row"><button class="pri" id="cfYes"></button><button id="cfNo"></button></div></dialog>
 
-<div class="secw" id="secw" hidden><div class="secw-in"><b>เก็บมือถือของคุณให้ดี</b><span id="secwS">ระวังคนแอบดู</span><div class="secw-n" id="secwN">5</div></div></div>
+<div class="secw" id="secw" hidden><div class="secw-in"><b id="secwB">เก็บมือถือของคุณให้ดี</b><span id="secwS">ระวังคนแอบดู</span><div class="secw-n" id="secwN">5</div></div></div>
 <div class="cd" id="cd" hidden>
   <div class="cd-in">
     <div class="cd-hd"><span>ล้อมวง<i>เล่น</i></span><span id="cdRd"></span></div>
@@ -5834,7 +5834,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 449; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 450; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -7439,9 +7439,9 @@ $('vibBtn').onclick = () => { vibOn = !vibOn; try { localStorage.setItem('pg_vib
 paintSnd();
 const CD_LEN = 7400, CD_SEC = CD_LEN + 5000, WW_SEC = 5600, cdNoSec = s => s.phase === 'ww' && !!s.ww && s.ww.st === 'deal', secSeen = new Set();
 let secN = 0, secIv = 0;
-function secShow(n, what){ const el = $('secw'); $('secwS').textContent = what + 'จะมาใน'; if (el.hidden) el.hidden = false; if (n !== secN){ secN = n; $('secwN').textContent = n; const e = $('secwN'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); beep(n === 1 ? 880 : 660, .1); vib(20); } }
+function secShow(n, what, hd){ const el = $('secw'); $('secwB').textContent = hd || 'เก็บมือถือของคุณให้ดี'; $('secwS').textContent = what + 'จะมาใน'; if (el.hidden) el.hidden = false; if (n !== secN){ secN = n; $('secwN').textContent = n; const e = $('secwN'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); beep(n === 1 ? 880 : 660, .1); vib(20); } }
 function secHide(){ $('secw').hidden = true; secN = 0; clearInterval(secIv); secIv = 0; }
-function secRun(what, then){ clearInterval(secIv); let n = 5; secShow(n, what); secIv = setInterval(() => { n--; if (n <= 0){ secHide(); if (then) then(); } else secShow(n, what); }, 1000); }
+function secRun(what, then, hd){ clearInterval(secIv); let n = 5; secShow(n, what, hd); secIv = setInterval(() => { n--; if (n <= 0){ secHide(); if (then) then(); } else secShow(n, what, hd); }, 1000); }
 const ovEnd = s => s && s.cdTo && (s.phase === 'play' || s.phase === 'custom' || s.phase === 'ww' || s.phase === 'ins' || s.phase === 'uc' || s.phase === 'cheese' || s.phase === 'sf' || s.phase === 'md' || s.phase === 'avl' || s.phase === 'herd') && !outOf(pid(roomId)) ? new Date(s.cdTo).getTime() : 0;
 let cdPlan = [], cdRaf = 0, cdTips = [], cdTipI = -1, cdTotal = CD_LEN;
 /* แผนโหลดของแต่ละคน: เดินไม่เท่ากัน มีสะดุด แล้วไปจบ 100% ก่อนเวลาหมด */
@@ -11849,7 +11849,7 @@ async function ucDeal(order, c, used){
   const [a, b] = pair.trim().split(/\s+/), sw = Math.random() < .5, wd = sw ? { c: b, u: a } : { c: a, u: b };
   const [nc, nu, nw] = ucRoles(order.length, c);
   const ids = shuffle(order.slice()), ro = {}; ids.forEach((id, i) => { ro[id] = i < nu ? 'u' : i < nu + nw ? 'w' : 'c'; });
-  return { pair, wd, ro, dok: [], al: Object.fromEntries(order.map(id => [id, 1])), co: [], ci: 0, cy: 1, cl: [], kind: 'n', cand: null, ot: null, gs: null, gd: 0, res: null };
+  return { pair, wd, ro, dok: [], al: Object.fromEntries(order.map(id => [id, 1])), co: [], ci: 0, cy: 1, cl: [], kind: 'n', cand: null, ot: null, gs: null, gd: 0, res: null, sw: 0 };
 }
 let ucRs = false, ucSwP = '';
 /* v449 มีคนไม่รู้จักคำ: เปลี่ยนคู่คำใหม่ทั้งวง บทเดิม ไม่บอกว่าใครกด */
@@ -11862,7 +11862,7 @@ async function ucSwap(pk){
     await setState(c => ({ wu: wuNext(c, 'uc', [pair], keep), uc: ucNext(c.uc, { pair, wd, used: [...(c.uc.used || []), pair], sw: (c.uc.sw || 0) + 1 }) }), c => c.phase === 'uc' && !!c.uc && c.uc.st === 'see' && c.uc.pk === pk);
   } finally { ucBusy = false; }
 }
-function ucSwTell(U){ const k = ((lastRoom.state || {}).gid || '') + ':' + U.rd + ':', n = U.sw || 0, o = ucSwP.startsWith(k) ? +ucSwP.slice(k.length) : null; ucSwP = k + n; if (o !== null && n > o && U.st === 'see'){ toast('ได้คำใหม่ทั้งวง ดูคำอีกครั้ง'); vib([40, 60, 40]); beep(700, .12); } }
+function ucSwTell(U){ const k = ((lastRoom.state || {}).gid || '') + ':' + U.rd + ':', n = U.sw || 0, o = ucSwP.startsWith(k) ? +ucSwP.slice(k.length) : null; ucSwP = k + n; if (o !== null && n > o && U.st === 'see' && !U.order.includes(pid(roomId))) toast('มีคนขอเปลี่ยนคำ ได้คำใหม่ทั้งวง'); }
 async function ucRestart(w){
   const U = ucW(); if (!U || lastRoom.owner_id !== me.id) return;
   if (w === 'all') return ucStart(true);
@@ -12115,7 +12115,7 @@ function ucFx(U, my){
 function ucDraw(){
   const U = ucW(); if (!U) return;
   if (ovEnd(lastRoom.state) > Date.now()) return;
-  if (U.st === 'see' && !spOn && !secSeen.has(U.pk) && U.order.includes(pid(roomId)) && ucAckSent !== U.pk && !ucSub(U, pid(roomId))){ secSeen.add(U.pk); secRun('คำ', ucDraw); }
+  if (U.st === 'see' && !spOn && !secSeen.has(U.pk) && U.order.includes(pid(roomId)) && ucAckSent !== U.pk && !ucSub(U, pid(roomId))){ secSeen.add(U.pk); U.sw ? secRun('คำใหม่', ucDraw, 'มีคนขอเปลี่ยนคำ') : secRun('คำ', ucDraw); }
   const my = pid(roomId), own = lastRoom.owner_id === me.id, inG = U.order.includes(my), alive = inG && !!U.al[my], L = ucLive(U);
   const ov = $('wwOv'); ov.hidden = false; document.body.classList.add('wwov-on');
   if (!inChF){ inChF = true; inChOpen = !chatCol; if (!chatCol){ chatCol = true; applyCol(); } setTimeout(() => renderChat(true), 0); }
