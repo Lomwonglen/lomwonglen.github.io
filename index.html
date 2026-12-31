@@ -5489,7 +5489,7 @@ html body .wwov.chov .chcuptip{width:max-content;max-width:100%;margin-left:auto
 #wwoN.avend{height:auto!important;min-height:66px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #wwoN.avend>b.avwin{margin:0;padding:3px 22px 5px;font-size:22px!important;color:#fff!important}
 </style>
-<style id="v444">
+<style id="v445">
 /* แท็บเล็ต: ป้ายหน้าแรกสูงตามสัดส่วนภาพ 4:3 เห็นภาพเท่ามือถือ */
 @media(min-width:440px){html body .nb8{height:min(75vw,360px)}.hsh8::before{height:calc(100vh - min(75vw,360px) + 26px);height:calc(100dvh - min(75vw,360px) + 26px)}}
 /* ===== ธีมปีใหม่ 2027 (html.bt-ny) ===== */
@@ -5528,6 +5528,8 @@ html.bt-ny #s-name .hello{padding-top:34px}html.bt-ny #s-name::before{background
 @media(max-height:690px){html.bt-ny .hsh8::before{--l:0px;--r:0px}html.bt-ny #s-home::before{--l:75px;--r:126px}}@media(max-height:650px){html.bt-ny #gmPg{--l:0px;--r:0px}}
 /* เมนู: กล่องผูกลูกโป่ง เหนือปุ่มออกจากระบบ · จอเตี้ยย่อ ไม่มีที่ก็หาย */
 html.bt-ny body .drw-p{background:url(p-ny-mn-86f425f0.webp) 50% calc(100% - 104px - var(--sb))/auto clamp(0px,calc(100vh - 480px),220px) no-repeat,linear-gradient(#eef5fc,#f6f0fb 55%,#fdf1ec)}
+/* v445 หน้าโฮมไม่มีห้องเปิด: ห้องจิ๋ว (รูป 460x108 ชิดซ้าย) */
+html body .hpg8 .dr8{background:#d6dcfd url(p-room0-af023044.webp) 0 0/auto 100% no-repeat;align-items:center}html body .hpg8 .dr8 span{padding:0 12px 0 156px}@media(max-width:345px){html body .hpg8 .dr8{background-position:-16px 0}html body .hpg8 .dr8 span{padding-left:136px}}
 /* เลือกธีมพื้นหลัง (มาสเตอร์) */
 .btp{white-space:normal}.btp small{display:block;font-size:13.5px;color:#4d4758;margin:0 0 10px;line-height:1.5}
 .btg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -5808,7 +5810,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 444; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 445; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -8315,7 +8317,7 @@ function drawHomeRooms(){
   };
   let h = '';
   if (!homeLoaded) h = '<div class="sk8"></div>';
-  else if (!live.length) h = '<div class="dr8"><svg viewBox="0 0 178 108" width="178" height="108" aria-hidden="true"><rect x="12" y="14" width="46" height="82" rx="5" fill="#fff" opacity=".55"/><rect x="16" y="18" width="38" height="78" rx="3" fill="#9fe0d4"/><rect x="23" y="26" width="24" height="24" rx="3" fill="#7ccabb"/><rect x="23" y="58" width="24" height="28" rx="3" fill="#7ccabb"/><circle cx="48" cy="55" r="2.6" fill="#2a2130"/><rect x="62" y="14" width="46" height="82" rx="5" fill="#fff" opacity=".55"/><rect x="66" y="18" width="38" height="78" rx="3" fill="#cdbcf5"/><rect x="73" y="26" width="24" height="24" rx="3" fill="#b3a0e6"/><rect x="73" y="58" width="24" height="28" rx="3" fill="#b3a0e6"/><circle cx="98" cy="55" r="2.6" fill="#2a2130"/><rect x="112" y="14" width="46" height="82" rx="5" fill="#fff" opacity=".55"/><rect x="116" y="18" width="38" height="78" fill="#ffd34d"/><path d="M116 18l19 8v78l-19-8z" fill="#f28b6d"/><circle cx="131" cy="62" r="2.4" fill="#2a2130"/><path d="M135 96h19l22 12h-41z" fill="#ffd34d" opacity=".55"/></svg><span><b>ยังไม่มีใครสร้างห้อง</b><small>มาประเดิมวงแรกกัน</small></span></div>';
+  else if (!live.length) h = '<div class="dr8"><span><b>ยังไม่มีใครสร้างห้อง</b><small>มาประเดิมวงแรกกัน</small></span></div>';
   else for (let i = 0; i < live.length; i += 2) h += '<div class="pg">' + live.slice(i, i + 2).map(row).join('') + '</div>';
   const x = el.scrollLeft; el.innerHTML = h; if (x) el.scrollLeft = x;
 }
