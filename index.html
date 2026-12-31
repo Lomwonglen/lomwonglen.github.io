@@ -5834,7 +5834,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 450; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 451; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -5912,6 +5912,11 @@ function toast(msg){
 }
 function showErr(where, e){
   const b = $('errBox');
+  /* v451 ไม่มีล็อกอิน: บอกเป็นภาษาคน แล้วส่งสาเหตุจริงมาหน้ามาสเตอร์ */
+  if (e && /row-level security/.test(e.message || '') && !auOk){
+    auTell = auMiss = true; b.style.display = 'block'; b.textContent = where + ': ยังเข้าระบบไม่ได้ กำลังลองใหม่ให้ รอสักครู่แล้วกดอีกครั้ง ถ้ายังไม่ได้ ลองสลับ Wi-Fi กับเน็ตมือถือ';
+    console.error(where, e); return erAdd(where + ': ไม่มีล็อกอิน · ' + auWhy.replace(/network|Load failed|Failed to fetch|timeout|timed out|aborted|AbortError|Lock|JWT|quota/gi, m => ({ jwt: 'token' })[m.toLowerCase()] || 'เน็ตหลุด'));
+  }
   b.style.display = 'block';
   b.textContent = where + ': ' + (e && (e.message || e.details || JSON.stringify(e)) || e);
   console.error(where, e); erAdd(where + ': ' + (e && (e.message || e.details || e.code) || e));
@@ -6093,20 +6098,49 @@ const myRg = () => me.rg || 'rb';
 
 /* ---------- เริ่มต้น ---------- */
 /* ล็อกอินแบบไม่ระบุตัวตน: ผู้ใช้ไม่ต้องทำอะไร ฐานข้อมูลใช้ยืนยันว่าแถวไหนเป็นของใคร */
-async function authInit(){
+/* v451 เดิมลองครั้งเดียวตอนเปิดแอป พลาดแล้วค้างแบบไม่มีล็อกอิน = เข้าห้อง/สร้างห้องไม่ได้เลย (new row violates row-level security)
+   ตอนนี้ลองใหม่เองเรื่อยๆ + ลองอีกทีตอนกดเข้าห้อง (useFetch) · Supabase จำกัดคนใหม่ต่อเน็ต 1 วง (IP) ต่อชั่วโมง เกินแล้วตอบ 429 */
+let auP = null, auOk = false, auN = 0, auAt = 0, auNext = 0, auT = null, auWhy = '', auTell = false, auMiss = false;
+const auKept = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k) && localStorage.getItem(k)); } catch (e) { return false; } };
+async function authTry(){
   try {
-    const { data } = await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
     if (data && data.session) return true;
+    /* ล็อกอินเดิมยังอยู่แต่ต่ออายุไม่ได้เพราะเน็ต: รอลองใหม่ ห้ามสร้างคนใหม่ทับ ไม่งั้นที่นั่งเดิมในห้องไม่ใช่ของเรา */
+    if (error && auKept()){ auWhy = 'ต่ออายุไม่ได้ ' + (error.status || '') + ' ' + (error.message || ''); PL.add('auth: ' + auWhy); return false; }
     const r = await db.auth.signInAnonymously();
-    if (r.error){ PL.add('auth: ' + (r.error.message || r.error)); return false; }
-    return true;
-  } catch (e) { PL.add('auth: ' + (e && e.message)); return false; }
+    if (r.error){ auWhy = (r.error.status || '') + ' ' + (r.error.message || r.error); PL.add('auth: ' + auWhy); return false; }
+    return !!(r.data && r.data.session);
+  } catch (e) { auWhy = String(e && e.message || e); PL.add('auth: ' + auWhy); return false; }
 }
+function authGo(force){
+  if (auP) return auP;
+  const now = Date.now(); if (force ? now - auAt < 1500 : now < auNext) return Promise.resolve(false);
+  auAt = now; clearTimeout(auT);
+  return auP = authTry().then(ok => {
+    auP = null; auAt = Date.now(); auOk = ok;
+    if (ok){ auN = 0; auNext = 0; if (auTell){ auTell = false; if (auMiss){ auMiss = false; clearErr(); toast('เข้าระบบได้แล้ว กดเข้าห้องอีกครั้งได้เลย'); } else toast('เข้าระบบได้แล้ว'); } return true; }
+    const w = ([3, 8, 20, 45][Math.min(3, auN++)] + Math.random() * 5) * 1000; auNext = Date.now() + w;
+    auT = setTimeout(() => authGo(true), w); return false;
+  });
+}
+const authInit = () => authGo(true);
+/* คำสั่งที่กำลังจะส่งแบบไม่มีล็อกอิน: เข้าระบบก่อน แล้วค่อยส่งด้วยล็อกอินใหม่ */
+async function authFix(u, o){
+  const seat = o.method === 'POST' && /\/rest\/v1\/(players|rooms)\b/.test(u);
+  if (!await authGo(seat)) return o;
+  const { data } = await db.auth.getSession(), t = data && data.session && data.session.access_token; if (!t) return o;
+  const h = new Headers(o.headers); h.set('Authorization', 'Bearer ' + t); return { ...o, headers: h };
+}
+const auBare = (u, o) => { try { return !!o && !!o.method && !/^(GET|HEAD)$/i.test(o.method) && /\/rest\/v1\//.test(u) && new Headers(o.headers).get('Authorization') === 'Bearer ' + SB_KEY; } catch (e) { return false; } };
+const auWake = () => { if (db && !auOk && !document.hidden) authGo(true); };
+window.addEventListener('online', auWake); document.addEventListener('visibilitychange', auWake);
 async function boot(){
   if (!window.supabase){ setConn('err'); showErr('โหลดไลบรารีไม่ได้', 'เช็คอินเทอร์เน็ตแล้วเปิดใหม่'); return; }
   useWS(); db = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: useFetch } }); setTimeout(avPush, 1500);
+  try { db.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT'){ auOk = false; setTimeout(() => authGo(true), 0); } }); } catch (e) {}
   const au = await Promise.race([authInit(), new Promise(ok => setTimeout(() => ok(false), 8000))]);
-  if (!au) toast('เข้าระบบไม่ได้ บางอย่างอาจใช้ไม่ได้ ลองเปิดใหม่');
+  if (!au){ auTell = true; toast('ยังเข้าระบบไม่ได้ กำลังลองใหม่ให้'); }
   if (wmGet()) wmCheck(wmGet()).then(ok => { if (!ok && wmWhy === 'รหัสไม่ถูกต้อง') wmClear(); });
   statPing(); wwPreLoad(); btPaint(); btLoad();
   db.from('rooms').select('id').limit(1).then(({ error }) => { if (error){ setConn('err'); showErr('อ่านตาราง rooms ไม่ได้', error); } else setConn('on'); });
@@ -9581,7 +9615,13 @@ const dLab = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { day: '
 var useB = 0, useAt = Date.now() - 240000;
 let lwNetN = 0;
 function lwNetEv(){ try { document.dispatchEvent(new Event('lwnet')); } catch (e) {} }
-function useFetch(u, o){ lwNetN++; lwNetEv(); return fetch(u, o).then(r => { try { r.clone().arrayBuffer().then(b => { useB += b.byteLength + 600; }, () => {}); } catch (e) {} return r; }).finally(() => { lwNetN--; lwNetEv(); }); }
+function useFetch(u, o){
+  if (auBare(String(u), o)) return authFix(String(u), o).then(x => netFetch(u, x), () => netFetch(u, o));
+  /* เข้าระบบค้างเกิน 12 วิ = ตัดทิ้ง จะได้ลองใหม่ */
+  if (/\/auth\/v1\//.test(String(u)) && !(o && o.signal)){ const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); return netFetch(u, { ...o, signal: c.signal }).finally(() => clearTimeout(t)); }
+  return netFetch(u, o);
+}
+function netFetch(u, o){ lwNetN++; lwNetEv(); return fetch(u, o).then(r => { try { r.clone().arrayBuffer().then(b => { useB += b.byteLength + 600; }, () => {}); } catch (e) {} return r; }).finally(() => { lwNetN--; lwNetEv(); }); }
 function useWS(){
   const W = window.WebSocket; if (!W || W.lwCount) return;
   window.WebSocket = class extends W { constructor(...a){ super(...a); this.addEventListener('message', e => { const d = e.data; useB += typeof d === 'string' ? d.length : (d && (d.byteLength || d.size)) || 0; }); } };
