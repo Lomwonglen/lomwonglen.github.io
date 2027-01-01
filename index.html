@@ -5834,7 +5834,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 454; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 455; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -7024,9 +7024,12 @@ async function createRoom(md, pw, gk){
     const name = id;
     const cfg = cfgP ? await cfgP : null;
     let { error } = await db.from('rooms').insert({ id, name, has_pw: !!pw, owner_id: me.id, ...(md === 'private' ? { mode: 'private' } : {}), ...(cfg ? { state: { cfg } } : {}) });
-    if (!error){ // v339: ใส่ผู้เล่น + ตั้งรหัสห้อง พร้อมกันรอบเดียว
-      const [up, sp] = await Promise.all([db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() }), pw ? db.rpc('room_set_pw', { p_room: id, p_owner: me.id, p_pw: pw }) : null]);
-      error = up.error || (sp && (sp.error || (sp.data === false ? { message: 'ตั้งรหัสห้องไม่ได้' } : null)));
+    if (!error){ // v455: ใส่ผู้เล่นให้เสร็จก่อน แล้วค่อยตั้งรหัส · เซิร์ฟเวอร์ (lw_owner) ดูจากแถวผู้เล่นว่าใครเป็นกัปตัน ส่งพร้อมกันแล้วรหัสถึงก่อน = ไม่ให้ตั้ง
+      const up = await db.from('players').upsert({ id: pid(id), room_id: id, name: me.name, avatar: avDb(), ring: myRg(), status: 'in', last_seen: new Date().toISOString() }); error = up.error;
+      if (!error && pw){
+        const sp = await db.rpc('room_set_pw', { p_room: id, p_owner: me.id, p_pw: pw }); error = sp.error || (sp.data === true ? null : { message: 'ตั้งรหัสห้องไม่ได้' });
+        if (error) await db.from('rooms').delete().eq('id', id); // ห้ามทิ้งห้องที่ล็อกแต่ไม่มีรหัส ไม่มีใครเข้าได้
+      }
     }
     if (error) return showErr('สร้างห้องไม่ได้', error);
     $('rPass').value = ''; statEv('room', 'r' + id + rid(5)); playAdd('r' + id + ':' + Date.now(), 'room', id, me.name, null, 0, 0, null);
