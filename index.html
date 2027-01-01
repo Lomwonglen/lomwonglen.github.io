@@ -5834,7 +5834,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 453; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 454; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -10523,7 +10523,7 @@ function wwConfetti(k){
    ตั้งเวลาสถานะให้ยาวกว่าฉาก แล้วค้างอีก WW_HOLD ก่อนไปฉากถัดไป (เช่น ฉากชนะ) */
 const WW_HOLD = 2800;
 const wwGoneMs = r => r ? (wwIsW(r) ? 6400 : 4400) : 5100;
-function wwMornMs(ann, insom){ let t = 2900 + 2600 + 200 + (insom ? 4200 : 0); const at = (ann || []).map(a => { const d = a.k === 'dead' ? 2200 + wwGoneMs(a.r) : a.k === 'none' ? 6000 : a.k === 'mute' ? 1800 : a.k === 'out' ? 2000 : 0; t += d; return t; }); return { at, end: t }; }
+function wwMornMs(ann, insom){ let t = 3600 + 2600 + 200 + (insom ? 4200 : 0); const at = (ann || []).map(a => { const d = a.k === 'dead' ? 2200 + wwGoneMs(a.r) : a.k === 'none' ? 6000 : a.k === 'mute' ? 1800 : a.k === 'out' ? 2000 : 0; t += d; return t; }); return { at, end: t }; }
 function wwHolds(W, id){ const r = W.roles[id]; return W.step === 'dopp' ? id === W.dpId : W.step === 'wolf' ? wwIsW(r) : r === W.step; }
 /* บทที่ลืมตาตอนกลางคืน กดใช้หรือไม่ก็นับ · ภูตจำแลงลืมตาเฉพาะคืนแรก */
 const wwWakes = (W, id) => { const r = W.roles[id]; return wwIsW(r) || ['seer', 'guard', 'witch', 'hag', 'mute', 'sorc', 'huntr'].includes(r) || (r === 'dopp' && id === W.dpId && W.day === 1); };
@@ -11209,7 +11209,7 @@ function wwFxRun(W, my){
     : r ? wwGone(W, id, r)
     : [`<div class="wfx-gh${wwArt(W, id, r) ? ' wg-art' : ''}"><div class="wg-b">${wwArt(W, id, r) ? `<img class="wg-ph" src="${wwArt(W, id, r)}" alt="">` : wwAv(id)}</div>${r ? '' : `<div class="wg-inc" aria-hidden="true"><svg viewBox="0 0 56 150"><path class="wg-sm" d="M20 70q-9-12 0-24t0-24"/><path class="wg-sm s2" d="M28 66q9-12 0-24t0-24"/><path class="wg-sm s3" d="M36 70q-9-12 0-24t0-24"/><g stroke="#1c1830" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 130V78" stroke="#b5483a"/><path d="M28 130V72" stroke="#b5483a"/><path d="M36 130V78" stroke="#b5483a"/></g><circle class="wg-tip" cx="20" cy="76" r="3.4"/><circle class="wg-tip b" cx="28" cy="70" r="3.4"/><circle class="wg-tip c" cx="36" cy="76" r="3.4"/><path d="M6 126h44l-5 18H11z" fill="#c9a24a" stroke="#1c1830" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 131h32" stroke="#7a5a1c" stroke-width="3" stroke-linecap="round"/></svg></div>`}<small>เสียใจด้วย</small><b>เราได้สูญเสีย${r ? esc(wwRN(r)) : 'เพื่อนบ้าน'}</b><span>${esc(wwNm(id))}</span></div>`, 6100, 'ghost', 'bell'];
   const claw = (id, t) => [`<div class="wfx-kill"><div class="wk-a">${wwAv(id)}<svg class="wk-cl" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(60 60) scale(.82) translate(-60 -60)">${WW_CLAW}</g></svg></div><b>${esc(wwNm(id))}</b><small>${t}</small></div>`, 3200, 'kill', 'scratch'];
-  if (W.st === 'day' && W.day === 1){ const q = [[wwDawn(1), 5500, 'dawn', 'rooster']];
+  if (W.st === 'day' && W.day === 1){ const q = [[wwDawn(1), 4800, 'dawn', 'rooster']];
     if (W.lovers && W.lovers.includes(my) && W.alive[my]){ const o = W.lovers.find(x => x !== my);
       q.push([`<div class="wfx-love"><i>♥</i><em>คู่รักของคุณคือ</em>${wwAv(o)}<b>${esc(wwNm(o))}</b><small>คนใดคนหนึ่งตาย อีกคนตายตาม</small></div>`, 3500, 'love']); }
     wwFxQueue(q); }
@@ -11228,7 +11228,7 @@ function wwFxRun(W, my){
   }
   if (W.st === 'morn'){
     const nd = (W.ann || []).filter(a => a.k === 'dead').length;
-    const q = [[wwDawn(W.day + 1), 4100, 'dawn', 'rooster'],
+    const q = [[wwDawn(W.day + 1), 4800, 'dawn', 'rooster'],
       [`<div class="wfx-sus"><b>เช้านี้</b><em>…</em></div>`, 3600, 'sus calm', '']];
     (W.ann || []).filter(a => a.k === 'none').forEach(() => q.push([`<div class="wfx-safe"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="wsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#2f7fd6"/></linearGradient></defs><path d="M50 6L90 20v32c0 26-17 44-40 52C27 96 10 78 10 52V20z" fill="url(#wsg)" stroke="#fff" stroke-width="4"/><path d="M33 56l12 12 23-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>เช้านี้ ไม่มีคนเสียชีวิต</b><span>มีใครบางคนรอดจากเงื้อมมือหมาป่าเมื่อคืน</span></div>`, 7000, 'safe', 'guard']));
     (W.ann || []).forEach(a => {
@@ -13607,9 +13607,10 @@ const MD_GRADE = [[100, 'คู่รักข้ามภพชาติ', 'ม
 const mdGrade = (t, full) => { const p = t >= full ? 100 : t > 0 ? Math.max(1, Math.floor(t / full * 100)) : 0, g = MD_GRADE.find(x => p >= x[0]); return { p, t: g[1], s: g[2], i: 6 - MD_GRADE.indexOf(g) }; };
 /* v343: หลอดวัดระดับรู้ใจ (ล่าง 0% → บน 100%) สีแต่ละระดับ น้ำไหลขึ้นหยุดกลางช่องระดับที่ได้ */
 const MD_GC = ['#8a7fc4', '#3d95e0', '#1fa983', '#d9a400', '#e8792a', '#e0527a', '#d8334f'], MD_GL = ['0%', '1–19%', '20–39%', '40–59%', '60–79%', '80–99%', '100%'], MD_TB = 44;
+const mdThH = i => i === 6 ? 7 * MD_TB - 4 : i * MD_TB + MD_TB / 2;   // 100% = เต็มหลอด ระดับอื่นหยุดกลางช่อง
 function mdThermo(G){
   const A = MD_GRADE.slice().reverse(), h = G.i * MD_TB + MD_TB / 2, c = MD_GC[G.i];
-  return `<div class="mdth" data-p="${G.p}" data-i="${G.i}"><div class="mdth-t">${[1, 2, 3, 4, 5, 6].map(k => `<i class="mdth-k" style="bottom:${44 + k * MD_TB}px"></i>`).join('')}<div class="mdth-g"><div class="mdth-q" style="height:${h}px"></div></div><i class="mdth-c" style="bottom:${44 + h}px;background:${c}"></i><div class="mdth-b" style="background:${c}">${G.p}%</div></div>`
+  return `<div class="mdth" data-p="${G.p}" data-i="${G.i}"><div class="mdth-t">${[1, 2, 3, 4, 5, 6].map(k => `<i class="mdth-k" style="bottom:${44 + k * MD_TB}px"></i>`).join('')}<div class="mdth-g"><div class="mdth-q" style="height:${mdThH(G.i)}px"></div></div><i class="mdth-c" style="bottom:${44 + h}px;background:${c}"></i><div class="mdth-b" style="background:${c}">${G.p}%</div></div>`
     + `<div class="mdth-l">${A.map((x, i) => `<div class="mdth-r${i === G.i ? ' me' : Math.abs(i - G.i) === 1 ? ' nb' : ''}" style="--c:${MD_GC[i]}"><div class="mdth-m"><em>${MD_GL[i]}</em><strong>???</strong><div></div></div></div>`).join('')}</div></div>`;
 }
 /* v429: ชื่อระดับซ่อนเป็น ??? ทุกช่อง หลอดหยุดตรงไหนค่อยเผยชื่อช่องนั้น */
@@ -13619,7 +13620,7 @@ function mdThRun(k){
   const el = document.querySelector('.mdth'); if (!el) return; if (mdFxSeen.has(k)){ if (!mdThOn) mdThShow(); return; } mdFxSeen.add(k);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return mdThShow();
   mdThOn = true;
-  const P = +el.dataset.p, I = +el.dataset.i, H = I * MD_TB + MD_TB / 2, q = el.querySelector('.mdth-q'), b = el.querySelector('.mdth-b'), cn = el.querySelector('.mdth-c'), pc = document.querySelector('.mdpc'), rows = [...el.querySelectorAll('.mdth-r')];
+  const P = +el.dataset.p, I = +el.dataset.i, H = mdThH(I), q = el.querySelector('.mdth-q'), b = el.querySelector('.mdth-b'), cn = el.querySelector('.mdth-c'), pc = document.querySelector('.mdpc'), rows = [...el.querySelectorAll('.mdth-r')];
   const fin = rows.map(r => r.className), D = 600 + P * 15, t0 = performance.now();
   rows.forEach(r => { r.className = 'mdth-r'; }); cn.style.opacity = '0';
   const step = now => {
