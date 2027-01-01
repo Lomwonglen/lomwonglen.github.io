@@ -5834,7 +5834,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 452; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 453; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -14332,7 +14332,7 @@ function hdAct(a){
   if ((a === 'own' || a === 'rnd') && M.st === 'res'){ const v = a === 'own' ? 1 : 0; toast(v ? 'ข้อหน้าคุณคิดคำถามเอง' : 'ข้อหน้ากลับไปสุ่ม'); return hdPut(() => ({ mm: v }), same); }
   if (a === 'qq' && M.st === 'wq'){
     const j = hdJoin(($('hdQt') || {}).value, ($('hdQo') || {}).value); if (j.er) return toast(j.er); const [t, o] = j.w.split('|'), q = { t, o: o ? o.split('/') : null, by: my };
-    if (document.activeElement) document.activeElement.blur(); beep(700, .1); const N = hdNext(M, { st: 'q', q, lk: 'o', nc: q.o ? 0 : (M.nc || 0) + 1 }); N.to = wwIso(hdSec(M, q)); hdQd = { pk: '', t: '', o: '' }; return hdSave(M, N); }
+    if (document.activeElement) document.activeElement.blur(); beep(700, .1); const N = hdNext(M, { st: 'q', q, lk: 'o', nc: q.o ? 0 : (M.nc || 0) + 1 }); N.to = null; hdQd = { pk: '', t: '', o: '' }; return hdSave(M, N); }
   if (M.st === 'jd' || hdMgOk(M)){
     const mrg = (J, T) => { const hit = J.gr.filter(g => g.p.some(x => T.includes(hdNrm(x.w)))), rest = J.gr.filter(g => !hit.includes(g)); return hit.length < 2 ? {} : { gr: hdSort([{ p: hit.flatMap(g => g.p) }, ...rest]) }; };
     if (a === 'mg'){ const T = on && hdSel.pk === M.pk ? hdSel.a.slice() : []; if (T.length < 2) return; hdMm = ''; hdSel = { pk: M.pk, a: [] }; beep(700, .1); if (M.ed) return hdHold(hdSave(M, hdRe2(M, mrg(M, T).gr || M.gr))); return hdHold(hdPut(J => mrg(J, T), J => J.st === 'jd' && same(J))); }
