@@ -5492,8 +5492,22 @@ html body .wwov.dlov .wwo-f{padding:0!important;gap:6px;justify-content:flex-sta
 .dlfelt svg{position:absolute;inset:0;width:100%;height:100%}
 .dlmid{position:absolute;left:50%;top:calc(50% - 4px);translate:-50% -50%;text-align:center;color:#fff;z-index:1;pointer-events:none}
 .dlmid b{display:block;font-size:14px;line-height:1.4;margin-top:3px;color:#ffe28a}.dlmid small{display:block;font-size:12.5px;line-height:1.4;color:#d8f5e5}
-.dlpot{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;width:100px;margin:0 auto}.dlmid .dlpl{width:100px}.dlvs .dlpl{width:84px}
-.dlb{position:relative;display:inline-block;line-height:0;width:42px}.dlb img{width:100%;height:auto;display:block}.dlb.v{width:44px}.dlb i{position:absolute;left:0;right:0;bottom:0;height:72%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12.5px;line-height:1;color:#5a3100}.dlpl{width:96px;height:auto;display:block}
+.dlpot{display:flex;justify-content:center;gap:4px;width:84px;margin:0 auto}.dlpl{width:78px;height:auto;display:block}
+.dlb{position:relative;display:inline-block;line-height:0;width:18px;flex:none}.dlb img{width:100%;height:auto;display:block}.dlb i,.dlgb i{position:absolute;left:0;width:88%;top:0;height:74%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#5a3100}.dlb.v{width:24px}.dlb i{font-size:14px;line-height:1}.dlb.mx i,.dlgb.mx i{color:#b3161f}
+/* หยิบทอง */
+.dlgo{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:min(7vh,52px)}
+.dlgf{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:170px;box-sizing:border-box;padding:16px 8px;border-radius:85px;background:radial-gradient(ellipse at 50% 42%,#1f9a67,#0e6341);border:8px solid #5a2c17;outline:2px solid #e2b04a}
+html body .wwov .dlgb{position:relative;flex:none;width:56px;min-height:0;height:auto;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:10px;line-height:0;color:inherit;font:inherit;opacity:1;transform:none}
+.dlgb>span{position:relative;display:block;line-height:0}.dlgb img{width:100%;height:auto;display:block}.dlgb i{font-size:25px;line-height:1;color:#8a5a10}.dlgb.up i{font-size:31px;color:#5a3100}
+html body .wwov .dlgb.tap{cursor:pointer;animation:dlHop 1.1s calc(var(--i)*.12s) ease-in-out infinite}html body .wwov .dlgb.gone{visibility:hidden}
+.dlgb.fl>span{animation:dlFlip .55s both}.dlgb.fl.mx>span{animation:dlFlip5 .8s both}
+@keyframes dlHop{0%,60%,100%{translate:0}30%{translate:0 -7px}}
+@keyframes dlFlip{0%{transform:perspective(300px) rotateY(180deg) scale(.9)}60%{transform:perspective(300px) rotateY(-12deg) scale(1.16)}100%{transform:perspective(300px) rotateY(0) scale(1.08)}}
+@keyframes dlFlip5{0%{transform:perspective(300px) rotateY(360deg) scale(.9)}60%{transform:perspective(300px) rotateY(0) scale(1.34)}75%{transform:perspective(300px) rotate(-5deg) scale(1.3)}88%{transform:perspective(300px) rotate(5deg) scale(1.28)}100%{transform:perspective(300px) scale(1.18)}}
+.dlgt{display:flex;flex-direction:column;gap:8px;width:100%}.dltr{display:flex;align-items:center;gap:8px;min-height:62px;box-sizing:border-box;background:rgba(0,0,0,.34);border:2px solid transparent;border-radius:16px;padding:5px 12px 5px 8px}.dltr.me{background:rgba(255,211,77,.2)}.dltr.on{border-color:#ffd34d}.dltr .av{width:40px;height:40px;font-size:22px;flex:none}.dltr b{flex:1;min-width:0;text-align:left;font-size:15px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .wwov .dltr>span:not(.av){display:flex;gap:5px;flex:none}.dltr u{width:28px;height:47px;border-radius:6px;border:1.5px dashed rgba(255,226,138,.45);box-sizing:border-box;line-height:0;display:block}.dltr u.in{border:0}.dltr u .dlb.v{width:28px}.dltr u .dlb i{font-size:16px}.dltr em{font-style:normal;font-weight:800;font-size:24px;line-height:1.2;color:#ffd34d;min-width:32px;text-align:right}.dltr em.bump{animation:dlBump .35s}
+@keyframes dlBump{40%{scale:1.4}}
+.dlgf.bn{flex-wrap:wrap;border-radius:40px;gap:12px 8px}.dlgp1{width:84px;display:flex;flex-direction:column;align-items:center}.dlgp1 b{font-size:13px;line-height:1.4;max-width:84px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlgp1.me b{color:#ffe28a}.dlgp1 em{font-style:normal;font-weight:800;font-size:14px;line-height:20px;height:20px;color:#ffd34d}html body .wwov .bn .dlgb{width:48px}.bn .dlgb.up i{font-size:27px}
+.dlgf.mn{gap:7px 6px;padding:10px 4px}.mn .dlgp1{width:66px}.mn .dlgp1 b{max-width:66px;font-size:12px;margin-top:3px}html body .wwov .mn .dlgb{width:38px}.mn .dlgb.up i{font-size:22px}.mn .dlgb i{font-size:20px}
 html body .wwov .dst{position:absolute;z-index:2;left:calc(50% + var(--x) * (50% - 34px));top:calc(50% - 4px + var(--y) * (50% - 42px));translate:-50% -26px;width:70px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
 .dst .wwav{position:relative;display:block;width:46px;height:46px;line-height:0;flex:none;transition:transform .25s}.dst .wwav>.av{width:46px;height:46px;font-size:25px}
 html body .wwov .dst>b{background:#2a0f0a;color:#fff;max-width:70px;font-size:12px;font-weight:600;line-height:17px;padding:0 7px;border-radius:99px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
@@ -5514,7 +5528,7 @@ html body .wwov .dst.me>b{background:#ffd34d;color:#2b1a00}
 .dltb:is(.n11,.n12){height:336px}.dltb:is(.n11,.n12) .dst .wwav,.dltb:is(.n11,.n12) .dst .wwav>.av{width:37px;height:37px;font-size:20px}
 .dltb:is(.n9,.n10,.n11,.n12) :is(.dlt.p,.dlt.old){display:none}html body .wwov .dltb:is(.n9,.n10,.n11,.n12) .dst:has(.dlt:not(.p,.old))>b{display:none}.dltb:is(.n9,.n10,.n11,.n12) .dlt{font-size:11px;padding:0 5px}
 /* การ์ดปัดเลือก */
-.dlcr{position:relative;display:flex;gap:10px;width:calc(100% + 32px);margin:0 -16px;padding:8px calc(50% - 53px) 6px;box-sizing:border-box;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}.dlcr::-webkit-scrollbar{display:none}
+.dlcr{position:relative;display:flex;gap:10px;width:calc(100% + 32px);margin:0 -16px;padding:8px calc(50% - 37px) 6px;box-sizing:border-box;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}.dlcr::-webkit-scrollbar{display:none}
 .dlcr.one{justify-content:center;padding:8px 0 24px;overflow:visible}
 html body .wwov .dlc{position:relative;flex:none;width:106px;height:134px;min-height:0;margin:0;padding:6px 6px 7px;border-radius:14px;border:2px solid #e9d9b8;background:#fff8ea;color:#2a1510;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:space-between;scroll-snap-align:center;scroll-snap-stop:normal;box-shadow:0 3px 0 rgba(0,0,0,.45);box-sizing:border-box;transition:transform .18s,opacity .18s;cursor:pointer}
 html body .wwov .dlcr:not(.one) .dlc:not(.on){opacity:.6}html body .wwov .dlcr:not(.one) .dlc.on{outline:0;border-color:#e9d9b8}html body .wwov .dlcr:not(.one) .dlc.am.on{border-color:#a8823a}
@@ -5537,7 +5551,7 @@ html body .wwov.dlov:is(.s-res,.s-over) .wwo-bt{position:sticky;bottom:0;z-index
 .dlcs{display:flex;justify-content:center;gap:8px;width:100%}html body .wwov .dlc.sd{width:calc((100% - 16px)/3);max-width:112px;height:104px;padding:8px 3px 9px;scroll-snap-align:none}html body .wwov .dlcs:is(.one,.two) .dlc.sd{width:104px}
 .dlc.sd em{font-size:13.5px;text-align:center}.dlc.sd.gr em{font-size:12px;letter-spacing:0}.dlc.sd.sh em{color:#1c8a55}.dlc.sd.gr em{color:#1f6fae}
 html body .wwov .dlcs:not(.one):has(.on) .dlc:not(.on){opacity:.62}
-html body .wwov .dli{display:grid!important;place-items:center;align-content:center;height:40px;width:auto;color:#1f6fae}html body .wwov .dli.gr{display:flex!important;align-items:center;justify-content:center;gap:5px}html body .wwov .dli .dlb{display:block;width:34px}.dli .dlpl{width:54px}html body .wwov .dli.st{display:flex!important;align-items:center;justify-content:center}.dli.gr .dlb{width:40px!important}.dli svg path{stroke-linecap:round}.dli.sh{justify-content:center;grid-template-columns:auto 3px auto;gap:1px 5px}.dli.sh u{grid-column:2;grid-row:1/3;width:2px;height:40px;background:#1c8a55;border-radius:2px}.dli.sh .dlb:nth-child(1){grid-area:1/1}.dli.sh .dlb:nth-child(2){grid-area:2/1}.dli.sh .dlb:nth-child(4){grid-area:1/3}.dli.sh .dlb:nth-child(5){grid-area:2/3}.dli.st{justify-content:center;grid-template-columns:auto auto;gap:1px 2px}.dli.gr>svg{width:28px;height:14px}
+html body .wwov .dli{display:grid!important;place-items:center;align-content:center;height:40px;width:auto;color:#1f6fae}html body .wwov .dli.gr{display:flex!important;align-items:center;justify-content:center;gap:5px}html body .wwov .dli .dlb{display:block;width:16px}.dli .dlpl{width:80px}html body .wwov .dli.st{display:flex!important;align-items:center;justify-content:center}html body .wwov .dli.gr .dlb{width:20px}html body .wwov .dli.sh{display:flex!important;align-items:center;justify-content:center;gap:4px}.dli.sh u{width:2px;height:34px;background:#1c8a55;border-radius:2px;margin:0 3px}.dli svg path{stroke-linecap:round}.dli.gr>svg{width:28px;height:14px}
 .dlmx{width:100%;background:#fff8ea;color:#2a1510;border-radius:16px;padding:4px 12px 7px;box-sizing:border-box;text-align:center}
 .dlmx table{width:100%;border-collapse:collapse;table-layout:fixed}.dlmx :is(th,td){text-align:left;padding:5px 2px 5px 6px;font-size:14px;line-height:1.4;overflow:hidden;white-space:nowrap}.dlmx th{font-weight:800;font-size:14.5px;text-overflow:ellipsis}.dlmx th:nth-child(-n+2),.dlmx td:nth-child(-n+2){width:30%}.dlmx .n{text-align:center;padding-left:2px}.dlmx td{border-top:1px solid #e6d5b4;font-weight:700}.dlmx td small{font-size:12.5px;font-weight:600;color:#7a4a3c;margin-left:5px}.dlmx td.n{font-size:18px;font-weight:800;line-height:1.1}.dlmx th.a,.dlmx td.n:nth-child(3){color:#a86f00}.dlmx th.b,.dlmx td.n:nth-child(4){color:#1f6fae}
 .dlmx td.n.z:nth-child(n){color:#b9a88c}.dlmx tr.on td{background:#ffe59a}.dlmx tr.off td{opacity:.38}.dlmf{display:block;font-size:12.5px;line-height:1.45;color:#6b4538;margin-top:4px}
@@ -5545,7 +5559,8 @@ html body .wwov .dli{display:grid!important;place-items:center;align-content:cen
 .dlre{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
 .dlrv{display:flex;justify-content:center;gap:26px}.dlr1{display:flex;flex-direction:column;align-items:center;gap:6px;width:112px}.dlr1>small{font-size:12px;line-height:1.35;color:#f0d9cf;text-align:center}
 .dlfl{position:relative;width:104px;height:104px;perspective:600px}.dlfl>div{position:absolute;inset:0;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}.dlfl .dlc.sd{width:104px!important}.dlfl .k{transform:rotateY(180deg)}.dlrv.up .f{transform:rotateY(180deg)}.dlrv.up .k{transform:none}
-.dlgn{width:100%;display:flex;flex-direction:column;gap:5px}.dlgn>div{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.34);border-radius:14px;padding:5px 12px 5px 7px;animation:dlIn .35s both}.dlgn>div.me{background:rgba(255,211,77,.24)}.dlgn .av{width:34px;height:34px;font-size:19px;flex:none}.dlgn b{flex:1;min-width:0;text-align:left;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlgn>div>span:not(.av){display:flex;gap:2px;flex:none}.dlgn .dlb{width:42px}.dlgn em{font-style:normal;font-weight:800;font-size:17px;color:#ffd34d;min-width:32px;text-align:right}
+.dlgn{width:100%;display:flex;flex-direction:column;gap:5px}.dlgn>div{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.34);border-radius:14px;padding:5px 12px 5px 7px;animation:dlIn .35s both}.dlgn>div.me{background:rgba(255,211,77,.24)}.dlgn .av{width:34px;height:34px;font-size:19px;flex:none}.dlgn b{flex:1;min-width:0;text-align:left;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlgn>div>span:not(.av){display:flex;gap:2px;flex:none}.dlgn em{font-style:normal;font-weight:800;font-size:17px;color:#ffd34d;min-width:58px;text-align:right;white-space:nowrap}.dlgn>div>span:not(.av){gap:3px!important}
+.dlng{width:100%;display:flex;flex-direction:column;gap:4px}.dlng>div{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.24);border-radius:12px;padding:4px 10px}html body .wwov .dlng>div>span{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:3px;min-width:0}.dlng .av{width:25px;height:25px;font-size:14px;flex:none}.dlng small{flex:none;margin-left:auto;font-size:13px;line-height:1.4;color:#f0d9cf}
 @keyframes dlIn{from{opacity:0;translate:0 10px}}
 .dlno{background:rgba(0,0,0,.34);border-radius:14px;padding:12px 18px;font-size:15px}.dlleft{font-size:13px;color:#f0d9cf}
 .dlov .inbd{width:100%;box-sizing:border-box}
@@ -5553,8 +5568,8 @@ html body .wwov .dli{display:grid!important;place-items:center;align-content:cen
 #wwoPk.dllog{max-height:58vh;overflow-y:auto}.dllg{width:100%;text-align:left;margin-top:6px}.dllg>small{font-weight:700}.dllg p{display:grid;grid-template-columns:1fr 18px 1fr auto;gap:4px;align-items:center;margin:0;padding:3px 0;font-size:13.5px;line-height:1.4;border-top:1px solid rgba(90,100,120,.16)}.dllg p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dllg p i{font-style:normal;color:#8a93a5}.dllg p em{font-style:normal;font-weight:700;font-size:12.5px;color:#1c8a55}.dllg p.d em{color:#d0312f}.dllg u.am{text-decoration:none;font-weight:800;color:#a86f00;font-size:12.5px}
 html body .wwov.dlov .wwo-bt{margin-top:6px!important}html body .wwov.dlov .wwo-dn{margin-top:4px!important;min-height:0}html body .wwov.dlov .wwo-mod{margin-top:6px!important;margin-bottom:8px!important}html body .wwov.dlov .wwo-mod button{padding:5px 12px!important;line-height:20px}
 html body .wwov .dltb:is(.n11,.n12) .dst>b{max-width:56px}
-@media (max-height:700px){.dlvs{padding:2px 8px}.dlvs .dlw .av{width:34px;height:34px;font-size:19px}.dlvs .dlpl{width:62px}html body .wwov .dlc.sd{height:90px;padding:5px 3px}html body .wwov .dli{height:34px}.dli .dlpl{width:44px}.dlsd{gap:5px}.dlmx :is(th,td){padding-top:2px;padding-bottom:2px}}
-@media (prefers-reduced-motion:reduce){.dlmc,.dln,.dst.shot .wwav,.dlgn>div{animation:none}.dlfl>div,.dlmc>*{transition:none}}
+@media (max-height:700px){.dlgo{margin-top:6px;gap:8px}.dlvs{padding:2px 8px}.dlvs .dlw .av{width:34px;height:34px;font-size:19px}.dlvs .dlpl{width:66px}.dlgf{min-height:140px;padding:10px 8px}html body .wwov .dlc.sd{height:90px;padding:5px 3px}html body .wwov .dli{height:34px}.dli .dlpl{width:68px}.dltr{min-height:54px;padding:3px 10px 3px 6px}.dlsd{gap:5px}.dlmx :is(th,td){padding-top:2px;padding-bottom:2px}}
+@media (prefers-reduced-motion:reduce){.dlmc,.dln,.dst.shot .wwav,.dlgn>div,.dlgb,.dlgb>span{animation:none!important}.dlfl>div,.dlmc>*{transition:none}}
 </style>
 <style id="v446">
 /* แท็บเล็ต: ป้ายหน้าแรกสูงตามสัดส่วนภาพ 4:3 เห็นภาพเท่ามือถือ */
@@ -5917,7 +5932,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 457; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 458; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -6686,7 +6701,7 @@ function spView(room, ps){
     f = id => [hdHas(D, id) ? 'วัวอยู่ด้วย' : 'ผู้เล่น', hdHas(D, id), [((D.sc || {})[id] || 0) + ' แต้ม', 'ตอบ: ' + esc((by[id] && by[id].votes && by[id].votes.k === D.pk && by[id].votes.w) || '—')]];
   } else if (ph === 'dl' && S.dl){
     const D = S.dl; g = 'Dead Last'; ids = D.order; st = 'รอบ ' + D.rd + ' โหวตครั้งที่ ' + D.vn;
-    f = id => { const a = by[id] && by[id].votes && by[id].votes.k === D.pk ? by[id].votes.a : ''; return [D.al.includes(id) ? 'รอด' : 'ตาย', false, [((D.sc || {})[id] || 0) + ' แต้ม', 'เลือก: ' + (a === '*' ? 'AMBUSH' : DL_C[a] ? DL_C[a][0] : a ? esc(wwNm(a)) : '—')]]; };
+    f = id => { const a = by[id] && by[id].votes && by[id].votes.k === D.pk ? by[id].votes.a : ''; return [D.al.includes(id) ? 'รอด' : 'ตาย', false, [((D.sc || {})[id] || 0) + ' แต้ม', 'เลือก: ' + (a === '*' ? 'AMBUSH' : DL_C[a] ? DL_C[a][0] : a ? D.st === 'gold' ? 'หยิบทอง' : esc(wwNm(a)) : '—')]]; };
   } else if (ph === 'md' && S.md){
     const D = S.md; g = 'คำตรงกลาง'; ids = D.order; st = 'รอบ ' + D.rd;
     top = D.cl ? `<div class="spw">โจทย์: <b>${esc(D.cl[0])} + ${esc(D.cl[1])}</b></div>` : '';
@@ -6809,7 +6824,7 @@ function spBarDraw(){
     else if (ph === 'avl'){ const R = AVR[G.ro[id]] || {}; r = R.n || ''; hot = R.t === 'w'; }
     else if (ph === 'sf'){ r = id === G.spy ? 'สปาย' : G.ro[id] || ''; hot = id === G.spy; if (id !== G.spy) x = ' · ' + G.loc; }
     else if (ph === 'herd'){ const v = (wwP(id) || {}).votes; r = hdHas(G, id) ? 'วัวอยู่ด้วย' : 'ผู้เล่น'; hot = hdHas(G, id); x = ' · ' + ((G.sc || {})[id] || 0) + ' แต้ม' + (v && v.k === G.pk && v.w ? ' · ' + v.w : ''); }
-    else if (ph === 'dl'){ const a = dlSub(G, id); r = G.al.includes(id) ? 'รอด' : 'ตาย'; hot = a === '*'; x = ' · ' + ((G.sc || {})[id] || 0) + ' แต้ม' + (a ? ' · ' + (a === '*' ? 'AMBUSH' : DL_C[a] ? DL_C[a][0] : 'ฆ่า ' + wwNm(a)) : ''); }
+    else if (ph === 'dl'){ const a = dlSub(G, id); r = G.al.includes(id) ? 'รอด' : 'ตาย'; hot = a === '*'; x = ' · ' + ((G.sc || {})[id] || 0) + ' แต้ม' + (a ? ' · ' + (a === '*' ? 'AMBUSH' : DL_C[a] ? DL_C[a][0] : G.st === 'gold' ? 'หยิบทอง' : 'ฆ่า ' + wwNm(a)) : ''); }
     else if (ph === 'md'){ r = id === G.a || id === G.b ? 'บนเวที' : 'คนดู'; hot = id === G.a || id === G.b; x = ' · ' + ((G.sc || {})[id] || 0) + ' แต้ม'; }
     else { const k = G.ro[id] === 'p' ? 'p' : (G.fl || []).includes(id) ? 'f' : G.ro[id], d = chMyDie(G, id); r = (CH_RL[k] || '') + (k === 'p' && (G.fl || []).includes(id) ? ' (สมุน)' : ''); hot = k === 't' || k === 'f'; if (d && d.length) x = ' · ' + [...new Set(d)].map(chHr).join('/'); }
     return `<button type="button" data-spas="${esc(id)}" class="${id === spOn.as ? 'on' : ''}"><b>${esc(wwNm(id))}</b><small class="${hot ? 'hot' : ''}">${esc(r + x)}</small></button>`; }).join('');
@@ -8319,7 +8334,7 @@ const GAMES = [
   { k: 'taboo', n: 'คำต้องห้าม', d: 'ห้ามเผลอพูดคำตัวเอง', pl: '2–10 คน', bg: '#fff0f3', how: ['ทุกคนได้คำต้องห้าม เห็นคำเพื่อน แต่ไม่เห็นคำตัวเอง', 'ชวนคุยล่อให้เพื่อนเผลอพูดคำของเขาออกมา', 'ใครเผลอพูดคำตัวเองตุย คนที่หลอกให้พูดได้ 1 คะแนน', 'รอดจนหมดเวลาได้ 1 คะแนน ถ้าเหลือรอดคนเดียวเพราะคนอื่นตุยหมด ไม่ได้คะแนนรอด', 'จบรอบทุกคนทายคำตัวเอง ถูกได้ 1 คะแนน', 'คำใครยากไป กดเปลี่ยนคำ เลือกคนนั้น เขาตกลงแล้วได้คำใหม่ ไม่จำกัดครั้ง'] },
   { k: 'uc', n: 'Undercover', d: 'ใครได้คำไม่เหมือนเพื่อน?', pl: '3–12 คน', bg: '#e6dcff', how: ['ทุกคนได้คำลับ คนส่วนใหญ่ได้คำเดียวกัน Undercover ได้คำที่คล้ายกัน ส่วน Mr white ไม่ได้คำเลย', 'ผลัดกันพิมพ์คำใบ้คนละ 1 คำ พิมพ์ได้ทุกคำ แต่ถ้าหลุดคำลับก็เท่ากับเฉลยเอง แล้วคุยกันหาคนที่คำไม่ตรงกับชาวบ้าน · ไม่รู้จักคำที่ได้ กดไม่รู้จักคำ ทุกคนได้คำใหม่ ไม่มีใครรู้ว่าใครกด', 'โหวตไล่ทีละคน คนธรรมดาชนะเมื่อไล่ Undercover ออกหมด Undercover ชนะเมื่อเหลือเท่าคนธรรมดา', 'โหวตเสมอ คนที่เสมอกันขึ้นแท่นใบ้เพิ่มคนละ 1 คำ แล้วโหวตใหม่ ถ้ายังเสมอ ไม่มีใครออก เริ่มใบ้รอบใหม่ แต่ถ้ารอบถัดไปเสมอซ้ำแบบนี้อีก Undercover ชนะ', 'Mr white ถ้าถูกโหวตออก มีสิทธิ์ทายคำของคนธรรมดา ถ้าถูกชนะคนเดียว ถ้ารอดจนจบได้คะแนนเลยไม่ต้องทาย', 'คะแนน: คนธรรมดา 1 · Undercover 1 · Mr white 2']},
   { k: 'md', n: 'คำตรงกลาง', d: 'คุณใจตรงกันแค่ไหน?', pl: '2–8 คน', bg: '#e6fbf7', how: ['ทุกคนมีการ์ดคำในมือ 5 ใบ · 2 คนเล่นเป็นทีมเดียวกัน เก็บแต้มท้าทายตัวเอง · 3 คนขึ้นไปผลัดกันขึ้นเวทีทีละคู่', 'คู่บนเวทีลงการ์ดคนละใบ ได้โจทย์ 2 คำ แล้วต่างคนต่างพิมพ์คำที่อยู่ตรงกลางระหว่างสองคำนั้น ห้ามตอบคำในโจทย์', 'พิมพ์แล้วกดล็อกคำ คำยังไม่ถูกส่งให้ใครเห็น ทั้งคู่ล็อกครบ แอปนับ 3-2-1 แล้วเปิดพร้อมกัน', 'ตรงกันครั้งที่ 1 ได้ 3 แต้ม ครั้งที่ 2 ได้ 2 ครั้งที่ 3 ได้ 1 · ไม่ตรง เอาสองคำที่เพิ่งพิมพ์มาเป็นโจทย์ใหม่ พลาดครบ 3 ครั้งได้ 0', 'คำไม่ตรงเป๊ะแต่ความหมายเดียวกัน กด คำนี้ตรงกัน · เล่น 2 คนต้องกดทั้งคู่ · หลายคนให้คนดูโหวต เสียงเสมอถือว่าไม่ผ่าน', 'คนเป็นเลขคี่ คนที่เหลือคนสุดท้ายของรอบได้คู่ช่วยแบบสุ่ม คู่ช่วยไม่ได้แต้ม · คนเป็นเลขคู่ หัวห้องเลือกได้ว่าจะสุ่มคู่หรือจัดคู่เอง'] },
-  { k: 'dl', n: 'Dead Last', d: 'ใครจะเหลี่ยม ใครจะรวย?', pl: '6–12 คน', bg: '#7ad6de', how: ['กลางโต๊ะมีทอง 4 แท่ง แท่งละ 3–5 แต้ม · คุยกัน แอบนัดกัน แล้วทุกคนเลือกการ์ดลับ 1 ใบ ฆ่าใครสักคน หรือ AMBUSH (ซุ่มยิง)', 'เปิดการ์ดพร้อมกัน คนโดนมากสุดตาย เสมอกันตายหมดทุกคนที่เสมอ · ใครโหวตไม่ตรงเป้า ตายด้วย', 'AMBUSH คือการ์ดกันตัว ถ้าคุณโดนรุม คุณไม่ตาย แล้วยิงคนที่โหวตคุณได้ 1 คน · แต่ถ้าคุณไม่ใช่เป้า คุณตายเอง', 'โหวตซ้ำจนเหลือไม่เกิน 2 คน · เหลือ 1 คน ได้ทองหมด · ตายหมด ไม่มีใครได้ คนที่ตายก่อนหน้านั้นได้คนละ 1 แท่ง', 'เหลือ 2 คน ชิงกันด้วยการ์ด SHARE (แบ่ง) STEAL (ขโมย) GRAB ONE & GO (หยิบ 1 แล้วหนี) มีตารางบอกว่าใครเลือกอะไรได้อะไร · STEAL ทั้งคู่ อดทั้งคู่ คนที่ตายไปแล้วได้คนละ 1 แท่ง', 'ครบจำนวนรอบ ทองเยอะสุดชนะ · เสมอ 2 คน ชิงกันอีกครั้ง'] },
+  { k: 'dl', n: 'Dead Last', d: 'ใครจะเหลี่ยม ใครจะรวย?', pl: '6–12 คน', bg: '#7ad6de', how: ['กลางโต๊ะมีทอง 4 แท่ง แท่งละ 3–5 แต้ม · คุยกัน แอบนัดกัน แล้วทุกคนเลือกการ์ดลับ 1 ใบ ฆ่าใครสักคน หรือ AMBUSH (ซุ่มยิง)', 'เปิดการ์ดพร้อมกัน คนโดนมากสุดตาย เสมอกันตายหมดทุกคนที่เสมอ · ใครโหวตไม่ตรงเป้า ตายด้วย', 'AMBUSH คือการ์ดกันตัว ถ้าคุณโดนรุม คุณไม่ตาย แล้วยิงคนที่โหวตคุณได้ 1 คน · แต่ถ้าคุณไม่ใช่เป้า คุณตายเอง', 'โหวตซ้ำจนเหลือไม่เกิน 2 คน · เหลือ 1 คน ได้ทองหมด · ตายหมด ไม่มีใครได้ คนที่ตายก่อนหน้านั้นได้คนละ 1 แท่ง', 'เหลือ 2 คน ชิงกันด้วยการ์ด SHARE (แบ่ง) STEAL (ขโมย) GRAB ONE & GO (หยิบ 1 แล้วหนี) มีตารางบอกว่าใครเลือกอะไรได้อะไร · ได้ทองแล้วหยิบเอง แตะพลิกดูแต้มทีละแท่ง · STEAL ทั้งคู่ อดทั้งคู่ คนที่ตายไปแล้วได้คนละ 1 แท่ง', 'ครบจำนวนรอบ ทองเยอะสุดชนะ · เสมอ 2 คน ชิงกันอีกครั้ง'] },
   { k: 'herd', n: 'Herd Mentality', d: 'ใครกันนะ ไม่เข้าพวก?', pl: '4–15 คน', bg: '#8ccd6a', how: ['ทุกคนได้คำถามเดียวกัน แอบพิมพ์หรือกดเลือกคำตอบ พยายามตอบให้เหมือนคนส่วนใหญ่ ไม่จับเวลา ตอบครบแล้วกัปตันกดเฉลย', 'ใครอยู่กลุ่มที่ใหญ่ที่สุดได้ 1 แต้ม · กลุ่มใหญ่เสมอกัน ข้อนั้นไม่มีใครได้แต้ม', 'ใครตอบแปลกอยู่คนเดียว วัวชมพูจะวิ่งไปอยู่ด้วย มีวัวอยู่ต่อให้แต้มถึงก็ยังไม่ชนะ จนกว่าวัวจะไปหาคนอื่น · 7 คนขึ้นไปมีวัว 2 ตัว', 'ระบบคิดแต้มให้เอง · คำที่เขียนไม่เหมือนแต่ความหมายเดียวกัน กัปตันกดรวมคำทีหลังได้ แต้มคิดใหม่ให้ คนอื่นกดขอรวมคำได้ · กัปตันเปลี่ยนข้อหรือคิดคำถามเองได้ตลอด คนอื่นกดขอได้ กัปตันเป็นคนยืนยัน · ใครไม่เห็นด้วยกดชาเลนจ์ได้ข้อละครั้ง ทั้งวงโหวต ถ้าเสมอกัปตันผ่าน', 'เล่น 10, 15 หรือ 20 ข้อ ครบแล้วแต้มเยอะสุดชนะ คนที่วัวอยู่ด้วยชนะไม่ได้ · แต้มเท่ากันเล่นต่ออีกไม่เกิน 3 ข้อ ยังเท่าก็ชนะร่วมกัน'] },
   { k: 'ch', n: 'ชีสหนูอยู่ไหน', d: 'ใครแอบขโมยชีสตอนดึก?', pl: '4–8 คน', bg: '#fde3c2', how: ['ทุกคนแตะแก้วทอยลูกเต๋าเอง เลขที่ได้คือเวลาตื่น ตี 1 ถึง 6 โมง', 'กลางคืนทุกคนกดพร้อมกันครั้งเดียว ใครตื่นเวลาเดียวกันจะเจอกัน คนที่ตื่นพร้อมหนูตัวจี๊ดจะเห็นว่าใครขโมยชีส', 'ตั้งแต่ 5 คน มีลูกสมุน และหนูขี้เซาที่ตื่นคนเดียวแอบดูลูกเต๋าเพื่อนได้ 1 คน · 4 คน ได้ลูกเต๋าคนละ 2 ลูก', 'เช้ามาคุยกัน กดบอกเวลาตื่นของตัวเองได้ (จะโกหกก็ได้) แล้วโหวตพร้อมกัน หนูตัวจี๊ดได้เสียงมากสุด (เสมอก็นับ) หนูขี้เซาชนะ ถ้าไม่ หนูตัวจี๊ดกับลูกสมุนชนะ', 'หนูรับเคราะห์ (เปิดได้ตั้งแต่ 6 คน) ถ้าโดนโหวตมากสุด (เสมอก็นับ) ชนะคนเดียว'] },
 ];
@@ -14808,14 +14823,59 @@ function dlOn(S){
   if (al.length === 2) return dlNext({ ...S, al }, { st: 'sd', lv: null, am: {}, ak: {}, to: wwIso((S.cfg.tSec || 90) * 1000) });
   return al.length ? dlEnd({ ...S, al }, { [al[0]]: 4 }, [], 'one') : dlEnd({ ...S, al }, {}, S.order.filter(id => S.dead[id] && !(S.was || []).includes(id) && dlIn(id)), 'none');
 }
-/* แจกทอง: g = แท่งจากกลางโต๊ะ · bns = คนที่ได้ 1 แท่งจากกองสำรอง */
-function dlEnd(S, g, bns, how, o){
-  let pot = shuffle(S.pot.slice()), dk = S.dk; const sc = { ...S.sc }, bn = { ...S.bn }, gain = {};
-  Object.keys(g).forEach(id => { const b = pot.slice(0, g[id]); pot = pot.slice(g[id]); if (b.length) gain[id] = b; });
-  bns.forEach(id => { const d = dlDraw1({ dk }, 1); dk = d.dk; gain[id] = (gain[id] || []).concat(d.got); });
-  const pts = {}; Object.keys(gain).forEach(id => { pts[id] = gain[id].reduce((a, b) => a + b, 0); sc[id] = (sc[id] || 0) + pts[id]; bn[id] = (bn[id] || 0) + gain[id].length; });
+/* แจกทอง: g = แท่งจากกลางโต๊ะ · bns = คนที่ได้ 1 แท่งจากกองสำรอง
+   ขั้น: rd เปิดการ์ดดวล → gold หยิบ/พลิกทองเอง → res คะแนน */
+function dlEnd(S, g, bns, how){
+  const N = { ...S, g, bns, how, gain: null, gp: null };
+  return how === 'duel' ? dlNext(N, { st: 'rd', to: wwIso(4200) }) : dlDeal(N);
+}
+/* q = ลำดับคนหยิบ [id, กี่แท่ง] · ได้เท่ากัน สลับกันหยิบ สุ่มคนเริ่ม · ได้ไม่เท่ากัน คนได้น้อยเลือกก่อน */
+function dlDeal(S){
+  const g = S.g || {}, ids = Object.keys(g).filter(id => g[id] > 0), v = shuffle((S.pot || []).slice()); let q = [], dk = S.dk;
+  if (ids.length){
+    if (ids.length === 2 && g[ids[0]] === g[ids[1]]){ const o = shuffle(ids); for (let i = 0; i < g[o[0]]; i++) q.push([o[0], 1], [o[1], 1]); }
+    else q = ids.sort((a, b) => g[a] - g[b]).map(id => [id, g[id]]);
+    return dlNext(S, { st: 'gold', gp: { id: rid(5), v, q, got: [] } });
+  }
+  if ((S.bns || []).length){ const bn = {}; S.bns.forEach(id => { const d = dlDraw1({ dk }, 1); dk = d.dk; bn[id] = d.got[0]; }); return dlNext({ ...S, dk }, { st: 'gold', gp: { id: rid(5), v: [], q: [], got: [], bn } }); }
+  return dlFin(S);
+}
+function dlFin(S){
+  const G = S.gp || { v: S.pot || [], got: [] }, gain = {}, sc = { ...S.sc }, bn = { ...S.bn }, got = G.got.slice();
+  (G.q || []).forEach(([id, n]) => { for (let i = 0; i < G.v.length && n; i++) if (!got.some(x => x[0] === i)){ got.push([i, id]); n--; } });
+  got.forEach(([i, id]) => { (gain[id] = gain[id] || []).push(G.v[i]); }); Object.keys(G.bn || {}).forEach(id => { gain[id] = [G.bn[id]]; });
+  const pot = G.bn ? S.pot : G.v.filter((_, i) => !got.some(x => x[0] === i)), pts = {};
+  Object.keys(gain).forEach(id => { pts[id] = gain[id].reduce((a, b) => a + b, 0); sc[id] = (sc[id] || 0) + pts[id]; bn[id] = (bn[id] || 0) + gain[id].length; });
   const hist = S.hist.slice(), i = hist.findIndex(h => h.rd === S.rd); if (i < 0) hist.push({ rd: S.rd, pts }); else { const p = { ...hist[i].pts }; Object.keys(pts).forEach(id => { p[id] = (p[id] || 0) + pts[id]; }); hist[i] = { rd: S.rd, pts: p }; }
-  return dlNext({ ...S, pot, dk, sc, bn, gain, bns, hist, how }, { st: 'res', ...o });
+  return dlNext({ ...S, pot, sc, bn, gain, hist, gp: null }, { st: 'res' });
+}
+/* ---- หยิบทอง ---- แต่ละคนส่งลำดับแท่งที่แตะ "2,0" (กองปลอบใจส่ง "f") */
+const DL_TAP = 5000; let dlLoc = { pk: '', L: [] }, dlGs = {}, dlGd = new Set(), dlGz = '', dlAt = '';
+const dlTurn = S => S.gp && S.gp.q.length ? S.gp.q[0] : null;
+function dlGpk(S, id){
+  const t = dlTurn(S); if (!t || t[0] !== id) return [];
+  const a = dlSub(S, id).split(',').filter(x => x !== '' && x !== 'f').map(Number), L = id === pid(roomId) && dlLoc.pk === S.pk && dlLoc.L.length > a.length ? dlLoc.L : a;
+  return L.filter((x, i) => x >= 0 && x < S.gp.v.length && L.indexOf(x) === i && !S.gp.got.some(y => y[0] === x)).slice(0, t[1]);
+}
+const dlFlp = (S, id) => !!S.gp.end || dlGd.has(S.gp.id + id) || !!dlSub(S, id) || (id === pid(roomId) && dlLoc.pk === S.pk && dlLoc.L.length > 0);
+const dlIdle = (S, k) => { k = S.pk + '|' + k; if (!dlGs[k]) dlGs[k] = Date.now(); return Date.now() - dlGs[k]; };
+/* ถึงตาเราไหม · เหลือแตะอีกกี่แท่ง */
+function dlMyTap(S, my){ if (S.st !== 'gold' || S.gp.end) return 0; if (S.gp.bn) return S.gp.bn[my] && !dlFlp(S, my) ? 1 : 0; const t = dlTurn(S); return t && t[0] === my ? t[1] - dlGpk(S, my).length : 0; }
+function dlTake(i, auto){
+  const S = dlW(), my = pid(roomId); if (!S || spOn || !dlMyTap(S, my)) return;
+  if (S.gp.bn){ if (i !== my && !auto) return; dlLoc = { pk: S.pk, L: [0] }; if (!auto) vib(12); return dlVote({ k: S.pk, a: 'f' }); }
+  const L = dlGpk(S, my), free = S.gp.v.map((_, k) => k).filter(k => !L.includes(k) && !S.gp.got.some(x => x[0] === k)); if (auto) i = free[Math.floor(Math.random() * free.length)];
+  i = +i; if (!free.includes(i)) return; dlLoc = { pk: S.pk, L: [...L, i] }; if (!auto) vib(12);
+  return dlVote({ k: S.pk, a: dlLoc.L.join(',') });
+}
+function dlGoldTick(S){
+  const G = S.gp; if (G.end) return wwLeft(S) <= 0 ? dlFin(S) : null;
+  const end = (G2, ms) => dlNext({ ...S, gp: { ...G2, end: 1 } }, { to: wwIso(ms) });
+  if (G.bn){ const W = Object.keys(G.bn).filter(id => dlIn(id) && !dlFlp(S, id)); return !W.length || dlIdle(S, 'b') > DL_TAP + 3000 ? end(G, 2600) : null; }
+  const [id, n] = dlTurn(S), L = dlGpk(S, id);
+  if (L.length < n){ if (dlIn(id) && dlIdle(S, L.join()) < DL_TAP + 2500) return null; shuffle(G.v.map((_, k) => k).filter(k => !L.includes(k) && !G.got.some(x => x[0] === k))).slice(0, n - L.length).forEach(k => L.push(k)); }
+  const N = { ...G, got: [...G.got, ...L.map(k => [k, id])], q: G.q.slice(1) };
+  return N.q.length ? dlNext({ ...S, gp: N }, {}) : end(N, 3400);
 }
 function dlDuel(S){
   const [a, b] = S.al, ca = dlSub(S, a) || 'sh', cb = dlSub(S, b) || 'sh', t = DL_T[ca + cb], sd = { a, b, ca, cb, au: [dlSub(S, a) ? 0 : 1, dlSub(S, b) ? 0 : 1] };
@@ -14837,6 +14897,8 @@ async function dlTick(){
   else if (S.st === 'rv'){ if (left <= 0) nx = dlAfter(S); }
   else if (S.st === 'amb'){ if (!A.length || all || late) nx = dlShot(S); }
   else if (S.st === 'av'){ if (left <= 0) nx = dlOn(S); }
+  else if (S.st === 'rd'){ if (left <= 0) nx = dlDeal(S); }
+  else if (S.st === 'gold') nx = dlGoldTick(S);
   else if (S.st === 'sd'){ if (A.length < 2){ const t = S.al.filter(dlIn); nx = dlEnd({ ...S, al: t }, t.length ? { [t[0]]: 4 } : {}, [], 'one'); } else if (all || late) nx = dlDuel(S); }
   if (!nx) return;
   dlBusy = true; try { await setState({ dl: nx }, cur => cur.phase === 'dl' && cur.dl && cur.dl.pk === S.pk); } finally { dlBusy = false; }
@@ -14874,17 +14936,17 @@ function dlAct(a){
   if (a === 'force' && ['vote', 'sd'].includes(S.st)){ const n = dlActs(S).filter(id => !dlSub(S, id)).length; return ask('เปิดการ์ดเลย?\n' + (n ? 'ยังไม่เลือก ' + n + ' คน ' + (S.st === 'vote' ? 'คนที่ไม่เลือกจะตาย' : 'คนที่ไม่เลือกจะนับเป็น SHARE') : 'เลือกครบแล้ว'), 'เปิดเลย', 'ยกเลิก', () => dlPut(J => J.st === 'vote' ? dlOpenV(J) : dlDuel(J), same)); }
   if (a === 'pause') return dlPut(J => ({ pz: Math.max(0, new Date(J.to) - Date.now()) }), J => same(J) && J.to && J.pz == null);
   if (a === 'play') return dlPut(J => ({ to: wwIso(J.pz), pz: null }), J => same(J) && J.pz != null);
-  if (a === 'endq') return ask('จบเกมนี้เลย?\nแต้มเยอะสุดตอนนี้เป็นคนชนะ', 'จบเกม', 'ยกเลิก', () => dlPut(J => { const w = dlTop(J); return dlNext(J, { st: 'over', fin: w.length ? 1 : 0, win: w[0] || null, wins: w, quit: 1 }); }, () => true));
+  if (a === 'endq') return ask('จบเกมนี้เลย?\nแต้มเยอะสุดตอนนี้เป็นคนชนะ', 'จบเกม', 'ยกเลิก', () => dlPut(J => { if (J.st === 'gold' || J.st === 'rd') J = dlFin(J.gp ? J : { ...J, gp: null }); const w = dlTop(J); return dlNext(J, { st: 'over', fin: w.length ? 1 : 0, win: w[0] || null, wins: w, quit: 1 }); }, () => true));
   if (a === 'redoq') return ask('เริ่มเกมใหม่?\nแต้มเริ่มนับใหม่ ใช้ตั้งค่าเดิม', 'เริ่มใหม่', 'ยกเลิก', () => dlStart(true).then(() => fetchRoom()));
   if (a === 'again') return dlStart(true).then(() => fetchRoom());
   if (a === 'lobby') return doEnd('lobby');
 }
 /* ---- หน้าจอ ---- */
 document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="dlg-aim" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3.400"/><path d="M24 3V15M24 33V45M3 24H15M33 24H45" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/><circle cx="24" cy="24" r="3.200" fill="currentColor"/></symbol><symbol id="dlg-skull" viewBox="0 0 48 48"><path d="M24 4C12.500 4 5 12 5 22C5 28.500 8 32.500 13 35V41Q13 44 16 44H32Q35 44 35 41V35C40 32.500 43 28.500 43 22C43 12 35.500 4 24 4Z" fill="#fff" stroke="#1a0d10" stroke-width="2.600" stroke-linejoin="round"/><circle cx="16.500" cy="23" r="5" fill="#1a0d10"/><circle cx="31.500" cy="23" r="5" fill="#1a0d10"/><path d="M24 28L21.500 33H26.500ZM20 44V38.500M28 44V38.500" fill="#1a0d10" stroke="#1a0d10" stroke-width="2" stroke-linejoin="round"/></symbol></defs></svg>');
-/* ทองปั้น 3 มิติ (art/deadlast/gold3d.js) · front = หันหน้าตรง มีเลขแต้ม · pile = กอง 4 แท่ง */
-const DL_G = { bar: 'p-dl-bar-bb06c7fd.webp', front: 'p-dl-front-26c4c177.webp', pile: 'p-dl-pile-a8b181a4.webp' };
-const dlBar = (c, n) => n ? `<span class="dlb v"><img src="${DL_G.front}" alt=""><i>${n}</i></span>` : `<span class="dlb${c ? ' ' + c : ''}"><img src="${DL_G.bar}" alt=""></span>`;
-const dlPile = n => n >= 4 ? `<img class="dlpl" src="${DL_G.pile}" alt="">` : Array.from({ length: n }, () => dlBar()).join('');
+/* ทองปั้น 3 มิติ มองจากข้างบนเหมือนโต๊ะ (art/deadlast/gold3d-v2.js) · row = เรียงแถว 4 แท่ง · one = แท่งเดียว */
+const DL_G = { row: 'p-dl-row-81db4bba.webp', one: 'p-dl-one-e963c667.webp' };
+const dlBar = (c, n) => `<span class="dlb${c ? ' ' + c : ''}${n ? ' v' : ''}${n === 5 ? ' mx' : ''}"><img src="${DL_G.one}" alt="">${n ? `<i>${n}</i>` : ''}</span>`;
+const dlPile = n => n === 4 ? `<img class="dlpl" src="${DL_G.row}" alt="">` : Array.from({ length: n }, () => dlBar()).join('');
 const DL_AIM = '<svg class="dlai" viewBox="0 0 48 48" aria-hidden="true"><use href="#dlg-aim"/></svg>', DL_SK = '<svg class="dlsk" viewBox="0 0 48 48" aria-hidden="true"><use href="#dlg-skull"/></svg>';
 /* รูปบนการ์ดชิงท้าย: 2|2 · กองทองทั้งกอง · 1 แท่งกับลูกศรออก */
 const dlIco = k => k === 'sh' ? `<span class="dli sh">${dlBar()}${dlBar()}<u></u>${dlBar()}${dlBar()}</span>` : k === 'st' ? `<span class="dli st">${dlPile(4)}</span>` : `<span class="dli gr">${dlBar()}<svg viewBox="0 0 40 20" aria-hidden="true"><path d="M3 10H34M26 3L34 10L26 17" fill="none" stroke="#1f6fae" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
@@ -14928,12 +14990,60 @@ function dlDuelHtml(S, my){
   const cs = mine ? lk && dlOpen !== S.pk ? `<div class="dlcs one"><button type="button" class="dlc sd back" data-dl="flip"><i></i><b>ล็อกแล้ว</b><small>แตะเพื่อดู</small></button></div>` : `<div class="dlcs${lk ? ' one' : ''}">${(lk ? [lk] : ['sh', 'st', 'gr']).map(k => dlSdC(k, lk || (dlSel.pk === S.pk && dlSel.a === k) ? 'on' : '', lk ? 'data-dl="flip"' : `data-dlc="${k}"`)).join('')}</div>` : `<div class="dlcs two">${[a, b].map(() => DL_SDB).join('')}</div>`;
   return `<div class="dlsd"><div class="dlvs">${who(a, 'a')}<div class="dlpot">${dlPile(S.pot.length)}</div>${who(b, 'b')}</div>${cs}${dlMat(S, a, b, my)}</div>`;
 }
-/* ผลของรอบ */
+/* เปิดการ์ดดวล */
+function dlRdHtml(S, my){
+  const D = S.sd;
+  return `<div class="dlre"><div class="dlrv" id="dlRv">${[[D.a, D.ca, 'a', D.au[0]], [D.b, D.cb, 'b', D.au[1]]].map(([id, c, k, au]) => `<div class="dlr1"><div class="dlw ${k}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b></div><div class="dlfl"><div class="f">${DL_SDB}</div><div class="k">${dlSdC(c)}</div></div><small>${au ? 'ไม่ได้เลือก นับเป็น SHARE' : ''}</small></div>`).join('')}</div></div>`;
+}
+/* เหตุผลสั้นๆ ว่าทองมาจากไหน */
+function dlWhy(S, my){
+  const D = S.sd, n = S.g || {}, W = id => id === my ? 'คุณ' : dlNm(id), v = k => DL_C[k][1].split(' ')[0];
+  if (S.how === 'one'){ const id = Object.keys(n)[0]; return [(id === my ? 'คุณ' : W(id) + ' ') + 'รอดคนเดียว', 'เหมาทองทั้ง 4 แท่ง']; }
+  if (S.how === 'none') return ['ตายหมด ไม่มีใครรอด', (S.bns || []).length ? 'คนที่ตายไปก่อน ได้ทองคนละ 1 แท่ง' : 'ทองอยู่กลางโต๊ะเหมือนเดิม'];
+  if (!D) return ['', '']; const k = D.ca + D.cb, a = W(D.a), b = W(D.b), sp = a === 'คุณ' ? '' : ' ', sq = b === 'คุณ' ? '' : ' ', vb = { sh: 'แบ่ง', st: 'ขโมย', gr: 'หยิบ 1 แล้วหนี' };
+  return [k === 'shsh' ? 'แบ่งกันจริงๆ ด้วย' : k === 'stst' ? 'โลภทั้งคู่ อดทั้งคู่!' : k === 'grgr' ? 'หนีทั้งคู่!' : a + sp + vb[D.ca] + ' · ' + b + sq + vb[D.cb], k === 'stst' ? (S.bns || []).length ? 'คนที่ตายไปแล้ว ได้ทองคนละ 1 แท่ง' : 'ไม่มีใครได้ทอง' : n[D.a] === n[D.b] ? 'ได้ทองคนละ ' + n[D.a] + ' แท่ง' : [[a, sp, n[D.a]], [b, sq, n[D.b]]].filter(x => x[2]).map(x => x[0] + x[1] + 'ได้ ' + x[2] + ' แท่ง').join(' · ')];
+}
+/* หยิบทอง: โครงนิ่ง สร้างครั้งเดียวต่อกอง แล้วขยับแท่งเอง (dlGoldUp) */
+const dlG1 = (i, tag, at) => `<${tag} class="dlgb"${at} style="--i:${i}"><span><img src="${DL_G.one}" alt=""><i>?</i></span></${tag}>`;
+function dlGoldHtml(S, my){
+  const G = S.gp;
+  if (G.bn){ const ids = Object.keys(G.bn).sort((a, b) => (b === my) - (a === my)); return `<div class="dlgo" data-g="${G.id}"><div class="dlgf bn${ids.length > 6 ? ' mn' : ''}">${ids.map((id, i) => `<div class="dlgp1${id === my ? ' me' : ''}" data-who="${esc(id)}">${dlG1(i, id === my ? 'button' : 'div', id === my ? ` type="button" data-dlg="${esc(id)}" aria-label="พลิกทอง"` : '')}<b>${esc(dlWho(id, my))}</b><em></em></div>`).join('')}</div></div>`; }
+  const ids = Object.keys(S.g).filter(id => S.g[id] > 0).sort((a, b) => (b === my) - (a === my) || S.order.indexOf(a) - S.order.indexOf(b));
+  return `<div class="dlgo" data-g="${G.id}"><div class="dlgf">${G.v.map((_, i) => dlG1(i, 'button', ` type="button" data-dlg="${i}" aria-label="ทองแท่งที่ ${i + 1}"`)).join('')}</div><div class="dlgt">${ids.map(id => `<div class="dltr${id === my ? ' me' : ''}" data-who="${esc(id)}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b><span>${Array.from({ length: S.g[id] }, () => '<u></u>').join('')}</span><em>0</em></div>`).join('')}</div></div>`;
+}
+function dlNum(e, v){ const i = e.querySelector('i'); i.textContent = v; e.classList.add('up'); e.classList.toggle('mx', v === 5); }
+function dlTing(v, mine){ if (v === 5){ [784, 988, 1319].forEach((f, k) => setTimeout(() => beep(f, .1), k * 80)); if (mine) vib([30, 40, 60]); } else beep(v === 4 ? 740 : 587, .11); }
+function dlGoldUp(S, my){
+  const B = document.querySelector('#wwoF .dlgo'), G = S.gp; if (!B) return; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, fresh0 = dlGz === G.id; dlGz = G.id;
+  const mine = dlMyTap(S, my), t = dlTurn(S);
+  if (G.bn){ B.querySelectorAll('.dlgp1').forEach(e => { const id = e.dataset.who, g = e.querySelector('.dlgb'); g.classList.toggle('tap', id === my && mine > 0); if (!dlFlp(S, id) || g.classList.contains('up')) return;
+      const nw = !dlGd.has(G.id + id) && fresh0; dlGd.add(G.id + id); dlNum(g, G.bn[id]); if (nw){ g.classList.add('fl'); dlTing(G.bn[id], id === my); } e.querySelector('em').textContent = '+' + G.bn[id] + ' แต้ม'; }); return; }
+  const P = [...G.got, ...(t ? dlGpk(S, t[0]).map(i => [i, t[0]]) : [])];
+  B.querySelectorAll('.dlgb').forEach(g => g.classList.toggle('tap', mine > 0 && !g.classList.contains('up'))); B.querySelectorAll('.dltr').forEach(e => e.classList.toggle('on', !!t && !G.end && e.dataset.who === t[0]));
+  P.forEach(([i, id]) => {
+    const g = B.querySelector(`.dlgf [data-dlg="${i}"]`); if (!g || g.classList.contains('up')) return;
+    const k = G.id + '#' + i, nw = !dlGd.has(k) && fresh0 && !calm, v = G.v[i], tr = [...B.querySelectorAll('.dltr')].find(e => e.dataset.who === id); dlGd.add(k); dlNum(g, v); g.classList.remove('tap');
+    const u = tr && tr.querySelector('u:not(.r)'); if (!u) return; u.classList.add('r');
+    const land = () => { u.innerHTML = dlBar('', v); u.classList.add('in'); g.classList.add('gone'); const e = tr.querySelector('em'); e.textContent = +e.textContent + v; if (nw){ e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); beep(880, .05); } };
+    if (!nw) return land();
+    g.classList.add('fl'); dlTing(v, id === my);
+    setTimeout(() => { if (!g.isConnected) return; const a = g.getBoundingClientRect(), b = u.getBoundingClientRect(), z = (+getComputedStyle(B).zoom || 1); g.style.zIndex = 9; const m = g.animate([{ transform: 'none' }, { transform: `translate(${(b.left + b.width / 2 - a.left - a.width / 2) / z}px,${(b.top + b.height / 2 - a.top - a.height / 2) / z}px) scale(${b.width / a.width})` }], { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }); m.onfinish = land; }, 950);
+  });
+}
+/* ผลของรอบ: ใครได้เท่าไหร่ ใครไม่ได้เพราะอะไร แล้วตารางคะแนน */
 function dlResHtml(S, my){
-  const D = S.sd, t = dlAge(S), up = !D || t > 1300, show = !D || t > 2600, G = S.gain || {}, ids = Object.keys(G).sort((x, y) => G[y].length - G[x].length || (y === my) - (x === my));
-  const duel = D ? `<div class="dlrv${up ? ' up' : ''}">${[[D.a, D.ca, 'a', D.au[0]], [D.b, D.cb, 'b', D.au[1]]].map(([id, c, k, au]) => `<div class="dlr1"><div class="dlw ${k}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b></div><div class="dlfl"><div class="f">${DL_SDB}</div><div class="k">${dlSdC(c)}</div></div>${au ? '<small>ไม่ได้เลือก นับเป็น SHARE</small>' : ''}</div>`).join('')}</div>` : '';
-  const gain = !show ? '' : ids.length ? `<div class="dlgn">${ids.slice(0, 12).map(id => `<div class="${id === my ? 'me' : ''}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b><span>${G[id].map(v => dlBar('', v)).join('')}</span><em>+${G[id].reduce((x, y) => x + y, 0)}</em></div>`).join('')}</div>` : `<div class="dlno">รอบนี้ไม่มีใครได้ทอง</div>`;
-  return `<div class="dlre">${duel}${gain}${show && S.pot.length ? `<small class="dlleft">ทองเหลือกลางโต๊ะ ${S.pot.length} แท่ง${S.rd < S.rds ? ' ยกไปรอบหน้า' : ''}</small>` : ''}${show ? ucBoard(S, my) : ''}</div>`;
+  const G = S.gain || {}, sum = id => G[id].reduce((x, y) => x + y, 0), ids = Object.keys(G).sort((x, y) => sum(y) - sum(x) || (y === my) - (x === my));
+  const gain = ids.length ? `<div class="dlgn">${ids.map(id => `<div class="${id === my ? 'me' : ''}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b><span>${G[id].map(v => dlBar('', v)).join('')}</span><em>+${sum(id)} แต้ม</em></div>`).join('')}</div>` : '';
+  const why = id => S.how === 'none' ? 'ตายตอนโหวตสุดท้าย' : S.sd && (id === S.sd.a || id === S.sd.b) ? S.sd.ca + S.sd.cb === 'stst' ? 'ขโมยชนกัน' : 'โดนขโมยหมด' : S.tb ? 'ไม่ได้ชิงแชมป์' : 'ตายก่อนชิงทอง', N = {};
+  S.order.filter(id => !G[id] && dlIn(id)).forEach(id => { const k = why(id); (N[k] = N[k] || []).push(id); });
+  const no = Object.keys(N).map(k => `<div><span>${N[k].map(id => wwAv(id)).join('')}</span><small>${k} ไม่ได้ทอง</small></div>`).join('');
+  return `<div class="dlre">${gain}${no ? `<div class="dlng">${no}</div>` : ''}${S.pot.length && (S.pot.length < 4 || !ids.length || S.bns.length) ? `<small class="dlleft">ทองเหลือกลางโต๊ะ ${S.pot.length} แท่ง${S.rd < S.rds ? ' ยกไปรอบหน้า' : ''}</small>` : ''}${ucBoard(S, my)}</div>`;
+}
+/* อันดับเก่าขยับไปอันดับใหม่ให้เห็น */
+function dlRank(S){
+  const R = [...document.querySelectorAll('#wwoF .sc-r')], G = S.gain || {}; if (R.length < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const nw = S.order.slice().sort((a, b) => dlGot(S, b) - dlGot(S, a)), old = id => dlGot(S, id) - (G[id] || []).reduce((x, y) => x + y, 0), od = S.order.slice().sort((a, b) => old(b) - old(a)), top = R.map(e => e.offsetTop);
+  nw.forEach((id, i) => { const j = od.indexOf(id); if (!R[i] || i === j || top[j] == null) return; R[i].style.position = 'relative'; R[i].style.zIndex = i < j ? 2 : 1; R[i].animate([{ transform: `translateY(${top[j] - top[i]}px)` }, { transform: `translateY(${top[j] - top[i]}px)`, offset: .45 }, { transform: 'none' }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)' }); });
 }
 function dlLogHtml(S, my){
   const L = (S.log || []).slice().reverse(); if (!L.length) return '<span>ยังไม่มีการโหวตในรอบนี้</span>';
@@ -14952,7 +15062,7 @@ function dlScroll(a, sm){ const c = $('dlCr'), e = c && [...c.children].find(x =
 function dlBtn(S, my){
   const act = dlActs(S).includes(my), lk = dlSub(S, my), own = lastRoom.owner_id === me.id && !spOn, a = dlSel.pk === S.pk ? dlSel.a : '', t = S.st === 'sd' ? a && DL_C[a][0] : a === DL_AMB ? 'AMBUSH' : a && (S.st === 'amb' ? 'ยิง ' : 'ฆ่า ') + dlNm(a); let bt = '';
   if (act) bt = lk ? S.st === 'amb' ? '<button type="button" class="pri" disabled>ล็อกแล้ว</button>' : '<button type="button" data-dl="undo">เปลี่ยนใจ</button>' : `<button type="button" class="pri" data-dl="ok"${a ? '' : ' disabled'}>${a ? 'ตกลง · ' + esc(t) : S.st === 'sd' ? 'เลือกการ์ด 1 ใบ' : 'เลือกการ์ด'}</button>`;
-  else if (S.st === 'res' && own && dlAge(S) > (S.sd ? 2600 : 0)) bt = `<button type="button" class="pri" data-dl="go">${S.rd < S.rds ? `รอบต่อไป <small class="nrs">${S.rd + 1}/${S.rds}</small>` : dlTie(S) ? 'เสมอกัน ชิงอีกครั้ง' : 'สรุปผล'}</button>`;
+  else if (S.st === 'res' && own) bt = `<button type="button" class="pri" data-dl="go">${S.rd < S.rds ? `รอบต่อไป <small class="nrs">${S.rd + 1}/${S.rds}</small>` : dlTie(S) ? 'เสมอกัน ชิงอีกครั้ง' : 'สรุปผล'}</button>`;
   else if (S.st === 'over') bt = own ? '<div class="row"><button type="button" class="pri" data-dl="again">เล่นอีกครั้ง</button><button type="button" data-dl="lobby">กลับห้องรอ</button></div>' : '<button type="button" data-dl="lobby">กลับห้องรอ</button>';
   wwSet('wwoBt', bt);
 }
@@ -14968,10 +15078,14 @@ function dlNar(S, my){
   if (S.st === 'amb'){ const A = dlAmbs(S).filter(id => !S.ak[id]); return dlActs(S).includes(my) ? [dlSub(S, my) ? 'ล็อกแล้ว' : 'ซุ่มสำเร็จ! ยิงใครดี', 'เลือก 1 คนจากคนที่โหวตคุณ'] : [dlList(A, my) + ' ซุ่มสำเร็จ!', (S.am[A[0]] || []).includes(my) ? 'คุณโหวตเขา อาจโดนยิง' : 'กำลังเลือกยิงคนที่โหวตเขา']; }
   if (S.st === 'av'){ const k = Object.entries(S.ak); return [k.map(([a, v]) => dlSub1(a, my) + 'ยิง ' + dlWho(v, my)).slice(0, 2).join(' · ') + (k.length > 2 ? ' …' : ''), 'เหลือ ' + al.length + ' คน']; }
   if (S.st === 'sd') return al.includes(my) ? [S.tb ? 'แต้มเสมอ! ชิงแชมป์' : 'เหลือ 2 คน ชิงทอง ' + S.pot.length + ' แท่ง', dlSub(S, my) ? 'ล็อกแล้ว รออีกฝั่ง' : 'ตกลงกันได้ แต่จะทำตามไหม?'] : [S.tb ? 'แต้มเสมอ! ชิงแชมป์' : dlList(al, my) + ' ชิงทอง', 'สองคนนี้กำลังเลือกการ์ดลับ'];
-  if (S.st === 'res'){
-    if (S.sd){ if (dlAge(S) < 2600) return ['เปิดการ์ด…', '']; const { ca, cb } = S.sd, k = ca + cb; return [k === 'shsh' ? 'แบ่งกันจริงๆ ด้วย' : k === 'stst' ? 'โลภทั้งคู่ อดทั้งคู่!' : ca === 'st' && cb === 'sh' ? dlSub1(S.sd.a, my) + 'ขโมยหมด!' : cb === 'st' && ca === 'sh' ? dlSub1(S.sd.b, my) + 'ขโมยหมด!' : 'ผลชิงทอง', k === 'stst' && !S.tb ? 'คนที่ตายไปแล้วได้ทองคนละ 1 แท่ง' : 'จบรอบ ' + S.rd + '/' + S.rds]; }
-    return S.how === 'one' ? [dlWho(Object.keys(S.gain)[0], my) + (Object.keys(S.gain)[0] === my ? 'รอดคนเดียว!' : ' รอดคนเดียว!'), 'เหมาทองหมดกลางโต๊ะ'] : ['ตายหมด ไม่มีใครรอด', (S.bns || []).length ? 'คนที่ตายไปก่อน ได้ทองคนละ 1 แท่ง' : 'ทองอยู่กลางโต๊ะเหมือนเดิม'];
+  if (S.st === 'rd') return dlAge(S) < 1900 ? ['เปิดการ์ด…', ''] : dlWhy(S, my);
+  if (S.st === 'gold'){
+    const G = S.gp, w = dlWhy(S, my), m = dlMyTap(S, my), t = dlTurn(S), d = G.bn ? (S.how === 'none' ? 'ตายหมด' : 'โลภทั้งคู่') + '! คนที่ตายไปก่อนได้คนละ 1 แท่ง' : w[0] + (S.how === 'duel' ? '' : ' · ' + w[1]);
+    if (G.bn) return [m ? 'แตะพลิกทองของคุณ' : 'ลุ้นทองคนละ 1 แท่ง', d];
+    if (G.end || !t) return [w[0], w[1]];
+    return [m ? dlGpk(S, my).length || t[1] === G.v.length - G.got.length ? 'แตะพลิกทองของคุณ' : 'ตาคุณ เลือกหยิบ ' + t[1] + ' แท่ง' : 'รอ' + (t[0] === my ? 'ทองลงกอง' : ' ' + dlNm(t[0]) + ' หยิบทอง'), d];
   }
+  if (S.st === 'res') return [S.tb ? 'ผลชิงแชมป์' : 'จบรอบ ' + S.rd + '/' + S.rds, dlWhy(S, my)[0]];
   return ['', ''];
 }
 /* จอเตี้ย/คนเยอะ: ย่อโต๊ะให้ทุกอย่างอยู่ในจอ ไม่ต้องเลื่อน */
@@ -15000,7 +15114,9 @@ function dlDraw(){
     const w = S.wins || [], won = w.includes(my);
     wwSet('wwoF', `<canvas class="wcfc" id="wcfC"></canvas>${w.length ? `<div class="dlwin"><small>${S.quit ? 'กัปตันสั่งจบเกม · ' : ''}${w.length > 1 ? 'ชนะร่วมกัน' : 'รวยสุดในวง'}</small><div>${w.slice(0, 4).map(id => `<span>${wwAv(id)}<b>${esc(wwNm(id))}</b></span>`).join('')}</div><em>${dlBar()}${dlGot(S, w[0])} แต้ม · ${(S.bn || {})[w[0]] || 0} แท่ง</em>${won ? '<u>คุณชนะ!</u>' : ''}</div>` : `<div class="dlno">${S.few ? 'ผู้เล่นเหลือน้อยเกินไป จบเกม' : 'จบเกม ยังไม่มีใครได้ทอง'}</div>`}${S.hist.length ? ucBoard(S, my) : ''}`);
     if (w.length) setTimeout(() => wwConfetti(S.pk), 60);
-  } else if (S.st === 'res') wwSet('wwoF', dlResHtml(S, my));
+  } else if (S.st === 'res'){ wwSet('wwoF', dlResHtml(S, my)); if (dlAt !== S.pk){ dlAt = S.pk; if (dlAge(S) < 2500) dlRank(S); } }
+  else if (S.st === 'rd'){ wwSet('wwoF', dlRdHtml(S, my)); $('dlRv').classList.toggle('up', dlAge(S) > 1100); }
+  else if (S.st === 'gold'){ wwSet('wwoF', dlGoldHtml(S, my)); dlGoldUp(S, my); }
   else if (S.st === 'sd') wwSet('wwoF', dlDuelHtml(S, my));
   else {
     wwSet('wwoF', `<div id="dlTb"></div>${act ? '<div id="dlCd"></div>' : '<div id="dlGp"></div>'}`);
@@ -15010,11 +15126,11 @@ function dlDraw(){
   }
   if (act && !lk && S.st !== 'sd') dlLive(S, my); else dlBtn(S, my);
   const dn = A.filter(id => dlSub(S, id)).length, wt = A.filter(id => !dlSub(S, id));
-  const pr = ['vote', 'sd'].includes(S.st) ? dn ? 'ล็อกแล้ว ' + dn + '/' + A.length + (dn < A.length && wt.length < 4 ? ' · รอ' + (wt.includes(my) ? '' : ' ') + dlList(wt, my) : '') : act ? '' : 'รอทุกคนเลือก' : S.st === 'res' && !own && dlAge(S) > (S.sd ? 2600 : 0) ? S.rd < S.rds ? 'รอกัปตันเริ่มรอบต่อไป' : 'รอกัปตันกดต่อ' : '';
+  const pr = ['vote', 'sd'].includes(S.st) ? dn ? 'ล็อกแล้ว ' + dn + '/' + A.length + (dn < A.length && wt.length < 4 ? ' · รอ' + (wt.includes(my) ? '' : ' ') + dlList(wt, my) : '') : act ? '' : 'รอทุกคนเลือก' : S.st === 'res' && !own ? S.rd < S.rds ? 'รอกัปตันเริ่มรอบต่อไป' : 'รอกัปตันกดต่อ' : '';
   wwSet('wwoDn', pr ? `<span>${esc(pr)}</span>` : '');
   const mb = [];
   if (S.st !== 'over'){
-    if ((S.log || []).length && S.st !== 'res') mb.push('<button type="button" data-dl="log">ใครโหวตใคร</button>');
+    if ((S.log || []).length && !['res', 'rd', 'gold'].includes(S.st)) mb.push('<button type="button" data-dl="log">ใครโหวตใคร</button>');
     if (own){
       if (['vote', 'sd'].includes(S.st)){ mb.push(S.pz != null ? '<button type="button" data-dl="play">เล่นต่อ</button>' : '<button type="button" data-dl="pause">หยุดเวลา</button>', '<button type="button" data-dl="force">เปิดเลย</button>'); }
       if (S.st === 'res') mb.push('<button type="button" data-dl="redoq">เริ่มใหม่</button>');
@@ -15031,16 +15147,21 @@ function dlFx(S, my){
   if (S.st === 'rv'){ if (ph === 1) once('o', () => { beep(440, .08); setTimeout(() => beep(660, .1), 90); vib(25); }); if (ph === 3 && Object.keys(S.lv.die).length) once('d', () => { wwSnd('gun'); if (S.lv.die[my]) vib([120, 60, 120]); }); }
   if (S.st === 'av') once('a', () => { wwSnd('gun'); if (Object.values(S.ak).includes(my)) vib([120, 60, 120]); });
   if (S.st === 'sd') once('s', () => { beep(392, .12); setTimeout(() => beep(523, .16), 140); });
-  if (S.st === 'res' && (!S.sd || dlAge(S) > 2600)) once('g', () => { if (Object.keys(S.gain || {}).length) [784, 988, 1175].forEach((f, i) => setTimeout(() => beep(f, .09), i * 90)); });
+  if (S.st === 'rd' && dlAge(S) > 1100) once('o', () => { beep(440, .08); setTimeout(() => beep(660, .1), 90); vib(25); });
+  if (S.st === 'gold' && dlMyTap(S, my)) once('m', () => { beep(660, .08); setTimeout(() => beep(880, .1), 110); vib([30, 40, 30]); });
 }
 function dlClock(){
   const S = dlW(); if (!S) return; const left = wwLeft(S), tot = S.to && S.t0 ? new Date(S.to) - new Date(S.t0) : 0, on = ['vote', 'sd', 'amb'].includes(S.st) && (S.to || S.pz != null), my = pid(roomId);
   $('wwoTm').textContent = !on ? '' : S.pz != null ? 'หยุด ' + fmt(S.pz) : fmt(Math.max(0, left + 999));
   $('wwoBar').style.width = !on ? '0%' : Math.max(0, Math.min(100, (S.pz != null ? S.pz : left) / (S.st === 'amb' ? DL_PICK : (S.cfg.tSec || 90) * 1000) * 100)) + '%';
+  if (S.st === 'gold'){   // แถบเวลาหยิบ 5 วิ ต่อแท่ง · เจ้าตัวไม่แตะ พลิกเอง
+    const t = dlTurn(S), m = dlMyTap(S, my), id = m ? my : t && t[0], e = S.gp.end ? 1e9 : dlIdle(S, S.gp.bn ? 'b' : id ? dlGpk(S, id).join() : ''); $('wwoBar').style.width = S.gp.end ? '0%' : Math.max(0, 100 - e / DL_TAP * 100) + '%';
+    if (m && !spOn && e > DL_TAP) dlTake(null, true);
+  }
   $('wwoTm').classList.toggle('dlhot', on && S.pz == null && left < 10500);
   if (on && S.pz == null && left <= 0 && left > -DL_GR && dlAuto !== S.pk){ dlAuto = S.pk; beep(300, .25); dlSend(true); }   // หมดเวลา: เลือกไว้แล้วแต่ยังไม่กดตกลง ส่งให้เลย
 }
-setInterval(() => { const S = dlW(); if (S && ovEnd(lastRoom.state) <= Date.now()){ dlClock(); if (!document.hidden && !$('wwOv').hidden && (S.st === 'rv' || (S.st === 'res' && S.sd && dlAge(S) < 3200))) dlDraw(); } }, 200);
+setInterval(() => { const S = dlW(); if (S && ovEnd(lastRoom.state) <= Date.now()){ dlClock(); if (!document.hidden && !$('wwOv').hidden && (S.st === 'rv' || S.st === 'rd' || S.st === 'gold')) dlDraw(); } }, 200);
 setInterval(() => { if (dlW()) dlTick(); }, 600);
 addEventListener('resize', () => { if (dlW()){ dlZ = ''; dlDraw(); } });
 function dlRender(){
@@ -15051,8 +15172,9 @@ function dlRender(){
 }
 document.addEventListener('click', e => {
   const S = dlW(); if (!S || !e.target.closest) return;
-  const b = e.target.closest('#wwOv [data-dl],#wwOv [data-dlc],#wwOv [data-dls],#wwOv [data-ww]'); if (!b || b.disabled) return;
+  const b = e.target.closest('#wwOv [data-dl],#wwOv [data-dlc],#wwOv [data-dls],#wwOv [data-dlg],#wwOv [data-ww]'); if (!b || b.disabled) return;
   if (b.dataset.dlc) return dlPickIt(b.dataset.dlc, S.st !== 'sd');
+  if (b.dataset.dlg) return dlTake(b.dataset.dlg);
   if (b.dataset.dls) return dlPickIt(b.dataset.dls, true);
   if (b.dataset.dl === 'flip'){ dlOpen = dlOpen === S.pk ? '' : S.pk; vib(8); return dlDraw(); }
   if (b.dataset.dl) return dlAct(b.dataset.dl);
@@ -15077,6 +15199,12 @@ $('wwCfgBox').addEventListener('click', e => {
 /* ---- บอทเทส: ส่วนใหญ่เทเสียงไปคนเดียวกัน ที่เหลือแตกแถว ---- */
 function dlBots(bots, now){
   const S = dlW(); if (!S || S.pz != null || ovEnd(lastRoom.state) > now) return;
+  if (S.st === 'gold'){
+    bots.forEach(b => { const id = b.id, G = S.gp, t = dlTurn(S), L = dlGpk(S, id); if (G.end || !(G.bn ? G.bn[id] && !dlSub(S, id) : t && t[0] === id && L.length < t[1])) return;
+      const k = S.pk + id + L.length; if (!botNext[k]){ botNext[k] = now + 1300 + Math.random() * 1500; return; } if (botNext[k] < 0 || now < botNext[k]) return; botNext[k] = -1;
+      const F = G.v.map((_, i) => i).filter(i => !L.includes(i) && !G.got.some(x => x[0] === i)), v = { k: S.pk, a: G.bn ? 'f' : [...L, F[Math.floor(Math.random() * F.length)]].join(',') }; b.votes = v; db.from('players').update({ votes: v }).eq('id', id).then(() => fetchRoom()); });
+    return;
+  }
   const A = dlActs(S), rnd = a => a[Math.floor(Math.random() * a.length)];
   bots.forEach(b => {
     const id = b.id, k = S.pk + id; if (!A.includes(id) || dlSub(S, id)) return;
