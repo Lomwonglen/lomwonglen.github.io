@@ -5500,7 +5500,7 @@ html body .wwov.dlov .wwo-f{padding:0!important;gap:6px;justify-content:flex-sta
 html body .wwov .dlgb{position:relative;flex:none;width:56px;min-height:0;height:auto;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:10px;line-height:0;color:inherit;font:inherit;opacity:1;transform:none}
 .dlgb>span{position:relative;display:block;line-height:0}.dlgb img{width:100%;height:auto;display:block}.dlgb i{font-size:25px;line-height:1;color:#8a5a10}.dlgb.up i{font-size:31px;color:#5a3100}
 html body .wwov .dlgb.tap{cursor:pointer;animation:dlHop 1.1s calc(var(--i)*.12s) ease-in-out infinite}html body .wwov .dlgb.gone{visibility:hidden}
-.dlgb.fl>span{animation:dlFlip .55s both}.dlgb.fl.mx>span{animation:dlFlip5 .8s both}
+.swp .dlgb.tap{animation-delay:0s!important}.dlgb.fl>span{animation:dlFlip .55s both}.dlgb.fl.mx>span{animation:dlFlip5 .8s both}
 @keyframes dlHop{0%,60%,100%{translate:0}30%{translate:0 -7px}}
 @keyframes dlFlip{0%{transform:perspective(300px) rotateY(180deg) scale(.9)}60%{transform:perspective(300px) rotateY(-12deg) scale(1.16)}100%{transform:perspective(300px) rotateY(0) scale(1.08)}}
 @keyframes dlFlip5{0%{transform:perspective(300px) rotateY(360deg) scale(.9)}60%{transform:perspective(300px) rotateY(0) scale(1.34)}75%{transform:perspective(300px) rotate(-5deg) scale(1.3)}88%{transform:perspective(300px) rotate(5deg) scale(1.28)}100%{transform:perspective(300px) scale(1.18)}}
@@ -5508,21 +5508,22 @@ html body .wwov .dlgb.tap{cursor:pointer;animation:dlHop 1.1s calc(var(--i)*.12s
 @keyframes dlBump{40%{scale:1.4}}
 .dlgf.bn{flex-wrap:wrap;border-radius:40px;gap:12px 8px}.dlgp1{width:84px;display:flex;flex-direction:column;align-items:center}.dlgp1 b{font-size:13px;line-height:1.4;max-width:84px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlgp1.me b{color:#ffe28a}.dlgp1 em{font-style:normal;font-weight:800;font-size:14px;line-height:20px;height:20px;color:#ffd34d}html body .wwov .bn .dlgb{width:48px}.bn .dlgb.up i{font-size:27px}
 .dlgf.mn{gap:7px 6px;padding:10px 4px}.mn .dlgp1{width:66px}.mn .dlgp1 b{max-width:66px;font-size:12px;margin-top:3px}html body .wwov .mn .dlgb{width:38px}.mn .dlgb.up i{font-size:22px}.mn .dlgb i{font-size:20px}
-html body .wwov .dst{position:absolute;z-index:2;left:calc(50% + var(--x) * (50% - 34px));top:calc(50% - 4px + var(--y) * (50% - 42px));translate:-50% -26px;width:70px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
-.dst .wwav{position:relative;display:block;width:46px;height:46px;line-height:0;flex:none;transition:transform .25s}.dst .wwav>.av{width:46px;height:46px;font-size:25px;box-shadow:0 0 0 4px var(--k)}
-html body .wwov .dst>b{background:var(--k);color:var(--ki);max-width:70px;font-size:12px;font-weight:600;line-height:17px;padding:0 7px;border-radius:99px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+/* ที่นั่ง = การ์ดสีประจำตัว (วงสีของโปรไฟล์เดิมไม่โดนทับ) */
+.dltb{--sw:58px;--sa:42px}.dltb:is(.n9,.n10){--sw:53px;--sa:36px}.dltb:is(.n11,.n12){--sw:50px;--sa:33px}
+html body .wwov .dst{position:absolute;z-index:2;left:calc(50% + var(--x) * (50% - 34px));top:calc(50% - 4px + var(--y) * (50% - 42px));translate:-50% -32px;width:72px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+html body .wwov .dstc{position:relative;display:flex;flex-direction:column;align-items:center;width:var(--sw);padding-top:4px;border-radius:11px;border:2px solid #fff;box-sizing:border-box;background:url('p-dl-card-25089fcf.webp') var(--p)/400% 300% no-repeat;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.dst .wwav{position:relative;display:block;width:var(--sa);height:var(--sa);line-height:0;flex:none;transition:transform .25s}.dst .wwav>.av{width:var(--sa);height:var(--sa);font-size:calc(var(--sa)*.55)}
+html body .wwov .dstc>b{width:100%;margin-top:3px;background:rgba(0,0,0,.66);color:#fff;font-size:11.5px;font-weight:700;line-height:16px;padding:0 3px;border-radius:0 0 8px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;text-align:center}
 .dlt{font-style:normal;font-size:11.5px;font-weight:700;line-height:15px;padding:0 6px;border-radius:99px;white-space:nowrap}.dlt.d{background:#d93a3a;color:#fff}.dlt.a{background:#ffd34d;color:#2b1a00}.dlt.x{background:#5b4a4e;color:#fff}.dlt.p{color:#ffe28a}
-.dst.dd .wwav>.av{filter:grayscale(1) brightness(.6)}html body .wwov .dst.dd>b{opacity:.65}
+.dst.dd .wwav>.av{filter:grayscale(1) brightness(.6)}html body .wwov .dst.dd .dstc{background:#3d3236;border-color:#a59a9d}html body .wwov .dst.dd .dstc>b{color:#cfc4c7}
 .dlx{position:absolute;inset:0;display:grid;place-items:center;z-index:2}.dlsk{width:25px;height:25px}
-.dlk{position:absolute;right:-4px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#26a567;color:#fff;font-style:normal;font-size:12px;font-weight:800;line-height:18px;text-align:center;z-index:3;border:1.5px solid #fff}
+.dlk{position:absolute;right:-7px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#26a567;color:#fff;font-style:normal;font-size:12px;font-weight:800;line-height:18px;text-align:center;z-index:3;border:1.5px solid #fff}
 .dln{position:absolute;left:-7px;top:-5px;min-width:21px;height:21px;border-radius:99px;background:#d93a3a;color:#fff;font-style:normal;font-weight:800;font-size:13px;line-height:21px;text-align:center;z-index:4;border:1.5px solid #fff;animation:dlPop .3s both}
-.dst.hot .wwav>.av,.dst.shot .wwav>.av{outline:3px solid #ff5a4d;outline-offset:4px}.dst.gun .wwav>.av{outline:3px solid #ffd34d;outline-offset:4px}
-.dst.dd .wwav>.av{outline:0!important}.dltb:is(.n9,.n10,.n11,.n12) .dst .wwav>.av{box-shadow:0 0 0 3px var(--k);outline-offset:3px}
+html body .wwov :is(.dst.hot,.dst.shot) .dstc{outline:3px solid #ff5a4d;outline-offset:1px}html body .wwov .dst.gun .dstc{outline:3px solid #ffd34d;outline-offset:1px}
 .dst.shot .wwav{animation:dlShk .5s .7s both}
 @keyframes dlPop{from{scale:.2;opacity:0}}@keyframes dlShk{0%,100%{translate:0}20%{translate:-5px 0}45%{translate:5px 0}70%{translate:-3px 0}}
-.dltb:is(.n9,.n10,.n11,.n12) .dst{width:62px!important}.dltb:is(.n9,.n10,.n11,.n12) :is(.dst .wwav,.dst .wwav>.av){width:40px;height:40px;font-size:22px}html body .wwov .dltb:is(.n9,.n10,.n11,.n12) .dst>b{max-width:62px;font-size:11.5px;line-height:16px;padding:0 6px}
-.dltb:is(.n11,.n12){height:336px}.dltb:is(.n11,.n12) .dst .wwav,.dltb:is(.n11,.n12) .dst .wwav>.av{width:37px;height:37px;font-size:20px}
-.dltb:is(.n9,.n10,.n11,.n12) :is(.dlt.p,.dlt.old){display:none}html body .wwov .dltb:is(.n9,.n10,.n11,.n12) .dst:has(.dlt:not(.p,.old))>b{display:none}.dltb:is(.n9,.n10,.n11,.n12) .dlt{font-size:11px;padding:0 5px}
+.dltb:is(.n11,.n12){height:344px}
+.dltb:is(.n9,.n10,.n11,.n12) :is(.dlt.p,.dlt.old){display:none}.dltb:is(.n9,.n10,.n11,.n12) .dst{gap:0}.dltb:is(.n9,.n10,.n11,.n12) .dlt{font-size:11px;padding:0 5px;margin-top:-3px;z-index:2}
 /* การ์ดปัดเลือก */
 .dlcr{position:relative;display:flex;gap:10px;width:calc(100% + 32px);margin:0 -16px;padding:8px calc(50% - 37px) 6px;box-sizing:border-box;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}.dlcr::-webkit-scrollbar{display:none}
 .dlcr.one{justify-content:center;padding:8px 0 24px;overflow:visible}
@@ -5535,17 +5536,26 @@ html body .wwov .dlc.on{border-color:#ffd34d;outline:3px solid #ffd34d;outline-o
 .dlc>b{font-size:13.5px;line-height:1.35;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlc.am>b{font-size:12px;font-weight:600;line-height:1.35;white-space:normal!important}.dlc.am .dlv .dlai{width:44px!important;height:44px!important}
 html body .wwov .dlc.am{background:#2a1215;border-color:#a8823a;color:#ffe9c0}.dlc.am em{color:#ffd34d!important}.dlc.am em small{color:#f0cf9a}.dlc.am .dlv .dlai{color:#ffd34d}
 html body .wwov .dlc.back{background:repeating-linear-gradient(45deg,#8f1d2c 0 7px,#a62a3b 7px 14px);border-color:#ffe9c0;color:#fff;justify-content:center;gap:2px}.dlc.back i{position:absolute;inset:6px;border:1.5px solid rgba(255,233,192,.6);border-radius:9px}.dlc.back b{font-size:14.5px}.dlc.back small{font-size:12px;color:#ffe0d2}
+.dlcr:not(.one) .dlc{transition:opacity .12s!important}
+/* หัวข้อโหวต */
+.vnh{display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px}html body .wwov.dlov #wwoN .vnh b{display:block;font-size:22px;font-weight:800;line-height:1.35;color:#ffd34d;white-space:nowrap}.vnh u{text-decoration:none;font-size:14px;font-weight:700;line-height:26px;padding:0 11px;border-radius:99px;background:#fff8ea;color:#2a1510;white-space:nowrap}.vnh i{font-style:normal;font-weight:800;font-size:17px;color:#c22f35}
+/* หน้าคั่นก่อนเข้าแต่ละช่วง */
+#dlIv{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#1c0a10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 3L41 22L22 41L3 22Z' fill='none' stroke='%23d9a441' stroke-opacity='.16'/%3E%3C/svg%3E");opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}#dlIv.on{opacity:1;visibility:visible;transition:opacity .15s}
+#dlIv>div{width:100%;box-sizing:border-box;padding:26px 20px 28px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#1f9a67,#0d6040);border-block:8px solid #5a2c17;box-shadow:0 -2px 0 #e2b04a,0 2px 0 #e2b04a,inset 0 2px 0 #e2b04a,inset 0 -2px 0 #e2b04a}#dlIv.on>div{animation:dlIvIn .38s cubic-bezier(.2,1.2,.4,1) both}@keyframes dlIvIn{from{transform:scaleY(.2);opacity:0}}
+#dlIv small{font-size:15px;font-weight:700;line-height:1.4;color:#ffe28a}#dlIv b{font-size:36px;font-weight:800;line-height:1.3}#dlIv p{margin:0;font-size:19px;font-weight:700;line-height:1.45;text-wrap:balance}#dlIv p u{text-decoration:none;font-size:28px;font-weight:800;color:#ffd34d}#dlIv em{font-style:normal;font-size:15.5px;line-height:1.5;color:#d8f5e5;text-wrap:balance}
+.dii{display:flex;align-items:center;justify-content:center;gap:12px;min-height:74px}.dii.r .dlai{width:74px;height:74px;color:#ffd34d}.dii.g .dlpl{width:150px}.dii.t .av{width:68px;height:68px;font-size:37px}.dii.t u{text-decoration:none;font-weight:800;font-size:22px;color:#ffd34d}.dii.c i{width:48px;height:68px;border-radius:9px;border:2.5px solid #ffe9c0;box-sizing:border-box;background:repeating-linear-gradient(45deg,#8f1d2c 0 6px,#a62a3b 6px 12px);box-shadow:0 3px 0 rgba(0,0,0,.4)}.dii.c i:first-child{transform:rotate(-10deg) translateY(4px)}.dii.c i:last-child{transform:rotate(10deg) translateY(4px)}
 .dlhint{display:flex;justify-content:center;gap:12px;font-size:12.5px;line-height:18px;color:#f0d9cf}.dlhint span{color:#ffd34d;font-weight:800}
 /* การ์ดที่แต่ละคนเลือก */
-#dlGp{width:100%;flex:none;margin-top:6px;--w:50px;--h:74px;--a:35px}.rvh{display:none;text-align:center;font-size:12.5px;line-height:1.4;color:#f0d9cf}#dlGp.old .rvh{display:block}
+#dlGp{width:100%;flex:none;margin-top:6px;--w:50px;--h:78px;--a:34px}.rvh{display:none;text-align:center;font-size:12.5px;line-height:1.4;color:#f0d9cf}#dlGp.old .rvh{display:block}#dlGp.old{--h:66px;--a:30px}
 .rvg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 5px;width:100%}.rvc{width:var(--w);display:flex;flex-direction:column;align-items:center;flex:none}
 html body .wwov .rvc>b{display:block;width:calc(100% + 4px);text-align:center;font-size:12.5px;font-weight:700;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
-.rvf{position:relative;width:var(--w);height:var(--h);perspective:400px;margin-top:2px}.rvk{position:absolute;inset:0;border-radius:11px;border:2.5px solid #fff;box-sizing:border-box;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.24) 0 50%,transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 2L24 13L13 24L2 13Z' fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='1.500'/%3E%3C/svg%3E") var(--k);display:grid;place-items:center;backface-visibility:hidden;transform:rotateY(180deg);transition:transform .42s cubic-bezier(.3,1.2,.5,1);font-weight:800;color:#fff}
-.rvk .av{width:var(--a);height:var(--a);font-size:calc(var(--a)*.56);margin:0!important}.rvk.rvbk{transform:none;background:repeating-linear-gradient(45deg,#8f1d2c 0 6px,#a62a3b 6px 12px);border-color:#ffe9c0}.rvk.am{background:#2a1215;border-color:#ffd34d;color:#ffd34d}.rvk.am .dlai{width:36px!important;height:36px!important}.rvk.no{background:#4a3f43}
+.rvf{position:relative;width:var(--w);height:var(--h);perspective:400px;margin-top:2px}.rvk{position:absolute;inset:0;border-radius:11px;border:2.5px solid #fff;box-sizing:border-box;overflow:hidden;background:#4a3f43;display:grid;place-items:center;backface-visibility:hidden;transform:rotateY(180deg);transition:transform .42s cubic-bezier(.3,1.2,.5,1);font-weight:800;color:#fff}
+.rvk .av{width:var(--a);height:var(--a);font-size:calc(var(--a)*.56);margin:0!important}.rvk.rvbk{transform:none;background:repeating-linear-gradient(45deg,#8f1d2c 0 6px,#a62a3b 6px 12px);border-color:#ffe9c0}.rvk.am{background:#2a1215;border-color:#ffd34d;color:#ffd34d}.rvk.am .dlai{width:32px!important;height:32px!important}.rvk.no{background:#4a3f43}
 .rvc.up .rvk{transform:none}.rvc.up .rvk.rvbk{transform:rotateY(180deg)}.rvc.hit .rvk{border-color:#ffd34d;border-width:4px}.rvc.mis .rvk:not(.rvbk){filter:brightness(.55) saturate(.7)}html body .wwov .rvc.dd>b{opacity:.6}
+html body .wwov .rvk.ca{background:url('p-dl-card-25089fcf.webp') var(--p)/400% 300% no-repeat}.rvk{grid-template-rows:1fr auto}html body .wwov .rvk>em{align-self:end;width:100%;font-style:normal;font-size:11.5px;font-weight:700;line-height:18px;text-align:center;color:#fff;background:rgba(0,0,0,.66);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px;box-sizing:border-box}html body .wwov .rvk.am>em{background:#ffd34d;color:#2b1a00}
 html body .wwov .rvs{display:block;height:20px;margin-top:4px;box-sizing:border-box;font-size:12px;font-weight:700;line-height:20px;border-radius:99px;padding:0 7px;white-space:nowrap;color:#fff}.rvc.dd .rvk.am{filter:brightness(.6)}.rvs.d{background:#d93a3a}.rvs.o{background:#26a567}
-@media (max-height:700px){#dlGp{--h:56px;--a:32px}.rvg{gap:3px 5px}}
-html body .wwov .dlc.kl{background:linear-gradient(135deg,rgba(255,255,255,.24) 0 50%,transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 2L24 13L13 24L2 13Z' fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='1.500'/%3E%3C/svg%3E") var(--k);border-color:#fff;color:#fff;padding-bottom:0;overflow:hidden}html body .wwov .dlcr:not(.one) .dlc.kl.on{border-color:#fff}html body .wwov .dlc.kl :is(em,em small){color:var(--ki)}html body .wwov .dlc.kl>b{width:calc(100% + 12px);max-width:none;margin:0 -6px;background:rgba(0,0,0,.42);color:#fff;line-height:26px;padding:0 6px;box-sizing:border-box;text-align:center;flex:none}
+@media (max-height:700px){#dlGp{--h:62px;--a:27px}.rvg{gap:3px 5px}}
+html body .wwov .dlc.kl{background:url('p-dl-card-25089fcf.webp') var(--p)/400% 300% no-repeat;border-color:#fff;color:#fff;padding-bottom:0;overflow:hidden}html body .wwov .dlcr:not(.one) .dlc.kl.on{border-color:#fff}html body .wwov .dlc.kl em{color:#fff;font-size:16px;-webkit-text-stroke:4px #1a0d10;paint-order:stroke fill}html body .wwov .dlc.kl em small{color:#fff;font-size:13px;-webkit-text-stroke:3.5px #1a0d10}html body .wwov .dlc.kl>b{width:calc(100% + 12px);max-width:none;margin:0 -6px;background:rgba(0,0,0,.66);color:#fff;line-height:26px;padding:0 6px;box-sizing:border-box;text-align:center;flex:none}
 html body .wwov.dlov:is(.s-res,.s-over) .wwo-bt{position:sticky;bottom:0;z-index:6}html body .wwov.dlov:is(.s-res,.s-over) .wwo-bt button{box-shadow:0 3px 0 rgba(0,0,0,.55)}html body .wwov.dlov:is(.s-res,.s-over) .wwo-bt button:not(.pri){background:#1a1e2e!important}
 /* ชิงท้าย */
 .dlsd{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:3px}
@@ -5558,7 +5568,7 @@ html body .wwov .dlcs:not(.one):has(.on) .dlc:not(.on){opacity:.62}
 html body .wwov .dli{display:grid!important;place-items:center;align-content:center;height:40px;width:auto;color:#1f6fae}html body .wwov .dli.gr{display:flex!important;align-items:center;justify-content:center;gap:5px}html body .wwov .dli .dlb{display:block;width:16px}.dli .dlpl{width:80px}html body .wwov .dli.st{display:flex!important;align-items:center;justify-content:center}html body .wwov .dli.gr .dlb{width:20px}html body .wwov .dli.sh{display:flex!important;align-items:center;justify-content:center;gap:4px}.dli.sh u{width:2px;height:34px;background:#1c8a55;border-radius:2px;margin:0 3px}.dli svg path{stroke-linecap:round}.dli.gr>svg{width:28px;height:14px}
 .dlmx{width:100%;background:#fff8ea;color:#2a1510;border-radius:16px;padding:4px 12px 7px;box-sizing:border-box;text-align:center}
 .dlmx table{width:100%;border-collapse:collapse;table-layout:fixed}.dlmx :is(th,td){text-align:left;padding:3px 2px 3px 6px;font-size:14px;line-height:1.4;overflow:hidden;white-space:nowrap}.dlmx th{font-weight:800;font-size:14.5px;text-overflow:ellipsis}.dlmx th:nth-child(-n+2),.dlmx td:nth-child(-n+2){width:30%}.dlmx .n{text-align:center;padding-left:2px}.dlmx td{border-top:1px solid #e6d5b4;font-weight:700}.dlmx td small{font-size:12.5px;font-weight:600;color:#7a4a3c;margin-left:5px}.dlmx td.n{font-size:18px;font-weight:800;line-height:1.1}.dlmx th.a,.dlmx td.n:nth-child(3){color:#a86f00}.dlmx th.b,.dlmx td.n:nth-child(4){color:#1f6fae}
-.dlmx td.n.z:nth-child(n){color:#b9a88c}.dlmx tr.on td{background:#ffe59a}.dlmx tr.off td{opacity:.38}.dlmf{display:block;font-size:12.5px;line-height:1.45;color:#6b4538;margin-top:4px}
+.dlmx td.n.z:nth-child(n){color:#b9a88c}.dlmx tr.on td{background:#ffd34d}.dlmx tr.on td.n:nth-child(n){color:#2a1510}.dlmx tr.on td.n.z:nth-child(n){color:#9a7a2a}.dlmx tr.win td{border-block:2.5px solid #c22f35;padding-block:6px}.dlmx tr.win td:first-child{border-left:2.5px solid #c22f35}.dlmx tr.win td:last-child{border-right:2.5px solid #c22f35}.dlmx tr.win td.n{font-size:22px}#dlRm{width:100%}.dlmx tr.off td{opacity:.38}.dlmf{display:block;font-size:12.5px;line-height:1.45;color:#6b4538;margin-top:4px}
 /* ผลรอบ */
 .dlre{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
 .dlrv{display:flex;justify-content:center;gap:26px}.dlr1{display:flex;flex-direction:column;align-items:center;gap:6px;width:112px}.dlr1>small{font-size:12px;line-height:1.35;color:#f0d9cf;text-align:center}
@@ -5571,9 +5581,8 @@ html body .wwov .dli{display:grid!important;place-items:center;align-content:cen
 .dlwin{width:100%;box-sizing:border-box;text-align:center;padding:12px 10px 14px;border-radius:22px;background:radial-gradient(ellipse at 50% 30%,#1f9a67,#0e6341);border:6px solid #5a2c17;outline:2px solid #e2b04a;position:relative}.dlwin>small{font-size:14px;color:#ffe28a;font-weight:700}.dlwin>div{display:flex;justify-content:center;gap:16px;margin:6px 0}.dlwin>div>span:not(.av){display:flex;flex-direction:column;align-items:center;gap:3px}.dlwin .av{width:70px;height:70px;font-size:38px;outline:3px solid #ffd34d}.dlwin b{font-size:18px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlwin>em{font-style:normal;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:7px}.dlwin>u{display:inline-block;text-decoration:none;margin-top:7px;background:#ffd34d;color:#2b1a00;font-weight:800;border-radius:99px;padding:1px 14px;font-size:14px}
 #wwoPk.dllog{max-height:58vh;overflow-y:auto}.dllg{width:100%;text-align:left;margin-top:6px}.dllg>small{font-weight:700}.dllg p{display:grid;grid-template-columns:1fr 18px 1fr auto;gap:4px;align-items:center;margin:0;padding:3px 0;font-size:13.5px;line-height:1.4;border-top:1px solid rgba(90,100,120,.16)}.dllg p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dllg p i{font-style:normal;color:#8a93a5}.dllg p em{font-style:normal;font-weight:700;font-size:12.5px;color:#1c8a55}.dllg p.d em{color:#d0312f}.dllg u.am{text-decoration:none;font-weight:800;color:#a86f00;font-size:12.5px}
 html body .wwov.dlov .wwo-bt{margin-top:6px!important}html body .wwov.dlov .wwo-dn{margin-top:4px!important;min-height:0}html body .wwov.dlov .wwo-mod{margin-top:6px!important;margin-bottom:8px!important}html body .wwov.dlov .wwo-mod button{padding:5px 12px!important;line-height:20px}
-html body .wwov .dltb:is(.n11,.n12) .dst>b{max-width:56px}
 @media (max-height:700px){.dlgo{margin-top:6px;gap:8px}.dlvs{padding:2px 8px}.dlvs .dlw .av{width:34px;height:34px;font-size:19px}.dlvs .dlpl{width:66px}.dlgf{min-height:140px;padding:10px 8px}html body .wwov .dlc.sd{height:90px;padding:5px 3px}html body .wwov .dli{height:34px}.dli .dlpl{width:68px}.dltr{min-height:54px;padding:3px 10px 3px 6px}.dlsd{gap:5px}.dlmx :is(th,td){padding-top:2px;padding-bottom:2px}}
-@media (prefers-reduced-motion:reduce){.dln,.dst.shot .wwav,.dlgn>div,.dlgb,.dlgb>span{animation:none!important}.dlfl>div,.rvk{transition:none}}
+@media (prefers-reduced-motion:reduce){#dlIv.on>div,.dln,.dst.shot .wwav,.dlgn>div,.dlgb,.dlgb>span{animation:none!important}.dlfl>div,.rvk{transition:none}}
 </style>
 <style id="v446">
 /* แท็บเล็ต: ป้ายหน้าแรกสูงตามสัดส่วนภาพ 4:3 เห็นภาพเท่ามือถือ */
@@ -5936,7 +5945,7 @@ html body .avtb>canvas.avfire{position:absolute;z-index:7;pointer-events:none;ma
 <script src="supabase-2.45.4.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-const APP_V = 459; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
+const APP_V = 460; // ต้องตรงกับเลขใน sw.js ทุกครั้ง
 document.querySelectorAll('.brand .ver, #setVer em').forEach(e => { e.textContent = 'v' + APP_V; });
 /* v432 แอปพังที่เครื่องไหน ส่งบอกหน้ามาสเตอร์เอง (ข้อความเดิมส่งครั้งเดียวต่อเวอร์ชัน ไม่เกิน 3 เรื่องต่อวันต่อเครื่อง · ไม่ส่งชื่อ ไม่ส่งแชท) */
 const ERQ = []; const ERSKIP = /ResizeObserver|Script error|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|NotAllowed|play\(\)|interrupted|timeout|timed out|extension|Lock|JWT|quota/i;
@@ -7436,7 +7445,7 @@ function render(room, ps, mine){
     inn.forEach(x => { const u = x.id.slice(room.id.length + 1); if (invSent.has(u)){ invSent.delete(u); if ($('invDlg').open) invDraw(); } });
     const gk0 = gameOf(cfg);
     $('gamePick').hidden = !isOwner || !gk0;
-    $('cfgSum').innerHTML = cfg && cfg.game === 'avl' ? '<b>' + ((cfg.avl && cfg.avl.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.avl && Array.isArray(cfg.avl.rl) && cfg.avl.n === nIn ? 'เลือกเอง' : 'แนะนำ') + '</b> · ' + (cfg.avl && cfg.avl.open ? 'โหวตเปิดเผย' : 'โหวตลับ') + ' · เล่น 5–10 คน' : cfg && cfg.game === 'dl' ? '<b>' + ((cfg.dl && cfg.dl.rounds) || 3) + '</b> รอบ · คุย <b>' + ((cfg.dl && cfg.dl.tSec) || 90) + ' วิ</b> · เล่น 6–12 คน' : cfg && cfg.game === 'herd' ? '<b>' + ((cfg.herd && cfg.herd.n) || 10) + '</b> ข้อ · เล่น 4–15 คน' : cfg && cfg.game === 'md' ? '<b>' + ((cfg.md && cfg.md.rounds) || 3) + '</b> รอบ · คิด <b>' + ((cfg.md && cfg.md.tSec) || 60) + ' วิ</b> · เล่น 2–8 คน' : cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor && nIn >= 6 ? ' · มีหนูรับเคราะห์' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
+    $('cfgSum').innerHTML = cfg && cfg.game === 'avl' ? '<b>' + ((cfg.avl && cfg.avl.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.avl && Array.isArray(cfg.avl.rl) && cfg.avl.n === nIn ? 'เลือกเอง' : 'แนะนำ') + '</b> · ' + (cfg.avl && cfg.avl.open ? 'โหวตเปิดเผย' : 'โหวตลับ') + ' · เล่น 5–10 คน' : cfg && cfg.game === 'dl' ? '<b>' + ((cfg.dl && cfg.dl.rounds) || 3) + '</b> รอบ · คุย <b>' + ((cfg.dl && dlTs(cfg.dl.tSec)) || 180) / 60 + ' นาที</b> · เล่น 6–12 คน' : cfg && cfg.game === 'herd' ? '<b>' + ((cfg.herd && cfg.herd.n) || 10) + '</b> ข้อ · เล่น 4–15 คน' : cfg && cfg.game === 'md' ? '<b>' + ((cfg.md && cfg.md.rounds) || 3) + '</b> รอบ · คิด <b>' + ((cfg.md && cfg.md.tSec) || 60) + ' วิ</b> · เล่น 2–8 คน' : cfg && cfg.game === 'sf' ? '<b>' + ((cfg.sf && cfg.sf.rounds) || 3) + '</b> รอบ · ถาม <b>' + ((cfg.sf && cfg.sf.tMin) || 5) + ' นาที</b> · เล่น 4–8 คน' : cfg && cfg.game === 'ch' ? '<b>' + ((cfg.ch && cfg.ch.rounds) || 3) + '</b> รอบ · คุย <b>' + (((cfg.ch && cfg.ch.tTalk) || 180) / 60) + ' นาที</b>' + (cfg.ch && cfg.ch.poor && nIn >= 6 ? ' · มีหนูรับเคราะห์' : '') : cfg && cfg.game === 'uc' ? '<b>' + ((cfg.uc && cfg.uc.rounds) || 3) + '</b> รอบ · ' + (cfg.uc && (cfg.uc.nu != null || cfg.uc.nw != null) ? 'Undercover <b>' + (cfg.uc.nu != null ? cfg.uc.nu : 'auto') + '</b> · Mr white <b>' + (cfg.uc.nw != null ? cfg.uc.nw : 'auto') + '</b>' : 'บทตามจำนวนคน') + ' · ใบ้ <b>' + ((cfg.uc && cfg.uc.tClue) || 45) + ' วิ</b>' : cfg && cfg.game === 'ins' ? '<b>' + ((cfg.ins && cfg.ins.rounds) || 3) + '</b> รอบ · ถาม <b>' + durTxt(((cfg.ins && cfg.ins.tAsk) || 300) * 1000) + '</b>' : cfg && cfg.game === 'wolf' ? '<b>' + ((cfg.ww && cfg.ww.rounds) || 1) + '</b> รอบ · บท <b>' + (cfg.ww && cfg.ww.mode === 'custom' ? 'เลือกเอง' : 'พื้นฐาน') + '</b> · ตายแล้ว<b>' + (cfg.ww && cfg.ww.reveal === false ? 'ไม่เปิด' : 'เปิด') + '</b>บท · คุย <b>' + durTxt(((cfg.ww && cfg.ww.tTalk) || 180) * 1000) + '</b>' : cfg && cfg.cat ? (cfg.game === 'taboo' ? 'โหมด <b>' : 'หมวด <b>') + esc(catLabel(cfg.cat)) + '</b> · <b>' + cfg.rounds + '</b> รอบ · <b>' + durTxt(cfg.dur) + '</b>' : (isOwner ? 'ยังไม่ได้ตั้งค่าเกม' : 'รอกัปตันตั้งค่าเกม');
     if (area === 'lobby'){ if (isOwner) lvSeats(room, inn.length, gk0); lvDraw(room, inn, (ownerRow ? [ownerRow].concat(inn.filter(x => x !== ownerRow)) : inn).map(gs), isOwner, cfg); }
     $('readySum').classList.toggle('warn', !!(cfg && cfg.game) && nIn < minP && minP > 2);
     $('readySum').textContent = cfg && cfg.game && nIn < minP && minP > 2 ? 'เกมนี้ต้องมี ' + minP + ' คนขึ้นไป (ตอนนี้ ' + nIn + ')' : nIn < 2 ? 'รอเพื่อนมาอย่างน้อย 1 คน' : hasR && g.total ? (g.wait.length ? 'พร้อมแล้ว ' + (g.total - g.wait.length) + '/' + g.total + ' · รอ ' + g.wait.map(x => x.name).join(', ') : '') : ''; }
@@ -7610,7 +7619,7 @@ function cdFill(s){
   cd.dataset.g = gk; $('cdArt').innerHTML = GIMG[gk] || ''; $('cdSlog').textContent = CD_SLOG[gk];
   $('cdGame').textContent = gameName(gk);
   $('cdRd').textContent = ww || hd ? '' : av ? 'รอบ ' + (G.rd || 1) + '/' + (G.rds || 1) : (ins || uc || ch || sf || md || dl) ? 'รอบ 1/' + (G.rds || 1) : 'รอบ ' + s.round + '/' + s.rounds;
-  if (G) $('cdMeta').innerHTML = (dl ? [(G.rds || 3) + ' รอบ', 'คุย ' + ((G.cfg || {}).tSec || 90) + ' วิ'] : hd ? [((G.cfg || {}).n || 10) + ' ข้อ', 'ตอบ ' + ((G.cfg || {}).tSec || 45) + ' วิ'] : ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : av ? [(G.rds || 1) + ' รอบ', ps.length >= 5 ? 'อัศวิน ' + (ps.length - AV_TAB[avlN(ps.length)][0]) + ' · โจร ' + AV_TAB[avlN(ps.length)][0] : 'เล่น 5–10 คน'] : md ? [(G.rds || 1) + ' รอบ', 'คิด ' + ((G.cfg || {}).tSec || 60) + ' วิ'] : sf ? [(G.rds || 1) + ' รอบ', 'ถาม ' + ((G.cfg || {}).tMin || 5) + ' นาที'] : ch ? [(G.rds || 1) + ' รอบ', 'เล่น 4–8 คน'] : uc ? [(G.rds || 1) + ' รอบ', 'ใบ้ ' + ((G.cfg || {}).tClue || 45) + ' วิ'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
+  if (G) $('cdMeta').innerHTML = (dl ? [(G.rds || 3) + ' รอบ', 'คุย ' + dlTs((G.cfg || {}).tSec) / 60 + ' นาที'] : hd ? [((G.cfg || {}).n || 10) + ' ข้อ', 'ตอบ ' + ((G.cfg || {}).tSec || 45) + ' วิ'] : ww ? ['บทลับ ' + ps.length + ' บท', 'เล่น 4 คนขึ้นไป'] : av ? [(G.rds || 1) + ' รอบ', ps.length >= 5 ? 'อัศวิน ' + (ps.length - AV_TAB[avlN(ps.length)][0]) + ' · โจร ' + AV_TAB[avlN(ps.length)][0] : 'เล่น 5–10 คน'] : md ? [(G.rds || 1) + ' รอบ', 'คิด ' + ((G.cfg || {}).tSec || 60) + ' วิ'] : sf ? [(G.rds || 1) + ' รอบ', 'ถาม ' + ((G.cfg || {}).tMin || 5) + ' นาที'] : ch ? [(G.rds || 1) + ' รอบ', 'เล่น 4–8 คน'] : uc ? [(G.rds || 1) + ' รอบ', 'ใบ้ ' + ((G.cfg || {}).tClue || 45) + ' วิ'] : [(G.rds || 1) + ' รอบ', 'ถาม ' + Math.round(((G.cfg || {}).tAsk || 300) / 60) + ' นาที']).map(x => '<span>' + esc(x) + '</span>').join('');
   else $('cdMeta').innerHTML = [(tb ? 'โหมด ' : 'หมวด ') + (s.cat === '__custom' && tb ? 'คิดคำให้กัน' : s.category || ''), s.rounds + ' รอบ', durTxt(s.dur)].map(x => '<span>' + esc(x) + '</span>').join('');
   $('cdCnt').textContent = ps.length ? ps.length + ' ผู้เล่น' : '';
   cdTips = mini ? ['เตรียมตัวให้พร้อม'] : dl ? ['นัดกันแล้ว จะทำตามจริงไหม', 'โหวตไม่ตรงเป้า ตายด้วย', 'กลัวโดนรุม ใช้ AMBUSH'] : hd ? ['ตอบให้เหมือนคนส่วนใหญ่', 'แปลกอยู่คนเดียว ได้วัวชมพู', 'ถือวัวชมพูอยู่ ชนะไม่ได้'] : av ? ['ดูบทของตัวเองเงียบๆ', 'เลือกคนไปทำภารกิจให้ดี', 'โจรซ่อนอยู่ในวงนี้'] : md ? ['เลือกการ์ดคำจากมือคุณ', 'คิดคำที่อยู่ตรงกลางระหว่างสองคำ', 'ล็อกคำแล้ว เฉลยพร้อมกัน'] : sf ? ['แตะค้างที่การ์ดเพื่อดูบท', 'ถามให้เนียน อย่าเผยสถานที่', 'สปายซ่อนอยู่ในวงนี้'] : ch ? ['ทอยลูกเต๋าเอง เลขคือเวลาตื่น', 'กลางคืนทุกคนต้องกดยืนยัน', 'ระวังหนูตัวจี๊ด'] : ww ? ['ดูบทของตัวเองเงียบๆ', 'อย่าให้ใครเห็นจอ', 'หมาป่าซ่อนอยู่ในวงนี้'] : ins ? ['คนดำเนินเกมรู้คำ คอยตอบคำถาม', 'จอมบงการแอบรู้คำ แต่ต้องทำเนียน', 'ถามได้แค่ ใช่ / ไม่ใช่ / ไม่แน่ใจ'] : s.phase === 'custom' ? ['เตรียมคิดคำให้เพื่อน', 'คำยากแค่ไหนก็ได้ แต่ต้องผ่านโหวต', 'ห้ามบอกใบ้เจ้าตัวนะ']
@@ -14746,19 +14755,22 @@ function hdBots(bots, now){
 /* 1 รอบ = โหวตฆ่ากันจนเหลือไม่เกิน 2 คน · เลือกพร้อมกัน: ฆ่า 1 คน หรือ AMBUSH · คนโดนมากสุด (เสมอ = ทุกคนที่เสมอ) ตาย · คนที่ไม่ได้โหวตเป้า ตายด้วย
    AMBUSH: โดนเป็นเป้า = รอด แล้วยิงคนที่โหวตตัวเองได้ 1 คน · ไม่โดน = ตาย · เหลือ 1 ได้ทอง 4 แท่ง · เหลือ 2 ชิงท้าย SHARE/STEAL/GRAB ONE & GO
    ไม่เหลือใคร: ไม่มีใครได้ทองกลางโต๊ะ คนที่ตายก่อนโหวตสุดท้ายได้คนละ 1 · STEAL คู่: คนที่ตายไปแล้วได้คนละ 1 · ทองแท่งละ 3–5 แต้ม ครบรอบ แต้มเยอะสุดชนะ */
-const DL_DEF = { rounds: 3, tSec: 90 }, DL_MIN = 6, DL_MAX = 12, DL_GR = 1500, DL_PICK = 20000, DL_AMV = 5200, DL_AMB = '*';
+const DL_DEF = { rounds: 3, tSec: 180 }, DL_TS = [120, 180, 300], dlTs = v => DL_TS.includes(+v) ? +v : 180, DL_MIN = 6, DL_MAX = 12, DL_GR = 1500, DL_PICK = 20000, DL_AMV = 6200, DL_AMB = '*';
 const DL_C = { sh: ['SHARE', 'แบ่ง'], st: ['STEAL', 'ขโมย'], gr: ['GRAB ONE & GO', 'หยิบ 1 แล้วหนี'] };
 /* [คุณ, เขา] = [แท่งที่คุณได้, แท่งที่เขาได้] */
 const DL_T = { shsh: [2, 2], shst: [0, 4], shgr: [3, 1], stsh: [4, 0], stst: [0, 0], stgr: [3, 1], grsh: [1, 3], grst: [1, 3], grgr: [1, 1] };
 const DL_WHY = { tg: 'โดนรุม', ms: 'โหวตพลาด', am: 'ซุ่มพลาด', no: 'ไม่ได้เลือก', ak: 'โดนซุ่มยิง' };
-function dlSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_dlcfg') || 'null'); if (v) return { ...DL_DEF, ...v }; } catch (e) {} return { ...DL_DEF }; }
+function dlSaved(){ try { const v = JSON.parse(localStorage.getItem('pg_dlcfg') || 'null'); if (v) return { ...DL_DEF, ...v, tSec: dlTs(v.tSec) }; } catch (e) {} return { ...DL_DEF }; }
 let pickDL = dlSaved(), dlSel = { pk: '', a: '' }, dlSent = '', dlOpen = '', dlBusy = false, dlQ = Promise.resolve(), dlVQ = Promise.resolve(), dlPrev = '', dlPeek = '', dlAuto = '', dlFxSeen = new Set(), dlCache = {}, dlZ = '', dlScr = 0;
-const dlSeenAt = {}, dlAge = S => { if (!dlSeenAt[S.pk]) dlSeenAt[S.pk] = Date.now(); return Date.now() - dlSeenAt[S.pk]; };
+const dlSeenAt = {}, dlAge = S => { if (!dlSeenAt[S.pk]) dlSeenAt[S.pk] = Date.now(); return Date.now() - dlSeenAt[S.pk] - dlIv(S); };
+/* หน้าคั่นก่อนเข้าแต่ละช่วง (มิลลิวินาที) · dlAge ติดลบ = ยังโชว์หน้าคั่นอยู่ ทุกเวลาในเกมเริ่มนับหลังหน้าคั่น */
+const DL_IV = { vote: 3000, rv: 2000, amb: 2600, av: 2400, sd: 3200, rd: 2000, gold: 2800 };
+const dlIv = S => S.st === 'av' ? S.iv ? DL_IV.av : 0 : S.st === 'gold' ? S.gp && !S.gp.end && !S.gp.got.length ? DL_IV.gold : 0 : DL_IV[S.st] || 0;
 const dlW = () => wwHere('dl') ? lastRoom.state.dl : null;
 const dlIn = id => { const p = wwP(id); return !!p && p.status === 'in' && !outOf(id); };
 const dlRaw = (S, id) => { const p = wwP(id); return p && p.votes && p.votes.k === S.pk ? p.votes : null; };
 const dlSub = (S, id) => { const v = dlRaw(S, id); return v && v.a ? v.a : ''; };
-const dlNext = (S, o) => ({ ...S, pz: null, to: null, ...o, pk: rid(6), t0: wwIso(0) });
+const dlNext = (S, o) => { const N = { ...S, pz: null, to: null, iv: 0, ...o, pk: rid(6), t0: wwIso(0) }, d = dlIv(N); if (N.to && d) N.to = new Date(+new Date(N.to) + d).toISOString(); return N; };
 const dlAmbs = S => Object.keys(S.am || {}).filter(id => (S.am[id] || []).length);
 const dlActs = S => S.st === 'vote' ? S.al.filter(dlIn) : S.st === 'sd' ? S.al.filter(dlIn) : S.st === 'amb' ? dlAmbs(S).filter(id => dlIn(id) && !S.ak[id]) : [];
 const dlGot = (S, id) => (S.sc || {})[id] || 0;
@@ -14768,7 +14780,7 @@ function dlPut(fn, cond){
   const run = () => setState(cur => ({ dl: { ...cur.dl, ...fn(cur.dl) } }), cur => cur.phase === 'dl' && !!cur.dl && (!cond || cond(cur.dl)));
   dlQ = dlQ.then(run, run); return dlQ;
 }
-const dlVoteGo = (S, o) => dlNext(S, { st: 'vote', vn: (S.vn || 0) + 1, lv: null, am: {}, ak: {}, to: wwIso((S.cfg.tSec || 90) * 1000), ...o });
+const dlVoteGo = (S, o) => dlNext(S, { st: 'vote', vn: (S.vn || 0) + 1, lv: null, am: {}, ak: {}, to: wwIso((dlTs(S.cfg.tSec)) * 1000), ...o });
 /* เริ่มรอบ: เติมทองกลางโต๊ะให้ครบ 4 แท่ง ทุกคนกลับมามีชีวิต */
 function dlRound(S, o){
   const P = (S.pot || []).slice(0, 4), g = dlDraw1(S, 4 - P.length);
@@ -14786,8 +14798,8 @@ async function dlStart(restart){
     const c = { ...DL_DEF, ...((cfgOf(lastRoom) || {}).dl || {}) }, order = ps.map(p => p.id);
     let r = await db.from('players').update({ votes: {}, word: null, proposal: null, score: 0 }).eq('room_id', roomId);
     if (r.error) return showErr('เตรียมเกมไม่ได้', r.error);
-    const S0 = { cfg: { rounds: c.rounds, tSec: c.tSec }, order, rd: 0, rds: Math.min(5, Math.max(1, +c.rounds || 3)), sc: Object.fromEntries(order.map(id => [id, 0])), bn: Object.fromEntries(order.map(id => [id, 0])), hist: [], pot: [], dk: dlDeck(), nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
-    const S = { ...dlRound(S0), al: order, t0: wwIso(CD_SEC), to: wwIso(CD_SEC + c.tSec * 1000) }, gid = rid(8);
+    c.tSec = dlTs(c.tSec); const S0 = { cfg: { rounds: c.rounds, tSec: c.tSec }, order, rd: 0, rds: Math.min(5, Math.max(1, +c.rounds || 3)), sc: Object.fromEntries(order.map(id => [id, 0])), bn: Object.fromEntries(order.map(id => [id, 0])), hist: [], pot: [], dk: dlDeck(), nm: Object.fromEntries(ps.map(p => [p.id, String(p.name || '').slice(0, 24)])) };
+    const S = { ...dlRound(S0), al: order, t0: wwIso(CD_SEC), to: wwIso(CD_SEC + DL_IV.vote + c.tSec * 1000) }, gid = rid(8);
     r = await db.from('rooms').update({ state: { ...keepCfg(), game: 'dl', phase: 'dl', gid, g0: Date.now(), rs: rid(5), cdTo: new Date(Date.now() + CD_SEC).toISOString(), cdKind: 'intro', dl: S } }).eq('id', roomId);
     if (r.error) return showErr('เริ่มไม่ได้', r.error);
     statEv('game', 'g' + gid, { g: 'dl', n });
@@ -14803,9 +14815,9 @@ function dlResolve(al, ch){
 }
 /* จังหวะเปิดการ์ด: ทีละใบไม่เรียงลำดับ (สุ่มจาก pk ทุกเครื่องเห็นตรงกัน) ใบของคนโดนรุมท้ายสุด หน่วงกว่าเพื่อน · t2 ชี้เป้า+รวมกลุ่ม · t3 ใครตาย */
 function dlPlan(S){
-  const ids = Object.keys(S.lv.ch), rn = wwSeed('dlo' + S.pk), R = Object.fromEntries(ids.slice().sort().map(id => [id, rn()])), tg = S.lv.tg, ot = ids.filter(id => !tg.includes(id)).sort((a, b) => R[a] - R[b]), gap = ids.length > 8 ? 500 : 700, at = {}; let t = 900;
-  ot.forEach(id => { at[id] = t; t += gap; }); tg.slice().sort((a, b) => R[a] - R[b]).forEach((id, i) => { if (!i) t += 1200 - gap; at[id] = t; t += gap; });
-  return { at, t2: t + 300, t3: t + 2000, end: t + 5600 };
+  const ids = Object.keys(S.lv.ch), rn = wwSeed('dlo' + S.pk), R = Object.fromEntries(ids.slice().sort().map(id => [id, rn()])), tg = S.lv.tg, ot = ids.filter(id => !tg.includes(id)).sort((a, b) => R[a] - R[b]), gap = ids.length > 8 ? 600 : 850, at = {}; let t = 900;
+  ot.forEach(id => { at[id] = t; t += gap; }); tg.slice().sort((a, b) => R[a] - R[b]).forEach((id, i) => { if (!i) t += 1500 - gap; at[id] = t; t += gap; });
+  return { at, t2: t + 300, t3: t + 2600, end: t + 7600 };
 }
 function dlOpenV(S){
   const ch = Object.fromEntries(S.al.map(id => { const a = dlIn(id) ? dlSub(S, id) : ''; return [id, a === DL_AMB || (a !== id && S.al.includes(a)) ? a : '']; })), R = dlResolve(S.al, ch);
@@ -14818,25 +14830,25 @@ function dlAfter(S){
   const ak = {}; dlAmbs(S).forEach(a => { if (S.am[a].length === 1) ak[a] = S.am[a][0]; });
   const N = { ...S, al, dead, ak, was: S.al };
   if (!dlAmbs(S).length) return dlOn(N);
-  return dlAmbs(S).every(a => ak[a]) ? dlShot(N) : dlNext(N, { st: 'amb', to: wwIso(DL_PICK) });
+  return dlAmbs(S).every(a => ak[a]) ? dlShot(N, 1) : dlNext(N, { st: 'amb', to: wwIso(DL_PICK) });
 }
-function dlShot(S){
+function dlShot(S, iv){
   const ak = { ...S.ak }; dlAmbs(S).forEach(a => { const c = S.am[a], v = dlIn(a) ? dlSub(S, a) : ''; if (!ak[a]) ak[a] = c.includes(v) ? v : c[Math.floor(Math.random() * c.length)]; });
   const dead = { ...S.dead }, kl = [...new Set(Object.values(ak))]; kl.forEach(id => { dead[id] = { w: 'ak', n: S.vn }; });
   const log = S.log.slice(); log[log.length - 1] = { ...log[log.length - 1], ak };
-  return dlNext(S, { st: 'av', ak, dead, log, al: S.al.filter(id => !kl.includes(id)), to: wwIso(DL_AMV) });
+  return dlNext(S, { st: 'av', ak, dead, log, al: S.al.filter(id => !kl.includes(id)), iv: iv ? 1 : 0, to: wwIso(DL_AMV) });
 }
 function dlOn(S){
   const al = S.al.filter(dlIn);
   if (al.length > 2) return dlVoteGo({ ...S, al });
-  if (al.length === 2) return dlNext({ ...S, al }, { st: 'sd', lv: null, am: {}, ak: {}, to: wwIso((S.cfg.tSec || 90) * 1000) });
+  if (al.length === 2) return dlNext({ ...S, al }, { st: 'sd', lv: null, am: {}, ak: {}, to: wwIso((dlTs(S.cfg.tSec)) * 1000) });
   return al.length ? dlEnd({ ...S, al }, { [al[0]]: 4 }, [], 'one') : dlEnd({ ...S, al }, {}, S.order.filter(id => S.dead[id] && !(S.was || []).includes(id) && dlIn(id)), 'none');
 }
 /* แจกทอง: g = แท่งจากกลางโต๊ะ · bns = คนที่ได้ 1 แท่งจากกองสำรอง
    ขั้น: rd เปิดการ์ดดวล → gold หยิบ/พลิกทองเอง → res คะแนน */
 function dlEnd(S, g, bns, how){
   const N = { ...S, g, bns, how, gain: null, gp: null };
-  return how === 'duel' ? dlNext(N, { st: 'rd', to: wwIso(4200) }) : dlDeal(N);
+  return how === 'duel' ? dlNext(N, { st: 'rd', to: wwIso(7000) }) : dlDeal(N);
 }
 /* q = ลำดับคนหยิบ [id, กี่แท่ง] · ได้เท่ากัน สลับกันหยิบ สุ่มคนเริ่ม · ได้ไม่เท่ากัน คนได้น้อยเลือกก่อน */
 function dlDeal(S){
@@ -14867,14 +14879,16 @@ function dlGpk(S, id){
   return L.filter((x, i) => x >= 0 && x < S.gp.v.length && L.indexOf(x) === i && !S.gp.got.some(y => y[0] === x)).slice(0, t[1]);
 }
 const dlFlp = (S, id) => !!S.gp.end || dlGd.has(S.gp.id + id) || !!dlSub(S, id) || (id === pid(roomId) && dlLoc.pk === S.pk && dlLoc.L.length > 0);
-const dlIdle = (S, k) => { k = S.pk + '|' + k; if (!dlGs[k]) dlGs[k] = Date.now(); return Date.now() - dlGs[k]; };
+const dlIdle = (S, k) => { if (dlAge(S) < 0) return 0; k = S.pk + '|' + k; if (!dlGs[k]) dlGs[k] = Date.now(); return Date.now() - dlGs[k]; };
+/* เหลือเท่าที่ต้องได้พอดี (อีกฝั่งหยิบไปแล้ว) = รวบทีเดียว */
+const dlSwp = S => { const t = dlTurn(S); return !!t && t[1] > 1 && S.gp.got.length > 0 && t[1] === S.gp.v.length - S.gp.got.length; };
 /* ถึงตาเราไหม · เหลือแตะอีกกี่แท่ง */
 function dlMyTap(S, my){ if (S.st !== 'gold' || S.gp.end) return 0; if (S.gp.bn) return S.gp.bn[my] && !dlFlp(S, my) ? 1 : 0; const t = dlTurn(S); return t && t[0] === my ? t[1] - dlGpk(S, my).length : 0; }
 function dlTake(i, auto){
   const S = dlW(), my = pid(roomId); if (!S || spOn || !dlMyTap(S, my)) return;
   if (S.gp.bn){ if (i !== my && !auto) return; dlLoc = { pk: S.pk, L: [0] }; if (!auto) vib(12); return dlVote({ k: S.pk, a: 'f' }); }
   const L = dlGpk(S, my), free = S.gp.v.map((_, k) => k).filter(k => !L.includes(k) && !S.gp.got.some(x => x[0] === k)); if (auto) i = free[Math.floor(Math.random() * free.length)];
-  i = +i; if (!free.includes(i)) return; dlLoc = { pk: S.pk, L: [...L, i] }; if (!auto) vib(12);
+  i = +i; if (!free.includes(i)) return; dlLoc = { pk: S.pk, L: dlSwp(S) ? [...L, ...free] : [...L, i] }; if (!auto) vib(12);
   return dlVote({ k: S.pk, a: dlLoc.L.join(',') });
 }
 function dlGoldTick(S){
@@ -14895,11 +14909,12 @@ const dlTie = S => S.rd >= S.rds && dlTop(S).length === 2 && (S.tb || 0) < 3;
 /* ครบรอบแล้ว: แต้มสูงสุดเสมอกัน 2 คน ชิงกันอีกครั้ง (สูงสุด 3 ครั้ง) · เสมอมากกว่านั้น ชนะร่วมกัน */
 function dlGoRes(S){
   if (S.rd < S.rds) return dlRound(S);
-  if (dlTie(S)){ const P = (S.pot || []).slice(0, 4), g = dlDraw1(S, 4 - P.length); return dlNext({ ...S, pot: P.concat(g.got), dk: g.dk }, { st: 'sd', al: dlTop(S), tb: (S.tb || 0) + 1, sd: null, gain: null, bns: null, to: wwIso((S.cfg.tSec || 90) * 1000) }); }
+  if (dlTie(S)){ const P = (S.pot || []).slice(0, 4), g = dlDraw1(S, 4 - P.length); return dlNext({ ...S, pot: P.concat(g.got), dk: g.dk }, { st: 'sd', al: dlTop(S), tb: (S.tb || 0) + 1, sd: null, gain: null, bns: null, to: wwIso((dlTs(S.cfg.tSec)) * 1000) }); }
   const w = dlTop(S); return dlNext(S, { st: 'over', fin: 1, win: w[0] || null, wins: w });
 }
 async function dlTick(){
   const S = dlW(); if (!S || !lastRoom || lastRoom.owner_id !== me.id || dlBusy || spOn || !lastPS.length || S.pz != null || ['res', 'over'].includes(S.st) || ovEnd(lastRoom.state) > Date.now()) return;
+  if (dlAge(S) < 0) return;
   const A = dlActs(S), all = A.length && A.every(id => dlSub(S, id)), left = wwLeft(S), late = left <= -DL_GR; let nx = null;
   if (S.order.filter(dlIn).length < 3) nx = dlNext(S, { st: 'over', fin: 0, win: null, wins: [], few: 1 });
   else if (S.st === 'vote'){ if (all || late || !A.length) nx = dlOpenV(S); }
@@ -14927,8 +14942,8 @@ function dlPickIt(a, scr){
   if (scr) dlScroll(a, true); dlLive(S, my);
 }
 /* ใบที่อยู่ในกรอบกลาง = ใบที่เลือก */
-function dlLive(S, my){ document.querySelectorAll('#dlCr [data-dlc]').forEach(e => { const on = e.dataset.dlc === dlSel.a; e.classList.toggle('on', on); e.setAttribute('aria-pressed', on); }); dlBtn(S, my); dlNarSet(S, my); }
-function dlNarSet(S, my){ const nar = dlNar(S, my); wwSet('wwoN', nar[0] ? `<b>${esc(nar[0])}</b>${nar[1] ? `<span>${esc(nar[1])}</span>` : ''}` : ''); }
+function dlLive(S, my){ const c = $('dlCr'), E = c ? [...c.children] : [], at = c ? E[dlAtI(c)] : null, cur = at && at.dataset.dlc === dlSel.a ? at : E.find(x => x.dataset.dlc === dlSel.a); E.forEach(e => { const on = e === cur; e.classList.toggle('on', on); e.setAttribute('aria-pressed', on); }); dlBtn(S, my); dlNarSet(S, my); }
+function dlNarSet(S, my){ const nar = dlNar(S, my); wwSet('wwoN', S.st === 'vote' ? `<div class="vnh"><b>โหวตครั้งที่ ${S.vn}</b><u>เหลือ <i>${S.al.length}</i> จาก ${S.order.length} คน</u></div><span>${esc(nar[0])}</span>` : nar[0] ? `<b>${esc(nar[0])}</b>${nar[1] ? `<span>${esc(nar[1])}</span>` : ''}` : ''); }
 function dlSend(auto){
   const S = dlW(), my = pid(roomId); if (!S || spOn || !dlActs(S).includes(my) || dlSub(S, my) || dlSel.pk !== S.pk || !dlSel.a || (auto && !dlSel.t)) return;
   if (!auto){ vib(15); beep(660, .08); } return dlVote({ k: S.pk, a: dlSel.a });
@@ -14965,8 +14980,7 @@ const dlList = (a, my, n) => { const o = a.slice().sort((x, y) => (y === my) - (
 /* 0 คว่ำ · 1 ทยอยเปิด · 2 ชี้เป้า · 3 คนตาย */
 const dlPh = S => { if (S.st !== 'rv') return 3; const t = dlAge(S), P = dlPlan(S); return t < 900 ? 0 : t < P.t2 ? 1 : t < P.t3 ? 2 : 3; };
 /* สีประจำตัว ตามที่นั่ง 12 สีไม่ซ้ำ */
-const DL_K = ['#dc4a3a', '#2f7fd6', '#23864a', '#f0a81e', '#8a4fc4', '#d1477f', '#0f8a90', '#8f5429', '#5b6ee0', '#6d9420', '#5d6672', '#27406e'];
-const dlCol = (S, id) => { const i = Math.max(0, S.order.indexOf(id)) % 12; return `--k:${DL_K[i]};--ki:${i === 3 ? '#2b1a00' : '#fff'}`; };
+const dlCol = (S, id) => { const i = Math.max(0, S.order.indexOf(id)) % 12; return `--p:${(i % 4 * 33.3333).toFixed(3)}% ${Math.floor(i / 4) * 50}%`; };   // ภาพพื้นการ์ดสีสาด 12 สี แผ่นเดียว (art/deadlast/cardart.py)
 function dlTable(S, my){
   const n = S.order.length, me0 = Math.max(0, S.order.indexOf(my)), A = dlActs(S), ph = dlPh(S), rv = S.st === 'rv', L = S.lv, lock = S.st === 'vote';
   const seats = S.order.map((id, i) => {
@@ -14974,24 +14988,25 @@ function dlTable(S, my){
     const D = (S.dead || {})[id], on = S.al.includes(id), now = rv && ph > 2 && L.die[id], dead = !!D || now, gone = !dlIn(id), ch = rv && on ? L.ch[id] : null, hot = rv && ph > 1 && L.tg.includes(id), dn = lock && A.includes(id) && !!dlSub(S, id), shot = S.st === 'av' && Object.values(S.ak).includes(id), gun = (S.st === 'av' || S.st === 'amb') && !!(S.am[id] || []).length;
     const tg = gone ? ['ออก', 'x'] : shot ? [DL_WHY.ak, 'd'] : now ? [DL_WHY[now], 'd'] : D ? [D.n === S.vn && S.st !== 'vote' ? DL_WHY[D.w] : 'ตาย', D.n === S.vn && S.st !== 'vote' ? 'd' : 'd old'] : gun ? ['AMBUSH', 'a'] : rv && ph > 2 && ch === DL_AMB ? ['ซุ่มสำเร็จ', 'a'] : null;
     const tap = lock && id !== my && on && A.includes(my) && !dlSub(S, my);
-    return `<${tap ? 'button type="button"' : 'div'} data-cid="${esc(id)}"${tap ? ` data-dls="${esc(id)}"` : ''} class="dst${dead || gone ? ' dd' : ''}${hot ? ' hot' : ''}${shot ? ' shot' : ''}${gun ? ' gun' : ''}${id === my ? ' me' : ''}" style="--x:${x};--y:${y};${dlCol(S, id)}"><span class="wwav">${wwAv(id)}${dead ? `<i class="dlx">${DL_SK}</i>` : ''}${dn ? '<i class="dlk">✓</i>' : ''}${hot && L.cnt[id] ? `<i class="dln">${L.cnt[id]}</i>` : ''}</span><b>${esc(wwNm(id))}</b>${tg ? `<em class="dlt ${tg[1]}">${tg[0]}</em>` : S.rd > 1 || S.hist.length ? `<em class="dlt p">${dlGot(S, id)} แต้ม</em>` : ''}</${tap ? 'button' : 'div'}>`;
+    return `<${tap ? 'button type="button"' : 'div'} data-cid="${esc(id)}"${tap ? ` data-dls="${esc(id)}"` : ''} class="dst${dead || gone ? ' dd' : ''}${hot ? ' hot' : ''}${shot ? ' shot' : ''}${gun ? ' gun' : ''}${id === my ? ' me' : ''}" style="--x:${x};--y:${y};${dlCol(S, id)}"><span class="dstc"><span class="wwav">${wwAv(id)}${dead ? `<i class="dlx">${DL_SK}</i>` : ''}${dn ? '<i class="dlk">✓</i>' : ''}${hot && L.cnt[id] ? `<i class="dln">${L.cnt[id]}</i>` : ''}</span><b>${esc(wwNm(id))}</b></span>${tg ? `<em class="dlt ${tg[1]}">${tg[0]}</em>` : S.rd > 1 || S.hist.length ? `<em class="dlt p">${dlGot(S, id)} แต้ม</em>` : ''}</${tap ? 'button' : 'div'}>`;
   }).join('');
-  const pot = `<div class="dlmid"><div class="dlpot">${dlPile(S.pot.length || 4)}</div><b>ทอง ${S.pot.length || 4} แท่ง</b><small>เหลือรอด ${rv && ph < 3 ? S.al.length : rv ? S.al.length - Object.keys(L.die).length : S.al.length} คน</small></div>`;
+  const pot = `<div class="dlmid"><div class="dlpot">${dlPile(S.pot.length || 4)}</div><b>ทอง ${S.pot.length || 4} แท่ง</b><small>เหลือ ${rv && ph < 3 ? S.al.length : rv ? S.al.length - Object.keys(L.die).length : S.al.length} จาก ${n} คน</small></div>`;
   return `<div class="dltb n${n}"><div class="dlfelt"><svg viewBox="0 0 300 230" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="150" cy="115" rx="134" ry="99" fill="none" stroke="#e8c567" stroke-width="1.400" opacity=".8"/><ellipse cx="150" cy="115" rx="127" ry="92" fill="none" stroke="#e8c567" stroke-width=".7" opacity=".5"/></svg></div>${pot}${seats}</div>`;
 }
-/* การ์ดปัดซ้ายขวา */
+/* การ์ดปัดซ้ายขวา วนได้ไม่มีสุด: วางชุดเดิมซ้ำหลายชุด หยุดเลื่อนเมื่อไหร่ย้ายกลับชุดกลางเงียบๆ (ตำแหน่งภาพเท่าเดิม) */
+const dlLoop = n => n < 3 ? 1 : Math.max(5, Math.ceil(72 / n) | 1);
 function dlCards(S, my){
   const O = dlOpts(S, my), lk = dlSub(S, my), amb = S.st === 'amb';
   if (lk && dlOpen !== S.pk) return `<div class="dlcr one"><button type="button" class="dlc back" data-dl="flip" aria-label="แตะดูการ์ดที่เลือก"><i></i><b>ล็อกแล้ว</b><small>แตะเพื่อดู</small></button></div>`;
-  const card = a => a === DL_AMB ? `<button type="button" class="dlc am" data-dlc="*"><em>AMBUSH<small>ซุ่มยิง</small></em><span class="dlv">${DL_AIM}</span><b>โดนรุมไม่ตาย<br>ยิงกลับได้ 1 คน</b></button>` : `<button type="button" class="dlc kl" style="${dlCol(S, a)}" data-dlc="${esc(a)}"><em>${amb ? 'SHOOT' : 'KILL'}<small>${amb ? 'ยิง' : 'ฆ่า'}</small></em><span class="dlv">${wwAv(a)}</span><b>${esc(wwNm(a))}</b></button>`;
+  const card = a => a === DL_AMB ? `<button type="button" class="dlc am" data-dlc="*"><em>AMBUSH<small>ซุ่มยิง</small></em><span class="dlv">${DL_AIM}</span><b>โดนรุมไม่ตาย<br>ยิงกลับได้ 1 คน</b></button>` : `<button type="button" class="dlc kl ca" style="${dlCol(S, a)}" data-dlc="${esc(a)}"><em>${amb ? 'SHOOT' : 'KILL'}<small>${amb ? 'ยิง' : 'ฆ่า'}</small></em><span class="dlv">${wwAv(a)}</span><b>${esc(wwNm(a))}</b></button>`;
   if (lk) return `<div class="dlcr one">${card(lk).replace('data-dlc=', 'data-dl="flip" data-x=').replace('class="dlc', 'class="dlc on')}</div>`;
-  return `<div class="dlcw"><div class="dlcr" id="dlCr">${O.map(card).join('')}</div><i class="dlfr"></i></div><div class="dlhint"><span>‹</span>ปัดการ์ดที่จะเลือกมาไว้ในกรอบ<span>›</span></div>`;
+  return `<div class="dlcw"><div class="dlcr" id="dlCr" data-n="${O.length}">${dlLoop(O.length) > 1 ? O.map(card).join('').repeat(dlLoop(O.length)) : O.map(card).join('')}</div><i class="dlfr"></i></div><div class="dlhint"><span>‹</span>ปัดการ์ดที่จะเลือกมาไว้ในกรอบ<span>›</span></div>`;
 }
 /* ตารางชิงท้าย 6 แบบ · เลือกการ์ดแล้ว แถวที่เกี่ยวกับเราสว่าง และเราอยู่ซ้ายเสมอ */
 const DL_ROW = [['sh', 'sh'], ['st', 'sh'], ['st', 'st'], ['gr', 'sh'], ['gr', 'st'], ['gr', 'gr']];
-function dlMat(S, a, b, my){
+function dlMat(S, a, b, my, hl){
   const me1 = a === my, lk = dlSub(S, my), m = !me1 || (lk && dlOpen !== S.pk) ? '' : lk || (dlSel.pk === S.pk ? dlSel.a : ''), A = me1 ? 'คุณ' : esc(dlNm(a)), B = esc(dlNm(b)), hd = n => ([...n].length > 4 ? '' : n) + 'ได้', c = k => `${k === 'gr' ? 'GRAB' : DL_C[k][0]}<small>${k === 'gr' ? 'หนี' : DL_C[k][1]}</small>`;
-  return `<div class="dlmx"><table><thead><tr><th class="a">${A}</th><th class="b">${B}</th><th class="a n">${hd(A)}</th><th class="b n">${hd(B)}</th></tr></thead><tbody>${DL_ROW.map(([x, y]) => { if (m && x !== m && y === m) [x, y] = [y, x]; const t = DL_T[x + y]; return `<tr class="${m ? x === m ? 'on' : 'off' : ''}"><td>${c(x)}</td><td>${c(y)}</td><td class="n${t[0] ? '' : ' z'}">${t[0]}</td><td class="n${t[1] ? '' : ' z'}">${t[1]}</td></tr>`; }).join('')}</tbody></table>${S.tb ? '' : '<small class="dlmf">STEAL ทั้งคู่ คนที่ตายไปแล้วได้ทองคนละ 1 แท่ง</small>'}</div>`;
+  return `<div class="dlmx"><table><thead><tr><th class="a">${A}</th><th class="b">${B}</th><th class="a n">${hd(A)}</th><th class="b n">${hd(B)}</th></tr></thead><tbody>${DL_ROW.map(([x, y]) => { if (m && x !== m && y === m) [x, y] = [y, x]; const w = hl && (x + y === hl || y + x === hl); if (w && x + y !== hl) [x, y] = [y, x]; const t = DL_T[x + y]; return `<tr class="${hl ? w ? 'on win' : 'off' : m ? x === m ? 'on' : 'off' : ''}"><td>${c(x)}</td><td>${c(y)}</td><td class="n${t[0] ? '' : ' z'}">${t[0]}</td><td class="n${t[1] ? '' : ' z'}">${t[1]}</td></tr>`; }).join('')}</tbody></table>${S.tb || hl ? '' : '<small class="dlmf">STEAL ทั้งคู่ คนที่ตายไปแล้วได้ทองคนละ 1 แท่ง</small>'}</div>`;
 }
 const dlSdC = (k, c, x) => `<${x ? 'button type="button"' : 'div'} class="dlc sd ${k}${c ? ' ' + c : ''}"${x ? ` ${x}` : ''}><em>${DL_C[k][0]}<small>${DL_C[k][1]}</small></em>${dlIco(k)}</${x ? 'button' : 'div'}>`;
 const DL_SDB = '<div class="dlc sd back"><i></i></div>';
@@ -15003,8 +15018,8 @@ function dlDuelHtml(S, my){
 }
 /* เปิดการ์ดดวล */
 function dlRdHtml(S, my){
-  const D = S.sd;
-  return `<div class="dlre"><div class="dlrv" id="dlRv">${[[D.a, D.ca, 'a', D.au[0]], [D.b, D.cb, 'b', D.au[1]]].map(([id, c, k, au]) => `<div class="dlr1"><div class="dlw ${k}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b></div><div class="dlfl"><div class="f">${DL_SDB}</div><div class="k">${dlSdC(c)}</div></div><small>${au ? 'ไม่ได้เลือก นับเป็น SHARE' : ''}</small></div>`).join('')}</div></div>`;
+  const D = S.sd, P = [[D.a, D.ca, 'a', D.au[0]], [D.b, D.cb, 'b', D.au[1]]]; if (D.b === my){ P.reverse(); P[0][2] = 'a'; P[1][2] = 'b'; }
+  return `<div class="dlre"><div class="dlrv" id="dlRv">${P.map(([id, c, k, au]) => `<div class="dlr1"><div class="dlw ${k}">${wwAv(id)}<b>${esc(dlWho(id, my))}</b></div><div class="dlfl"><div class="f">${DL_SDB}</div><div class="k">${dlSdC(c)}</div></div><small>${au ? 'ไม่ได้เลือก นับเป็น SHARE' : ''}</small></div>`).join('')}</div><div id="dlRm">${dlMat(S, P[0][0], P[1][0], my)}</div></div>`;
 }
 /* เหตุผลสั้นๆ ว่าทองมาจากไหน */
 function dlWhy(S, my){
@@ -15030,14 +15045,15 @@ function dlGoldUp(S, my){
   if (G.bn){ B.querySelectorAll('.dlgp1').forEach(e => { const id = e.dataset.who, g = e.querySelector('.dlgb'); g.classList.toggle('tap', id === my && mine > 0); if (!dlFlp(S, id) || g.classList.contains('up')) return;
       const nw = !dlGd.has(G.id + id) && fresh0; dlGd.add(G.id + id); dlNum(g, G.bn[id]); if (nw){ g.classList.add('fl'); dlTing(G.bn[id], id === my); } e.querySelector('em').textContent = '+' + G.bn[id] + ' แต้ม'; }); return; }
   const P = [...G.got, ...(t ? dlGpk(S, t[0]).map(i => [i, t[0]]) : [])];
-  B.querySelectorAll('.dlgb').forEach(g => g.classList.toggle('tap', mine > 0 && !g.classList.contains('up'))); B.querySelectorAll('.dltr').forEach(e => e.classList.toggle('on', !!t && !G.end && e.dataset.who === t[0]));
+  B.classList.toggle('swp', dlSwp(S)); B.querySelectorAll('.dlgb').forEach(g => g.classList.toggle('tap', mine > 0 && !g.classList.contains('up'))); B.querySelectorAll('.dltr').forEach(e => e.classList.toggle('on', !!t && !G.end && e.dataset.who === t[0]));
+  let rung = false;
   P.forEach(([i, id]) => {
     const g = B.querySelector(`.dlgf [data-dlg="${i}"]`); if (!g || g.classList.contains('up')) return;
     const k = G.id + '#' + i, nw = !dlGd.has(k) && fresh0 && !calm, v = G.v[i], tr = [...B.querySelectorAll('.dltr')].find(e => e.dataset.who === id); dlGd.add(k); dlNum(g, v); g.classList.remove('tap');
     const u = tr && tr.querySelector('u:not(.r)'); if (!u) return; u.classList.add('r');
     const land = () => { u.innerHTML = dlBar('', v); u.classList.add('in'); g.classList.add('gone'); const e = tr.querySelector('em'); e.textContent = +e.textContent + v; if (nw){ e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); beep(880, .05); } };
     if (!nw) return land();
-    g.classList.add('fl'); dlTing(v, id === my);
+    g.classList.add('fl'); if (!rung || v === 5) dlTing(v, id === my); rung = true;
     setTimeout(() => { if (!g.isConnected) return; const a = g.getBoundingClientRect(), b = u.getBoundingClientRect(), z = (+getComputedStyle(B).zoom || 1); g.style.zIndex = 9; const m = g.animate([{ transform: 'none' }, { transform: `translate(${(b.left + b.width / 2 - a.left - a.width / 2) / z}px,${(b.top + b.height / 2 - a.top - a.height / 2) / z}px) scale(${b.width / a.width})` }], { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }); m.onfinish = land; }, 950);
   });
 }
@@ -15069,7 +15085,7 @@ function dlGrid(S, my){
   const w = id => { const c = x.ch[id]; return !c ? 1e4 : c === DL_AMB ? 9e3 : (x.tg.includes(c) ? 0 : 1e3) - (cn[c] || 0) * 20 + S.order.indexOf(c); }, grp = ids.slice().sort((a, b) => w(a) - w(b) || ids.indexOf(a) - ids.indexOf(b)), g = ph > 1;
   if (B.dataset.k !== key || !B.childNodes.length){
     B.dataset.k = key; B.dataset.g = g ? 1 : '';
-    B.innerHTML = `<small class="rvh">โหวตที่แล้ว</small><div class="rvg">${(g ? grp : ids).map(id => { const c = x.ch[id]; return `<div class="rvc" data-who="${esc(id)}"><b>${esc(dlWho(id, my))}</b><div class="rvf"><div class="rvk rvbk"></div>${c === DL_AMB ? `<div class="rvk am">${DL_AIM}</div>` : c ? `<div class="rvk" style="${dlCol(S, c)}">${wwAv(c)}</div>` : '<div class="rvk no">–</div>'}</div><span></span></div>`; }).join('')}</div>`;
+    B.innerHTML = `<small class="rvh">โหวตที่แล้ว</small><div class="rvg">${(g ? grp : ids).map(id => { const c = x.ch[id]; return `<div class="rvc" data-who="${esc(id)}"><b>${esc(dlWho(id, my))}</b><div class="rvf"><div class="rvk rvbk"></div>${c === DL_AMB ? `<div class="rvk am">${DL_AIM}<em>ซุ่ม</em></div>` : c ? `<div class="rvk ca" style="${dlCol(S, c)}">${wwAv(c)}<em>${esc(dlWho(c, my))}</em></div>` : '<div class="rvk no">–</div>'}</div><span></span></div>`; }).join('')}</div>`;
   }
   const E = [...B.querySelectorAll('.rvc')], G = E[0] && E[0].parentNode;
   if (g && !B.dataset.g && G){ B.dataset.g = 1; const o = E.map(e => e.getBoundingClientRect()); grp.forEach(id => G.appendChild(E.find(e => e.dataset.who === id)));
@@ -15079,7 +15095,16 @@ function dlGrid(S, my){
     e.classList.toggle('up', !rv || age >= P.at[id]); e.classList.toggle('hit', hit); e.classList.toggle('mis', g && !hit && !am); e.classList.toggle('dd', dd); if (p.textContent !== t) p.textContent = t; p.className = t ? dd ? 'rvs d' : 'rvs o' : 'rvs'; });
 }
 const dlSetI = (k, h) => { const e = $(k); if (e && (dlCache[k] !== h || !e.childNodes.length)){ dlCache[k] = h; e.innerHTML = h; return true; } return false; };
-function dlScroll(a, sm){ const c = $('dlCr'), e = c && [...c.children].find(x => x.dataset.dlc === a); if (!e) return; dlScr = Date.now() + (sm ? 700 : 250); c.scrollTo({ left: e.offsetLeft + e.offsetWidth / 2 - c.clientWidth / 2, behavior: sm ? 'smooth' : 'auto' }); }
+const dlStep = c => c.children.length > 1 ? c.children[1].offsetLeft - c.children[0].offsetLeft : 1, dlAtI = c => Math.max(0, Math.min(c.children.length - 1, Math.round(c.scrollLeft / dlStep(c))));
+let dlTch = false, dlIdT = 0;
+/* ไปใบของคนนี้ ชุดที่ใกล้สุด · sm=false วางที่ชุดกลาง */
+function dlScroll(a, sm){
+  const c = $('dlCr'); if (!c) return; const n = +c.dataset.n, k = [...c.children].slice(0, n).findIndex(x => x.dataset.dlc === a); if (k < 0) return; const m = c.children.length / n, now = dlAtI(c); let i = k + Math.floor(m / 2) * n;
+  if (sm) for (let j = 0; j < m; j++) if (Math.abs(k + j * n - now) < Math.abs(i - now)) i = k + j * n;
+  dlScr = Date.now() + (sm ? 700 : 120); c.scrollTo({ left: i * dlStep(c), behavior: sm ? 'smooth' : 'instant' });
+}
+function dlHome(){ const c = $('dlCr'); if (!c || dlTch) return; const n = +c.dataset.n, m = c.children.length / n, i = dlAtI(c), j = i % n + Math.floor(m / 2) * n; if (m > 1 && i !== j){ dlScr = Date.now() + 120; c.scrollTo({ left: c.scrollLeft + (j - i) * dlStep(c), behavior: 'instant' }); const S = dlW(); if (S) dlLive(S, pid(roomId)); } }
+['touchstart', 'touchend', 'touchcancel'].forEach(t => document.addEventListener(t, e => { dlTch = t === 'touchstart' && !!(e.target.closest && e.target.closest('#dlCr')); if (!dlTch){ clearTimeout(dlIdT); dlIdT = setTimeout(dlHome, 260); } }, { passive: true }));
 function dlBtn(S, my){
   const act = dlActs(S).includes(my), lk = dlSub(S, my), own = lastRoom.owner_id === me.id && !spOn, a = dlSel.pk === S.pk ? dlSel.a : '', t = S.st === 'sd' ? a && DL_C[a][0] : a === DL_AMB ? 'AMBUSH' : a && (S.st === 'amb' ? 'ยิง ' : 'ฆ่า ') + dlNm(a); let bt = '';
   if (act) bt = lk ? S.st === 'amb' ? '<button type="button" class="pri" disabled>ล็อกแล้ว</button>' : '<button type="button" data-dl="undo">เปลี่ยนใจ</button>' : `<button type="button" class="pri" data-dl="ok"${a ? '' : ' disabled'}>${a ? 'ตกลง · ' + esc(t) : S.st === 'sd' ? 'เลือกการ์ด 1 ใบ' : 'เลือกการ์ด'}</button>`;
@@ -15089,22 +15114,22 @@ function dlBtn(S, my){
 }
 function dlNar(S, my){
   const al = S.al, inG = S.order.includes(my), D = (S.dead || {})[my], L = S.lv, ph = dlPh(S);
-  if (S.st === 'vote') return al.includes(my) ? [dlSub(S, my) ? 'ล็อกแล้ว รอคนอื่น' : 'คุยกัน แล้วเลือกว่าจะฆ่าใคร', !dlSub(S, my) && dlSel.pk === S.pk && dlSel.a === DL_AMB ? 'โดนรุม = รอดและยิงกลับ · ไม่มีใครรุม = ตาย' : 'โหวตไม่ตรงเป้า ตายเหมือนกัน · เปิดการ์ดพร้อมกัน'] : [inG ? D ? 'คุณตายแล้ว (' + DL_WHY[D.w] + ')' : 'รอรอบต่อไป' : 'กำลังเลือกว่าจะฆ่าใคร', 'โหวตครั้งที่ ' + S.vn + ' · เหลือ ' + al.length + ' คน'];
+  if (S.st === 'vote') return [al.includes(my) ? dlSub(S, my) ? 'ล็อกแล้ว รอคนอื่น' : dlSel.pk === S.pk && dlSel.a === DL_AMB ? 'โดนรุม = รอดและยิงกลับ · ไม่มีใครรุม = ตาย' : 'คุยกัน เลือกว่าจะฆ่าใคร · โหวตไม่ตรงเป้า ตายด้วย' : inG ? D ? 'คุณตายแล้ว (' + DL_WHY[D.w] + ')' : 'รอรอบต่อไป' : 'กำลังเลือกว่าจะฆ่าใคร', ''];
   if (S.st === 'rv'){
     if (ph < 2){ const P = dlPlan(S), t = dlAge(S), lf = al.filter(id => t < P.at[id]).length; return [ph && L.tg.length === 1 && lf === 1 ? 'ใบสุดท้าย…' : 'เปิดการ์ด…', 'ชื่อบนการ์ด คือคนเลือก']; }
     const n = L.tg.length ? L.cnt[L.tg[0]] : 0, am = L.tg.filter(id => L.ch[id] === DL_AMB), t = L.tg.length ? dlList(L.tg, my) + (L.tg.length > 1 ? ' เสมอกัน' : '') + ' โดน ' + n + ' เสียง' : 'ไม่มีใครโหวตใครเลย';
     if (ph === 2) return [t, 'เป้าของรอบนี้'];
-    const d = Object.keys(L.die), s = al.length - d.length; return [am.length ? dlList(am, my) + ' ซุ่มไว้!' : t, d.length ? 'ตาย ' + d.length + ' คน · เหลือ ' + s + ' คน' : 'ไม่มีใครตาย'];
+    const d = Object.keys(L.die), s = al.length - d.length; return [am.length ? dlList(am, my) + ' ซุ่มไว้!' : t, d.length ? 'ตาย ' + d.length + ' คน · เหลือ ' + s + ' จาก ' + S.order.length + ' คน' : 'ไม่มีใครตาย'];
   }
   if (S.st === 'amb'){ const A = dlAmbs(S).filter(id => !S.ak[id]); return dlActs(S).includes(my) ? [dlSub(S, my) ? 'ล็อกแล้ว' : 'ซุ่มสำเร็จ! ยิงใครดี', 'เลือก 1 คนจากคนที่โหวตคุณ'] : [dlList(A, my) + ' ซุ่มสำเร็จ!', (S.am[A[0]] || []).includes(my) ? 'คุณโหวตเขา อาจโดนยิง' : 'กำลังเลือกยิงคนที่โหวตเขา']; }
-  if (S.st === 'av'){ const k = Object.entries(S.ak); return [k.map(([a, v]) => dlSub1(a, my) + 'ยิง ' + dlWho(v, my)).slice(0, 2).join(' · ') + (k.length > 2 ? ' …' : ''), 'เหลือ ' + al.length + ' คน']; }
+  if (S.st === 'av'){ const k = Object.entries(S.ak); return [k.map(([a, v]) => dlSub1(a, my) + 'ยิง ' + dlWho(v, my)).slice(0, 2).join(' · ') + (k.length > 2 ? ' …' : ''), 'เหลือ ' + al.length + ' จาก ' + S.order.length + ' คน']; }
   if (S.st === 'sd') return al.includes(my) ? [S.tb ? 'แต้มเสมอ! ชิงแชมป์' : 'เหลือ 2 คน ชิงทอง ' + S.pot.length + ' แท่ง', dlSub(S, my) ? 'ล็อกแล้ว รออีกฝั่ง' : 'ตกลงกันได้ แต่จะทำตามไหม?'] : [S.tb ? 'แต้มเสมอ! ชิงแชมป์' : dlList(al, my) + ' ชิงทอง', 'สองคนนี้กำลังเลือกการ์ดลับ'];
   if (S.st === 'rd') return dlAge(S) < 1900 ? ['เปิดการ์ด…', ''] : dlWhy(S, my);
   if (S.st === 'gold'){
     const G = S.gp, w = dlWhy(S, my), m = dlMyTap(S, my), t = dlTurn(S), d = G.bn ? (S.how === 'none' ? 'ตายหมด' : 'โลภทั้งคู่') + '! คนที่ตายไปก่อนได้คนละ 1 แท่ง' : w[0] + (S.how === 'duel' ? '' : ' · ' + w[1]);
     if (G.bn) return [m ? 'แตะพลิกทองของคุณ' : 'ลุ้นทองคนละ 1 แท่ง', d];
     if (G.end || !t) return [w[0], w[1]];
-    return [m ? dlGpk(S, my).length || t[1] === G.v.length - G.got.length ? 'แตะพลิกทองของคุณ' : 'ตาคุณ เลือกหยิบ ' + t[1] + ' แท่ง' : 'รอ' + (t[0] === my ? 'ทองลงกอง' : ' ' + dlNm(t[0]) + ' หยิบทอง'), d];
+    return [m && dlSwp(S) ? 'แตะรวบทอง ' + t[1] + ' แท่ง' : m ? dlGpk(S, my).length || t[1] === G.v.length - G.got.length ? 'แตะพลิกทองของคุณ' : 'ตาคุณ เลือกหยิบ ' + t[1] + ' แท่ง' : 'รอ' + (t[0] === my ? 'ทองลงกอง' : ' ' + dlNm(t[0]) + ' หยิบทอง'), d];
   }
   if (S.st === 'res') return [S.tb ? 'ผลชิงแชมป์' : 'จบรอบ ' + S.rd + '/' + S.rds, dlWhy(S, my)[0]];
   return ['', ''];
@@ -15127,7 +15152,7 @@ function dlDraw(){
   ov.className = 'wwov inov dlov nt wv s-' + S.st;
   $('wwoS').textContent = S.st === 'over' ? 'จบเกม' : 'รอบ ' + S.rd + '/' + S.rds;
   { const pb = document.querySelector('.wws-top [data-ww="peek"]'); if (pb) pb.textContent = 'คะแนน'; }
-  $('wwScB').hidden = true; $('wwDcB').hidden = true; $('wwDc').hidden = true; $('wwoTip').hidden = true;
+  dlIvUp(S); $('wwScB').hidden = true; $('wwDcB').hidden = true; $('wwDc').hidden = true; $('wwoTip').hidden = true;
   wwSet('wwoRc', ''); wwSet('wwoSel', ''); wwSet('wwoT', ''); wwSet('wwoT2', '');
   if (act && !lk && S.st !== 'sd' && dlSel.pk !== S.pk){ const O = dlOpts(S, my); dlSel = { pk: S.pk, a: O[Math.min(1, O.length - 1)], t: 0 }; }
   dlNarSet(S, my);
@@ -15136,7 +15161,7 @@ function dlDraw(){
     wwSet('wwoF', `<canvas class="wcfc" id="wcfC"></canvas>${w.length ? `<div class="dlwin"><small>${S.quit ? 'กัปตันสั่งจบเกม · ' : ''}${w.length > 1 ? 'ชนะร่วมกัน' : 'รวยสุดในวง'}</small><div>${w.slice(0, 4).map(id => `<span>${wwAv(id)}<b>${esc(wwNm(id))}</b></span>`).join('')}</div><em>${dlBar()}${dlGot(S, w[0])} แต้ม · ${(S.bn || {})[w[0]] || 0} แท่ง</em>${won ? '<u>คุณชนะ!</u>' : ''}</div>` : `<div class="dlno">${S.few ? 'ผู้เล่นเหลือน้อยเกินไป จบเกม' : 'จบเกม ยังไม่มีใครได้ทอง'}</div>`}${S.hist.length ? ucBoard(S, my) : ''}`);
     if (w.length) setTimeout(() => wwConfetti(S.pk), 60);
   } else if (S.st === 'res'){ wwSet('wwoF', dlResHtml(S, my)); if (dlAt !== S.pk){ dlAt = S.pk; if (dlAge(S) < 2500) dlRank(S); } }
-  else if (S.st === 'rd'){ wwSet('wwoF', dlRdHtml(S, my)); $('dlRv').classList.toggle('up', dlAge(S) > 1100); }
+  else if (S.st === 'rd'){ wwSet('wwoF', dlRdHtml(S, my)); $('dlRv').classList.toggle('up', dlAge(S) > 1100); const rm = $('dlRm'); if (rm && !rm.dataset.w && dlAge(S) > 1700) rm.dataset.w = 1, rm.innerHTML = (dlMat(S, S.sd.b === my ? my : S.sd.a, S.sd.b === my ? S.sd.a : S.sd.b, my, S.sd.b === my ? S.sd.cb + S.sd.ca : S.sd.ca + S.sd.cb)); }
   else if (S.st === 'gold'){ wwSet('wwoF', dlGoldHtml(S, my)); dlGoldUp(S, my); }
   else if (S.st === 'sd') wwSet('wwoF', dlDuelHtml(S, my));
   else {
@@ -15164,23 +15189,38 @@ function dlDraw(){
 }
 function dlFx(S, my){
   const once = (k, f) => { if (!dlFxSeen.has(S.pk + k)){ dlFxSeen.add(S.pk + k); f(); } }, ph = dlPh(S);
-  if (S.st === 'vote' && dlAge(S) < 1500) once('v', () => { beep(520, .1); if (S.al.includes(my)) vib([30, 40, 30]); });
+  if (dlIv(S) && dlAge(S) < 0) once('i', () => { beep(330, .1); setTimeout(() => beep(494, .14), 130); });
+  if (S.st === 'vote' && dlAge(S) < 1500) once('v', () => { if (S.al.includes(my)) vib([30, 40, 30]); });
   if (S.st === 'rv'){ if (ph === 1){ const P = dlPlan(S), t = dlAge(S), n = S.al.filter(id => t >= P.at[id]).length; if (n) once('o' + n, () => { beep(430 + n * 22, .07); if (t >= P.at[my] && t < P.at[my] + 400) vib(12); }); } if (ph === 2) once('t', () => { beep(440, .08); setTimeout(() => beep(660, .1), 90); vib(25); }); if (ph === 3 && Object.keys(S.lv.die).length) once('d', () => { wwSnd('gun'); if (S.lv.die[my]) vib([120, 60, 120]); }); }
-  if (S.st === 'av') once('a', () => { wwSnd('gun'); if (Object.values(S.ak).includes(my)) vib([120, 60, 120]); });
-  if (S.st === 'sd') once('s', () => { beep(392, .12); setTimeout(() => beep(523, .16), 140); });
+  if (S.st === 'av' && dlAge(S) >= 0) once('a', () => { wwSnd('gun'); if (Object.values(S.ak).includes(my)) vib([120, 60, 120]); });
   if (S.st === 'rd' && dlAge(S) > 1100) once('o', () => { beep(440, .08); setTimeout(() => beep(660, .1), 90); vib(25); });
-  if (S.st === 'gold' && dlMyTap(S, my)) once('m', () => { beep(660, .08); setTimeout(() => beep(880, .1), 110); vib([30, 40, 30]); });
+  if (S.st === 'gold' && dlAge(S) >= 0 && dlMyTap(S, my)) once('m', () => { beep(660, .08); setTimeout(() => beep(880, .1), 110); vib([30, 40, 30]); });
+}
+/* หน้าคั่น: บอกว่ากำลังจะเข้าช่วงไหน */
+function dlIvTxt(S, my){
+  const n = S.al.length, N = S.order.length, left = `เหลือ <u>${n}</u> จาก ${N} คน`, D = (S.dead || {})[my], aim = `<span class="dii r">${DL_AIM}</span>`, cards = '<span class="dii c"><i></i><i></i><i></i></span>', gold = `<span class="dii g">${dlPile(4)}</span>`, two = a => `<span class="dii t">${a.map(id => wwAv(id)).join('<u>VS</u>')}</span>`;
+  if (S.st === 'vote') return [aim, 'โหวตครั้งที่ ' + S.vn, left, D ? 'คุณตายแล้ว ดูเพื่อนเล่นก่อนนะ' : S.al.includes(my) ? 'คุยกัน แล้วเลือกว่าจะฆ่าใคร<br>โหวตไม่ตรงเป้า ตายด้วย' : 'คุยกันว่าจะฆ่าใคร'];
+  if (S.st === 'rv') return [cards, 'เปิดการ์ด', 'มาดูกันว่าใครเลือกฆ่าใคร', ''];
+  if (S.st === 'amb' || S.st === 'av'){ const A = dlAmbs(S); return [aim, 'ซุ่มยิง!', esc(dlList(A, my)) + ' โดนรุม แต่ซุ่มไว้', S.st === 'amb' ? 'เลือกยิงกลับได้ 1 คน' : 'ยิงกลับ 1 คน']; }
+  if (S.st === 'sd') return [two(S.al), S.tb ? 'ชิงแชมป์' : 'ชิงทอง 4 แท่ง', S.tb ? 'แต้มเสมอกัน ตัดสินกันตรงนี้' : 'เหลือ 2 คนสุดท้าย', S.al.includes(my) ? 'คุยกันได้ แล้วแอบเลือกการ์ด 1 ใบ' : 'สองคนนี้จะแบ่ง ขโมย หรือหนี'];
+  if (S.st === 'rd') return [two([S.sd.a, S.sd.b]), 'เปิดการ์ดชิงทอง', 'ใครแบ่ง ใครขโมย', ''];
+  const w = dlWhy(S, my); return [gold, S.gp && S.gp.bn ? 'ทองปลอบใจ' : 'แบ่งทอง', esc(w[0]), esc(w[1])];
+}
+function dlIvUp(S){
+  let e = $('dlIv'); if (!e){ e = document.createElement('div'); e.id = 'dlIv'; $('wwOv').appendChild(e); }
+  const on = dlIv(S) > 0 && dlAge(S) < 0; if (on && e.dataset.k !== S.pk){ e.dataset.k = S.pk; const t = dlIvTxt(S, pid(roomId)); e.innerHTML = `<div><small>${S.tb ? 'รอบตัดสิน' : 'รอบ ' + S.rd + '/' + S.rds}</small>${t[0]}<b>${t[1]}</b><p>${t[2]}</p>${t[3] ? `<em>${t[3]}</em>` : ''}</div>`; }
+  e.classList.toggle('on', on);
 }
 function dlClock(){
-  const S = dlW(); if (!S) return; const left = wwLeft(S), tot = S.to && S.t0 ? new Date(S.to) - new Date(S.t0) : 0, on = ['vote', 'sd', 'amb'].includes(S.st) && (S.to || S.pz != null), my = pid(roomId);
+  const S = dlW(); if (!S) return; const left = wwLeft(S), run = ['vote', 'sd', 'amb'].includes(S.st) && (S.to || S.pz != null), my = pid(roomId), on = run && (S.pz != null || S.st === 'amb' || left <= 30000), full = S.st === 'amb' ? DL_PICK : 30000; dlIvUp(S);
   $('wwoTm').textContent = !on ? '' : S.pz != null ? 'หยุด ' + fmt(S.pz) : fmt(Math.max(0, left + 999));
-  $('wwoBar').style.width = !on ? '0%' : Math.max(0, Math.min(100, (S.pz != null ? S.pz : left) / (S.st === 'amb' ? DL_PICK : (S.cfg.tSec || 90) * 1000) * 100)) + '%';
+  $('wwoBar').style.width = !on || S.pz != null ? '0%' : Math.max(0, Math.min(100, left / full * 100)) + '%';
   if (S.st === 'gold'){   // แถบเวลาหยิบ 5 วิ ต่อแท่ง · เจ้าตัวไม่แตะ พลิกเอง
     const t = dlTurn(S), m = dlMyTap(S, my), id = m ? my : t && t[0], e = S.gp.end ? 1e9 : dlIdle(S, S.gp.bn ? 'b' : id ? dlGpk(S, id).join() : ''); $('wwoBar').style.width = S.gp.end ? '0%' : Math.max(0, 100 - e / DL_TAP * 100) + '%';
     if (m && !spOn && e > DL_TAP) dlTake(null, true);
   }
   $('wwoTm').classList.toggle('dlhot', on && S.pz == null && left < 10500);
-  if (on && S.pz == null && left <= 0 && left > -DL_GR && dlAuto !== S.pk){ dlAuto = S.pk; beep(300, .25); dlSend(true); }   // หมดเวลา: เลือกไว้แล้วแต่ยังไม่กดตกลง ส่งให้เลย
+  if (run && S.pz == null && left <= 0 && left > -DL_GR && dlAuto !== S.pk){ dlAuto = S.pk; beep(300, .25); dlSend(true); }   // หมดเวลา: เลือกไว้แล้วแต่ยังไม่กดตกลง ส่งให้เลย
 }
 setInterval(() => { const S = dlW(); if (S && ovEnd(lastRoom.state) <= Date.now()){ dlClock(); if (!document.hidden && !$('wwOv').hidden && (S.st === 'rv' || S.st === 'rd' || S.st === 'gold')) dlDraw(); } }, 200);
 setInterval(() => { if (dlW()) dlTick(); }, 600);
@@ -15203,13 +15243,13 @@ document.addEventListener('click', e => {
   if (b.dataset.ww === 'leave') return $('leave').onclick();
 });
 /* ปัดการ์ด: กรอบอยู่กับที่ การ์ดเลื่อนเข้ากรอบ ใบในกรอบ = ใบที่เลือก (เปลี่ยนทันทีระหว่างเลื่อน) */
-document.addEventListener('scroll', e => { const c = e.target; if (!c || c.id !== 'dlCr' || Date.now() < dlScr) return; const m = c.scrollLeft + c.clientWidth / 2; let b = null, d = 1e9; [...c.children].forEach(x => { const q = Math.abs(x.offsetLeft + x.offsetWidth / 2 - m); if (q < d){ d = q; b = x; } }); if (b && b.dataset.dlc !== dlSel.a) dlPickIt(b.dataset.dlc); }, true);
+document.addEventListener('scroll', e => { const c = e.target; if (!c || c.id !== 'dlCr') return; clearTimeout(dlIdT); dlIdT = setTimeout(dlHome, 260); if (Date.now() < dlScr) return; const b = c.children[dlAtI(c)]; if (b && (b.dataset.dlc !== dlSel.a || !b.classList.contains('on'))) dlPickIt(b.dataset.dlc); }, true);
 /* ---- ตั้งค่า ---- */
 function dlCfgDraw(){
-  const c = pickDL, seg = (k, arr, f) => `<div class="seg">${arr.map(v => `<button type="button" data-dlf="${k}:${v}" class="${c[k] === v ? 'on' : ''}">${f(v)}</button>`).join('')}</div>`;
+  pickDL.tSec = dlTs(pickDL.tSec); const c = pickDL, seg = (k, arr, f) => `<div class="seg">${arr.map(v => `<button type="button" data-dlf="${k}:${v}" class="${c[k] === v ? 'on' : ''}">${f(v)}</button>`).join('')}</div>`;
   $('wwCfgBox').innerHTML = `<div class="pickt">ตั้งค่า Dead Last</div>
     <label>จำนวนรอบ</label>${seg('rounds', [1, 2, 3, 4, 5], v => v + ' รอบ')}
-    <label>เวลาคุยก่อนเปิดการ์ด</label>${seg('tSec', [60, 90, 120], v => v + ' วิ')}
+    <label>เวลาคุยก่อนเปิดการ์ด</label>${seg('tSec', DL_TS, v => v / 60 + ' นาที')}
     <small class="wsn" style="display:block;margin-top:10px">เล่น 6–12 คน · ล็อกครบทุกคนเปิดการ์ดเลย ไม่ต้องรอเวลา · หมดเวลาแล้วไม่เลือก ตาย · ครบรอบ ทองเยอะสุดชนะ</small>`;
 }
 $('wwCfgBox').addEventListener('click', e => {
@@ -15219,11 +15259,11 @@ $('wwCfgBox').addEventListener('click', e => {
 });
 /* ---- บอทเทส: ส่วนใหญ่เทเสียงไปคนเดียวกัน ที่เหลือแตกแถว ---- */
 function dlBots(bots, now){
-  const S = dlW(); if (!S || S.pz != null || ovEnd(lastRoom.state) > now) return;
+  const S = dlW(); if (!S || S.pz != null || ovEnd(lastRoom.state) > now || dlAge(S) < 0) return;
   if (S.st === 'gold'){
     bots.forEach(b => { const id = b.id, G = S.gp, t = dlTurn(S), L = dlGpk(S, id); if (G.end || !(G.bn ? G.bn[id] && !dlSub(S, id) : t && t[0] === id && L.length < t[1])) return;
       const k = S.pk + id + L.length; if (!botNext[k]){ botNext[k] = now + 1300 + Math.random() * 1500; return; } if (botNext[k] < 0 || now < botNext[k]) return; botNext[k] = -1;
-      const F = G.v.map((_, i) => i).filter(i => !L.includes(i) && !G.got.some(x => x[0] === i)), v = { k: S.pk, a: G.bn ? 'f' : [...L, F[Math.floor(Math.random() * F.length)]].join(',') }; b.votes = v; db.from('players').update({ votes: v }).eq('id', id).then(() => fetchRoom()); });
+      const F = G.v.map((_, i) => i).filter(i => !L.includes(i) && !G.got.some(x => x[0] === i)), v = { k: S.pk, a: G.bn ? 'f' : dlSwp(S) ? [...L, ...F].join(',') : [...L, F[Math.floor(Math.random() * F.length)]].join(',') }; b.votes = v; db.from('players').update({ votes: v }).eq('id', id).then(() => fetchRoom()); });
     return;
   }
   const A = dlActs(S), rnd = a => a[Math.floor(Math.random() * a.length)];
